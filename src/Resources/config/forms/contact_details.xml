@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:xi="http://www.w3.org/2001/XInclude"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>contact_details</key>
+
+    <properties>
+        <xi:include
+                href="../sulu/sulu/src/Sulu/Bundle/ContactBundle/Resources/config/forms/contact_details.xml"
+                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)xpointer(/sulu:form/sulu:properties/sulu:section[@name='avatar'])"/>
+
+        <!-- Include contact section with additional properties -->
+        <section name="contact" colspan="8">
+            <properties>
+                <!-- Include all properties from the original contact section -->
+                <xi:include
+                        href="../sulu/sulu/src/Sulu/Bundle/ContactBundle/Resources/config/forms/contact_details.xml"
+                        xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)xpointer(/sulu:form/sulu:properties/sulu:section[@name='contact']/sulu:properties/*)"/>
+
+                <!-- Add the bankAccounts property with visibility condition -->
+                <property name="bankAccounts" type="bankAccounts" visibleCondition="isCode == true"/>
+
+                <!-- Add the taxonomies section with conditional properties -->
+                <section name="taxonomies">
+                    <properties>
+                        <property name="tags" type="tag_selection" visibleCondition="isCode == true"/>
+                        <property name="categories" type="category_selection" visibleCondition="isCode == true"/>
+                    </properties>
+                </section>
+            </properties>
+        </section>
+    </properties>
+</form>

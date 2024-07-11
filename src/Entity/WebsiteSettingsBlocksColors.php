@@ -1,0 +1,133 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Entity;
+
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use JMS\Serializer\Annotation as Serializer;
+use Sulu\Component\Persistence\Model\AuditableInterface;
+use Sulu\Component\Persistence\Model\AuditableTrait;
+use Sulu\Component\Persistence\Model\TimestampableTrait;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'sudcms_website_settings_blocks_colors')]
+#[Serializer\ExclusionPolicy('all')]
+class WebsiteSettingsBlocksColors implements AuditableInterface
+{
+    use AuditableTrait;
+    use TimestampableTrait;
+
+    public const RESOURCE_KEY = 'website_settings_blocks_colors';
+    public const FORM_KEY = 'website_settings_blocks_colors_details';
+    public const SECURITY_CONTEXT = 'sulu.settings.website_settings';
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: Types::INTEGER)]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockTitle')]
+    #[ORM\JoinColumn(name: 'title_color_id', referencedColumnName: 'id', nullable: false)]
+    private WebsiteSettingsColors $titleColor;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockSubTitle')]
+    #[ORM\JoinColumn(name: 'sub_title_color_id', referencedColumnName: 'id', nullable: false)]
+    private WebsiteSettingsColors $subTitleColor;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockParagraph')]
+    #[ORM\JoinColumn(name: 'paragraph_color_id', referencedColumnName: 'id', nullable: false)]
+    private WebsiteSettingsColors $paragraphColor;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockBackground')]
+    #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: false)]
+    private WebsiteSettingsColors $backgroundColor;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockHr')]
+    #[ORM\JoinColumn(name: 'hr_color_id', referencedColumnName: 'id', nullable: false)]
+    private WebsiteSettingsColors $hrColor;
+
+    #[ORM\Column(type: Types::BOOLEAN, nullable: false)]
+    private bool $isActive = true;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getTitleColor(): WebsiteSettingsColors
+    {
+        return $this->titleColor;
+    }
+
+    public function setTitleColor(WebsiteSettingsColors $titleColor): self
+    {
+        $this->titleColor = $titleColor;
+
+        return $this;
+    }
+
+    public function getSubTitleColor(): WebsiteSettingsColors
+    {
+        return $this->subTitleColor;
+    }
+
+    public function setSubTitleColor(WebsiteSettingsColors $subTitleColor): self
+    {
+        $this->subTitleColor = $subTitleColor;
+
+        return $this;
+    }
+
+    public function getParagraphColor(): WebsiteSettingsColors
+    {
+        return $this->paragraphColor;
+    }
+
+    public function setParagraphColor(WebsiteSettingsColors $paragraphColor): self
+    {
+        $this->paragraphColor = $paragraphColor;
+
+        return $this;
+    }
+
+    public function getBackgroundColor(): WebsiteSettingsColors
+    {
+        return $this->backgroundColor;
+    }
+
+    public function setBackgroundColor(WebsiteSettingsColors $backgroundColor): self
+    {
+        $this->backgroundColor = $backgroundColor;
+
+        return $this;
+    }
+
+    public function getBackgroundColorHexadecimal(): string
+    {
+        return $this->backgroundColor->getHexadecimalColor();
+    }
+
+    public function getHrColor(): WebsiteSettingsColors
+    {
+        return $this->hrColor;
+    }
+
+    public function setHrColor(WebsiteSettingsColors $hrColor): self
+    {
+        $this->hrColor = $hrColor;
+
+        return $this;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+
+    public function setActive(bool $isActive): void
+    {
+        $this->isActive = $isActive;
+    }
+}

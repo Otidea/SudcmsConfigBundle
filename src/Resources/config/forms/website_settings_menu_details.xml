@@ -1,0 +1,96 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_menu_details</key>
+
+    <properties>
+        <section name="menu">
+            <meta>
+                <title>sudcms.menu.</title>
+            </meta>
+            <properties>
+                <property name="typeMenu" type="single_select" colspan="4">
+                    <meta>
+                        <title>sudcms.menu.type</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_values" value="burger"/>
+
+                        <param name="values" type="collection">
+                            <param name="burger">
+                                <meta>
+                                    <title>sudcms.menu.burger</title>
+                                </meta>
+                            </param>
+                            <param name="fullWidth">
+                                <meta>
+                                    <title>sudcms.menu.full_width</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="animationMenu" type="single_select" colspan="4">
+                    <meta>
+                        <title>sudcms.menu.animation</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_values" value="right-to-left"/>
+
+                        <param name="values" type="collection">
+                            <param name="right-to-left">
+                                <meta>
+                                    <title>sudcms.menu.right_to_left</title>
+                                </meta>
+                            </param>
+                            <param name="left-to-right">
+                                <meta>
+                                    <title>sudcms.menu.left_to_right</title>
+                                </meta>
+                            </param>
+                            <param name="top-to-bottom">
+                                <meta>
+                                    <title>sudcms.menu.top_to_bottom</title>
+                                </meta>
+                            </param>
+                            <param name="bottom-to-top">
+                                <meta>
+                                    <title>sudcms.menu.bottom_to_top</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="activateClickParentPageMenu" type="checkbox" colspan="4">
+                    <meta>
+                        <title>sudcms.menu.activate_click_parent_page</title>
+                    </meta>
+
+                    <params>
+                        <param name="type" value="toggler"/>
+                        <param name="default_value" value="false"/>
+                    </params>
+                </property>
+
+                <property name="nbChildInMenu" type="number" colspan="4">
+                    <meta>
+                        <title>sudcms.menu.nb_child_in_menu</title>
+                        <info_text>sudcms.menu.nb_child_in_menu_info</info_text>
+                    </meta>
+
+                    <params>
+                        <param name="default_value" value="3"/>
+                        <param name="min" value="1"/>
+                        <param name="max" value="10"/>
+                    </params>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

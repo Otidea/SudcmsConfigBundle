@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>website_settings_blocks_colors_select</key>
+
+    <properties>
+        <property name="id" visibility="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors</entity-name>
+        </property>
+
+        <property name="backgroundColor" visibility="always" translation="sudcms.website_settings.color." type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</entity-name>
+                    <method>LEFT</method>
+                    <condition>App\Entity\WebsiteSettings\WebsiteSettingsColors.id = App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors.backgroundColor</condition>
+                </join>
+            </joins>
+        </property>
+    </properties>
+</list>

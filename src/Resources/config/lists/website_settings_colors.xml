@@ -1,0 +1,23 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>website_settings_colors</key>
+
+    <properties>
+        <property name="id" visibility="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</entity-name>
+        </property>
+
+        <property name="name" visibility="always" searchability="yes" translation="sulu_admin.name">
+            <field-name>name</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</entity-name>
+        </property>
+
+        <property name="hexadecimalColor" visibility="always" searchability="yes"
+                  translation="sudcms.website_settings.color."
+                  type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</entity-name>
+        </property>
+    </properties>
+</list>

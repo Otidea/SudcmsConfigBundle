@@ -1,9 +1,41 @@
+# PHPUnit
+/phpunit.xml
+.phpunit.result.cache
+
+# composer
+/composer.phar
+/composer.lock
+/auth.json
+/vendor
+
+# Backup entities generated with doctrine:generate:entities command
+*/Entity/*~
+
+# Cached Files
+*~
+
 # IDEs
 /.idea
 .idea/*
 *.iml
-*~
 .web-server-pid
 
 # System files
 .DS_Store
+
+# frontend caches
+bower_components/
+.tmp/
+.sass-cache/
+node_modules/
+npm-debug.log
+
+# tests
+/Tests/Application/*.local
+/Tests/Application/var
+
+/nbproject/*
+
+# php-cs-fixer
+.php_cs.cache
+.php-cs-fixer.cache

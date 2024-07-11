@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_colors_details</key>
+
+    <properties>
+        <section name="information">
+            <meta>
+                <title>sudcms.website_settings.color.information</title>
+            </meta>
+            <properties>
+                <property name="name" type="text_line" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.name</title>
+                        <info_text>sudcms.website_settings.color.name_info</info_text>
+                    </meta>
+                </property>
+
+                <property name="hexadecimalColor" type="color" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.color.</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

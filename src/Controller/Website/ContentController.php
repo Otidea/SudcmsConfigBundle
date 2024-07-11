@@ -1,0 +1,16 @@
+<?php
+
+namespace Controller\Website;
+
+use Sulu\Bundle\WebsiteBundle\Controller\DefaultController;
+use Sulu\Component\Content\Compat\StructureInterface;
+
+class ContentController extends DefaultController
+{
+    protected function getAttributes($attributes, StructureInterface $structure = null, $preview = false): array
+    {
+        $attributes = parent::getAttributes($attributes, $structure, $preview);
+
+        return $attributes;
+    }
+}

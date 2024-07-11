@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_fonts_properties_details</key>
+
+    <properties>
+        <property name="cssClass" type="text_line" colspan="6" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.cssClass</title>
+            </meta>
+        </property>
+
+        <property name="fontFamily" type="text_line" colspan="6" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.fonts.family</title>
+            </meta>
+        </property>
+
+        <property name="fontStyle" type="single_select" colspan="6" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.fonts.style.</title>
+            </meta>
+
+            <params>
+                <param name="default_value" value="normal"/>
+
+                <param name="values" type="collection">
+                    <param name="normal">
+                        <meta>
+                            <title>sudcms.website_settings.fonts.style.normal</title>
+                        </meta>
+                    </param>
+
+                    <param name="italic">
+                        <meta>
+                            <title>sudcms.website_settings.fonts.style.italic</title>
+                        </meta>
+                    </param>
+                </param>
+            </params>
+        </property>
+
+        <property name="fontWeight" type="number" colspan="6" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.fonts.weight</title>
+            </meta>
+        </property>
+    </properties>
+</form>

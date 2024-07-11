@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_blocks_colors_details</key>
+
+    <properties>
+        <property name="titleColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.titleColor</title>
+            </meta>
+        </property>
+
+        <property name="subTitleColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.subTitleColor</title>
+            </meta>
+        </property>
+
+        <property name="hrColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.hrColor</title>
+            </meta>
+        </property>
+
+        <property name="paragraphColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.paragraphColor</title>
+            </meta>
+        </property>
+
+        <property name="backgroundColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.backgroundColor</title>
+            </meta>
+        </property>
+
+        <property name="isActive" type="checkbox">
+            <meta>
+                <title>sudcms.website_settings.isActive</title>
+            </meta>
+        </property>
+    </properties>
+</form>

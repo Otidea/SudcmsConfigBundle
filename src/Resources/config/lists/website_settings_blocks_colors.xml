@@ -1,0 +1,86 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>website_settings_blocks_colors</key>
+
+    <properties>
+        <property name="id" visibility="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors</entity-name>
+        </property>
+
+        <property name="backgroundColor" visibility="always" translation="sudcms.website_settings.color.background" type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>backgroundColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>backgroundColorEntity</entity-name>
+                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>backgroundColorEntity.id = App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors.backgroundColor</condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="titleColor" visibility="always" translation="sudcms.website_settings.block_style.titleColor" type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>titleColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>titleColorEntity</entity-name>
+                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>titleColorEntity.id = App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors.titleColor</condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="subTitleColor" visibility="always" translation="sudcms.website_settings.block_style.subTitleColor" type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>subTitleColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>subTitleColorEntity</entity-name>
+                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>subTitleColorEntity.id = App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors.subTitleColor</condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="hrColor" visibility="always" translation="sudcms.website_settings.block_style.hrColor" type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>hrColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>hrColorEntity</entity-name>
+                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>hrColorEntity.id = App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors.hrColor</condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="paragraphColor" visibility="always" translation="sudcms.website_settings.block_style.paragraphColor" type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>paragraphColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>paragraphColorEntity</entity-name>
+                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>paragraphColorEntity.id = App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors.paragraphColor</condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="isActive" visibility="always" searchability="yes" translation="sudcms.website_settings.isActive" type="bool">
+            <field-name>isActive</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksColors</entity-name>
+        </property>
+    </properties>
+</list>

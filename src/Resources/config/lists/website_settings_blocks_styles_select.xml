@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>website_settings_blocks_styles_select</key>
+
+    <properties>
+        <property name="id" visibility="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles</entity-name>
+        </property>
+
+        <property name="twigFile" visibility="always">
+            <field-name>twigFile</field-name>
+            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles</entity-name>
+        </property>
+
+        <property
+                name="image"
+                visibility="always"
+                translation="sudcms.website_settings.block_style.image"
+                sortable="false"
+        >
+            <field-name>id</field-name>
+            <entity-name>Sulu\Bundle\MediaBundle\Entity\Media</entity-name>
+            <joins>
+                <join>
+                    <entity-name>Sulu\Bundle\MediaBundle\Entity\Media</entity-name>
+                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles.image</field-name>
+                </join>
+            </joins>
+
+            <transformer type="thumbnails"/>
+        </property>
+    </properties>
+</list>

@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_blocks_styles_details</key>
+
+    <properties>
+        <property name="image" type="single_media_selection" colspan="4" mandatory="true">
+            <meta>
+                <title>sulu_media.image</title>
+            </meta>
+            <params>
+                <param name="types" value="image"/>
+            </params>
+        </property>
+
+        <property name="twigFile" type="text_line" colspan="4" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.twigFile</title>
+            </meta>
+        </property>
+
+        <property name="animation" type="text_line" colspan="4" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.animation</title>
+            </meta>
+        </property>
+
+        <property name="isActive" type="checkbox" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.isActive</title>
+            </meta>
+        </property>
+    </properties>
+</form>

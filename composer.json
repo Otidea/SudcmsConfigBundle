@@ -44,14 +44,23 @@
   },
   "autoload": {
     "psr-4": {
-      "Otd\\SuluConfigBundle\\": ""
+      "Otd\\SudcmsConfigBundle\\": "src"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Otd\\SuluConfigBundle\\": "tests/"
+      "Otd\\SudcmsConfigBundle\\": "src/tests/"
     }
   },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../../assets/admin/node_modules",
+      "options": {
+        "symlink": true
+      }
+    }
+  ],
   "scripts": {
     "test": [
       "phpunit"

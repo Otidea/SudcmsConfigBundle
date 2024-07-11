@@ -1,0 +1,215 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_blocks_details</key>
+
+    <properties>
+        <section name="style">
+            <meta>
+                <title>sudcms.website_settings.style</title>
+            </meta>
+
+
+            <properties>
+                <property name="layout" type="single_select" colspan="4">
+                    <meta>
+                        <title>sudcms.website_settings.layout.</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_value" value="normal"/>
+
+                        <param name="values" type="collection">
+                            <param name="normal">
+                                <meta>
+                                    <title>sudcms.website_settings.layout.normal</title>
+                                </meta>
+                            </param>
+
+                            <param name="offset">
+                                <meta>
+                                    <title>sudcms.website_settings.layout.offset</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="shape" type="single_select" colspan="4">
+                    <meta>
+                        <title>sudcms.website_settings.shape.</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_value" value="square"/>
+
+                        <param name="values" type="collection">
+                            <param name="rounded">
+                                <meta>
+                                    <title>sudcms.website_settings.shape.rounded</title>
+                                </meta>
+                            </param>
+
+                            <param name="square">
+                                <meta>
+                                    <title>sudcms.website_settings.shape.square</title>
+                                </meta>
+                            </param>
+
+                            <param name="circle">
+                                <meta>
+                                    <title>sudcms.website_settings.shape.circle</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="radius" type="single_select" colspan="4" disabledCondition="shape != 'rounded'">
+                    <meta>
+                        <title>sudcms.website_settings.shape.radius</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_value" value="rounded-none"/>
+
+                        <param name="values" type="collection">
+                            <param name="-sm">
+                                <meta>
+                                    <title>2px</title>
+                                </meta>
+                            </param>
+
+                            <param name="">
+                                <meta>
+                                    <title>4px</title>
+                                </meta>
+                            </param>
+
+                            <param name="-md">
+                                <meta>
+                                    <title>6px</title>
+                                </meta>
+                            </param>
+
+                            <param name="-lg">
+                                <meta>
+                                    <title>8px</title>
+                                </meta>
+                            </param>
+
+                            <param name="-xl">
+                                <meta>
+                                    <title>12px</title>
+                                </meta>
+                            </param>
+
+                            <param name="-2xl">
+                                <meta>
+                                    <title>16px</title>
+                                </meta>
+                            </param>
+
+                            <param name="-3xl">
+                                <meta>
+                                    <title>24px</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="titleFont" type="single_font_selection" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.titleFont</title>
+                    </meta>
+                </property>
+
+                <property name="titleAlign" type="single_select" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.titleAlign</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="text-left"/>
+
+                        <param name="values" type="collection">
+                            <param name="text-left">
+                                <meta>
+                                    <title>text-left</title>
+                                </meta>
+                            </param>
+
+                            <param name="text-center">
+                                <meta>
+                                    <title>text-center</title>
+                                </meta>
+                            </param>
+
+                            <param name="text-right">
+                                <meta>
+                                    <title>text-right</title>
+                                </meta>
+                            </param>
+
+                            <param name="text-justify">
+                                <meta>
+                                    <title>text-justify</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="subTitleFont" type="single_font_selection" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.subTitleFont</title>
+                    </meta>
+                </property>
+
+                <property name="subTitleAlign" type="single_select" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.subTitleAlign</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_value" value="text-left"/>
+
+                        <param name="values" type="collection">
+                            <param name="text-left">
+                                <meta>
+                                    <title>text-left</title>
+                                </meta>
+                            </param>
+
+                            <param name="text-center">
+                                <meta>
+                                    <title>text-center</title>
+                                </meta>
+                            </param>
+
+                            <param name="text-right">
+                                <meta>
+                                    <title>text-right</title>
+                                </meta>
+                            </param>
+
+                            <param name="text-justify">
+                                <meta>
+                                    <title>text-justify</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="paragraphFont" type="single_font_selection" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.paragraphFont</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

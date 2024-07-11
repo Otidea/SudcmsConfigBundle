@@ -1,0 +1,18 @@
+@import 'sulu-admin-bundle/containers/Application/colors.scss';
+
+$cardBackgroundColor: $white;
+$cardBorderColor: $silver;
+$metaFontColor: $silverChalice;
+$selectFontColor: $blueZodiac;
+
+.imageCard {
+  height: 150px;
+  display: flex;
+  border: 1px solid $cardBorderColor;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.selected {
+  border-color: $selectFontColor;
+}
