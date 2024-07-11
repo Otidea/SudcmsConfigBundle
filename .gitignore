@@ -1,0 +1,9 @@
+# IDEs
+/.idea
+.idea/*
+*.iml
+*~
+.web-server-pid
+
+# System files
+.DS_Store

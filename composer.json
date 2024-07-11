@@ -1,0 +1,67 @@
+{
+  "name": "otd/sudcms-config-bundle",
+  "license": "MIT",
+  "description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
+  "version": "0.0.1",
+  "type": "sulu-bundle",
+  "keywords": [
+    "sulu",
+    "symfony",
+    "cms",
+    "content-management-system",
+    "php",
+    "event"
+  ],
+  "authors": [
+    {
+      "name": "Steeven THOMAS"
+    },
+    {
+      "name": "Otidea",
+      "homepage": "https://otidea.com"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "doctrine/collections": "^1.8",
+    "doctrine/orm": "^2.19",
+    "doctrine/persistence": "^2.5",
+    "sulu/sulu": "^2.6",
+    "symfony/config": "^6.4",
+    "symfony/console": "^6.4",
+    "symfony/dependency-injection": "^6.4",
+    "symfony/event-dispatcher": "^6.4",
+    "symfony/event-dispatcher-contracts": "^3",
+    "symfony/translation": "^6.4"
+  },
+  "require-dev": {
+    "doctrine/data-fixtures": "^1.7",
+    "doctrine/doctrine-bundle": "^2.12",
+    "phpunit/phpunit": "^9.5",
+    "symfony/phpunit-bridge": "^6.4",
+    "symfony/dotenv": "^6.4",
+    "symfony/var-dumper": "^6.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "Otd\\SuluConfigBundle\\": ""
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Otd\\SuluConfigBundle\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": [
+      "phpunit"
+    ],
+    "phpunit": "vendor/bin/phpunit"
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": true,
+      "symfony/flex": true
+    }
+  }
+}
