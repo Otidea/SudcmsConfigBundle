@@ -17,6 +17,6 @@ class OtdSudcmsConfigBundle
 
     public function getContainerExtension(): ?ExtensionInterface
     {
-        return new OtdSuluEventExtension();
+        return new OtdSudcmsConfigExtension();
     }
 }
