@@ -8,7 +8,7 @@ use DependencyInjection\OtdSudcmsConfigExtension;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-class OtdSudcmsConfigBundle
+class OtdSudcmsConfigBundle extends Bundle
 {
     public function getPath(): string
     {
