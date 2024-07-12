@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Admin;
+namespace Otd\SudcmsConfigBundle\Admin;
 
 use Entity\WebsiteSettingsGeneral;
 use Sulu\Bundle\AdminBundle\Admin\Admin;

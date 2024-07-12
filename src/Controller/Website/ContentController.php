@@ -1,6 +1,6 @@
 <?php
 
-namespace Controller\Website;
+namespace Otd\SudcmsConfigBundle\Controller\Website;
 
 use Sulu\Bundle\WebsiteBundle\Controller\DefaultController;
 use Sulu\Component\Content\Compat\StructureInterface;

@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace DependencyInjection;
+namespace Otd\SudcmsConfigBundle\DependencyInjection;
 
 use Entity\WebsiteSettingsBlocks;
 use Entity\WebsiteSettingsBlocksColors;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace DataFixtures;
+namespace Otd\SudcmsConfigBundle\DataFixtures;
 
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;

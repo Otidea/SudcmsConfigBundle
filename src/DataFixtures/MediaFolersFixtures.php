@@ -1,6 +1,6 @@
 <?php
 
-namespace DataFixtures;
+namespace Otd\SudcmsConfigBundle\DataFixtures;
 
 use Sulu\Bundle\DocumentManagerBundle\DataFixtures\DocumentFixtureInterface;
 use Sulu\Component\DocumentManager\DocumentManager;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Admin;
+namespace Otd\SudcmsConfigBundle\Admin;
 
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles;
 use Sulu\Bundle\ActivityBundle\Infrastructure\Sulu\Admin\View\ActivityViewBuilderFactoryInterface;

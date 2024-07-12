@@ -3,7 +3,7 @@
 declare(strict_types = 1);
 
 
-namespace Common;
+namespace Otd\SudcmsConfigBundle\Common;
 
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Component\Rest\ListBuilder\Doctrine\DoctrineListBuilder;

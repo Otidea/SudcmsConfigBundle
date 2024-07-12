@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Twig;
+namespace Otd\SudcmsConfigBundle\Twig;
 
 use Entity\WebsiteSettingsBlocks;
 use Entity\WebsiteSettingsColors;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\Types;
+namespace Otd\SudcmsConfigBundle\Content\Types;
 
 use Entity\WebsiteSettingsBlocksColors;
 use Doctrine\ORM\EntityManagerInterface;

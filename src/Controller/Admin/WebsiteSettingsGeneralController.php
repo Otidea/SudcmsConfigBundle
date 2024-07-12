@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Controller\Admin;
+namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
 use Entity\WebsiteSettingsBlocks;
 use Entity\WebsiteSettingsGeneral;

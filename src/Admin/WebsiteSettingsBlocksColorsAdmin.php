@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Admin;
+namespace Otd\SudcmsConfigBundle\Admin;
 
 use Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles;

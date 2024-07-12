@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Content\Types;
+namespace Otd\SudcmsConfigBundle\Content\Types;
 
 use Sulu\Component\Content\ContentTypeExportInterface;
 use Sulu\Component\Content\SimpleContentType;
