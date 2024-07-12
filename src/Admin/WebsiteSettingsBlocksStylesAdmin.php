@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Admin;
 
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
 use Sulu\Bundle\ActivityBundle\Infrastructure\Sulu\Admin\View\ActivityViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
@@ -23,11 +23,11 @@ class WebsiteSettingsBlocksStylesAdmin extends Admin
     // Clé du formulaire XML
     final public const FORM_KEY = 'website_settings_blocks_styles_details';
 
-    final public const LIST_VIEW = 'app.website_settings.blocks_styles_list';
+    final public const LIST_VIEW = 'otd_sudcms_config.website_settings.blocks_styles_list';
 
-    final public const ADD_FORM_VIEW = 'app.website_settings.blocks_styles_add_form';
+    final public const ADD_FORM_VIEW = 'otd_sudcms_config.website_settings.blocks_styles_add_form';
 
-    final public const EDIT_FORM_VIEW = 'app.website_settings.blocks_styles_edit_form';
+    final public const EDIT_FORM_VIEW = 'otd_sudcms_config.website_settings.blocks_styles_edit_form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

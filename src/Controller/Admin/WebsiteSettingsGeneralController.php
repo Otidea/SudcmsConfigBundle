@@ -1,84 +1,88 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use Doctrine\ORM\EntityManagerInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
-use Doctrine\ORM\EntityManagerInterface;
-use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Sulu\Component\Rest\AbstractRestController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_general")
+ *
  * @phpstan-type WebsiteSettingsGeneralData array{
  *     id: int|null,
  *     serverNode: bool,
  * }
  */
-class WebsiteSettingsGeneralController extends AbstractController implements
+class WebsiteSettingsGeneralController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/general', name: 'app.get_website_settings_general', methods: ['GET'])]
-    public function get(): Response
+    public function getAction(): Response
     {
-        $websiteSettingsGeneral = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBY([]);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBY([]);
 
-        if (!$websiteSettingsGeneral) {
-            $websiteSettingsGeneral = new WebsiteSettingsGeneral();
+        if (!$entity) {
+            $entity = new WebsiteSettingsGeneral();
         }
 
-        if (!$websiteSettingsGeneral instanceof WebsiteSettingsGeneral) {
+        if (!$entity instanceof WebsiteSettingsGeneral) {
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($websiteSettingsGeneral));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/general', name: 'app.put_website_settings_general', methods: ['PUT'])]
-    public function put(Request $request): Response
+    public function putAction(Request $request): Response
     {
-        $websiteSettingsGeneral = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
 
-        if (!$websiteSettingsGeneral) {
-            $websiteSettingsGeneral = new WebsiteSettingsGeneral();
-            $this->entityManager->persist($websiteSettingsGeneral);
+        if (!$entity) {
+            $entity = new WebsiteSettingsGeneral();
+            $this->entityManager->persist($entity);
         }
 
-        if (!$websiteSettingsGeneral instanceof WebsiteSettingsGeneral) {
+        if (!$entity instanceof WebsiteSettingsGeneral) {
             throw new NotFoundHttpException();
         }
 
         /** @var WebsiteSettingsGeneralData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsGeneral);
+        $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($websiteSettingsGeneral));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/general', name: 'app.post_website_settings_general', methods: ['POST'])]
-    public function post(Request $request): Response
+    public function postAction(Request $request): Response
     {
-        $websiteSettingsGeneral = new WebsiteSettingsGeneral();
+        $entity = new WebsiteSettingsGeneral();
         /** @var WebsiteSettingsGeneralData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsGeneral);
-        $this->entityManager->persist($websiteSettingsGeneral);
+        $this->mapDataToEntity($data, $entity);
+        $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($websiteSettingsGeneral), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
     public function getDataForEntity(

@@ -1,91 +1,94 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use Doctrine\ORM\EntityManagerInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
-use Doctrine\ORM\EntityManagerInterface;
-use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_blocks")
+ *
  * @phpstan-type WebsiteSettingsBlocksData array{
  *     id: int|null,
  *     primaryColor: string,
  *     secondaryColor: string,
  * }
  */
-class WebsiteSettingsBlocksController extends AbstractController implements
+class WebsiteSettingsBlocksController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks', name: 'app.get_website_settings_blocks', methods: ['GET'])]
-    public function get(): Response
+    public function getAction(): Response
     {
-        $websiteSettingsBlocks = $this->entityManager->getRepository(WebsiteSettingsBlocks::class)->findOneBY([]);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsBlocks::class)->findOneBY([]);
 
-        if (!$websiteSettingsBlocks) {
-            $websiteSettingsBlocks = new WebsiteSettingsBlocks();
+        if (!$entity) {
+            $entity = new WebsiteSettingsBlocks();
         }
 
-        if (!$websiteSettingsBlocks instanceof WebsiteSettingsBlocks) {
+        if (!$entity instanceof WebsiteSettingsBlocks) {
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($websiteSettingsBlocks));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks', name: 'app.put_website_settings_blocks', methods: ['PUT'])]
-    public function put(Request $request): Response
+    public function putAction(Request $request): Response
     {
-        $websiteSettingsBlocks = $this->entityManager->getRepository(WebsiteSettingsBlocks::class)->findOneBy([]);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsBlocks::class)->findOneBy([]);
 
-        if (!$websiteSettingsBlocks) {
-            $websiteSettingsBlocks = new WebsiteSettingsBlocks();
-            $this->entityManager->persist($websiteSettingsBlocks);
+        if (!$entity) {
+            $entity = new WebsiteSettingsBlocks();
+            $this->entityManager->persist($entity);
         }
 
-        if (!$websiteSettingsBlocks instanceof WebsiteSettingsBlocks) {
+        if (!$entity instanceof WebsiteSettingsBlocks) {
             throw new NotFoundHttpException();
         }
 
         /** @var WebsiteSettingsBlocksData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsBlocks);
+        $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($websiteSettingsBlocks));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks', name: 'app.post_website_settings_blocks', methods: ['POST'])]
-    public function post(Request $request): Response
+    public function postAction(Request $request): Response
     {
-        $websiteSettingsBlocks = new WebsiteSettingsBlocks();
+        $entity = new WebsiteSettingsBlocks();
         /** @var WebsiteSettingsBlocksData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsBlocks);
-        $this->entityManager->persist($websiteSettingsBlocks);
+        $this->mapDataToEntity($data, $entity);
+        $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($websiteSettingsBlocks), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
     public function getDataForEntity(
         WebsiteSettingsBlocks $entity,
     ): array {
-
         return [
             'id' => $entity->getId(),
             'layout' => $entity->getLayout(),

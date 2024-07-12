@@ -1,20 +1,24 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Doctrine\ORM\EntityManagerInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
+use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_menu")
+ *
  * @phpstan-type WebsiteSettingsMenuData array{
  *     id: int|null,
  *     animationMenu: string,
@@ -23,64 +27,64 @@ use Symfony\Component\Routing\Annotation\Route;
  *     nbChildInMenu: int,
  * }
  */
-class WebsiteSettingsMenuController extends AbstractController implements
+class WebsiteSettingsMenuController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/menu', name: 'app.get_website_settings_menu', methods: ['GET'])]
-    public function get(): Response
+    public function getAction(): Response
     {
-        $websiteSettings = $this->entityManager->getRepository(WebsiteSettingsMenu::class)->findOneBY([]);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsMenu::class)->findOneBY([]);
 
-        if (!$websiteSettings) {
-            $websiteSettings = new WebsiteSettingsMenu();
+        if (!$entity) {
+            $entity = new WebsiteSettingsMenu();
         }
 
-        if (!$websiteSettings instanceof WebsiteSettingsMenu) {
+        if (!$entity instanceof WebsiteSettingsMenu) {
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($websiteSettings));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/menu', name: 'app.put_website_settings_menu', methods: ['PUT'])]
-    public function put(Request $request): Response
+    public function putAction(Request $request): Response
     {
-        $websiteSettings = $this->entityManager->getRepository(WebsiteSettingsMenu::class)->findOneBy([]);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsMenu::class)->findOneBy([]);
 
-        if (!$websiteSettings) {
-            $websiteSettings = new WebsiteSettingsMenu();
-            $this->entityManager->persist($websiteSettings);
+        if (!$entity) {
+            $entity = new WebsiteSettingsMenu();
+            $this->entityManager->persist($entity);
         }
 
-        if (!$websiteSettings instanceof WebsiteSettingsMenu) {
+        if (!$entity instanceof WebsiteSettingsMenu) {
             throw new NotFoundHttpException();
         }
 
         /** @var WebsiteSettingsMenuData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettings);
+        $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($websiteSettings));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/menu', name: 'app.post_website_settings_menu', methods: ['POST'])]
-    public function post(Request $request): Response
+    public function postAction(Request $request): Response
     {
-        $websiteSettings = new WebsiteSettingsMenu();
+        $entity = new WebsiteSettingsMenu();
         /** @var WebsiteSettingsMenuData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettings);
-        $this->entityManager->persist($websiteSettings);
+        $this->mapDataToEntity($data, $entity);
+        $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($websiteSettings), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
     public function getDataForEntity(

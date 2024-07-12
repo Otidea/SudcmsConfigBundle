@@ -3,65 +3,58 @@ services:
     autowire: true
     autoconfigure: true
 
-  Sulu\Bundle\WebsiteBundle\ReferenceStore\ReferenceStore:
-    public: true
+#  Sulu\Bundle\WebsiteBundle\ReferenceStore\ReferenceStore:
+#    public: true
+#
+#  Sulu\Bundle\WebsiteBundle\ReferenceStore\ReferenceStoreInterface:
+#    alias: Sulu\Bundle\WebsiteBundle\ReferenceStore\ReferenceStore
+#    public: true
+#
+#  Sulu\Component\Content\ContentTypeManagerInterface: '@sulu.content.type_manager'
+#
+#  Sulu\Component\PHPCR\SessionManager\SessionManager: '@sulu.phpcr.session'
+#
+#  Sulu\Component\Content\Mapper\ContentMapper: '@sulu.content.mapper'
+#
+#  Sulu\Component\DocumentManager\DocumentManager: '@sulu_document_manager.document_manager'
 
-  Sulu\Bundle\WebsiteBundle\ReferenceStore\ReferenceStoreInterface:
-    alias: Sulu\Bundle\WebsiteBundle\ReferenceStore\ReferenceStore
-    public: true
-
-  Sulu\Component\Content\ContentTypeManagerInterface: '@sulu.content.type_manager'
-
-  Sulu\Component\PHPCR\SessionManager\SessionManager: '@sulu.phpcr.session'
-
-  Sulu\Component\Content\Mapper\ContentMapper: '@sulu.content.mapper'
-
-  Sulu\Component\DocumentManager\DocumentManager: '@sulu_document_manager.document_manager'
-
-  # Ajoute un alias pour lier la classe AdminPool au service existant
-  Sulu\Bundle\AdminBundle\Admin\AdminPool: '@sulu_admin.admin_pool'
-
-  sulu_admin.admin_pool:
-    class: Sulu\Bundle\AdminBundle\Admin\AdminPool
-    arguments:
-      - '@service_container'
-    public: true
-
-  # ajout de l'extension twig
-  Otd\SudcmsConfigBundle\Twig\WebsiteSettingsExtension:
-    public: false
-    autowire: true
-    tags:
-      - { name: "twig.extension" }
-
-  # Ajout du service de selection d'une couleur
-  Otd\SudcmsConfigBundle\Content\Types\SingleColorSelection:
-    tags:
-      - { name: "sulu.content.type", alias: "single_color_selection" }
-
-  # Ajout du service de selection d'une font
-  Otd\SudcmsConfigBundle\Content\Types\SingleFontSelection:
-    tags:
-      - { name: "sulu.content.type", alias: "single_font_selection" }
-
-  # Ajout du service de selection d'une couleur de block
-  Otd\SudcmsConfigBundle\Content\Types\SingleBlocksColorsSelection:
-    tags:
-      - { name: "sulu.content.type", alias: "single_blocks_colors_selection" }
-
-  # Ajout du service de selection d'un style de block
-  Otd\SudcmsConfigBundle\Content\Types\SingleBlocksStylesSelection:
-    tags:
-      - { name: "sulu.content.type", alias: "single_blocks_styles_selection" }
-
-  color_picker_field:
-    class: Otd\SudcmsConfigBundle\Content\Types\ColorPickerBlock
-    tags: [ { name: "sulu.content.type", alias: "color_picker_field" } ]
-
-  website_settings_colors_picker:
-    class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsColorsPicker
-    tags: [ { name: "sulu.content.type", alias: "website_settings_colors_picker" } ]
-
-  website_settings_blocks_colors_picker:
-    class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsBlocksColorsPicker
-    tags: [ { name: "sulu.content.type", alias: "website_settings_blocks_colors_picker" } ]
+#  # Ajoute un alias pour lier la classe AdminPool au service existant
+#  Sulu\Bundle\AdminBundle\Admin\AdminPool: '@sulu_admin.admin_pool'
+#
+#  sulu_admin.admin_pool:
+#    class: Sulu\Bundle\AdminBundle\Admin\AdminPool
+#    arguments:
+#      - '@service_container'
+#    public: true
+#
+#  # Ajout du service de selection d'une couleur
+#  Otd\SudcmsConfigBundle\Content\Types\SingleColorSelection:
+#    tags:
+#      - { name: "sulu.content.type", alias: "single_color_selection" }
+#
+#  # Ajout du service de selection d'une font
+#  Otd\SudcmsConfigBundle\Content\Types\SingleFontSelection:
+#    tags:
+#      - { name: "sulu.content.type", alias: "single_font_selection" }
+#
+#  # Ajout du service de selection d'une couleur de block
+#  Otd\SudcmsConfigBundle\Content\Types\SingleBlocksColorsSelection:
+#    tags:
+#      - { name: "sulu.content.type", alias: "single_blocks_colors_selection" }
+#
+#  # Ajout du service de selection d'un style de block
+#  Otd\SudcmsConfigBundle\Content\Types\SingleBlocksStylesSelection:
+#    tags:
+#      - { name: "sulu.content.type", alias: "single_blocks_styles_selection" }
+#
+#  color_picker_field:
+#    class: Otd\SudcmsConfigBundle\Content\Types\ColorPickerBlock
+#    tags: [ { name: "sulu.content.type", alias: "color_picker_field" } ]
+#
+#  website_settings_colors_picker:
+#    class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsColorsPicker
+#    tags: [ { name: "sulu.content.type", alias: "website_settings_colors_picker" } ]
+#
+#  website_settings_blocks_colors_picker:
+#    class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsBlocksColorsPicker
+#    tags: [ { name: "sulu.content.type", alias: "website_settings_blocks_colors_picker" } ]

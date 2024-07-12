@@ -5,12 +5,12 @@
     <properties>
         <property name="id" visibility="no" translation="sulu_admin.id">
             <field-name>id</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles</entity-name>
         </property>
 
         <property name="twigFile" visibility="always">
             <field-name>twigFile</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles</entity-name>
         </property>
 
         <property
@@ -24,7 +24,7 @@
             <joins>
                 <join>
                     <entity-name>Sulu\Bundle\MediaBundle\Entity\Media</entity-name>
-                    <field-name>App\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles.image</field-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles.image</field-name>
                 </join>
             </joins>
 

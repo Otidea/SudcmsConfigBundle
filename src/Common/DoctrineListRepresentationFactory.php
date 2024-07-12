@@ -1,7 +1,6 @@
 <?php
 
-declare(strict_types = 1);
-
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Common;
 
@@ -21,7 +20,7 @@ class DoctrineListRepresentationFactory
         private readonly ListRestHelperInterface $listRestHelper,
         private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
         private readonly FieldDescriptorFactoryInterface $fieldDescriptorFactory,
-        private readonly MediaManagerInterface $mediaManager
+        private readonly MediaManagerInterface $mediaManager,
     ) {
     }
 
@@ -73,15 +72,15 @@ class DoctrineListRepresentationFactory
         if (null !== $requestedIds) {
             $idPositions = \array_flip($requestedIds);
 
-            \usort($items, fn($a, $b) => $idPositions[$a['id']] - $idPositions[$b['id']]);
+            \usort($items, fn ($a, $b) => $idPositions[$a['id']] - $idPositions[$b['id']]);
         }
 
         return new PaginatedRepresentation(
             $items,
             $resourceKey,
-            (int)$listBuilder->getCurrentPage(),
-            (int)$listBuilder->getLimit(),
-            (int)$listBuilder->count(),
+            (int) $listBuilder->getCurrentPage(),
+            (int) $listBuilder->getLimit(),
+            (int) $listBuilder->count(),
         );
     }
 }

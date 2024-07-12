@@ -19,6 +19,7 @@ class WebsiteSettingsFontsProperties implements AuditableInterface
     use AuditableTrait;
     use TimestampableTrait;
 
+    public const ROUTE_KEY = 'website-settings_fonts_properties';
     public const RESOURCE_KEY = 'website_settings_fonts_properties';
     public const FORM_KEY = 'website_settings_fonts_properties_details';
     public const SECURITY_CONTEXT = 'sulu.settings.website_settings';

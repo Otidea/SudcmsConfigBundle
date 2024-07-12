@@ -29,14 +29,14 @@ class WebsiteSettingsAdmin extends Admin
             $navigationItemGeneral = new NavigationItem('sudcms.website_settings.general');
             $navigationItemGeneral->setView(WebsiteSettingsGeneralAdmin::TAB_VIEW_GENERAL);
 
+            $navigationItemMenu = new NavigationItem('sudcms.website_settings.menu');
+            $navigationItemMenu->setView(WebsiteSettingsMenuAdmin::TAB_VIEW_MENU);
+
             $navigationItemColors = new NavigationItem('sudcms.website_settings.website_colors');
             $navigationItemColors->setView(WebsiteSettingsColorsAdmin::COLORS_LIST_VIEW);
 
             $navigationItemFonts = new NavigationItem('sudcms.website_settings.fonts.');
             $navigationItemFonts->setView(WebsiteSettingsFontsAdmin::LIST_VIEW);
-
-            $navigationItemMenu = new NavigationItem('sudcms.website_settings.menu');
-            $navigationItemMenu->setView(WebsiteSettingsMenuAdmin::TAB_VIEW_MENU);
 
             $navigationItemBlocks = new NavigationItem('sudcms.website_settings.blocks');
             $navigationItemBlocks->setView(WebsiteSettingsBlocksAdmin::TAB_VIEW_BLOCKS);
@@ -48,9 +48,9 @@ class WebsiteSettingsAdmin extends Admin
             $navigationItemBlocksStyles->setView(WebsiteSettingsBlocksStylesAdmin::LIST_VIEW);
 
             $rootNavigationItem->addChild($navigationItemGeneral);
+            $rootNavigationItem->addChild($navigationItemMenu);
             $rootNavigationItem->addChild($navigationItemColors);
             $rootNavigationItem->addChild($navigationItemFonts);
-            $rootNavigationItem->addChild($navigationItemMenu);
             $rootNavigationItem->addChild($navigationItemBlocks);
             $rootNavigationItem->addChild($navigationItemBlocksColors);
             $rootNavigationItem->addChild($navigationItemBlocksStyles);
@@ -70,7 +70,7 @@ class WebsiteSettingsAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'app.website_settings' => [
+                'sudcms.website_settings' => [
                     WebsiteSettingsMenu::SECURITY_CONTEXT => [
                         PermissionTypes::VIEW,
                         PermissionTypes::ADD,

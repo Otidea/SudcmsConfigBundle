@@ -1,39 +1,41 @@
 otd_sudcms_config.website_settings_general_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_general_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
 
 otd_sudcms_config.website_settings_menu_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_menu_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
 
 otd_sudcms_config.website_settings_colors_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_colors_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
 
 otd_sudcms_config.website_settings_fonts_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_fonts_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
 
 otd_sudcms_config.website_settings_fonts_properties_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_fonts_properties_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
 
 otd_sudcms_config.website_settings_blocks_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_blocks_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
 
 otd_sudcms_config.website_settings_blocks_colors_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_blocks_colors_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.
 
 otd_sudcms_config.website_settings_blocks_styles_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_blocks_styles_controller
-    prefix:   /admin/api
+    name_prefix: otd_sudcms_config.

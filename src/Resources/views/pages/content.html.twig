@@ -1,0 +1,10 @@
+{% extends "base.html.twig" %}
+
+{% block header %}
+    {{ parent() }}
+    {% include 'common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+    {% include 'common/blocks/_blocks.html.twig' %}
+{% endblock %}

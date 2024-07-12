@@ -1,0 +1,46 @@
+{#
+Informations sur la construction schématique des fiches d'événements
+
+Schema.org : https://schema.org/Event
+Google : https://developers.google.com/search/docs/appearance/structured-data/event?hl=fr
+#}
+{% extends "base.html.twig" %}
+
+{% block header %}
+    {{ parent() }}
+    {% include 'common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+    {% set datas = sulu_content_load(uuid) %}
+
+    {# Titre / Nom #}
+    <h1>{{ content.title }}</h1>
+
+    {# Catégories #}
+    {{ dump(content.categories) }}
+
+    {# Date de début #}
+    {{ dump(content.startDate) }}
+
+    {# Date de find #}
+    {{ dump(content.endDate) }}
+
+    {# Si l'évènement est Online #}
+    {% if content.isOnline %}
+        {# URL de l'évènement Online #}
+        {{ dump(content.locationUrl) }}
+    {% else %}
+        {# Localisation #}
+        {{ dump(content.location) }}
+    {% endif %}
+
+    {# Date de modification #}
+    {{ dump(datas.changed) }}
+
+    {# Image #}
+    {{ dump(content.image) }}
+
+    {# Contenu #}
+    {{ dump(content.blocks) }}
+{% endblock %}

@@ -15,8 +15,8 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
 class WebsiteSettingsMenuAdmin extends Admin
 {
-    public const TAB_VIEW_MENU = 'app.website_settings.menu';
-    public const FORM_VIEW_MENU = 'app.website_settings.menu.form';
+    public const TAB_VIEW_MENU = 'otd_sudcms_config.website_settings.menu';
+    public const FORM_VIEW_MENU = 'otd_sudcms_config.website_settings.menu.form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

@@ -24,11 +24,11 @@ class WebsiteSettingsBlocksColorsAdmin extends Admin
     // Clé du formulaire XML
     final public const FORM_KEY = 'website_settings_blocks_colors_details';
 
-    final public const LIST_VIEW = 'app.website_settings.blocks_colors_list';
+    final public const LIST_VIEW = 'otd_sudcms_config.website_settings.blocks_colors_list';
 
-    final public const ADD_FORM_VIEW = 'app.website_settings.blocks_colors_add_form';
+    final public const ADD_FORM_VIEW = 'otd_sudcms_config.website_settings.blocks_colors_add_form';
 
-    final public const EDIT_FORM_VIEW = 'app.website_settings.blocks_colors_edit_form';
+    final public const EDIT_FORM_VIEW = 'otd_sudcms_config.website_settings.blocks_colors_edit_form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

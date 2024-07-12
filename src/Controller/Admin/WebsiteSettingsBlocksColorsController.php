@@ -4,20 +4,24 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Doctrine\ORM\EntityManagerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_blocks-colors")
+ *
  * @phpstan-type WebsiteSettingsBlocksColorsData array{
  *     id: int|null,
  *     name: string,
@@ -27,7 +31,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     backgroundColor: int,
  * }
  */
-class WebsiteSettingsBlocksColorsController extends AbstractController implements
+class WebsiteSettingsBlocksColorsController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
@@ -35,11 +39,13 @@ class WebsiteSettingsBlocksColorsController extends AbstractController implement
         private readonly EntityManagerInterface $entityManager,
         private readonly DoctrineListRepresentationFactory $doctrineListRepresentationFactory,
         private readonly ParameterBagInterface $params,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-colors', name: 'app.get_website_settings_blocks_colors_list', methods: ['GET'])]
-    public function getList(Request $request): Response
+    public function cgetAction(Request $request): Response
     {
         $isActive = $request->get('isActive');
 
@@ -51,11 +57,10 @@ class WebsiteSettingsBlocksColorsController extends AbstractController implement
             ['locale' => $this->getLocale($request)],
         );
 
-        return $this->json($listRepresentation->toArray());
+        return $this->handleView($this->view($listRepresentation));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-colors/{id}', name: 'app.get_website_settings_blocks_colors', methods: ['GET'])]
-    public function get(int $id): Response
+    public function getAction(int $id): Response
     {
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->find($id);
 
@@ -67,11 +72,10 @@ class WebsiteSettingsBlocksColorsController extends AbstractController implement
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($entity));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-colors/{id}', name: 'app.put_website_settings_blocks_colors', methods: ['PUT'])]
-    public function put(Request $request, int $id): Response
+    public function putAction(Request $request, int $id): Response
     {
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->find($id);
 
@@ -89,11 +93,10 @@ class WebsiteSettingsBlocksColorsController extends AbstractController implement
         $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($entity));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-colors', name: 'app.post_website_settings_blocks_colors', methods: ['POST'])]
-    public function post(Request $request): Response
+    public function postAction(Request $request): Response
     {
         $entity = new WebsiteSettingsBlocksColors();
         /** @var WebsiteSettingsBlocksColorsData $data */
@@ -102,11 +105,10 @@ class WebsiteSettingsBlocksColorsController extends AbstractController implement
         $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($entity), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-colors/{id}', name: 'app.delete_website_settings_blocks_colors', methods: ['DELETE'])]
-    public function delete(int $id): Response
+    public function deleteAction(int $id): Response
     {
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->find($id);
 
@@ -117,7 +119,7 @@ class WebsiteSettingsBlocksColorsController extends AbstractController implement
         $this->entityManager->remove($entity);
         $this->entityManager->flush();
 
-        return new Response(null, 204);
+        return $this->handleView($this->view(null, 204));
     }
 
     public function getDataForEntity(

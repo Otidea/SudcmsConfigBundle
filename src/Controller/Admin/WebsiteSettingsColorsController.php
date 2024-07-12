@@ -4,28 +4,32 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use FOS\RestBundle\View\ViewHandlerInterface;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Doctrine\ORM\EntityManagerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_colors")
+ *
  * @phpstan-type WebsiteSettingsColorsData array{
  *     id: int|null,
  *     name: string,
  *     color: string,
  * }
  */
-class WebsiteSettingsColorsController extends AbstractController implements
+class WebsiteSettingsColorsController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
@@ -33,11 +37,13 @@ class WebsiteSettingsColorsController extends AbstractController implements
         private readonly EntityManagerInterface $entityManager,
         private readonly DoctrineListRepresentationFactory $doctrineListRepresentationFactory,
         private readonly ParameterBagInterface $params,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/colors', name: 'app.get_website_settings_colors_list', methods: ['GET'])]
-    public function getList(Request $request): Response
+    public function cgetAction(Request $request): Response
     {
         $listRepresentation = $this->doctrineListRepresentationFactory->createDoctrineListRepresentation(
             WebsiteSettingsColors::RESOURCE_KEY,
@@ -45,77 +51,73 @@ class WebsiteSettingsColorsController extends AbstractController implements
             ['locale' => $this->getLocale($request)],
         );
 
-        return $this->json($listRepresentation->toArray());
+        return $this->handleView($this->view($listRepresentation));
     }
 
-    #[Route(path: '/admin/api/website-settings/colors/{id}', name: 'app.get_website_settings_colors', methods: ['GET'])]
-    public function get(int $id): Response
+    public function getAction(int $id): Response
     {
-        $websiteSettingsColors = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
 
-        if (!$websiteSettingsColors) {
-            $websiteSettingsColors = new WebsiteSettingsColors();
+        if (!$entity) {
+            $entity = new WebsiteSettingsColors();
         }
 
-        if (!$websiteSettingsColors instanceof WebsiteSettingsColors) {
+        if (!$entity instanceof WebsiteSettingsColors) {
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($websiteSettingsColors));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/colors/{id}', name: 'app.put_website_settings_colors', methods: ['PUT'])]
-    public function put(Request $request, int $id): Response
+    public function putAction(Request $request, int $id): Response
     {
-        $websiteSettingsColors = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
 
-        if (!$websiteSettingsColors) {
-            $websiteSettingsColors = new WebsiteSettingsColors();
-            $this->entityManager->persist($websiteSettingsColors);
+        if (!$entity) {
+            $entity = new WebsiteSettingsColors();
+            $this->entityManager->persist($entity);
         }
 
-        if (!$websiteSettingsColors instanceof WebsiteSettingsColors) {
+        if (!$entity instanceof WebsiteSettingsColors) {
             throw new NotFoundHttpException();
         }
 
         /** @var WebsiteSettingsColorsData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsColors);
+        $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
         $this->saveDataToJson();
 
-        return $this->json($this->getDataForEntity($websiteSettingsColors));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/colors', name: 'app.post_website_settings_colors', methods: ['POST'])]
-    public function post(Request $request): Response
+    public function postAction(Request $request): Response
     {
-        $websiteSettingsColors = new WebsiteSettingsColors();
+        $entity = new WebsiteSettingsColors();
         /** @var WebsiteSettingsColorsData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsColors);
-        $this->entityManager->persist($websiteSettingsColors);
+        $this->mapDataToEntity($data, $entity);
+        $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
         $this->saveDataToJson();
 
-        return $this->json($this->getDataForEntity($websiteSettingsColors), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
-    #[Route(path: '/admin/api/website-settings/colors/{id}', name: 'app.delete_website_settings_colors', methods: ['DELETE'])]
-    public function delete(int $id): Response
+    public function deleteAction(int $id): Response
     {
-        $websiteSettingsColors = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
 
-        if (!$websiteSettingsColors) {
+        if (!$entity) {
             throw new NotFoundHttpException();
         }
 
-        $this->entityManager->remove($websiteSettingsColors);
+        $this->entityManager->remove($entity);
         $this->entityManager->flush();
 
-        return new Response(null, 204);
+        return $this->handleView($this->view(null, 204));
     }
 
     public function getDataForEntity(

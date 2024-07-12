@@ -1,0 +1,204 @@
+<?xml version="1.0" ?>
+<properties xmlns="http://schemas.sulu.io/template/template"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:xi="http://www.w3.org/2001/XInclude"
+            xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <block name="blocks" default-type="text" minOccurs="0" visibleCondition="id">
+        <meta>
+            <title>sudcms.content</title>
+        </meta>
+
+        <params>
+            <param name="add_button_text">
+                <meta>
+                    <title>sudcms.add_block</title>
+                </meta>
+            </param>
+        </params>
+
+        <types>
+            <type name="contacts">
+                <meta>
+                    <title>sudcms.contacts</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <property name="contacts" type="contact_selection">
+                        <meta>
+                            <title>sudcms.contacts</title>
+                        </meta>
+                    </property>
+                </properties>
+            </type>
+
+            <type name="location">
+                <meta>
+                    <title>sudcms.location</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <property name="location" type="location">
+                        <meta>
+                            <title>sudcms.location</title>
+                        </meta>
+                    </property>
+                </properties>
+            </type>
+
+            <type name="form">
+                <meta>
+                    <title>sudcms.form</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <property name="form" type="single_form_selection">
+                        <meta>
+                            <title>sudcms.form</title>
+                        </meta>
+
+                        <params>
+                            <param name="resourceKey" value="page"/>
+                        </params>
+                    </property>
+                </properties>
+            </type>
+
+            <type name="gallery">
+                <meta>
+                    <title>sudcms.gallery</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_images.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+
+            <type name="image">
+                <meta>
+                    <title>sudcms.image</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_image.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+
+            <type name="link">
+                <meta>
+                    <title>sudcms.link</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_link.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+
+            <type name="linked_pages">
+                <meta>
+                    <title>sudcms.linked_pages</title>
+                </meta>
+
+                <properties>
+                    <property name="linked_pages" type="page_selection">
+                        <meta>
+                            <title>sudcms.linked_pages</title>
+                        </meta>
+
+                        <params>
+                            <param name="properties" type="collection">
+                                <param name="title" value="title"/>
+                                <param name="article" value="article"/>
+                                <param name="excerptTitle" value="excerpt.title"/>
+                                <param name="excerptDescription" value="excerpt.description"/>
+                            </param>
+                        </params>
+                    </property>
+                </properties>
+            </type>
+
+            <type name="phone">
+                <meta>
+                    <title>sudcms.phone</title>
+                </meta>
+
+                <properties>
+                    <property name="phone" type="phone">
+                        <meta>
+                            <title>sudcms.phone</title>
+                        </meta>
+                    </property>
+                </properties>
+            </type>
+
+            <type name="text">
+                <meta>
+                    <title>sudcms.text</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_text.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+
+            <type name="text_image">
+                <meta>
+                    <title>sudcms.text-image</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_image.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_text.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+
+            <type name="text_images">
+                <meta>
+                    <title>sudcms.text-images</title>
+                </meta>
+
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_images.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="blocks_components/block_text.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+        </types>
+    </block>
+</properties>

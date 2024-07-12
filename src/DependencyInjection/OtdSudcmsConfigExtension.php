@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\DependencyInjection;
 
@@ -18,15 +18,24 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
-use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInterface
 {
     use PersistenceExtensionTrait;
 
     /**
-     * Allow an extension to prepend the extension configurations.
+     * @throws \Exception
      */
+    public function load(array $configs, ContainerBuilder $container): void
+    {
+        $loaderXml = new XmlFileLoader(
+            $container,
+            new FileLocator(__DIR__ . '/../Resources/config'),
+        );
+
+        $loaderXml->load('services.xml');
+    }
+
     public function prepend(ContainerBuilder $container): void
     {
         if ($container->hasExtension('sulu_route')) {
@@ -139,7 +148,7 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
                                         'display_property' => 'backgroundColor',
                                         'id_property' => 'id',
                                         'overlay_title' => 'sudcms.website_settings.block_colors.selection',
-                                    ]
+                                    ],
                                 ],
                             ],
                             'single_blocks_styles_selection' => [
@@ -156,54 +165,54 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
                                     ],
                                 ],
                             ],
-                        ]
+                        ],
                     ],
                     'resources' => [
                         WebsiteSettingsMenu::RESOURCE_KEY => [
                             'routes' => [
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsMenu::RESOURCE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsMenu::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsColors::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_' . WebsiteSettingsColors::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsColors::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsColors::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsColors::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsBlocksColors::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_' . WebsiteSettingsBlocksColors::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsBlocksColors::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsBlocksColors::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsBlocksColors::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsBlocksStyles::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_' . WebsiteSettingsBlocksStyles::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsBlocksStyles::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsBlocksStyles::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsBlocksStyles::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsFonts::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_' . WebsiteSettingsFonts::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsFonts::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsFonts::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsFonts::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsFontsProperties::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_'. WebsiteSettingsFontsProperties::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsFontsProperties::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsFontsProperties::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsFontsProperties::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsBlocks::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_' . WebsiteSettingsBlocks::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsBlocks::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsBlocks::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsBlocks::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsGeneral::RESOURCE_KEY => [
                             'routes' => [
-                                'list' => 'otd_sducms.get_' . WebsiteSettingsGeneral::RESOURCE_KEY . '_list',
-                                'detail' => 'otd_sducms.get_' . WebsiteSettingsGeneral::RESOURCE_KEY,
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsGeneral::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneral::ROUTE_KEY,
                             ],
                         ],
                     ],
@@ -211,27 +220,29 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
             );
         }
 
+        $container->prependExtensionConfig(
+            'sulu_core',
+            [
+                'content' => [
+                    'structure' => [
+                        'paths' => [
+                            'page_site' => [
+                                'path' => __DIR__ . '/../Resources/config/templates/pages',
+                                'type' => 'page',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        );
+
         $container->loadFromExtension('framework', [
             'default_locale' => 'fr',
-            'translator' => ['paths' => [__DIR__ . '/../Resources/config/translations']],
-            // ...
+            'translator' => [
+                'paths' => [
+                    __DIR__ . '/../Resources/config/translations/',
+                ],
+            ],
         ]);
-    }
-
-    public function load(array $configs, ContainerBuilder $container): void
-    {
-        $loaderXml = new XmlFileLoader(
-            $container,
-            new FileLocator(__DIR__ . '/../Resources/config'),
-        );
-
-//        $loaderXml->load('services.xml');
-
-        $loaderYaml = new YamlFileLoader (
-            $container,
-            new FileLocator(__DIR__ . '/../Resources/config'),
-        );
-
-        $loaderYaml->load('services.yaml');
     }
 }

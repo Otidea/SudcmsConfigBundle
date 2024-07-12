@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>news_list</key>
+
+    <view>pages/news_list</view>
+    <!--    <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>-->
+    <controller>Sulu\Bundle\HeadlessBundle\Controller\HeadlessWebsiteController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="fr">Liste des actualités</title>
+        <title lang="en">News List</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                      xpointer(/sulu:properties/sulu:property[@name='title'])"/>
+        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                      xpointer(/sulu:properties/sulu:property[@name='url'])"/>
+
+        <property name="categories" type="category_selection">
+            <meta>
+                <title>sulu_category.categories</title>
+            </meta>
+            <params>
+                <param name="request_parameters" type="collection">
+                    <param name="rootKey" value="news"/>
+                </param>
+            </params>
+        </property>
+
+        <property name="hero_section_image" type="media_selection">
+            <meta>
+                <title>sudcms.hero_section_image</title>
+            </meta>
+            <params>
+                <param name="mediaType" value="image"/>
+                <param name="max" value="1"/>
+            </params>
+        </property>
+    </properties>
+</template>

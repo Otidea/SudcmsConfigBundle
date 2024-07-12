@@ -21,11 +21,11 @@ class WebsiteSettingsFontsAdmin extends Admin
     // Clé du formulaire XML
     final public const FORM_KEY = 'website_settings_fonts_details';
 
-    final public const LIST_VIEW = 'app.website_settings.fonts_list';
+    final public const LIST_VIEW = 'otd_sudcms_config.website_settings.fonts_list';
 
-    final public const ADD_FORM_VIEW = 'app.website_settings.fonts_add_form';
+    final public const ADD_FORM_VIEW = 'otd_sudcms_config.website_settings.fonts_add_form';
 
-    final public const EDIT_FORM_VIEW = 'app.website_settings.fonts_edit_form';
+    final public const EDIT_FORM_VIEW = 'otd_sudcms_config.website_settings.fonts_edit_form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

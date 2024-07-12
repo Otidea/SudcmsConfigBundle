@@ -1,0 +1,124 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>news_card</key>
+
+    <view>pages/news_card</view>
+    <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="fr">Acutalité</title>
+        <title lang="en">News card</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                      xpointer(/sulu:properties/sulu:property[@name='title'])"/>
+        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                      xpointer(/sulu:properties/sulu:property[@name='url'])"/>
+
+        <property name="categories" type="category_selection">
+            <meta>
+                <title>sulu_category.categories</title>
+            </meta>
+            <params>
+                <param name="request_parameters" type="collection">
+                    <param name="rootKey" value="news"/>
+                </param>
+            </params>
+        </property>
+
+        <property name="datePublished" type="date">
+            <meta>
+                <title lang="fr">Date de publication</title>
+                <title lang="en">Date published</title>
+            </meta>
+        </property>
+
+        <section name="" visibleCondition="id">
+            <properties>
+                <block name="authors" default-type="customAuthor" minOccurs="1">
+                    <meta>
+                        <title lang="fr">Auteurs</title>
+                        <title lang="en">Authors</title>
+                    </meta>
+
+                    <params>
+                        <param name="add_button_text">
+                            <meta>
+                                <title lang="fr">Ajouter un auteur</title>
+                                <title lang="en">Add author</title>
+                            </meta>
+                        </param>
+                        <param name="collapsable" value="false"/>
+                    </params>
+
+                    <types>
+                        <type name="customAuthor">
+                            <meta>
+                                <title lang="fr">Créer un auteur</title>
+                                <title lang="en">Create author</title>
+                            </meta>
+                            <properties>
+                                <property name="customAuthor" type="text_line">
+                                    <meta>
+                                        <title lang="fr">Auteur</title>
+                                        <title lang="en">Author</title>
+                                        <info_text lang="fr">
+                                            Si l'auteur n'existe pas, vous pouvez le créer ici. La saisie doit être au
+                                            format
+                                            "Prénom Nom".
+                                        </info_text>
+                                        <info_text lang="en">
+                                            If the author does not exist, you can create it here. The entry must be in
+                                            the
+                                            format "First Name Last Name".
+                                        </info_text>
+                                    </meta>
+                                    <params>
+                                        <param name="min_length" value="3"/>
+                                    </params>
+                                </property>
+                            </properties>
+                        </type>
+                        <type name="contactAuthor">
+                            <meta>
+                                <title lang="fr">Sélectionner un contact</title>
+                                <title lang="en">Select contact</title>
+                            </meta>
+                            <properties>
+                                <property name="contactAuthor" type="contact_account_selection">
+                                    <meta>
+                                        <title lang="fr">Auteur</title>
+                                        <title lang="en">Author</title>
+                                    </meta>
+                                    <params>
+                                        <param name="min" value="1"/>
+                                    </params>
+                                </property>
+                            </properties>
+                        </type>
+                    </types>
+                </block>
+
+                <property name="image" type="media_selection">
+                    <meta>
+                        <title lang="fr">Image d'illustration</title>
+                        <title lang="en">Illustration image</title>
+                    </meta>
+                    <params>
+                        <param name="mediaType" value="image"/>
+                        <param name="max" value="1"/>
+                    </params>
+                </property>
+
+                <xi:include href="../fragments/blocks.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                              xpointer(/sulu:properties/sulu:block[@name='blocks'])"/>
+            </properties>
+        </section>
+    </properties>
+</template>

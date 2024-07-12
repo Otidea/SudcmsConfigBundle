@@ -21,11 +21,11 @@ class WebsiteSettingsColorsAdmin extends Admin
     // Clé du formulaire XML
     final public const COLORS_FORM_KEY = 'website_settings_colors_details';
 
-    final public const COLORS_LIST_VIEW = 'app.website_settings.colors_list';
+    final public const COLORS_LIST_VIEW = 'otd_sudcms_config.website_settings.colors_list';
 
-    final public const COLORS_ADD_FORM_VIEW = 'app.website_settings.colors_add_form';
+    final public const COLORS_ADD_FORM_VIEW = 'otd_sudcms_config.website_settings.colors_add_form';
 
-    final public const COLORS_EDIT_FORM_VIEW = 'app.website_settings.colors_edit_form';
+    final public const COLORS_EDIT_FORM_VIEW = 'otd_sudcms_config.website_settings.colors_edit_form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<properties xmlns="http://schemas.sulu.io/template/template"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <property name="link" type="link">
+        <meta>
+            <title>sudcms.link</title>
+        </meta>
+
+        <params>
+            <param name="enable_anchor" value="true"/>
+            <param name="enable_attributes" value="true"/>
+            <param name="types" type="collection">
+                <param name="page"/>
+                <param name="external"/>
+                <param name="media"/>
+            </param>
+        </params>
+    </property>
+</properties>

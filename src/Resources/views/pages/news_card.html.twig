@@ -1,0 +1,37 @@
+{#
+Informations sur la construction schématique des fiches d'articles d'acutalités
+
+Schema.org : https://schema.org/NewsArticle
+Google : https://developers.google.com/search/docs/appearance/structured-data/article?hl=fr
+#}
+{% extends "base.html.twig" %}
+
+{% block header %}
+    {{ parent() }}
+    {% include 'common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+    {% set datas = sulu_content_load(uuid) %}
+
+    {# Titre / Nom #}
+    <h1>{{ content.title }}</h1>
+
+    {# Catégories #}
+    {{ dump(content.categories) }}
+
+    {# Date de publication #}
+    {{ dump(content.datePublished) }}
+
+    {# Date de modification #}
+    {{ dump(datas.changed) }}
+
+    {# Auteurs #}
+    {{ dump(content.authors) }}
+
+    {# Image #}
+    {{ dump(content.image) }}
+
+    {# Contenu #}
+    {{ dump(content.blocks) }}
+{% endblock %}

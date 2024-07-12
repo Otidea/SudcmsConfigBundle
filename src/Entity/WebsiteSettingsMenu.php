@@ -19,6 +19,7 @@ class WebsiteSettingsMenu implements AuditableInterface
     use AuditableTrait;
     use TimestampableTrait;
 
+    public const ROUTE_KEY = 'website-settings_menu';
     public const RESOURCE_KEY = 'website_settings_menu';
     public const FORM_KEY = 'website_settings_menu_details';
     public const SECURITY_CONTEXT = 'sulu.settings.website_settings';

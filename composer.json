@@ -44,7 +44,7 @@
   },
   "autoload": {
     "psr-4": {
-      "Otd\\SudcmsConfigBundle\\": "src"
+      "Otd\\SudcmsConfigBundle\\": "src/"
     }
   },
   "autoload-dev": {

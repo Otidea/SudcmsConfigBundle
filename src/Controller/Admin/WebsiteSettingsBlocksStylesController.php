@@ -4,26 +4,30 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use Doctrine\ORM\EntityManagerInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
-use Doctrine\ORM\EntityManagerInterface;
-use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Bundle\PageBundle\Document\PageDocument;
 use Sulu\Bundle\ReferenceBundle\Domain\Model\Reference;
 use Sulu\Component\DocumentManager\DocumentManager;
 use Sulu\Component\DocumentManager\Exception\DocumentManagerException;
+use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Rest\Exception\ReferencingResourcesFoundException;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_blocks-styles")
+ *
  * @phpstan-type WebsiteSettingsBlocksStylesData array{
  *     id: int|null,
  *     image: array{id: int}|null,
@@ -31,7 +35,7 @@ use Symfony\Component\Routing\Attribute\Route;
  *     animation: string,
  * }
  */
-class WebsiteSettingsBlocksStylesController extends AbstractController implements
+class WebsiteSettingsBlocksStylesController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
@@ -40,11 +44,13 @@ class WebsiteSettingsBlocksStylesController extends AbstractController implement
         private readonly DoctrineListRepresentationFactory $doctrineListRepresentationFactory,
         private readonly MediaManagerInterface $mediaManager,
         private readonly DocumentManager $documentManager,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-styles', name: 'app.get_website_settings_blocks_styles_list', methods: ['GET'])]
-    public function getList(Request $request): Response
+    public function cgetAction(Request $request): Response
     {
         $isActive = $request->get('isActive');
 
@@ -56,11 +62,10 @@ class WebsiteSettingsBlocksStylesController extends AbstractController implement
             ['locale' => $this->getLocale($request)],
         );
 
-        return $this->json($listRepresentation->toArray());
+        return $this->handleView($this->view($listRepresentation));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-styles/{id}', name: 'app.get_website_settings_blocks_styles', methods: ['GET'])]
-    public function get(int $id): Response
+    public function getAction(int $id): Response
     {
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksStyles::class)->find($id);
 
@@ -72,11 +77,10 @@ class WebsiteSettingsBlocksStylesController extends AbstractController implement
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($entity));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-styles/{id}', name: 'app.put_website_settings_blocks_styles', methods: ['PUT'])]
-    public function put(Request $request, int $id): Response
+    public function putAction(Request $request, int $id): Response
     {
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksStyles::class)->find($id);
 
@@ -94,11 +98,10 @@ class WebsiteSettingsBlocksStylesController extends AbstractController implement
         $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($entity));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/blocks-styles', name: 'app.post_website_settings_blocks_styles', methods: ['POST'])]
-    public function post(Request $request): Response
+    public function postAction(Request $request): Response
     {
         $entity = new WebsiteSettingsBlocksStyles();
         /** @var WebsiteSettingsBlocksStylesData $data */
@@ -107,15 +110,14 @@ class WebsiteSettingsBlocksStylesController extends AbstractController implement
         $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
-        return $this->json($this->getDataForEntity($entity), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
     /**
      * @throws ReferencingResourcesFoundException
      * @throws DocumentManagerException
      */
-    #[Route(path: '/admin/api/website-settings/blocks-styles/{id}', name: 'app.delete_website_settings_blocks_styles', methods: ['DELETE'])]
-    public function delete(Request $request, int $id): JsonResponse
+    public function deleteAction(Request $request, int $id): JsonResponse
     {
         $locale = $this->getLocale($request);
 
@@ -143,9 +145,7 @@ class WebsiteSettingsBlocksStylesController extends AbstractController implement
         //        $this->entityManager->remove($entity);
         //        $this->entityManager->flush();
 
-
-
-        return new Response(null, 204);
+        return $this->handleView($this->view(null, 204));
     }
 
     public function getDataForEntity(

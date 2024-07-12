@@ -20,6 +20,7 @@ class WebsiteSettingsBlocksStyles implements AuditableInterface
     use AuditableTrait;
     use TimestampableTrait;
 
+    public const ROUTE_KEY = 'website-settings_blocks-styles';
     public const RESOURCE_KEY = 'website_settings_blocks_styles';
     public const FORM_KEY = 'website_settings_blocks_styles_details';
     public const SECURITY_CONTEXT = 'sulu.settings.website_settings';

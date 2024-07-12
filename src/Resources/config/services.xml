@@ -1,0 +1,310 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <!-- Admin -->
+        <service
+            id="otd_sudcms_config.website_settings_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_general_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsGeneralAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_menu_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsMenuAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_colors_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsColorsAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_fonts_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsFontsAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_fonts_properties_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsFontsPropertiesAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_colors_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksColorsAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <argument type="service" id="sulu_activity.activity_list_view_builder_factory"/>
+            <argument type="service" id="sulu_reference.reference_list_view_builder_factory"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_styles_admin"
+            class="Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksStylesAdmin"
+            public="true"
+        >
+            <argument type="service" id="sulu_admin.view_builder_factory"/>
+            <argument type="service" id="sulu_security.security_checker"/>
+            <argument type="service" id="sulu_activity.activity_list_view_builder_factory"/>
+            <argument type="service" id="sulu_reference.reference_list_view_builder_factory"/>
+            <tag name="sulu.admin"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <!-- Common -->
+        <service
+            id="otd_sudcms_config.doctrine_list_representation_factory"
+            class="Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory"
+        >
+            <argument type="service" id="sulu_core.rest_helper"/>
+            <argument type="service" id="sulu_core.list_rest_helper"/>
+            <argument type="service" id="sulu_core.doctrine_list_builder_factory"/>
+            <argument type="service" id="sulu_core.list_builder.field_descriptor_factory"/>
+            <argument type="service" id="sulu_media.media_manager"/>
+        </service>
+
+        <!-- Controller/Admin -->
+        <service
+            id="otd_sudcms_config.website_settings_general_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_menu_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsMenuController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_colors_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsColorsController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="parameter_bag"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_fonts_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsFontsController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+        <service
+            id="otd_sudcms_config.website_settings_fonts_properties_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsFontsPropertiesController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="parameter_bag"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_colors_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksColorsController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="parameter_bag"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_styles_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksStylesController"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="sulu_media.media_manager"/>
+            <argument type="service" id="sulu_document_manager.document_manager"/>
+            <argument type="service" id="fos_rest.view_handler.default"/>
+            <argument type="service" id="security.token_storage"/>
+            <tag name="sulu.context" context="admin"/>
+        </service>
+
+        <!-- Controller/website -->
+        <service
+            id="otd_sudcms_config.content_controller"
+            class="Otd\SudcmsConfigBundle\Controller\Website\ContentController"
+            public="true"
+        >
+        </service>
+
+        <!-- Content/Type -->
+        <service
+            id="otd_sudcms_config.color_picker_block"
+            class="Otd\SudcmsConfigBundle\Content\Types\ColorPickerBlock"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="sulu.content.type" alias="color_picker_field"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.single_blocks_colors_selection"
+            class="Otd\SudcmsConfigBundle\Content\Types\SingleBlocksColorsSelection"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="sulu.content.type" alias="single_blocks_colors_selection"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.single_blocks_styles_selection"
+            class="Otd\SudcmsConfigBundle\Content\Types\SingleBlocksStylesSelection"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <argument type="service" id="sulu_media.media_manager"/>
+            <tag name="sulu.content.type" alias="single_blocks_styles_selection"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.single_color_selection"
+            class="Otd\SudcmsConfigBundle\Content\Types\SingleColorSelection"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="sulu.content.type" alias="single_color_selection"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.single_color_selector"
+            class="Otd\SudcmsConfigBundle\Content\Types\SingleColorSelector"
+            public="true"
+        >
+            <tag name="sulu.content.type" alias="single_color_selector"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.single_font_selection"
+            class="Otd\SudcmsConfigBundle\Content\Types\SingleFontSelection"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="sulu.content.type" alias="single_font_selection"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_blocks_colors_picker"
+            class="Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsBlocksColorsPicker"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="sulu.content.type" alias="website_settings_blocks_colors_picker"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.website_settings_colors_picker"
+            class="Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsColorsPicker"
+            public="true"
+        >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="sulu.content.type" alias="website_settings_colors_picker"/>
+        </service>
+
+        <!-- Twig extension -->
+        <service
+            id="otd_sudcms_config.twig_extension"
+            class="Otd\SudcmsConfigBundle\Twig\WebsiteSettingsExtension"
+            public="true"
+            >
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <tag name="twig.extension"/>
+        </service>
+    </services>
+</container>

@@ -1,0 +1,175 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>event_card</key>
+
+    <view>pages/event_card</view>
+    <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="fr">Événement</title>
+        <title lang="en">Event</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                      xpointer(/sulu:properties/sulu:property[@name='title'])"/>
+        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                      xpointer(/sulu:properties/sulu:property[@name='url'])"/>
+
+        <property name="categories" type="category_selection">
+            <meta>
+                <title>sulu_category.categories</title>
+            </meta>
+            <params>
+                <param name="request_parameters" type="collection">
+                    <param name="rootKey" value="events"/>
+                </param>
+            </params>
+        </property>
+
+        <property name="startDate" type="date" mandatory="true">
+            <meta>
+                <title lang="fr">Date de début</title>
+                <title lang="en">Start date</title>
+            </meta>
+        </property>
+
+        <property name="endDate" type="date">
+            <meta>
+                <title lang="fr">Date de fin</title>
+                <title lang="en">End date</title>
+            </meta>
+        </property>
+
+        <section name="" visibleCondition="id">
+            <properties>
+                <property name="isOnline" type="checkbox" colspan="6">
+                    <meta>
+                        <title lang="fr">En ligne</title>
+                        <title lang="en">Online event</title>
+                        <info_text lang="fr">Cocher si cet événement se déroule en ligne.</info_text>
+                        <info_text lang="en">Check if this event takes place online.</info_text>
+                    </meta>
+                </property>
+
+                <property name="location" type="location"
+                          visibleCondition="__parent.isOnline == false" disabledCondition="__parent.isOnline == true"
+                          colspan="6">
+                    <meta>
+                        <title lang="fr">Localisation</title>
+                        <title lang="en">Location</title>
+                        <info_text lang="fr">Information important pour le SEO</info_text>
+                        <info_text lang="en">Important information for SEO</info_text>
+                    </meta>
+                </property>
+
+                <property name="locationUrl" type="url"
+                          visibleCondition="__parent.isOnline == true" disabledCondition="__parent.isOnline == false"
+                          colspan="6">
+                    <meta>
+                        <title lang="fr">Localisation</title>
+                        <title lang="en">Location</title>
+                        <info_text lang="fr">Information important pour le SEO</info_text>
+                        <info_text lang="en">Important information for SEO</info_text>
+                    </meta>
+
+                    <params>
+                        <param name="defaults" type="collection">
+                            <param name="scheme" value="https://"/>
+                        </param>
+
+                        <param name="schemes" type="collection">
+                            <param name="http://"/>
+                            <param name="https://"/>
+                        </param>
+                    </params>
+                </property>
+
+                <block name="organizer" default-type="customOrganizer" minOccurs="1" maxOccurs="1">
+                    <meta>
+                        <title lang="fr">Organisateur</title>
+                        <title lang="en">Organizer</title>
+                    </meta>
+
+                    <params>
+                        <param name="add_button_text">
+                            <meta>
+                                <title lang="fr">Ajouter l'organisateur</title>
+                                <title lang="en">Add organizer</title>
+                            </meta>
+                        </param>
+                        <param name="movable" value="false"/>
+                        <param name="collapsable" value="false"/>
+                    </params>
+
+                    <types>
+                        <type name="customOrganizer">
+                            <meta>
+                                <title lang="fr">Créer l'organisateur</title>
+                                <title lang="en">Create organizer</title>
+                            </meta>
+                            <properties>
+                                <property name="customOrganizer" type="text_line">
+                                    <meta>
+                                        <title lang="fr">Organisateur</title>
+                                        <title lang="en">Organizer</title>
+                                        <info_text lang="fr">
+                                            Si l'organisateur n'existe pas, vous pouvez le créer ici. La saisie doit
+                                            être au
+                                            format
+                                            "Prénom Nom".
+                                        </info_text>
+                                        <info_text lang="en">
+                                            If the organizer does not exist, you can create it here. The entry must be
+                                            in the
+                                            format "First Name Last Name".
+                                        </info_text>
+                                    </meta>
+                                    <params>
+                                        <param name="min_length" value="3"/>
+                                    </params>
+                                </property>
+                            </properties>
+                        </type>
+                        <type name="contactOrganizer">
+                            <meta>
+                                <title lang="fr">Sélectionner l'organisateur</title>
+                                <title lang="en">Select organizer</title>
+                            </meta>
+                            <properties>
+                                <property name="contactOrganizer" type="contact_account_selection">
+                                    <meta>
+                                        <title lang="fr">Organisateur</title>
+                                        <title lang="en">Organizer</title>
+                                    </meta>
+                                    <params>
+                                        <param name="min" value="1"/>
+                                        <param name="max" value="1"/>
+                                    </params>
+                                </property>
+                            </properties>
+                        </type>
+                    </types>
+                </block>
+
+                <property name="image" type="media_selection">
+                    <meta>
+                        <title lang="fr">Image d'illustration</title>
+                        <title lang="en">Illustration image</title>
+                    </meta>
+                    <params>
+                        <param name="mediaType" value="image"/>
+                    </params>
+                </property>
+
+                <xi:include href="../fragments/blocks.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                              xpointer(/sulu:properties/sulu:block[@name='blocks'])"/>
+            </properties>
+        </section>
+    </properties>
+</template>

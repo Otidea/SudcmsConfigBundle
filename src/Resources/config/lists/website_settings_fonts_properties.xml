@@ -5,23 +5,23 @@
     <properties>
         <property name="id" visibility="no" translation="sulu_admin.id">
             <field-name>id</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsFontsProperties</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
 
         <property name="font" visibility="no">
             <field-name>font</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsFontsProperties</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
 
         <property name="cssClass" visibility="always" searchability="yes" translation="sudcms.website_settings.cssClass">
             <field-name>cssClass</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsFontsProperties</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
 
         <property name="fontFamily" visibility="always" searchability="yes"
                   translation="sudcms.website_settings.fonts.family">
             <field-name>fontFamily</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsFontsProperties</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
     </properties>
 </list>

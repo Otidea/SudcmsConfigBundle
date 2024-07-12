@@ -4,21 +4,25 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use Doctrine\ORM\EntityManagerInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
-use Doctrine\ORM\EntityManagerInterface;
-use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
+ * @RouteResource("website-settings_fonts-properties")
+ *
  * @phpstan-type WebsiteSettingsFontsPropertiesData array{
  *     id: int|null,
  *     cssClass: string,
@@ -27,7 +31,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     fontWeight: int,
  * }
  */
-class WebsiteSettingsFontsPropertiesController extends AbstractController implements
+class WebsiteSettingsFontsPropertiesController extends AbstractRestController implements
     ClassResourceInterface,
     SecuredControllerInterface
 {
@@ -35,11 +39,13 @@ class WebsiteSettingsFontsPropertiesController extends AbstractController implem
         private readonly EntityManagerInterface $entityManager,
         private readonly DoctrineListRepresentationFactory $doctrineListRepresentationFactory,
         private readonly ParameterBagInterface $params,
+        private readonly ViewHandlerInterface $viewHandler,
+        private readonly ?TokenStorageInterface $tokenStorage,
     ) {
+        parent::__construct($viewHandler, $tokenStorage);
     }
 
-    #[Route(path: '/admin/api/website-settings/fonts/{fontId}/properties', name: 'app.get_website_settings_fonts_properties_list', methods: ['GET'])]
-    public function getList(Request $request, int $fontId = 0): Response
+    public function cgetAction(Request $request, int $fontId = 0): Response
     {
         $filters = $fontId && 0 !== $fontId ? ['font' => $fontId] : [];
 
@@ -49,78 +55,74 @@ class WebsiteSettingsFontsPropertiesController extends AbstractController implem
             ['locale' => $this->getLocale($request)],
         );
 
-        return $this->json($listRepresentation->toArray());
+        return $this->handleView($this->view($listRepresentation));
     }
 
-    #[Route(path: '/admin/api/website-settings/fonts/{fontId}/properties/{id}', name: 'app.get_website_settings_fonts_properties', methods: ['GET'])]
-    public function get(int $id, int $fontId = 0): Response
+    public function getAction(int $id, int $fontId = 0): Response
     {
-        $websiteSettingsFonts = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($id);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($id);
 
-        if (!$websiteSettingsFonts) {
-            $websiteSettingsFonts = new WebsiteSettingsFontsProperties();
+        if (!$entity) {
+            $entity = new WebsiteSettingsFontsProperties();
         }
 
-        if (!$websiteSettingsFonts instanceof WebsiteSettingsFontsProperties) {
+        if (!$entity instanceof WebsiteSettingsFontsProperties) {
             throw new NotFoundHttpException();
         }
 
-        return $this->json($this->getDataForEntity($websiteSettingsFonts));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/fonts/{fontId}/properties/{id}', name: 'app.put_website_settings_fonts_properties', methods: ['PUT'])]
-    public function put(Request $request, int $fontId, int $id): Response
+    public function putAction(Request $request, int $fontId, int $id): Response
     {
-        $websiteSettingsFonts = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($id);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($id);
 
-        if (!$websiteSettingsFonts) {
-            $websiteSettingsFonts = new WebsiteSettingsFontsProperties();
-            $this->entityManager->persist($websiteSettingsFonts);
+        if (!$entity) {
+            $entity = new WebsiteSettingsFontsProperties();
+            $this->entityManager->persist($entity);
         }
 
-        if (!$websiteSettingsFonts instanceof WebsiteSettingsFontsProperties) {
+        if (!$entity instanceof WebsiteSettingsFontsProperties) {
             throw new NotFoundHttpException();
         }
 
         /** @var WebsiteSettingsFontsPropertiesData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsFonts);
+        $this->mapDataToEntity($data, $entity);
         $this->entityManager->flush();
 
         //        $this->saveDataToJson();
 
-        return $this->json($this->getDataForEntity($websiteSettingsFonts));
+        return $this->handleView($this->view($this->getDataForEntity($entity)));
     }
 
-    #[Route(path: '/admin/api/website-settings/fonts/{fontId}/properties', name: 'app.post_website_settings_fonts_properties', methods: ['POST'])]
-    public function post(Request $request, int $fontId): Response
+    public function postAction(Request $request, int $fontId): Response
     {
-        $websiteSettingsFonts = new WebsiteSettingsFontsProperties();
+        $entity = new WebsiteSettingsFontsProperties();
         /** @var WebsiteSettingsFontsPropertiesData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $websiteSettingsFonts);
-        $websiteSettingsFonts->setFont($this->entityManager->getRepository(WebsiteSettingsFonts::class)->find($fontId));
-        $this->entityManager->persist($websiteSettingsFonts);
+        $this->mapDataToEntity($data, $entity);
+        $entity->setFont($this->entityManager->getRepository(WebsiteSettingsFonts::class)->find($fontId));
+        $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
         //        $this->saveDataToJson();
 
-        return $this->json($this->getDataForEntity($websiteSettingsFonts), 201);
+        return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
-    #[Route(path: '/admin/api/website-settings/fonts/{fontId}/properties/{id}', name: 'app.delete_website_settings_fonts_properties', methods: ['DELETE'])]
-    public function delete(int $fontId, int $id): Response
+    public function deleteAction(int $fontId, int $id): Response
     {
-        $websiteSettingsFonts = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($id);
+        $entity = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($id);
 
-        if (!$websiteSettingsFonts) {
+        if (!$entity) {
             throw new NotFoundHttpException();
         }
 
-        $this->entityManager->remove($websiteSettingsFonts);
+        $this->entityManager->remove($entity);
         $this->entityManager->flush();
 
-        return new Response(null, 204);
+        return $this->handleView($this->view(null, 204));
     }
 
     public function getDataForEntity(

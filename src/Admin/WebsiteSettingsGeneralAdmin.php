@@ -15,8 +15,8 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
 class WebsiteSettingsGeneralAdmin extends Admin
 {
-    public const TAB_VIEW_GENERAL = 'app.website_settings.general';
-    public const FORM_VIEW_GENERAL = 'app.website_settings.general.form';
+    public const TAB_VIEW_GENERAL = 'otd_sudcms_config.website_settings.general';
+    public const FORM_VIEW_GENERAL = 'otd_sudcms_config.website_settings.general.form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

@@ -19,6 +19,7 @@ class WebsiteSettingsGeneral implements AuditableInterface
     use AuditableTrait;
     use TimestampableTrait;
 
+    public const ROUTE_KEY = 'website-settings_general';
     public const RESOURCE_KEY = 'website_settings_general';
     public const FORM_KEY = 'website_settings_general_details';
     public const SECURITY_CONTEXT = 'sulu.settings.website_settings';

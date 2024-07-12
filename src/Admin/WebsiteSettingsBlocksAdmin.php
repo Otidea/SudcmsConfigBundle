@@ -15,8 +15,8 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
 class WebsiteSettingsBlocksAdmin extends Admin
 {
-    public const TAB_VIEW_BLOCKS = 'app.website_settings.blocks';
-    public const FORM_VIEW_BLOCKS = 'app.website_settings.blocks.form';
+    public const TAB_VIEW_BLOCKS = 'otd_sudcms_config.website_settings.blocks';
+    public const FORM_VIEW_BLOCKS = 'otd_sudcms_config.website_settings.blocks.form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,

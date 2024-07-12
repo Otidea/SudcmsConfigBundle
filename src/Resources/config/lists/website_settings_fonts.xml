@@ -5,12 +5,12 @@
     <properties>
         <property name="id" visibility="no" translation="sulu_admin.id">
             <field-name>id</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsFonts</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts</entity-name>
         </property>
 
         <property name="googleApiFontFamily" visibility="always" translation="sudcms.website_settings.fonts.googleApiFontFamily">
             <field-name>googleApiFontFamily</field-name>
-            <entity-name>App\Entity\WebsiteSettings\WebsiteSettingsFonts</entity-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts</entity-name>
         </property>
     </properties>
 </list>

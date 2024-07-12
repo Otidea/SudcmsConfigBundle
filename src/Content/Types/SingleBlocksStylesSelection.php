@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Content\Types;
 
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles;
 use Doctrine\ORM\EntityManagerInterface;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
 use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Bundle\ReferenceBundle\Application\Collector\ReferenceCollectorInterface;
@@ -19,8 +19,7 @@ class SingleBlocksStylesSelection extends SimpleContentType implements ContentTy
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly MediaManagerInterface $mediaManager,
-    )
-    {
+    ) {
         parent::__construct('single_blocks_styles_selection');
     }
 
@@ -67,14 +66,14 @@ class SingleBlocksStylesSelection extends SimpleContentType implements ContentTy
     public function getReferences(PropertyInterface $property, ReferenceCollectorInterface $referenceCollector, string $propertyPrefix = ''): void
     {
         $id = $property->getValue();
-        if (!$id || !is_int($id)) {
+        if (!$id || !\is_int($id)) {
             return;
         }
 
         $referenceCollector->addReference(
             WebsiteSettingsBlocksStyles::RESOURCE_KEY,
             (string) $id,
-            $propertyPrefix . $property->getName()
+            $propertyPrefix . $property->getName(),
         );
     }
 }
