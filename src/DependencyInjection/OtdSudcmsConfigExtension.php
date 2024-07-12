@@ -4,14 +4,14 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\DependencyInjection;
 
-use Entity\WebsiteSettingsBlocks;
-use Entity\WebsiteSettingsBlocksColors;
-use Entity\WebsiteSettingsBlocksStyles;
-use Entity\WebsiteSettingsColors;
-use Entity\WebsiteSettingsFonts;
-use Entity\WebsiteSettingsFontsProperties;
-use Entity\WebsiteSettingsGeneral;
-use Entity\WebsiteSettingsMenu;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\PersistenceBundle\DependencyInjection\PersistenceExtensionTrait;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
-use Common\DoctrineListRepresentationFactory;
-use Entity\WebsiteSettingsFonts;
-use Entity\WebsiteSettingsFontsProperties;
+use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Doctrine\ORM\EntityManagerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Sulu\Component\Security\SecuredControllerInterface;

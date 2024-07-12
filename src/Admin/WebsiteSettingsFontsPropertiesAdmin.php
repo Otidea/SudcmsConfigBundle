@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Admin;
 
-use Entity\WebsiteSettingsFontsProperties;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
 use Sulu\Bundle\AdminBundle\Admin\View\ToolbarAction;

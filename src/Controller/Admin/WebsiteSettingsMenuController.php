@@ -4,7 +4,7 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
-use Entity\WebsiteSettingsMenu;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Doctrine\ORM\EntityManagerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Sulu\Component\Security\SecuredControllerInterface;

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
-use Common\DoctrineListRepresentationFactory;
-use Entity\WebsiteSettingsBlocksColors;
-use Entity\WebsiteSettingsColors;
+use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Doctrine\ORM\EntityManagerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Sulu\Component\Security\SecuredControllerInterface;

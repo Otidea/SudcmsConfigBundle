@@ -4,8 +4,8 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
-use Entity\WebsiteSettingsBlocks;
-use Entity\WebsiteSettingsGeneral;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Doctrine\ORM\EntityManagerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Sulu\Component\Security\SecuredControllerInterface;

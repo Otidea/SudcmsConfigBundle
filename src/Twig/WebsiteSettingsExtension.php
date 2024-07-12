@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
-use Entity\WebsiteSettingsBlocks;
-use Entity\WebsiteSettingsColors;
-use Entity\WebsiteSettingsFonts;
-use Entity\WebsiteSettingsFontsProperties;
-use Entity\WebsiteSettingsGeneral;
-use Entity\WebsiteSettingsMenu;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Doctrine\ORM\EntityManagerInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;

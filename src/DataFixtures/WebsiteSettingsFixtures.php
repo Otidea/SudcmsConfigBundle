@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\DataFixtures;
 
-use Entity\WebsiteSettingsBlocksStyles;
-use Entity\WebsiteSettingsMenu;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;

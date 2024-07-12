@@ -4,7 +4,7 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Content\Types;
 
-use Entity\WebsiteSettingsColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Component\Content\Compat\PropertyInterface;
 use Sulu\Component\Content\ContentTypeExportInterface;

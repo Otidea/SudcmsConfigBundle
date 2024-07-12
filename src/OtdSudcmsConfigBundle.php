@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle;
 
-use DependencyInjection\OtdSudcmsConfigExtension;
+use Otd\SudcmsConfigBundle\DependencyInjection\OtdSudcmsConfigExtension;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 

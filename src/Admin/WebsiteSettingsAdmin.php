@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Admin;
 
-use Entity\WebsiteSettingsMenu;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
