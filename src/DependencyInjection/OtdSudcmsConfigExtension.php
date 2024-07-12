@@ -225,7 +225,7 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
             new FileLocator(__DIR__ . '/../Resources/config'),
         );
 
-        $loaderXml->load('services.xml');
+//        $loaderXml->load('services.xml');
 
         $loaderYaml = new YamlFileLoader (
             $container,
