@@ -28,7 +28,7 @@ services:
     public: true
 
   # ajout de l'extension twig
-  App\Twig\WebsiteSettingsExtension:
+  Otd\SudcmsConfigBundle\Twig\WebsiteSettingsExtension:
     public: false
     autowire: true
     tags:
