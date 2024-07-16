@@ -59,7 +59,7 @@ class CheckSuperAdminRoleCommand extends Command
                 // flatten contexts
                 $securityContextsFlat = [];
 
-                foreach ($securityContexts['Sulu'] as $section => $contexts) {
+                foreach ($securityContexts['Sulu'] as $contexts) {
                     foreach ($contexts as $context => $permissionTypes) {
                         if (\is_array($permissionTypes)) {
                             $securityContextsFlat[] = $context;
