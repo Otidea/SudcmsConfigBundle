@@ -6,6 +6,7 @@ namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
 use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
@@ -20,7 +21,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
- * @RouteResource("website-settings_blocks-colors")
+ * @RouteResource("website-settings-blocks-colors")
  *
  * @phpstan-type WebsiteSettingsBlocksColorsData array{
  *     id: int|null,
@@ -151,7 +152,7 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
 
     public function getSecurityContext(): string
     {
-        return WebsiteSettingsBlocksColors::SECURITY_CONTEXT;
+        return WebsiteSettingsAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string

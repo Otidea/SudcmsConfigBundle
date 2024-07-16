@@ -8,9 +8,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
+use Otd\SudcmsConfigBundle\Service\StringUtils;
 use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
@@ -21,7 +23,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
- * @RouteResource("website-settings_fonts-properties")
+ * @RouteResource("website-settings-fonts-properties")
  *
  * @phpstan-type WebsiteSettingsFontsPropertiesData array{
  *     id: int|null,
@@ -41,6 +43,7 @@ class WebsiteSettingsFontsPropertiesController extends AbstractRestController im
         private readonly ParameterBagInterface $params,
         private readonly ViewHandlerInterface $viewHandler,
         private readonly ?TokenStorageInterface $tokenStorage,
+        private readonly StringUtils $stringUtils,
     ) {
         parent::__construct($viewHandler, $tokenStorage);
     }
@@ -142,7 +145,7 @@ class WebsiteSettingsFontsPropertiesController extends AbstractRestController im
      */
     public function mapDataToEntity(array $data, WebsiteSettingsFontsProperties $entity): void
     {
-        $entity->setCssClass($this->to_lowercase_no_accents($data['cssClass']));
+        $entity->setCssClass($this->stringUtils->toLowercaseNoAccents($data['cssClass']));
         $entity->setFontFamily($data['fontFamily']);
         $entity->setFontStyle($data['fontStyle']);
         $entity->setFontWeight($data['fontWeight']);
@@ -150,97 +153,12 @@ class WebsiteSettingsFontsPropertiesController extends AbstractRestController im
 
     public function getSecurityContext(): string
     {
-        return WebsiteSettingsFontsProperties::SECURITY_CONTEXT;
+        return WebsiteSettingsAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string
     {
         return $request->query->get('locale');
-    }
-
-    private function remove_accents($str): string
-    {
-        $unwanted_array = [
-            'À' => 'A',
-            'Á' => 'A',
-            'Â' => 'A',
-            'Ã' => 'A',
-            'Ä' => 'A',
-            'Å' => 'A',
-            'Æ' => 'AE',
-            'Ç' => 'C',
-            'È' => 'E',
-            'É' => 'E',
-            'Ê' => 'E',
-            'Ë' => 'E',
-            'Ì' => 'I',
-            'Í' => 'I',
-            'Î' => 'I',
-            'Ï' => 'I',
-            'Ð' => 'D',
-            'Ñ' => 'N',
-            'Ò' => 'O',
-            'Ó' => 'O',
-            'Ô' => 'O',
-            'Õ' => 'O',
-            'Ö' => 'O',
-            'Ø' => 'O',
-            'Ù' => 'U',
-            'Ú' => 'U',
-            'Û' => 'U',
-            'Ü' => 'U',
-            'Ý' => 'Y',
-            'Þ' => 'Th',
-            'ß' => 'ss',
-            'à' => 'a',
-            'á' => 'a',
-            'â' => 'a',
-            'ã' => 'a',
-            'ä' => 'a',
-            'å' => 'a',
-            'æ' => 'ae',
-            'ç' => 'c',
-            'è' => 'e',
-            'é' => 'e',
-            'ê' => 'e',
-            'ë' => 'e',
-            'ì' => 'i',
-            'í' => 'i',
-            'î' => 'i',
-            'ï' => 'i',
-            'ð' => 'd',
-            'ñ' => 'n',
-            'ò' => 'o',
-            'ó' => 'o',
-            'ô' => 'o',
-            'õ' => 'o',
-            'ö' => 'o',
-            'ø' => 'o',
-            'ù' => 'u',
-            'ú' => 'u',
-            'û' => 'u',
-            'ü' => 'u',
-            'ý' => 'y',
-            'þ' => 'th',
-            'ÿ' => 'y',
-        ];
-
-        return \strtr($str, $unwanted_array);
-    }
-
-    private function to_lowercase_no_accents($str): string
-    {
-        // Convertir en minuscules
-        $str = \mb_strtolower($str, 'UTF-8');
-        // Enlever les accents
-        $str = $this->remove_accents($str);
-        // Remplacer les espaces par des underscores
-        $str = \str_replace(' ', '_', $str);
-        // Enlever les caractères non-alphabétiques (à l'exception des underscores)
-        $str = \preg_replace('/[^a-z0-9_-]/', '', $str);
-
-        // Trim les underscores en début et en fin
-        return \trim($str, '_');
     }
 
     // Sauvegarde de toutes les données de la table dans un fichier JSON

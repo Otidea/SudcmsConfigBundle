@@ -30,7 +30,7 @@ class WebsiteSettingsGeneralAdmin extends Admin
 
     public function configureViews(ViewCollection $viewCollection): void
     {
-        if ($this->securityChecker->hasPermission(WebsiteSettingsGeneral::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
+        if ($this->securityChecker->hasPermission(WebsiteSettingsAdmin::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $viewCollection->add(
                 $this->viewBuilderFactory->createResourceTabViewBuilder(
                     static::TAB_VIEW_GENERAL,

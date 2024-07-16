@@ -6,6 +6,7 @@ namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
 use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Doctrine\ORM\EntityManagerInterface;
@@ -18,7 +19,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
- * @RouteResource("website-settings_fonts")
+ * @RouteResource("website-settings-fonts")
  *
  * @phpstan-type WebsiteSettingsFontsData array{
  *     id: int|null,
@@ -130,7 +131,7 @@ class WebsiteSettingsFontsController extends AbstractRestController implements
 
     public function getSecurityContext(): string
     {
-        return WebsiteSettingsFonts::SECURITY_CONTEXT;
+        return WebsiteSettingsAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string

@@ -50,7 +50,7 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
                         ],
                         WebsiteSettingsColors::class => [
                             'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_setting/colors/{object.getId()}'],
+                            'options' => ['route_schema' => '/website_settings/colors/{object.getId()}'],
                             'resource_key' => WebsiteSettingsColors::RESOURCE_KEY,
                         ],
                         WebsiteSettingsBlocksColors::class => [
@@ -235,14 +235,5 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
                 ],
             ],
         );
-
-        $container->loadFromExtension('framework', [
-            'default_locale' => 'fr',
-            'translator' => [
-                'paths' => [
-                    __DIR__ . '/../Resources/config/translations/',
-                ],
-            ],
-        ]);
     }
 }

@@ -1,47 +1,44 @@
-// @flow
 import React from 'react';
 import ImageCard from './ImageCard';
 import imageCardListStyles from './imageCardList.scss';
-import type {ChildrenArray, Element} from 'react';
+import PropTypes from 'prop-types';
 
-type Props = {
-    children: ChildrenArray<Element<typeof ImageCard>>,
-    onImageCardClick?: ?(imageCardId: string | number) => void,
-};
+class ImageCardList extends React.PureComponent {
+    static propTypes = {
+        children: PropTypes.arrayOf(PropTypes.element.isRequired),
+        onImageCardClick: PropTypes.func,
+    };
 
-export default class ImageCardList extends React.PureComponent<Props> {
     static ImageCard = ImageCard;
 
-    cloneImageCards(originalImageCards: ChildrenArray<Element<typeof ImageCard>>) {
-    return React.Children.map(originalImageCards, (imageCard) => (
-            <li>
-                {
-                    React.cloneElement(
-                        imageCard,
-                        {
-                            ...imageCard.props,
-                            onClick: this.handleImageCardClick,
-                        }
-                    )
-                }
-            </li>
+    cloneImageCards(originalImageCards) {
+        return React.Children.map(originalImageCards, (imageCard) => (
+            React.createElement('li', {},
+                React.cloneElement(
+                    imageCard,
+                    {
+                        ...imageCard.props,
+                        onClick: this.handleImageCardClick,
+                    }
+                )
+            )
         ));
     }
 
-    handleImageCardClick = (imageCardId: string | number) => {
+    handleImageCardClick = (imageCardId) => {
         if (this.props.onImageCardClick) {
             this.props.onImageCardClick(imageCardId);
         }
     };
 
     render() {
-        const {children} = this.props;
+        const { children } = this.props;
         const clonedImageCards = this.cloneImageCards(children);
 
         return (
-            <ul className={imageCardListStyles.imageCardList}>
-                {clonedImageCards}
-            </ul>
+            React.createElement('ul', { className: imageCardListStyles.imageCardList }, clonedImageCards)
         );
     }
 }
+
+export default ImageCardList;

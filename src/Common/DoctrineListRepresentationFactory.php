@@ -13,21 +13,23 @@ use Sulu\Component\Rest\ListBuilder\Metadata\FieldDescriptorFactoryInterface;
 use Sulu\Component\Rest\ListBuilder\PaginatedRepresentation;
 use Sulu\Component\Rest\RestHelperInterface;
 
-class DoctrineListRepresentationFactory
+readonly class DoctrineListRepresentationFactory
 {
     public function __construct(
-        private readonly RestHelperInterface $restHelper,
-        private readonly ListRestHelperInterface $listRestHelper,
-        private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
-        private readonly FieldDescriptorFactoryInterface $fieldDescriptorFactory,
-        private readonly MediaManagerInterface $mediaManager,
+        private RestHelperInterface $restHelper,
+        private ListRestHelperInterface $listRestHelper,
+        private DoctrineListBuilderFactoryInterface $listBuilderFactory,
+        private FieldDescriptorFactoryInterface $fieldDescriptorFactory,
+        private MediaManagerInterface $mediaManager,
     ) {
     }
 
     /**
-     * @param array<string, string> $filters
-     * @param array<string, string|int|null> $parameters
+     * @param string $resourceKey
+     * @param array $filters
+     * @param array $parameters
      * @param string[] $includedFields
+     * @return PaginatedRepresentation
      */
     public function createDoctrineListRepresentation(
         string $resourceKey,

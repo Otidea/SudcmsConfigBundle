@@ -106,6 +106,53 @@
             <tag name="sulu.context" context="admin"/>
         </service>
 
+        <!-- Commands -->
+        <service
+            id="otd_sudcms_config.command.check_admin_user_command"
+            class="Otd\SudcmsConfigBundle\Command\CheckAdminUserCommand"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="security.password_hasher_factory"/>
+            <argument type="service" id="sulu.repository.role"/>
+            <tag name="console.command"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.command.check_database_command"
+            class="Otd\SudcmsConfigBundle\Command\CheckDatabaseCommand"
+        >
+            <tag name="console.command"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.command.check_super_admin_role_command"
+            class="Otd\SudcmsConfigBundle\Command\CheckSuperAdminRoleCommand"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="sulu.repository.role"/>
+            <argument type="service" id="sulu_admin.admin_pool"/>
+            <tag name="console.command"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.command.install_project_command"
+            class="Otd\SudcmsConfigBundle\Command\InstallProjectCommand"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <tag name="console.command"/>
+        </service>
+
+        <service
+            id="otd_sudcms_config.command.start_server_command"
+            class="Otd\SudcmsConfigBundle\Command\StartServerCommand"
+        >
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="security.password_hasher_factory"/>
+            <argument type="service" id="sulu.repository.role"/>
+            <argument type="service" id="sulu_admin.admin_pool"/>
+            <tag name="console.command"/>
+        </service>
+
         <!-- Common -->
         <service
             id="otd_sudcms_config.doctrine_list_representation_factory"
@@ -151,6 +198,7 @@
             <argument type="service" id="parameter_bag"/>
             <argument type="service" id="fos_rest.view_handler.default"/>
             <argument type="service" id="security.token_storage"/>
+            <argument type="service" id="otd_sudcms_config.string_utils"/>
             <tag name="sulu.context" context="admin"/>
         </service>
 
@@ -175,6 +223,7 @@
             <argument type="service" id="parameter_bag"/>
             <argument type="service" id="fos_rest.view_handler.default"/>
             <argument type="service" id="security.token_storage"/>
+            <argument type="service" id="otd_sudcms_config.string_utils"/>
             <tag name="sulu.context" context="admin"/>
         </service>
 
@@ -295,6 +344,14 @@
         >
             <argument type="service" id="doctrine.orm.default_entity_manager"/>
             <tag name="sulu.content.type" alias="website_settings_colors_picker"/>
+        </service>
+
+        <!-- Services -->
+        <service
+            id="otd_sudcms_config.string_utils"
+            class="Otd\SudcmsConfigBundle\Service\StringUtils"
+            public="true"
+        >
         </service>
 
         <!-- Twig extension -->

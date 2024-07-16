@@ -19,10 +19,9 @@ class WebsiteSettingsColors implements AuditableInterface
     use AuditableTrait;
     use TimestampableTrait;
 
-    public const ROUTE_KEY = 'website-settings_colors';
+    public const ROUTE_KEY = 'website-settings-colors';
     public const RESOURCE_KEY = 'website_settings_colors';
     public const FORM_KEY = 'website_settings_colors_details';
-    public const SECURITY_CONTEXT = 'sulu.settings.website_settings';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

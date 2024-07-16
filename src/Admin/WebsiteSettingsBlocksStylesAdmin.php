@@ -43,7 +43,7 @@ class WebsiteSettingsBlocksStylesAdmin extends Admin
 
     public function configureViews(ViewCollection $viewCollection): void
     {
-        if ($this->securityChecker->hasPermission(WebsiteSettingsBlocksStyles::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
+        if ($this->securityChecker->hasPermission(WebsiteSettingsAdmin::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $listToolbarActions = [new ToolbarAction('sulu_admin.add'), new ToolbarAction('sulu_admin.delete')];
             $listView = $this->viewBuilderFactory->createListViewBuilder(
                 self::LIST_VIEW,

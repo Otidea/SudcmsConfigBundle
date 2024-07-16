@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Sulu\Component\Security\SecuredControllerInterface;
@@ -18,7 +19,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
- * @RouteResource("website-settings_general")
+ * @RouteResource("website-settings-general")
  *
  * @phpstan-type WebsiteSettingsGeneralData array{
  *     id: int|null,
@@ -104,7 +105,7 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
 
     public function getSecurityContext(): string
     {
-        return WebsiteSettingsBlocks::SECURITY_CONTEXT;
+        return WebsiteSettingsAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string

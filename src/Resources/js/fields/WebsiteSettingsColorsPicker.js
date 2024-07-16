@@ -1,3 +1,4 @@
+
 import React from 'react';
 import ColorPickerField from './components/ColorPickerField';
 import { ResourceRequester } from 'sulu-admin-bundle/services';

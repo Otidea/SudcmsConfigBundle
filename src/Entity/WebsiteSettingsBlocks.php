@@ -22,7 +22,6 @@ class WebsiteSettingsBlocks implements AuditableInterface
     public const ROUTE_KEY = 'website-settings_blocks';
     public const RESOURCE_KEY = 'website_settings_blocks';
     public const FORM_KEY = 'website_settings_blocks_details';
-    public const SECURITY_CONTEXT = 'sulu.settings.website_settings';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

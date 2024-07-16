@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
 use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
@@ -26,7 +27,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
- * @RouteResource("website-settings_blocks-styles")
+ * @RouteResource("website-settings-blocks-styles")
  *
  * @phpstan-type WebsiteSettingsBlocksStylesData array{
  *     id: int|null,
@@ -179,7 +180,7 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
 
     public function getSecurityContext(): string
     {
-        return WebsiteSettingsBlocksStyles::SECURITY_CONTEXT;
+        return WebsiteSettingsAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string

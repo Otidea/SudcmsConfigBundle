@@ -1,4 +1,9 @@
 {
-  "name": "sudcms-config-bundle",
-  "license": "MIT"
+    "name": "sulu-otd-sudcms-config-bundle",
+    "description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
+    "license": "MIT",
+    "peerDependencies": {
+        "react": "^16.2.0 || ^17.0.0 || ^18.0.0",
+        "sulu-admin-bundle": "*"
+    }
 }

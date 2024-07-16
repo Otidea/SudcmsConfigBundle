@@ -1,8 +1,4 @@
 {
-  "app": {
-    "password_information": "Passwords have a minimum length of 8 characters and must contain one or more uppercase characters, one or more lowercase characters, one or more numeric values, one or more special characters.",
-    "website_settings": "Website settings"
-  },
   "sudcms": {
     "add_block": "Add block",
     "contacts": "Contacts",
@@ -41,12 +37,14 @@
       "advanced": "Advanced settings",
       "animation": "Animation",
       "blocks": "Blocks",
+      "blocks_colors": "Block colors",
       "block_color": {
         "": "Block colors",
         "backgroundColor": "Background color",
         "no_selections": "No color selection",
         "selections": "Color selection"
       },
+      "blocks_styles": "Block styles",
       "block_style": {
           "": "Block style",
           "titleColor": "Title color",
@@ -116,11 +114,8 @@
         "square": "Square"
       },
       "style": "Style",
+      "website": "Website",
       "website_colors": "Website colors"
     }
-  },
-  "sulu_page": {
-    "webspaces": "Website"
-  },
-  "website_settings": "Website settings"
+  }
 }

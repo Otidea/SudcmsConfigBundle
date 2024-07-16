@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Admin;
 
@@ -15,17 +15,21 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
 class WebsiteSettingsColorsAdmin extends Admin
 {
-    // Clé du formulaire XML
-    final public const COLORS_LIST_KEY = 'website_settings_colors';
+    // Clé du formulaire XML de la liste
+    final public const LIST_KEY = 'website_settings_colors';
 
     // Clé du formulaire XML
-    final public const COLORS_FORM_KEY = 'website_settings_colors_details';
+    final public const FORM_KEY = 'website_settings_colors_details';
 
-    final public const COLORS_LIST_VIEW = 'otd_sudcms_config.website_settings.colors_list';
+    final public const LIST_VIEW = 'otd_sudcms_config.website_settings.colors_list';
 
-    final public const COLORS_ADD_FORM_VIEW = 'otd_sudcms_config.website_settings.colors_add_form';
+    final public const ADD_FORM_VIEW = 'otd_sudcms_config.website_settings.colors_add_form';
 
-    final public const COLORS_EDIT_FORM_VIEW = 'otd_sudcms_config.website_settings.colors_edit_form';
+    final public const ADD_FORM_DETAILS_VIEW = 'otd_sudcms_config.website_settings.colors_add_form.details';
+
+    final public const EDIT_FORM_VIEW = 'otd_sudcms_config.website_settings.colors_edit_form';
+
+    final public const EDIT_FORM_DETAILS_VIEW = 'otd_sudcms_config.website_settings.colors_edit_form.details';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -39,64 +43,74 @@ class WebsiteSettingsColorsAdmin extends Admin
 
     public function configureViews(ViewCollection $viewCollection): void
     {
-        if ($this->securityChecker->hasPermission(WebsiteSettingsColors::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
+        if ($this->securityChecker->hasPermission(WebsiteSettingsAdmin::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $listToolbarActions = [new ToolbarAction('sulu_admin.add'), new ToolbarAction('sulu_admin.delete')];
+
+            // List view
             $listView = $this->viewBuilderFactory->createListViewBuilder(
-                self::COLORS_LIST_VIEW,
+                self::LIST_VIEW,
                 '/website-settings/colors',
             )
                 ->setResourceKey(WebsiteSettingsColors::RESOURCE_KEY)
-                ->setListKey(self::COLORS_LIST_KEY)
+                ->setListKey(self::LIST_KEY)
                 ->setTitle('sudcms.website_settings.colors')
                 ->addListAdapters(['table'])
-                ->setAddView(static::COLORS_ADD_FORM_VIEW)
-                ->setEditView(static::COLORS_EDIT_FORM_VIEW)
+                ->setAddView(static::ADD_FORM_VIEW)
+                ->setEditView(static::EDIT_FORM_VIEW)
                 ->addToolbarActions($listToolbarActions);
             $viewCollection->add($listView);
 
+            // Add form view
             $addFormView = $this->viewBuilderFactory->createResourceTabViewBuilder(
-                self::COLORS_ADD_FORM_VIEW,
+                self::ADD_FORM_VIEW,
                 '/website-settings/colors/add',
             )
                 ->setResourceKey(WebsiteSettingsColors::RESOURCE_KEY)
-                ->setBackView(static::COLORS_LIST_VIEW);
+                ->setBackView(static::LIST_VIEW);
+
             $viewCollection->add($addFormView);
 
+            // Add details form view
             $addDetailsFormView = $this->viewBuilderFactory->createFormViewBuilder(
-                self::COLORS_ADD_FORM_VIEW . '.details',
+                self::ADD_FORM_DETAILS_VIEW,
                 '/details',
             )
                 ->setResourceKey(WebsiteSettingsColors::RESOURCE_KEY)
-                ->setFormKey(self::COLORS_FORM_KEY)
+                ->setFormKey(self::FORM_KEY)
                 ->setTabTitle('sulu_admin.details')
-                ->setEditView(static::COLORS_EDIT_FORM_VIEW)
+                ->setEditView(static::EDIT_FORM_VIEW)
                 ->addToolbarActions([new ToolbarAction('sulu_admin.save')])
-                ->setParent(static::COLORS_ADD_FORM_VIEW);
+                ->setParent(static::ADD_FORM_VIEW);
+
             $viewCollection->add($addDetailsFormView);
 
-            // Configure Event Edit View
+            // Edit form view
             $editFormView = $this->viewBuilderFactory->createResourceTabViewBuilder(
-                static::COLORS_EDIT_FORM_VIEW,
-                '/website-settings/colors/:id',
+                static::EDIT_FORM_VIEW,
+                '/website-settings/colors/edit/:id',
             )
                 ->setResourceKey(WebsiteSettingsColors::RESOURCE_KEY)
-                ->setBackView(static::COLORS_LIST_VIEW)
+                ->setBackView(static::LIST_VIEW)
                 ->setTitleProperty('title');
+
             $viewCollection->add($editFormView);
 
             $formToolbarActions = [
                 new ToolbarAction('sulu_admin.save'),
                 new ToolbarAction('sulu_admin.delete'),
             ];
+
+            // Edit details form view
             $editDetailsFormView = $this->viewBuilderFactory->createFormViewBuilder(
-                static::COLORS_EDIT_FORM_VIEW . '.details',
+                static::EDIT_FORM_DETAILS_VIEW,
                 '/details',
             )
                 ->setResourceKey(WebsiteSettingsColors::RESOURCE_KEY)
-                ->setFormKey(self::COLORS_FORM_KEY)
+                ->setFormKey(self::FORM_KEY)
                 ->setTabTitle('sulu_admin.details')
                 ->addToolbarActions($formToolbarActions)
-                ->setParent(static::COLORS_EDIT_FORM_VIEW);
+                ->setParent(static::EDIT_FORM_VIEW);
+
             $viewCollection->add($editDetailsFormView);
         }
     }

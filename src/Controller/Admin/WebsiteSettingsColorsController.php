@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
+use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
-use Doctrine\ORM\EntityManagerInterface;
-use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
-use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Service\StringUtils;
 use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
@@ -21,7 +23,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
- * @RouteResource("website-settings_colors")
+ * @RouteResource("website-settings-colors")
  *
  * @phpstan-type WebsiteSettingsColorsData array{
  *     id: int|null,
@@ -39,6 +41,7 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
         private readonly ParameterBagInterface $params,
         private readonly ViewHandlerInterface $viewHandler,
         private readonly ?TokenStorageInterface $tokenStorage,
+        private readonly StringUtils $stringUtils,
     ) {
         parent::__construct($viewHandler, $tokenStorage);
     }
@@ -56,17 +59,14 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
 
     public function getAction(int $id): Response
     {
-        $entity = $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id);
+        $view = $this->responseGetById(
+            $id,
+            function ($id) {
+                return $this->getDataForEntity($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id));
+            },
+        );
 
-        if (!$entity) {
-            $entity = new WebsiteSettingsColors();
-        }
-
-        if (!$entity instanceof WebsiteSettingsColors) {
-            throw new NotFoundHttpException();
-        }
-
-        return $this->handleView($this->view($this->getDataForEntity($entity)));
+        return $this->handleView($view);
     }
 
     public function putAction(Request $request, int $id): Response
@@ -135,103 +135,18 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
      */
     public function mapDataToEntity(array $data, WebsiteSettingsColors $entity): void
     {
-        $entity->setName($this->to_lowercase_no_accents($data['name']));
+        $entity->setName($this->stringUtils->toLowercaseNoAccents($data['name']));
         $entity->setHexadecimalColor($data['hexadecimalColor'] ?? null);
     }
 
     public function getSecurityContext(): string
     {
-        return WebsiteSettingsColors::SECURITY_CONTEXT;
+        return WebsiteSettingsAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string
     {
         return $request->query->get('locale');
-    }
-
-    private function remove_accents($str): string
-    {
-        $unwanted_array = [
-            'À' => 'A',
-            'Á' => 'A',
-            'Â' => 'A',
-            'Ã' => 'A',
-            'Ä' => 'A',
-            'Å' => 'A',
-            'Æ' => 'AE',
-            'Ç' => 'C',
-            'È' => 'E',
-            'É' => 'E',
-            'Ê' => 'E',
-            'Ë' => 'E',
-            'Ì' => 'I',
-            'Í' => 'I',
-            'Î' => 'I',
-            'Ï' => 'I',
-            'Ð' => 'D',
-            'Ñ' => 'N',
-            'Ò' => 'O',
-            'Ó' => 'O',
-            'Ô' => 'O',
-            'Õ' => 'O',
-            'Ö' => 'O',
-            'Ø' => 'O',
-            'Ù' => 'U',
-            'Ú' => 'U',
-            'Û' => 'U',
-            'Ü' => 'U',
-            'Ý' => 'Y',
-            'Þ' => 'Th',
-            'ß' => 'ss',
-            'à' => 'a',
-            'á' => 'a',
-            'â' => 'a',
-            'ã' => 'a',
-            'ä' => 'a',
-            'å' => 'a',
-            'æ' => 'ae',
-            'ç' => 'c',
-            'è' => 'e',
-            'é' => 'e',
-            'ê' => 'e',
-            'ë' => 'e',
-            'ì' => 'i',
-            'í' => 'i',
-            'î' => 'i',
-            'ï' => 'i',
-            'ð' => 'd',
-            'ñ' => 'n',
-            'ò' => 'o',
-            'ó' => 'o',
-            'ô' => 'o',
-            'õ' => 'o',
-            'ö' => 'o',
-            'ø' => 'o',
-            'ù' => 'u',
-            'ú' => 'u',
-            'û' => 'u',
-            'ü' => 'u',
-            'ý' => 'y',
-            'þ' => 'th',
-            'ÿ' => 'y',
-        ];
-
-        return \strtr($str, $unwanted_array);
-    }
-
-    private function to_lowercase_no_accents($str): string
-    {
-        // Convertir en minuscules
-        $str = \mb_strtolower($str, 'UTF-8');
-        // Enlever les accents
-        $str = $this->remove_accents($str);
-        // Remplacer les espaces par des underscores
-        $str = \str_replace(' ', '_', $str);
-        // Enlever les caractères non-alphabétiques (à l'exception des underscores)
-        $str = \preg_replace('/[^a-z0-9_-]/', '', $str);
-
-        // Trim les underscores en début et en fin
-        return \trim($str, '_');
     }
 
     // Sauvegarde de toutes les données de la table dans un fichier JSON et compilation du projet si le serveur possède NODE
@@ -260,6 +175,20 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
                 $this->params->get('kernel.project_dir') . '/build_logs.txt',
                 $output,
             );
+        }
+    }
+
+    private function saveColor(Request $request, ?int $id = null): void
+    {
+        $name = $request->request->get('name');
+        $hexadecimalColor = $request->request->get('hexadecimalColor');
+
+        try {
+            if (empty($name) || empty($hexadecimalColor)) {
+                throw new \Exception('Les champs ne peuvent pas être vides.');
+            }
+        } catch (\Exception $e) {
+            $this->addFlash('error', $e->getMessage());
         }
     }
 }

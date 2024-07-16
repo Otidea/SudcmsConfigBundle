@@ -39,7 +39,7 @@ class WebsiteSettingsFontsAdmin extends Admin
 
     public function configureViews(ViewCollection $viewCollection): void
     {
-        if ($this->securityChecker->hasPermission(WebsiteSettingsFonts::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
+        if ($this->securityChecker->hasPermission(WebsiteSettingsAdmin::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $viewCollection->add(
                 $this->viewBuilderFactory
                     ->createViewBuilder(static::LIST_VIEW, '/website-settings/fonts', 'sulu_page.webspace_tabs'),

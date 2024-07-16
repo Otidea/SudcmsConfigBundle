@@ -14,6 +14,9 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
 class WebsiteSettingsAdmin extends Admin
 {
+    public const SECURITY_CONTEXT_PARENT = 'sudcms.website_settings.website';
+    public const SECURITY_CONTEXT = 'sudcms.website_settings.';
+
     public function __construct(
         private readonly SecurityCheckerInterface $securityChecker,
     ) {
@@ -21,7 +24,7 @@ class WebsiteSettingsAdmin extends Admin
 
     public function configureNavigationItems(NavigationItemCollection $navigationItemCollection): void
     {
-        if ($this->securityChecker->hasPermission(WebsiteSettingsMenu::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
+        if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $rootNavigationItem = new NavigationItem('sudcms.website_settings.');
             $rootNavigationItem->setIcon('fa-sliders');
             $rootNavigationItem->setPosition(200);
@@ -33,7 +36,7 @@ class WebsiteSettingsAdmin extends Admin
             $navigationItemMenu->setView(WebsiteSettingsMenuAdmin::TAB_VIEW_MENU);
 
             $navigationItemColors = new NavigationItem('sudcms.website_settings.website_colors');
-            $navigationItemColors->setView(WebsiteSettingsColorsAdmin::COLORS_LIST_VIEW);
+            $navigationItemColors->setView(WebsiteSettingsColorsAdmin::LIST_VIEW);
 
             $navigationItemFonts = new NavigationItem('sudcms.website_settings.fonts.');
             $navigationItemFonts->setView(WebsiteSettingsFontsAdmin::LIST_VIEW);
@@ -70,8 +73,8 @@ class WebsiteSettingsAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'sudcms.website_settings' => [
-                    WebsiteSettingsMenu::SECURITY_CONTEXT => [
+                self::SECURITY_CONTEXT_PARENT => [
+                    self::SECURITY_CONTEXT => [
                         PermissionTypes::VIEW,
                         PermissionTypes::ADD,
                         PermissionTypes::EDIT,

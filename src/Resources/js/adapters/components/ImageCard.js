@@ -1,74 +1,46 @@
-// @flow
 import React from 'react';
-import imageCardStyles from './imageCard.scss';
+import ImageCard from './ImageCard';
+import imageCardListStyles from './imageCardList.scss';
+import type {ChildrenArray, Element} from 'react';
 
-type Props = {|
-    hasPermissions: boolean,
-    id: string | number,
-    image: ?string,
-    onClick?: (id: string | number, selected: boolean) => void,
-    onSelectionChange?: ?(id: string | number, selected: boolean) => void,
-    selected: boolean,
-    title: string,
-|};
+type Props = {
+    children: ChildrenArray<Element<typeof ImageCard>>,
+    onImageCardClick?: ?(imageCardId: string | number) => void,
+};
 
-export default class ImageCard extends React.PureComponent<Props> {
-    static defaultProps = {
-        selected: false,
-    };
+export default class ImageCardList extends React.PureComponent<Props> {
+    static ImageCard = ImageCard;
 
-    handleClick = () => {
-        const {
-            id,
-            onClick,
-            selected,
-            onSelectionChange,
-        } = this.props;
+    cloneImageCards(originalImageCards: ChildrenArray<Element<typeof ImageCard>>) {
+        return React.Children.map(originalImageCards, (imageCard) => (
+            <li>
+                {
+                    React.cloneElement(
+                        imageCard,
+                        {
+                            ...imageCard.props,
+                            onClick: this.handleImageCardClick,
+                        }
+                    )
+                }
+            </li>
+        ));
+    }
 
-        if (onClick && onSelectionChange) {
-            onSelectionChange(id, !selected);
-        }
-    };
-
-    handleKeypress = (event: SyntheticKeyboardEvent<HTMLElement>) => {
-        const {
-            id,
-            onClick,
-            selected,
-            onSelectionChange,
-        } = this.props;
-
-        if (!onClick || !onSelectionChange) {
-            return;
-        }
-
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.stopPropagation();
-            onSelectionChange(id, !selected);
+    handleImageCardClick = (imageCardId: string | number) => {
+        if (this.props.onImageCardClick) {
+            this.props.onImageCardClick(imageCardId);
         }
     };
 
     render() {
-        const {
-            id,
-            title,
-            image,
-            selected,
-        } = this.props;
+        const {children} = this.props;
+        const clonedImageCards = this.cloneImageCards(children);
 
         return (
-            <div
-                className={`${imageCardStyles.imageCard} ${selected ? imageCardStyles.selected : ''}`}
-                onClick={this.handleClick}
-                onKeyPress={this.handleKeypress}
-                role="button"
-                tabIndex="0"
-            >
-                {selected
-                    ? <img src={image} alt={title}/>
-                    : <img src={image} alt={title}/>
-                }
-            </div>
+            <ul className={imageCardListStyles.imageCardList}>
+                {clonedImageCards}
+            </ul>
         );
     }
 }

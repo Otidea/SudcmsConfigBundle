@@ -40,16 +40,16 @@ class ImageCardAdapter extends AbstractAdapter {
                 {data.map((item: Object) => {
                     const selected = selections.includes(item.id);
                     return (
-                    <ImageCardList.ImageCard
-                        id={item.id}
-                        image={item.image[THUMBNAIL_SIZE]}
-                        key={item.id}
-                        title={item.twigFile}
-                        onClick={onItemClick}
-                        onSelectionChange={onItemSelectionChange}
-                        selected={selected}
-                    />
-                )}
+                        <ImageCardList.ImageCard
+                            id={item.id}
+                            image={item.image[THUMBNAIL_SIZE]}
+                            key={item.id}
+                            title={item.twigFile}
+                            onClick={onItemClick}
+                            onSelectionChange={onItemSelectionChange}
+                            selected={selected}
+                        />
+                    )}
                 )}
             </ImageCardList>
         );
