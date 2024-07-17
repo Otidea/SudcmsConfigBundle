@@ -132,6 +132,7 @@
             <argument type="service" id="sulu.repository.role"/>
             <argument type="service" id="sulu_admin.admin_pool"/>
             <tag name="console.command"/>
+            <tag name="sulu.context" context="admin"/>
         </service>
 
         <service
@@ -151,6 +152,7 @@
             <argument type="service" id="sulu.repository.role"/>
             <argument type="service" id="sulu_admin.admin_pool"/>
             <tag name="console.command"/>
+            <tag name="sulu.context" context="admin"/>
         </service>
 
         <!-- Common -->
@@ -271,7 +273,15 @@
             class="Otd\SudcmsConfigBundle\Controller\Website\ContentController"
             public="true"
         >
+            <tag name="container.service_subscriber" />
+            <tag name="controller.service_arguments" />
+            <call method="setContainer">
+                <argument type="service" id="Psr\Container\ContainerInterface" />
+            </call>
         </service>
+        <service
+            id="Otd\SudcmsConfigBundle\Controller\Website\ContentController"
+            alias="otd_sudcms_config.content_controller" public="true"/>
 
         <!-- Content/Type -->
         <service

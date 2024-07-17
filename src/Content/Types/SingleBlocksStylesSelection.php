@@ -52,9 +52,14 @@ class SingleBlocksStylesSelection extends SimpleContentType implements ContentTy
     public function getViewData(PropertyInterface $property): ?array
     {
         $id = $property->getValue();
+
+        if (!$id) {
+            return null;
+        }
+
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksStyles::class)->find($id);
 
-        if (!$id || !$entity) {
+        if (!$entity) {
             return null;
         }
 

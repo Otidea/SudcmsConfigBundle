@@ -6,9 +6,9 @@
 
     <key>content</key>
 
-    <view>pages/content</view>
+    <view>@OtdSudcmsConfig/pages/content</view>
 <!--    <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>-->
-    <controller>App\Controller\Website\ContentController::indexAction</controller>
+    <controller>Otd\SudcmsConfigBundle\Controller\Website\ContentController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 
     <meta>

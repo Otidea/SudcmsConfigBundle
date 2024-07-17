@@ -11,8 +11,6 @@ class ContentController extends DefaultController
 {
     protected function getAttributes($attributes, ?StructureInterface $structure = null, $preview = false): array
     {
-        $attributes = parent::getAttributes($attributes, $structure, $preview);
-
-        return $attributes;
+        return parent::getAttributes($attributes, $structure, $preview);
     }
 }
