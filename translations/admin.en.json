@@ -1,6 +1,7 @@
 {
   "sudcms": {
     "add_block": "Add block",
+    "colon": ":",
     "contacts": "Contacts",
     "content": "Content",
     "form": "Form",
@@ -103,8 +104,10 @@
         "normal": "Normal",
         "offset": "Offset"
       },
+      "locale": "Language",
       "menu": "Menu",
       "properties": "Properties",
+      "reference_page_title": "Reference page title:",
       "serverNode": "Node-compatible server",
       "shape": {
         "": "Shape",

@@ -6,7 +6,7 @@
 
     <key>events_list</key>
 
-    <view>pages/events_list</view>
+    <view>@OtdSudcmsConfig/pages/events_list</view>
     <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 

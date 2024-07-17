@@ -9,16 +9,24 @@ use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Doctrine\ORM\EntityManagerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Sulu\Bundle\PageBundle\Document\PageDocument;
+use Sulu\Bundle\ReferenceBundle\Domain\Model\Reference;
+use Sulu\Component\DocumentManager\DocumentManager;
+use Sulu\Component\DocumentManager\Exception\DocumentManagerException;
 use Sulu\Component\Rest\AbstractRestController;
+use Sulu\Component\Rest\Exception\ReferencingResourcesFoundException;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * @RouteResource("website-settings-blocks-colors")
@@ -39,9 +47,11 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly DoctrineListRepresentationFactory $doctrineListRepresentationFactory,
+        private readonly DocumentManager $documentManager,
         private readonly ParameterBagInterface $params,
         private readonly ViewHandlerInterface $viewHandler,
         private readonly ?TokenStorageInterface $tokenStorage,
+        private readonly TranslatorInterface $translator,
     ) {
         parent::__construct($viewHandler, $tokenStorage);
     }
@@ -63,11 +73,11 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
 
     public function getAction(int $id): Response
     {
-        $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->find($id);
-
-        if (!$entity) {
-            $entity = new WebsiteSettingsBlocksColors();
+        if (!$id) {
+            throw new NotFoundHttpException();
         }
+
+        $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->find($id);
 
         if (!$entity instanceof WebsiteSettingsBlocksColors) {
             throw new NotFoundHttpException();
@@ -109,18 +119,41 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
         return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
-    public function deleteAction(int $id): Response
+    public function deleteAction(Request $request, int $id): JsonResponse
     {
+        $locale = $this->getLocale($request);
+
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->find($id);
 
         if (!$entity) {
             throw new NotFoundHttpException();
         }
 
-        $this->entityManager->remove($entity);
-        $this->entityManager->flush();
+        $references = $this->entityManager->createQueryBuilder()->select('reference')
+            ->from('Sulu\Bundle\ReferenceBundle\Domain\Model\Reference', 'reference')
+            ->where('reference.resourceKey = :resourceKey')
+            ->andWhere('reference.resourceId = :id')
+            ->andWhere('reference.referenceContext = :admin')
+            ->setParameter('resourceKey', 'website_settings_blocks_colors')
+            ->setParameter('id', $id)
+            ->setParameter('admin', 'admin')
+            ->getQuery()
+            ->getResult();
 
-        return $this->handleView($this->view(null, 204));
+        if (\count($references) > 0) {
+            $force = $request->query->get('force', false);
+            if ($force) {
+                $this->entityManager->remove($entity);
+                $this->entityManager->flush();
+            } else {
+                $this->throwReferentialIntegrityException($references, $id, $locale);
+            }
+        } else {
+            $this->entityManager->remove($entity);
+            $this->entityManager->flush();
+        }
+
+        return new JsonResponse();
     }
 
     public function getDataForEntity(
@@ -157,6 +190,53 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
 
     public function getLocale(Request $request): ?string
     {
-        return $request->query->get('locale');
+        if ($request->query->has('locale')) {
+            return $request->query->get('locale');
+        }
+
+        if ($request->getLocale()) {
+            return $request->getLocale();
+        }
+
+        return null;
+    }
+
+    /**
+     * Return a response for the case where there is an referential integrity violation.
+     *
+     * It will return a 409 (Conflict) response with an array of structures which reference
+     * the node and an array of "other" nodes (i.e. non-structures) which reference the node.
+     *
+     * @param Reference[] $references
+     *
+     * @throws ReferencingResourcesFoundException|DocumentManagerException
+     */
+    private function throwReferentialIntegrityException(array $references, int $id, string $locale): void
+    {
+        $items = [];
+
+        foreach ($references as $reference) {
+            if ('pages' === $reference->getReferenceResourceKey()) {
+                $content = $this->documentManager->find(
+                    $reference->getReferenceResourceId(),
+                    $locale,
+                );
+
+                $items[] = [
+                    'id' => $content->getUuid(),
+                    'resourceKey' => PageDocument::RESOURCE_KEY,
+                    'title' => $this->translator->trans('sudcms.website_settings.reference_page_title', [], 'admin') . ' ' . $content->getTitle() . ' / ' . $this->translator->trans('sudcms.website_settings.locale', [], 'admin') . $this->translator->trans('sudcms.colon', [], 'admin') . ' ' . $reference->getReferenceLocale(),
+                ];
+            }
+        }
+
+        throw new ReferencingResourcesFoundException(
+            [
+                'id' => $id,
+                'resourceKey' => WebsiteSettingsBlocksStyles::RESOURCE_KEY,
+            ],
+            $items,
+            \count($items),
+        );
     }
 }

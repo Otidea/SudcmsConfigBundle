@@ -6,7 +6,7 @@
 
     <key>news_card</key>
 
-    <view>pages/news_card</view>
+    <view>@OtdSudcmsConfig/pages/news_card</view>
     <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 

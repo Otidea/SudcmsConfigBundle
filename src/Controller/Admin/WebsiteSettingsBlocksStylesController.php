@@ -25,6 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * @RouteResource("website-settings-blocks-styles")
@@ -47,6 +48,7 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
         private readonly DocumentManager $documentManager,
         private readonly ViewHandlerInterface $viewHandler,
         private readonly ?TokenStorageInterface $tokenStorage,
+        private readonly TranslatorInterface $translator,
     ) {
         parent::__construct($viewHandler, $tokenStorage);
     }
@@ -68,11 +70,11 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
 
     public function getAction(int $id): Response
     {
-        $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksStyles::class)->find($id);
-
-        if (!$entity) {
-            $entity = new WebsiteSettingsBlocksStyles();
+        if (!$id) {
+            throw new NotFoundHttpException();
         }
+
+        $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksStyles::class)->find($id);
 
         if (!$entity instanceof WebsiteSettingsBlocksStyles) {
             throw new NotFoundHttpException();
@@ -124,29 +126,35 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
 
         $entity = $this->entityManager->getRepository(WebsiteSettingsBlocksStyles::class)->find($id);
 
+        if (!$entity) {
+            throw new NotFoundHttpException();
+        }
+
         $references = $this->entityManager->createQueryBuilder()->select('reference')
             ->from('Sulu\Bundle\ReferenceBundle\Domain\Model\Reference', 'reference')
             ->where('reference.resourceKey = :resourceKey')
             ->andWhere('reference.resourceId = :id')
+            ->andWhere('reference.referenceContext = :admin')
             ->setParameter('resourceKey', 'website_settings_blocks_styles')
             ->setParameter('id', $id)
+            ->setParameter('admin', 'admin')
             ->getQuery()
             ->getResult();
 
         if (\count($references) > 0) {
-            $this->throwReferentialIntegrityException($references, $id, $locale);
+            $force = $request->query->get('force', false);
+            if ($force) {
+                $this->entityManager->remove($entity);
+                $this->entityManager->flush();
+            } else {
+                $this->throwReferentialIntegrityException($references, $id, $locale);
+            }
+        } else {
+            $this->entityManager->remove($entity);
+            $this->entityManager->flush();
         }
 
         return new JsonResponse();
-
-        //        if (!$entity) {
-        //            throw new NotFoundHttpException();
-        //        }
-        //
-        //        $this->entityManager->remove($entity);
-        //        $this->entityManager->flush();
-
-        return $this->handleView($this->view(null, 204));
     }
 
     public function getDataForEntity(
@@ -220,7 +228,7 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
                 $items[] = [
                     'id' => $content->getUuid(),
                     'resourceKey' => PageDocument::RESOURCE_KEY,
-                    'title' => $content->getTitle(),
+                    'title' => $this->translator->trans('sudcms.website_settings.reference_page_title', [], 'admin') . ' ' . $content->getTitle() . ' / ' . $this->translator->trans('sudcms.website_settings.locale', [], 'admin') . $this->translator->trans('sudcms.colon', [], 'admin') . ' ' . $reference->getReferenceLocale(),
                 ];
             }
         }

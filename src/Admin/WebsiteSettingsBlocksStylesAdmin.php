@@ -113,16 +113,6 @@ class WebsiteSettingsBlocksStylesAdmin extends Admin
             );
 
             $viewCollection->add(
-                $this->activityViewBuilderFactory
-                    ->createActivityListViewBuilder(
-                        static::EDIT_FORM_VIEW . '.insights.activity',
-                        '/activities',
-                        WebsiteSettingsBlocksStyles::RESOURCE_KEY,
-                    )
-                    ->setParent(static::EDIT_FORM_VIEW . '.insights'),
-            );
-
-            $viewCollection->add(
                 $this->referenceViewBuilderFactory
                     ->createReferenceListViewBuilder(
                         static::EDIT_FORM_VIEW . '.insights.reference',
