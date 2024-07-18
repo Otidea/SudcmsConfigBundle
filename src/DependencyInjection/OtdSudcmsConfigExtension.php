@@ -38,56 +38,6 @@ class OtdSudcmsConfigExtension extends Extension implements PrependExtensionInte
 
     public function prepend(ContainerBuilder $container): void
     {
-        if ($container->hasExtension('sulu_route')) {
-            $container->prependExtensionConfig(
-                'sulu_route',
-                [
-                    'mappings' => [
-                        WebsiteSettingsMenu::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/menu/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsMenu::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsColors::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/colors/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsColors::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsBlocksColors::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/blocks_colors/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsBlocksColors::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsBlocksStyles::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/blocks_styles/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsBlocksStyles::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsFonts::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/fonts/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsFonts::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsFontsProperties::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/fonts/{object.getId()}/properties/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsFontsProperties::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsBlocks::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/blocks/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsBlocks::RESOURCE_KEY,
-                        ],
-                        WebsiteSettingsGeneral::class => [
-                            'generator' => 'schema',
-                            'options' => ['route_schema' => '/website_settings/general/{object.getId()}'],
-                            'resource_key' => WebsiteSettingsGeneral::RESOURCE_KEY,
-                        ],
-                    ],
-                ],
-            );
-        }
-
         if ($container->hasExtension('sulu_admin')) {
             $container->prependExtensionConfig(
                 'sulu_admin',

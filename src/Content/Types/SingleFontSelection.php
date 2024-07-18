@@ -6,6 +6,7 @@ namespace Otd\SudcmsConfigBundle\Content\Types;
 
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Doctrine\ORM\EntityManagerInterface;
+use Sulu\Bundle\ReferenceBundle\Application\Collector\ReferenceCollectorInterface;
 use Sulu\Component\Content\Compat\PropertyInterface;
 use Sulu\Component\Content\ContentTypeExportInterface;
 use Sulu\Component\Content\SimpleContentType;
@@ -39,5 +40,19 @@ class SingleFontSelection extends SimpleContentType implements ContentTypeExport
         return [
             'font' => $font,
         ];
+    }
+
+    public function getReferences(PropertyInterface $property, ReferenceCollectorInterface $referenceCollector, string $propertyPrefix = ''): void
+    {
+        $id = $property->getValue();
+        if (!$id || !\is_int($id)) {
+            return;
+        }
+
+        $referenceCollector->addReference(
+            WebsiteSettingsFontsProperties::RESOURCE_KEY,
+            (string) $id,
+            $propertyPrefix . $property->getName(),
+        );
     }
 }

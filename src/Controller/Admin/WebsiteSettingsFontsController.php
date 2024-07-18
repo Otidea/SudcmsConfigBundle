@@ -4,19 +4,26 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
+use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
+use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
-use Doctrine\ORM\EntityManagerInterface;
-use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
+use Sulu\Bundle\PageBundle\Document\PageDocument;
+use Sulu\Component\DocumentManager\DocumentManager;
+use Sulu\Component\DocumentManager\Exception\DocumentManagerException;
 use Sulu\Component\Rest\AbstractRestController;
+use Sulu\Component\Rest\Exception\ReferencingResourcesFoundException;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * @RouteResource("website-settings-fonts")
@@ -33,8 +40,11 @@ class WebsiteSettingsFontsController extends AbstractRestController implements
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly DoctrineListRepresentationFactory $doctrineListRepresentationFactory,
+        private readonly DocumentManager $documentManager,
         private readonly ViewHandlerInterface $viewHandler,
         private readonly ?TokenStorageInterface $tokenStorage,
+        private readonly WebsiteSettingsFontsPropertiesController $websiteSettingsFontsPropertiesController,
+        private readonly TranslatorInterface $translator,
     ) {
         parent::__construct($viewHandler, $tokenStorage);
     }
@@ -98,16 +108,42 @@ class WebsiteSettingsFontsController extends AbstractRestController implements
         return $this->handleView($this->view($this->getDataForEntity($entity), 201));
     }
 
-    public function deleteAction(int $id): Response
+    public function deleteAction(Request $request, int $id): Response
     {
+        $locale = $this->getLocale($request);
+
         $entity = $this->entityManager->getRepository(WebsiteSettingsFonts::class)->find($id);
 
         if (!$entity) {
             throw new NotFoundHttpException();
         }
 
-        $this->entityManager->remove($entity);
-        $this->entityManager->flush();
+        if (\count($entity->getProperties()) > 0) {
+            foreach ($entity->getProperties() as $property) {
+                // Check if the font is used in a block
+                $blocks = $this->entityManager->getRepository(WebsiteSettingsBlocks::class)->findRelatedByFont($property->getId());
+
+                // Get all references to the font
+                $references = $this->websiteSettingsFontsPropertiesController->getReferences($property->getId(), $blocks);
+
+                if (\count($references) > 0) {
+                    $force = $request->query->get('force', false);
+                    if ($force) {
+                        $this->websiteSettingsFontsPropertiesController->deleteAction($request, $property->getId());
+                        $this->entityManager->remove($entity);
+                        $this->entityManager->flush();
+                    } else {
+                        $this->throwReferentialIntegrityException($references, $id, $locale);
+                    }
+                } else {
+                    $this->entityManager->remove($entity);
+                    $this->entityManager->flush();
+                }
+            }
+        } else {
+            $this->entityManager->remove($entity);
+            $this->entityManager->flush();
+        }
 
         return $this->handleView($this->view(null, 204));
     }
@@ -136,6 +172,57 @@ class WebsiteSettingsFontsController extends AbstractRestController implements
 
     public function getLocale(Request $request): ?string
     {
-        return $request->query->get('locale');
+        if ($request->query->has('locale')) {
+            return $request->query->get('locale');
+        }
+
+        if ($request->getLocale()) {
+            return $request->getLocale();
+        }
+
+        return null;
+    }
+
+    /**
+     * Return a response for the case where there is an referential integrity violation.
+     *
+     * It will return a 409 (Conflict) response with an array of structures which reference
+     * the node and an array of "other" nodes (i.e. non-structures) which reference the node.
+     *
+     * @throws ReferencingResourcesFoundException|DocumentManagerException
+     */
+    private function throwReferentialIntegrityException(array $references, int $id, string $locale): void
+    {
+        $items = [];
+
+        foreach ($references as $reference) {
+            if (\method_exists($reference, 'getReferenceResourceKey') && 'pages' === $reference->getReferenceResourceKey()) {
+                $content = $this->documentManager->find(
+                    $reference->getReferenceResourceId(),
+                    $locale,
+                );
+
+                $items[] = [
+                    'id' => $content->getUuid(),
+                    'resourceKey' => PageDocument::RESOURCE_KEY,
+                    'title' => $this->translator->trans('sudcms.website_settings.reference_page_title', [], 'admin') . ' ' . $content->getTitle() . ' / ' . $this->translator->trans('sudcms.website_settings.locale', [], 'admin') . $this->translator->trans('sudcms.colon', [], 'admin') . ' ' . $reference->getReferenceLocale(),
+                ];
+            } else {
+                $items[] = [
+                    'id' => $reference->getId(),
+                    'resourceKey' => WebsiteSettingsBlocks::RESOURCE_KEY,
+                    'title' => $this->translator->trans('sudcms.website_settings.reference.website_settings_blocks', [], 'admin'),
+                ];
+            }
+        }
+
+        throw new ReferencingResourcesFoundException(
+            [
+                'id' => $id,
+                'resourceKey' => WebsiteSettingsFontsProperties::RESOURCE_KEY,
+            ],
+            $items,
+            \count($items),
+        );
     }
 }

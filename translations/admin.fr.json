@@ -107,6 +107,11 @@
       "locale": "Langue",
       "menu": "Menu",
       "properties": "Propriétés",
+      "reference": {
+          "website_settings_blocks": "Paramètres de blocs",
+          "website_settings_blocks_colors": "Couleurs de blocs",
+          "website_settings_fonts_properties": "Propriétés de police"
+      },
       "reference_page_title": "Titre de la page de référence :",
       "serverNode": "Serveur compatible node",
       "shape": {

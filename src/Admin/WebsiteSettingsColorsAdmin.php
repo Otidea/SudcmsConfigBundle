@@ -10,6 +10,7 @@ use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
 use Sulu\Bundle\AdminBundle\Admin\View\ToolbarAction;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
+use Sulu\Bundle\ReferenceBundle\Infrastructure\Sulu\Admin\View\ReferenceViewBuilderFactoryInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
@@ -34,6 +35,7 @@ class WebsiteSettingsColorsAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
+        private readonly ReferenceViewBuilderFactoryInterface $referenceViewBuilderFactory,
     ) {
     }
 
@@ -112,6 +114,26 @@ class WebsiteSettingsColorsAdmin extends Admin
                 ->setParent(static::EDIT_FORM_VIEW);
 
             $viewCollection->add($editDetailsFormView);
+
+            $viewCollection->add(
+                $this->viewBuilderFactory
+                    ->createResourceTabViewBuilder(static::EDIT_FORM_VIEW . '.insights', '/insights')
+                    ->setResourceKey(WebsiteSettingsColors::RESOURCE_KEY)
+                    ->setTabOrder(6144)
+                    ->setTabTitle('sulu_admin.insights')
+                    ->setTitleProperty('')
+                    ->setParent(static::EDIT_FORM_VIEW),
+            );
+
+            $viewCollection->add(
+                $this->referenceViewBuilderFactory
+                    ->createReferenceListViewBuilder(
+                        static::EDIT_FORM_VIEW . '.insights.reference',
+                        '/references',
+                        WebsiteSettingsColors::RESOURCE_KEY,
+                    )
+                    ->setParent(static::EDIT_FORM_VIEW . '.insights'),
+            );
         }
     }
 

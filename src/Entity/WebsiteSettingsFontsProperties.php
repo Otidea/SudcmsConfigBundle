@@ -33,7 +33,7 @@ class WebsiteSettingsFontsProperties implements AuditableInterface
     #[ORM\JoinColumn(name: 'font_id', referencedColumnName: 'id', nullable: false)]
     private WebsiteSettingsFonts $font;
 
-    #[ORM\Column(type: Types::STRING, length: 20, unique: true, nullable: false)]
+    #[ORM\Column(type: Types::STRING, length: 50, unique: true, nullable: false)]
     private string $cssClass;
 
     #[ORM\Column(type: Types::STRING, length: 100, nullable: false)]
@@ -45,13 +45,13 @@ class WebsiteSettingsFontsProperties implements AuditableInterface
     #[ORM\Column(type: Types::INTEGER, nullable: false)]
     private int $fontWeight;
 
-    #[ORM\OneToMany(mappedBy: 'titleFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'titleFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: false)]
     private iterable $blockTitle;
 
-    #[ORM\OneToMany(mappedBy: 'subTitleFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'subTitleFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: false)]
     private iterable $blockSubTitle;
 
-    #[ORM\OneToMany(mappedBy: 'paragraphFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'paragraphFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: false)]
     private iterable $blockParagraph;
 
     public function getId(): ?int

@@ -33,7 +33,6 @@ class WebsiteSettingsBlocksColorsAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
-        private readonly ActivityViewBuilderFactoryInterface $activityViewBuilderFactory,
         private readonly ReferenceViewBuilderFactoryInterface $referenceViewBuilderFactory,
     ) {
     }
@@ -92,6 +91,8 @@ class WebsiteSettingsBlocksColorsAdmin extends Admin
                 new ToolbarAction('sulu_admin.save'),
                 new ToolbarAction('sulu_admin.delete'),
             ];
+
+            // Edit details form view
             $editDetailsFormView = $this->viewBuilderFactory->createFormViewBuilder(
                 static::EDIT_FORM_VIEW . '.details',
                 '/details',
@@ -101,6 +102,7 @@ class WebsiteSettingsBlocksColorsAdmin extends Admin
                 ->setTabTitle('sulu_admin.details')
                 ->addToolbarActions($formToolbarActions)
                 ->setParent(static::EDIT_FORM_VIEW);
+
             $viewCollection->add($editDetailsFormView);
 
             $viewCollection->add(

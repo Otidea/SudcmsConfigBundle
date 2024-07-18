@@ -43,6 +43,7 @@
         >
             <argument type="service" id="sulu_admin.view_builder_factory"/>
             <argument type="service" id="sulu_security.security_checker"/>
+            <argument type="service" id="sulu_reference.reference_list_view_builder_factory"/>
             <tag name="sulu.admin"/>
             <tag name="sulu.context" context="admin"/>
         </service>
@@ -87,7 +88,6 @@
         >
             <argument type="service" id="sulu_admin.view_builder_factory"/>
             <argument type="service" id="sulu_security.security_checker"/>
-            <argument type="service" id="sulu_activity.activity_list_view_builder_factory"/>
             <argument type="service" id="sulu_reference.reference_list_view_builder_factory"/>
             <tag name="sulu.admin"/>
             <tag name="sulu.context" context="admin"/>
@@ -197,10 +197,12 @@
         >
             <argument type="service" id="doctrine.orm.entity_manager"/>
             <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="sulu_document_manager.document_manager"/>
             <argument type="service" id="parameter_bag"/>
             <argument type="service" id="fos_rest.view_handler.default"/>
             <argument type="service" id="security.token_storage"/>
             <argument type="service" id="otd_sudcms_config.string_utils"/>
+            <argument type="service" id="translator"/>
             <tag name="sulu.context" context="admin"/>
         </service>
 
@@ -211,8 +213,11 @@
         >
             <argument type="service" id="doctrine.orm.entity_manager"/>
             <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="sulu_document_manager.document_manager"/>
             <argument type="service" id="fos_rest.view_handler.default"/>
             <argument type="service" id="security.token_storage"/>
+            <argument type="service" id="otd_sudcms_config.website_settings_fonts_properties_controller"/>
+            <argument type="service" id="translator"/>
             <tag name="sulu.context" context="admin"/>
         </service>
         <service
@@ -222,10 +227,12 @@
         >
             <argument type="service" id="doctrine.orm.entity_manager"/>
             <argument type="service" id="otd_sudcms_config.doctrine_list_representation_factory"/>
+            <argument type="service" id="sulu_document_manager.document_manager"/>
             <argument type="service" id="parameter_bag"/>
             <argument type="service" id="fos_rest.view_handler.default"/>
             <argument type="service" id="security.token_storage"/>
             <argument type="service" id="otd_sudcms_config.string_utils"/>
+            <argument type="service" id="translator"/>
             <tag name="sulu.context" context="admin"/>
         </service>
 
@@ -357,6 +364,20 @@
         >
             <argument type="service" id="doctrine.orm.default_entity_manager"/>
             <tag name="sulu.content.type" alias="website_settings_colors_picker"/>
+        </service>
+
+        <!-- Repository -->
+        <service id="otd_sudcms_config.repository.website_settings_blocks_colors"
+                 class="WebsiteSettingsBlocksColorsRepository"
+                 public="true"
+                 lazy="true">
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <argument type="service">
+                <service class="Doctrine\ORM\Mapping\ClassMetadata">
+                    <argument>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</argument>
+                    <factory service="doctrine.orm.entity_manager" method="getClassMetadata"/>
+                </service>
+            </argument>
         </service>
 
         <!-- Services -->

@@ -7,11 +7,12 @@ namespace Otd\SudcmsConfigBundle\Entity;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use JMS\Serializer\Annotation as Serializer;
+use Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksRepository;
 use Sulu\Component\Persistence\Model\AuditableInterface;
 use Sulu\Component\Persistence\Model\AuditableTrait;
 use Sulu\Component\Persistence\Model\TimestampableTrait;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: WebsiteSettingsBlocksRepository::class)]
 #[ORM\Table(name: 'sudcms_website_settings_blocks')]
 #[Serializer\ExclusionPolicy('all')]
 class WebsiteSettingsBlocks implements AuditableInterface

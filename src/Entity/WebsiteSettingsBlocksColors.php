@@ -6,12 +6,14 @@ namespace Otd\SudcmsConfigBundle\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\ORM\Mapping\Entity;
 use JMS\Serializer\Annotation as Serializer;
+use Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository;
 use Sulu\Component\Persistence\Model\AuditableInterface;
 use Sulu\Component\Persistence\Model\AuditableTrait;
 use Sulu\Component\Persistence\Model\TimestampableTrait;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: WebsiteSettingsBlocksColorsRepository::class)]
 #[ORM\Table(name: 'sudcms_website_settings_blocks_colors')]
 #[Serializer\ExclusionPolicy('all')]
 class WebsiteSettingsBlocksColors implements AuditableInterface
