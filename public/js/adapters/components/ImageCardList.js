@@ -1,3 +1,4 @@
+// @flow
 import React from 'react';
 import ImageCard from './ImageCard';
 import imageCardListStyles from './imageCardList.scss';

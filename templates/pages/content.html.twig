@@ -2,9 +2,9 @@
 
 {% block header %}
     {{ parent() }}
-    {% include 'common/_hero_section.html.twig' with {"content": content} %}
+    {% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
 {% endblock %}
 
 {% block content %}
-    {% include 'common/blocks/_blocks.html.twig' %}
+    {% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
 {% endblock %}

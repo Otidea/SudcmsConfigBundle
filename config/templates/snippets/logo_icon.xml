@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>logo_icon</key>
+
+    <meta>
+        <title lang="fr">Logo</title>
+        <title lang="en">Logo</title>
+    </meta>
+
+    <areas>
+        <area key="menu_logo" cache-invalidation="true">
+            <meta>
+                <title lang="fr">Logo dans le menu</title>
+                <title lang="en">Logo in the menu</title>
+            </meta>
+        </area>
+
+        <area key="footer_logo" cache-invalidation="false">
+            <meta>
+                <title lang="fr">Logo dans le pied de page</title>
+                <title lang="en">Logo in the footer</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <!-- Titre du composant -->
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="fr">Titre du composant</title>
+                <title lang="en">Snippet Title</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="logo" type="media_selection">
+            <meta>
+                <title lang="fr">Logo</title>
+                <title lang="en">Logo</title>
+            </meta>
+            <params>
+                <param name="max" value="1"/>
+            </params>
+        </property>
+    </properties>
+</template>

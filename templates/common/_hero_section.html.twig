@@ -1,0 +1,28 @@
+<div class="bg-white"{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
+style="background-image: url('{{ content.hero_section_image[0].url }}')"{% endif %}>
+    <div class="relative isolate px-6 pt-14 lg:px-8">
+        <div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
+            <div class="text-center">
+                <h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-white">
+                    {{ content.title }}
+                </h1>
+                <div class="mt-10 flex items-center justify-center gap-x-6">
+                    {% for item in sulu_breadcrumb(uuid) %}
+                        <a class="text-white" href="{{ sulu_content_path(item.url) }}">
+                            {{ item.title }}
+                        </a>
+                        {% if not loop.last %}
+                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                 fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M9 5l7 7-7 7"/>
+                            </svg>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -36,7 +36,7 @@ project:
 composer require otd/sudcms-config-bundle
 ```
 
-Afterward, visit the [bundle documentation](Resources/docs) to find out how to set up and configure the Bundle
+Afterward, visit the [bundle documentation](docs) to find out how to set up and configure the Bundle
 to your specific needs.
 
 ## 📘&nbsp; License

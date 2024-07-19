@@ -6,13 +6,10 @@
 
 <h1 align="center">Sudcms Website Settings Bundle</h1>
 
-# Documentation de SudCMS
-
-Cette documentation est destinée aux développeurs.
-
 ## Table des matières
 
 * **Gestion des templates :**
+    * [Installation](installation.md)
     * [Création d'un template](templates_create.md)
     * [Ajout du système de blocks](templates_blocks.md)
     * [Création d'un fragment](templates_fragments.md)

@@ -1,0 +1,364 @@
+#services:
+#  _defaults:
+#    autowire: true
+#    autoconfigure: true
+services:
+    # ADMIN
+    otd_sudcms_config.website_settings_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin
+        public: true
+        arguments:
+            - '@sulu_security.security_checker'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_general_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsGeneralAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_menu_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsMenuAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_colors_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsColorsAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+            - '@sulu_reference.reference_list_view_builder_factory'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_fonts_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsFontsAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_fonts_properties_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsFontsPropertiesAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_blocks_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_blocks_colors_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksColorsAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+            - '@sulu_reference.reference_list_view_builder_factory'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_blocks_styles_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksStylesAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+            - '@sulu_activity.activity_list_view_builder_factory'
+            - '@sulu_reference.reference_list_view_builder_factory'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    # COMMANDS
+    otd_sudcms_config.command.check_admin_user_command:
+        class: Otd\SudcmsConfigBundle\Command\CheckAdminUserCommand
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@security.password_hasher_factory'
+            - '@sulu.repository.role'
+        tags:
+            - { name: 'console.command' }
+
+    otd_sudcms_config.command.check_database_command:
+        class: Otd\SudcmsConfigBundle\Command\CheckDatabaseCommand
+        tags:
+            - { name: 'console.command' }
+
+    otd_sudcms_config.command.check_super_admin_role_command:
+        class: Otd\SudcmsConfigBundle\Command\CheckSuperAdminRoleCommand
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu.repository.role'
+            - '@sulu_admin.admin_pool'
+        tags:
+            - { name: 'console.command' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.command.install_project_command:
+        class: Otd\SudcmsConfigBundle\Command\InstallProjectCommand
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'console.command' }
+
+    otd_sudcms_config.command.start_server_command:
+        class: Otd\SudcmsConfigBundle\Command\StartServerCommand
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@security.password_hasher_factory'
+            - '@sulu.repository.role'
+            - '@sulu_admin.admin_pool'
+        tags:
+            - { name: 'console.command' }
+            - { name: 'sulu.context', context: 'admin' }
+
+    # COMMON
+    otd_sudcms_config.doctrine_list_representation_factory:
+        class: Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory
+        arguments:
+            - '@sulu_core.rest_helper'
+            - '@sulu_core.list_rest_helper'
+            - '@sulu_core.doctrine_list_builder_factory'
+            - '@sulu_core.list_builder.field_descriptor_factory'
+            - '@sulu_media.media_manager'
+
+    # CONTROLLERS/ADMIN
+    otd_sudcms_config.website_settings_general_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_menu_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsMenuController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_colors_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsColorsController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@otd_sudcms_config.doctrine_list_representation_factory'
+            - '@sulu_document_manager.document_manager'
+            - '@parameter_bag'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+            - '@otd_sudcms_config.service.string_utils'
+            - '@translator'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_fonts_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsFontsController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@otd_sudcms_config.doctrine_list_representation_factory'
+            - '@sulu_document_manager.document_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+            - '@otd_sudcms_config.website_settings_fonts_properties_controller'
+            - '@translator'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_fonts_properties_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsFontsPropertiesController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@otd_sudcms_config.doctrine_list_representation_factory'
+            - '@sulu_document_manager.document_manager'
+            - '@parameter_bag'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+            - '@otd_sudcms_config.service.string_utils'
+            - '@translator'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_blocks_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_blocks_colors_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksColorsController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@otd_sudcms_config.doctrine_list_representation_factory'
+            - '@sulu_document_manager.document_manager'
+            - '@parameter_bag'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+            - '@translator'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_blocks_styles_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksStylesController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@otd_sudcms_config.doctrine_list_representation_factory'
+            - '@sulu_media.media_manager'
+            - '@sulu_document_manager.document_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+            - '@translator'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    # CONTROLLERS/WEBSITE
+    otd_sudcms_config.content_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Website\ContentController
+        public: true
+        tags:
+            - { name: 'container.service_subscriber' }
+            - { name: 'controller.service_arguments' }
+        calls:
+            -   method: setContainer
+                argument:
+                    -   type: service
+                        id: Psr\Container\ContainerInterface
+
+    Otd\SudcmsConfigBundle\Controller\Website\ContentController:
+        alias: otd_sudcms_config.content_controller
+        public: true
+
+    # CONTENT/TYPE
+    otd_sudcms_config.color_picker_block:
+        class: Otd\SudcmsConfigBundle\Content\Types\ColorPickerBlock
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'color_picker_field' }
+
+    otd_sudcms_config.single_blocks_colors_selection:
+        class: Otd\SudcmsConfigBundle\Content\Types\SingleBlocksColorsSelection
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'single_blocks_colors_selection' }
+
+    otd_sudcms_config.single_blocks_styles_selection:
+        class: Otd\SudcmsConfigBundle\Content\Types\SingleBlocksStylesSelection
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.media_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'single_blocks_styles_selection' }
+
+    otd_sudcms_config.single_color_selection:
+        class: Otd\SudcmsConfigBundle\Content\Types\SingleColorSelection
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'single_color_selection' }
+
+    otd_sudcms_config.single_color_selector:
+        class: Otd\SudcmsConfigBundle\Content\Types\SingleColorSelector
+        public: true
+        tags:
+            - { name: 'sulu.content.type', alias: 'single_color_selector' }
+
+    otd_sudcms_config.single_font_selection:
+        class: Otd\SudcmsConfigBundle\Content\Types\SingleFontSelection
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'single_font_selection' }
+
+    otd_sudcms_config.website_settings_blocks_colors_picker:
+        class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsBlocksColorsPicker
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'website_settings_blocks_colors_picker' }
+
+    otd_sudcms_config.website_settings_colors_picker:
+        class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsColorsPicker
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'website_settings_colors_picker' }
+
+    # REPOSITORIES
+    otd_sudcms_config.repository.website_settings_blocks_colors:
+        class: Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository
+        public: true
+        lazy: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            -   type: service
+                class: Doctrine\ORM\Mapping\ClassMetadata
+                arguments:
+                    - Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors
+                factory:
+                    service: doctrine.orm.entity_manager
+                    method: getClassMetadata
+
+    # SERVICES
+    otd_sudcms_config.service.string_utils:
+        class: Otd\SudcmsConfigBundle\Service\StringUtils
+        public: true
+
+    # TWIG EXTENSIONS
+    otd_sudcms_config.twig_extension:
+        class: Otd\SudcmsConfigBundle\Twig\WebsiteSettingsExtension
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'twig.extension' }

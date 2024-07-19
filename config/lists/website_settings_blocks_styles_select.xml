@@ -16,7 +16,7 @@
         <property
                 name="image"
                 visibility="always"
-                translation="sudcms.website_settings.block_style.image"
+                translation="sudcms.image"
                 sortable="false"
         >
             <field-name>id</field-name>

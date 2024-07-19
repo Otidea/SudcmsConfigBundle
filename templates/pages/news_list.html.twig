@@ -2,11 +2,11 @@
 
 {% block header %}
     {{ parent() }}
-    {% include 'common/_hero_section.html.twig' with {"content": content} %}
+    {% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
 {% endblock %}
 
 {% block content %}
-    {% include 'common/_grid_elements_with_categories.html.twig' with {
+    {% include '@OtdSudcmsConfig/common/_grid_elements_with_categories.html.twig' with {
         'content': content,
         'uuid': uuid,
         'template': 'news_card'

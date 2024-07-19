@@ -42,8 +42,8 @@
       "block_color": {
         "": "Block colors",
         "backgroundColor": "Background color",
-        "no_selections": "No color selection",
-        "selections": "Color selection"
+        "no_selection": "No color selection",
+        "selection": "Color selection"
       },
       "blocks_styles": "Block styles",
       "block_style": {
@@ -58,8 +58,8 @@
           "paragraphFont": "Paragraph font",
           "backgroundColor": "Background color",
           "hrColor": "Color of the horizontal line",
-          "no_selections": "No style selection",
-          "selections": "Style selection",
+          "no_selection": "No style selection",
+          "selection": "Style selection",
           "twigFile": "Twig file"
       },
       "class": "Class",
@@ -68,11 +68,11 @@
         "background": "Background color",
         "information": "WARNING: Add the color name to the SAFELIST in TailwindCSS to ensure it is recognized on a shared server",
         "name_info": "Must be written in lowercase and without spaces",
-        "no_selections": "No color selection",
+        "no_selection": "No color selection",
         "primary": "Primary",
         "quaternary": "Quaternary",
         "secondary": "Secondary",
-        "selections": "Color selection",
+        "selection": "Color selection",
         "subtitle": "Subtitle color",
         "tertiary": "Tertiary",
         "text": "Text color",
@@ -85,8 +85,8 @@
           "": "Fonts",
           "family": "Family",
           "googleApiFontFamily": "Google font family",
-          "no_selections": "No font selected",
-          "selections": "Font selection",
+          "no_selection": "No font selected",
+          "selection": "Font selection",
           "style": {
             "": "Style",
             "bold": "Bold",

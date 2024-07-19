@@ -1,3 +1,5 @@
-<div class="text-{{ block.block_color.paragraphColor.name ?? 'gray-500' }} {{ class }}">
-    {{ block.text|raw }}
-</div>
+{% block content_paragraph %}
+    <div class="text-{{ block.block_color.paragraphColor.name ?? 'gray-500' }} {{ class }}">
+        {{ block.text|raw }}
+    </div>
+{% endblock %}

@@ -1,0 +1,90 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>social_media</key>
+
+    <meta>
+        <title lang="fr">Réseaux sociaux</title>
+        <title lang="en">Social Media</title>
+    </meta>
+
+    <areas>
+        <area key="menu_social_media_links" cache-invalidation="true">
+            <meta>
+                <title lang="fr">Réseaux Sociaux dans le menu</title>
+                <title lang="en">Social Media in the menu</title>
+            </meta>
+        </area>
+
+        <area key="footer_social_media_links" cache-invalidation="false">
+            <meta>
+                <title lang="fr">Réseaux Sociaux dans le pied de page</title>
+                <title lang="en">Social Media in the footer</title>
+            </meta>
+        </area>
+
+        <area key="troisieme_social_media_links" cache-invalidation="false">
+            <meta>
+                <title lang="fr">troisieme</title>
+                <title lang="en">troisieme</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <!-- Titre du composant -->
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="fr">Titre du composant</title>
+                <title lang="en">Snippet Title</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <!-- Bloc de réseaux sociaux -->
+        <block name="blocks_social_medias" minOccurs="1">
+            <meta>
+                <title lang="fr">Réseaux sociaux</title>
+                <title lang="en">Socials Medias</title>
+            </meta>
+
+            <types>
+                <type name="social_media">
+                    <meta>
+                        <title lang="fr">Réseau social</title>
+                        <title lang="en">Social Media</title>
+                    </meta>
+                    <properties>
+                        <property name="name" type="text_line" mandatory="true">
+                            <meta>
+                                <title lang="fr">Nom</title>
+                                <title lang="en">Name</title>
+                            </meta>
+                        </property>
+
+                        <property name="icon" colspan="3" type="single_media_selection">
+                            <meta>
+                                <title lang="fr">Icon</title>
+                                <title lang="en">Icon</title>
+                            </meta>
+                        </property>
+
+                        <property name="url" colspan="9" type="url">
+                            <meta>
+                                <title lang="fr">Url</title>
+                                <title lang="en">Url</title>
+                            </meta>
+                            <params>
+                                <param name="schemes" type="collection">
+                                    <param name="https://"/>
+                                </param>
+                            </params>
+                        </property>
+                    </properties>
+                </type>
+            </types>
+        </block>
+    </properties>
+</template>

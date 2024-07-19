@@ -42,8 +42,8 @@
       "block_color": {
         "": "Couleur de bloc",
         "backgroundColor": "Couleur de fond",
-        "no_selections": "Aucune sélection de couleur",
-        "selections": "Sélection de couleur"
+        "no_selection": "Aucune sélection de couleur",
+        "selection": "Sélection de couleur"
       },
       "blocks_styles": "Styles de blocs",
       "block_style": {
@@ -58,7 +58,7 @@
         "paragraphFont": "Police du paragraphe",
         "backgroundColor": "Couleur de fond",
         "hrColor": "Couleur de la ligne",
-        "no_selections": "Aucune sélection de style",
+        "no_selection": "Aucune sélection de style",
         "selection": "Sélection de style",
         "twigFile": "Fichier Twig"
       },
@@ -68,11 +68,11 @@
         "background": "Couleur de fond",
         "information": "ATTENTION : ajouter le nom de la couleur dans la SAFELIST de TailwindCSS pour qu'elle soit prise en compte sur un serveur mutualisé",
         "name_info": "Doit être écrit en minuscules et sans espace",
-        "no_selections": "Aucune couleur sélectionnée",
+        "no_selection": "Aucune couleur sélectionnée",
         "primary": "Primaire",
         "quaternary": "Quaternaire",
         "secondary": "Secondaire",
-        "selections": "Sélection de couleur",
+        "selection": "Sélection de couleur",
         "subtitle": "Couleur du sous-titre",
         "tertiary": "Tertiaire",
         "text": "Couleur du texte",
@@ -85,8 +85,8 @@
         "": "Polices",
         "family": "Famille",
         "googleApiFontFamily": "Famille de police Google",
-        "no_selections": "Aucune police sélectionnée",
-        "selections": "Sélection de police",
+        "no_selection": "Aucune police sélectionnée",
+        "selection": "Sélection de la police",
         "style": {
           "": "Style",
           "bold": "Gras",
