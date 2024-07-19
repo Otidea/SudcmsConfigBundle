@@ -4,9 +4,9 @@
     </a>
 </div>
 
-<h1 align="center">Sudcms Website Settings Bundle for <a href="https://sulu.io">Sulu</a></h1>
+<h1 align="center">Sudcms Website Settings Bundle for <a href="https://sulu.io" target="_blank">Sulu</a></h1>
 
-<h3 align="center">Developed by <a href="https://www.otidea.com">Otidea</a></h3>
+<h3 align="center">Developed by <a href="https://www.otidea.com" target="_blank">Otidea</a></h3>
 <p align="center">
     <a href="LICENSE" target="_blank">
         <img src="https://img.shields.io/badge/license-MIT-green" alt="GitHub license">
@@ -29,14 +29,7 @@
 * Manage blocks templates settings
 
 ## 🚀 Installation
-### Install the bundle
-Execute the following [composer](https://getcomposer.org/) command to add the bundle to the dependencies of your
-project:
-```bash
-composer require otd/sudcms-config-bundle
-```
-
-Afterward, visit the [bundle documentation](docs) to find out how to set up and configure the Bundle
+Visit the [bundle documentation](docs).
 to your specific needs.
 
 ## 📘&nbsp; License
