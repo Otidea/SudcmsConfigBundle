@@ -9,7 +9,8 @@
 ## Table des matières
 
 * **Gestion des templates :**
-    * [Installation](installation.md)
+    * [Installation & Configuration](installation.md)
+    * [Usage](usage.md)
     * [Création d'un template](templates_create.md)
     * [Ajout du système de blocks](templates_blocks.md)
     * [Création d'un fragment](templates_fragments.md)

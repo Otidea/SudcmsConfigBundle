@@ -1,3 +1,4 @@
+{% block hero_section %}
 <div class="bg-white"{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
 style="background-image: url('{{ content.hero_section_image[0].url }}')"{% endif %}>
     <div class="relative isolate px-6 pt-14 lg:px-8">
@@ -26,3 +27,4 @@ style="background-image: url('{{ content.hero_section_image[0].url }}')"{% endif
 
     </div>
 </div>
+{% endblock %}
