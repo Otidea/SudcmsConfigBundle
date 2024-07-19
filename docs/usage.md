@@ -43,7 +43,6 @@ Il faut ensuite étendre le template du bundle dans le template du projet avec `
 ```
 
 ## 2 - XML
-### 2.1 Include
 Pour inclure un fragment du bundle dans un template du projet, il suffit d'utiliser la balise ```<xi:include>``` en faisant référence au bundle:
 ```xml
 <xi:include
