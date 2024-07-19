@@ -123,6 +123,13 @@ Ajouter la configuration suivante dans le fichier ```./templates/base.html.twig`
 ```
 
 ### 2.5 - JS
+Ajouter la configuration suivante dans le fichier ```./assets/admin/package.json``` si elle n'existe pas :
+```json
+"dependencies": {
+    "sulu-otd-sudcms-config-bundle": "file:../../vendor/otd/sudcms-config-bundle/public/js"
+}
+```
+
 Ajouter la configuration suivante dans le fichier ```./assets/admin/app.js``` si elle n'existe pas :
 ```javascript
 import 'sulu-otd-sudcms-config-bundle';
@@ -139,4 +146,10 @@ npm install
 
 ```bash
 npm run build
+```
+
+### 2.6 - Base de données
+Lancer la commande :
+```bash
+php bin/console sudcms:install-project
 ```
