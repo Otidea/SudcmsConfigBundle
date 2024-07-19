@@ -121,3 +121,22 @@ Ajouter la configuration suivante dans le fichier ```./templates/base.html.twig`
     {% include '@OtdSudcmsConfig/common/footer/_footer.html.twig' %}
 {% endblock %}
 ```
+
+### 2.5 - JS
+Ajouter la configuration suivante dans le fichier ```./assets/admin/app.js``` si elle n'existe pas :
+```javascript
+import 'sulu-otd-sudcms-config-bundle';
+```
+
+Aller dans le dossier ```./assets/admin``` et lancer les commandes :
+```bash
+rm -r node_modules/
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
