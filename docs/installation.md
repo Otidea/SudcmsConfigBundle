@@ -135,10 +135,31 @@ Ajouter la configuration suivante dans le fichier ```./assets/admin/app.js``` si
 import 'sulu-otd-sudcms-config-bundle';
 ```
 
+Ajouter la configuration suivante dans le fichier ```./assets/controllers.json``` si elle n'existe pas :
+```json
+{
+    "controllers": {
+        "@otd/sudcms-config-bundle": {
+            "menu": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        }
+    }
+}
+
 Aller dans le dossier ```./assets/admin``` et lancer les commandes :
 ```bash
 rm -r node_modules/
 ```
+
+### 2.6 - Styles
+Ajouter la configuration suivante dans le fichier ```./assets/styles/app.Scss``` si elle n'existe pas :
+```scss
+@import "@otd/sudcms-config-bundle/styles/app";
+```
+
+### 2.7 - Build
 
 ```bash
 npm install
@@ -148,7 +169,16 @@ npm install
 npm run build
 ```
 
-### 2.6 - Base de données
+Aller dans le dossier racine et lancer les commandes :
+```bash
+npm install --force
+```
+
+```bash
+npm run build
+```
+
+### 2.8 - Base de données
 Lancer la commande :
 ```bash
 php bin/console sudcms:install-project

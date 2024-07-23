@@ -1,0 +1,19 @@
+.menu {
+  transition: transform 0.6s ease-in-out;
+}
+
+.menu-hidden-right-to-left {
+  transform: translateX(calc(100%));
+}
+
+.menu-hidden-left-to-right {
+  transform: translateX(-100%);
+}
+
+.menu-hidden-top-to-bottom {
+  transform: translateY(-100%);
+}
+
+.menu-hidden-bottom-to-top {
+  transform: translateY(100%);
+}
