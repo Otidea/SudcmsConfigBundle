@@ -12,8 +12,6 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
-use Otd\SudcmsConfigBundle\Service\Stream\Stream;
-use Otd\SudcmsConfigBundle\Service\Stream\StreamManager;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -34,6 +32,7 @@ class OtdSudcmsConfigBundle extends AbstractBundle
         ContainerConfigurator $container,
         ContainerBuilder $builder,
     ): void {
+
         if ($builder->hasExtension('sulu_admin')) {
             $builder->prependExtensionConfig(
                 'sulu_admin',

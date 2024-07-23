@@ -2,9 +2,11 @@
 
     {% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
         {% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+    {% else %}
+        <div></div>
     {% endif %}
 
-    <div id="burger-button-menu" {{ stimulus_controller('burger_button_menu') }}
+    <div id="burger-button-menu" {{ stimulus_controller('otd/sudcms-config-bundle/menu') }}
          data-animation="{{ website_settings().menu.animationMenu }}"
          class="tham tham-e-squeeze tham-w-6 flex-col h-full">
         <div class="tham-box">

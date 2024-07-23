@@ -1,0 +1,25 @@
+{
+    "name": "@otd/sudcms-config-bundle",
+    "description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
+    "license": "MIT",
+    "version": "0.0.1",
+    "symfony": {
+        "controllers": {
+            "menu": {
+                "main": "controllers/menu.js",
+                "webpackMode": "eager",
+                "fetch": "eager",
+                "enabled": true
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    },
+    "devDependencies": {
+        "@hotwired/stimulus": "^3.0.0"
+    }
+}
