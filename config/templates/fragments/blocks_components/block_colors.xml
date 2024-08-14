@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<properties xmlns="http://schemas.sulu.io/template/template"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <property name="block_color" type="website_settings_blocks_colors_picker">
+        <meta>
+            <title>sudcms.website_settings.block_color.</title>
+        </meta>
+    </property>
+
+</properties>

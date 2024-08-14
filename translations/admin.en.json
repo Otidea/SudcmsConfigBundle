@@ -62,6 +62,20 @@
           "selection": "Style selection",
           "twigFile": "Twig file"
       },
+      "block_type": {
+          "": "Block type",
+          "contacts": "Contacts",
+          "form": "Form",
+          "gallery": "Gallery",
+          "image": "Image",
+          "link": "Link",
+          "linked_pages": "Linked pages",
+          "location": "Location",
+          "phone": "Phone",
+          "text": "Text",
+          "text_image": "Text / Image",
+          "text_images": "Text / Gallery"
+      },
       "class": "Class",
       "color": {
         "": "Color",
@@ -122,6 +136,7 @@
         "square": "Square"
       },
       "style": "Style",
+      "twig_file": "Twig file",
       "website": "Website",
       "website_colors": "Website colors"
     }

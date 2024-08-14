@@ -25,5 +25,4 @@ function ma_super_anim(element) {
         }
         element.style.left = left + 'px';
     }, 10);
-
 }

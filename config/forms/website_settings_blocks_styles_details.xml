@@ -6,6 +6,84 @@
     <key>website_settings_blocks_styles_details</key>
 
     <properties>
+        <property name="blockType" type="single_select" colspan="4" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_type.</title>
+            </meta>
+
+            <params>
+                <param name="default_value" value="text"/>
+
+                <param name="values" type="collection">
+                    <param name="contacts">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.contacts</title>
+                        </meta>
+                    </param>
+
+                    <param name="form">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.form</title>
+                        </meta>
+                    </param>
+
+                    <param name="gallery">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.gallery</title>
+                        </meta>
+                    </param>
+
+                    <param name="image">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.image</title>
+                        </meta>
+                    </param>
+
+                    <param name="link">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.link</title>
+                        </meta>
+                    </param>
+
+                    <param name="linked_pages">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.linked_pages</title>
+                        </meta>
+                    </param>
+
+                    <param name="location">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.location</title>
+                        </meta>
+                    </param>
+
+                    <param name="phone">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.phone</title>
+                        </meta>
+                    </param>
+
+                    <param name="text">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.text</title>
+                        </meta>
+                    </param>
+
+                    <param name="text_image">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.text_image</title>
+                        </meta>
+                    </param>
+
+                    <param name="text_images">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.text_images</title>
+                        </meta>
+                    </param>
+                </param>
+            </params>
+        </property>
+
         <property name="image" type="single_media_selection" colspan="4" mandatory="true">
             <meta>
                 <title>sulu_media.image</title>
@@ -31,6 +109,11 @@
             <meta>
                 <title>sudcms.website_settings.isActive</title>
             </meta>
+
+            <params>
+                <param name="type" value="toggler"/>
+                <param name="default_value" value="false"/>
+            </params>
         </property>
     </properties>
 </form>

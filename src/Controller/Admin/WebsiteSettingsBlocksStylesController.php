@@ -56,8 +56,12 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
     public function cgetAction(Request $request): Response
     {
         $isActive = $request->get('isActive');
+        $blockType = $request->get('blockType');
 
         $filters = 'true' === $isActive ? ['isActive' => true] : [];
+
+        // Si on a un filtre sur le nom du fichier twig, on l'ajoute aux filtres
+        !$blockType ?: $filters['blockType'] = $blockType;
 
         $listRepresentation = $this->doctrineListRepresentationFactory->createDoctrineListRepresentation(
             WebsiteSettingsBlocksStyles::RESOURCE_KEY,
@@ -164,6 +168,7 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
 
         return [
             'id' => $entity->getId(),
+            'blockType' => $entity->getBlockType(),
             'image' => $image instanceof MediaInterface
                 ? ['id' => $image->getId()]
                 : null,
@@ -180,6 +185,7 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
     {
         $imageId = $data['image']['id'] ?? null;
 
+        $entity->setBlockType($data['blockType']);
         $entity->setImage($imageId ? $this->mediaManager->getEntityById($imageId) : null);
         $entity->setTwigFile($data['twigFile']);
         $entity->setAnimation($data['animation']);

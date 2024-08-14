@@ -8,6 +8,11 @@
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles</entity-name>
         </property>
 
+        <property name="blockType" visibility="always" translation="sudcms.website_settings.block_type.">
+            <field-name>blockType</field-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles</entity-name>
+        </property>
+
         <property
                 name="image"
                 visibility="always"
@@ -26,7 +31,7 @@
             <transformer type="thumbnails"/>
         </property>
 
-        <property name="twigFile" visibility="always">
+        <property name="twigFile" visibility="always" translation="sudcms.website_settings.twig_file">
             <field-name>twigFile</field-name>
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles</entity-name>
         </property>

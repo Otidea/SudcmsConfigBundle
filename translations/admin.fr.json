@@ -62,6 +62,20 @@
         "selection": "Sélection de style",
         "twigFile": "Fichier Twig"
       },
+        "block_type": {
+            "": "Type de bloc",
+            "contacts": "Contacts",
+            "form": "Formulaire",
+            "gallery": "Galerie",
+            "image": "Image",
+            "link": "Lien",
+            "linked_pages": "Pages liées",
+            "location": "Emplacement",
+            "phone": "Téléphone",
+            "text": "Texte",
+            "text_image": "Texte / Image",
+            "text_images": "Texte / Galerie"
+        },
       "class": "Class",
       "color": {
         "": "Couleur",
@@ -122,6 +136,7 @@
         "square": "Carré"
       },
       "style": "Style",
+      "twig_file": "Fichier Twig",
       "website": "Site web",
       "website_colors": "Couleurs du site"
     }

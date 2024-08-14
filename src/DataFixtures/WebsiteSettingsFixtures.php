@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\DataFixtures;
 
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Bundle\MediaBundle\Entity\CollectionInterface;
 use Sulu\Bundle\MediaBundle\Entity\CollectionMeta;
@@ -57,6 +57,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
         if (!$user) {
             $this->io->warning('L\'utilisateur otidea n\'existe pas. Veuillez injecter les fixtures SULU.');
+
             return;
         }
 
@@ -149,7 +150,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
                 $blockName = $matches[1];
             }
 
-            if (!$blockName) {
+            if (!$blockName || '_block_default' === $file->getBasename()) {
                 $this->io->error('Le nom du bloc n\'a pas été trouvé pour l\'image "' . $file->getBasename() . '"');
             } else {
                 $blockDirectory = __DIR__ . '/../../templates/common/blocks/' . $blockName;
@@ -262,8 +263,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
         $blocks = $manager->getRepository(WebsiteSettingsBlocksStyles::class)->findAll();
         foreach ($blocks as $block) {
-
-            //TODO: Vérification des dépendances
+            // TODO: Vérification des dépendances
 
             $manager->remove($block->getImage());
             $manager->remove($block);

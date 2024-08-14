@@ -29,6 +29,9 @@ class WebsiteSettingsBlocksStyles implements AuditableInterface
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $id = null;
 
+    #[ORM\Column(type: Types::STRING, length: 50, nullable: false)]
+    private string $blockType;
+
     #[ORM\ManyToOne(targetEntity: MediaInterface::class)]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?MediaInterface $image = null;
@@ -45,6 +48,18 @@ class WebsiteSettingsBlocksStyles implements AuditableInterface
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getBlockType(): string
+    {
+        return $this->blockType;
+    }
+
+    public function setBlockType(string $blockType): self
+    {
+        $this->blockType = $blockType;
+
+        return $this;
     }
 
     public function getImage(): ?MediaInterface
