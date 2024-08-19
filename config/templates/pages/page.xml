@@ -4,16 +4,16 @@
           xmlns:xi="http://www.w3.org/2001/XInclude"
           xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
 
-    <key>content</key>
+    <key>page</key>
 
-    <view>@OtdSudcmsConfig/pages/content</view>
+    <view>@OtdSudcmsConfig/pages/page</view>
 <!--    <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>-->
     <controller>Otd\SudcmsConfigBundle\Controller\Website\ContentController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 
     <meta>
-        <title lang="fr">Contenu</title>
-        <title lang="en">Content</title>
+        <title lang="fr">Page</title>
+        <title lang="en">Page</title>
     </meta>
 
     <properties>
