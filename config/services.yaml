@@ -334,6 +334,21 @@ services:
         tags:
             - { name: 'sulu.content.type', alias: 'website_settings_colors_picker' }
 
+    # FIXTURES
+    otd_sudcms_config.fixtures.website_settings:
+        class: Otd\SudcmsConfigBundle\DataFixtures\WebsiteSettingsFixtures
+        arguments:
+            - '@sulu_media.storage.local'
+        tags:
+            - { name: 'doctrine.fixture.orm' }
+
+    otd_sudcms_config.fixtures.categories:
+        class: Otd\SudcmsConfigBundle\DataFixtures\CategoriesFixtures
+        arguments:
+            - '@sulu_media.storage.local'
+        tags:
+            - { name: 'doctrine.fixture.orm' }
+
     # REPOSITORIES
     otd_sudcms_config.repository.website_settings_blocks_colors:
         class: Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository

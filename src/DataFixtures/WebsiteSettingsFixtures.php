@@ -19,28 +19,12 @@ use Sulu\Bundle\MediaBundle\Entity\Media;
 use Sulu\Bundle\MediaBundle\Entity\MediaType;
 use Sulu\Bundle\MediaBundle\Media\Storage\StorageInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
-use Symfony\Component\Console\ConsoleEvents;
-use Symfony\Component\Console\Event\ConsoleCommandEvent;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\Console\Output\ConsoleOutput;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-#[AsEventListener(event: ConsoleEvents::COMMAND, method: 'init')]
 class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 {
-    private const LOCALES = ['en', 'fr'];
-
-    private SymfonyStyle $io;
-    private OutputInterface $output;
-
-    public function init(ConsoleCommandEvent $event): void
-    {
-        $this->output = $event->getOutput();
-        $this->io = new SymfonyStyle($event->getInput(), $this->output);
-    }
-
     public function __construct(private readonly StorageInterface $storage)
     {
     }
@@ -52,11 +36,14 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
     public function load(ObjectManager $manager): void
     {
+        $output = new ConsoleOutput();
+        $locales = \explode(',', $_ENV['LOCALES']);
+
         // On récupère l'utilisateur otidea
         $user = $manager->getRepository(User::class)->findOneBy(['username' => 'otidea']) ?? $manager->getRepository(User::class)->findOneBy(['username' => 'Otidea']);
 
         if (!$user) {
-            $this->io->warning('L\'utilisateur otidea n\'existe pas. Veuillez injecter les fixtures SULU.');
+            $output->writeln('<error>L\'utilisateur otidea n\'existe pas. Veuillez injecter les fixtures SULU.</error>');
 
             return;
         }
@@ -80,7 +67,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
         }
 
         // Images pour les paramètres du site
-        $this->createBlocksStyles($manager, $websiteSettingsBlockCollection, $user);
+        $this->createBlocksStyles($manager, $websiteSettingsBlockCollection, $user, $locales);
     }
 
     private function menuSettings(ObjectManager $manager): void
@@ -95,9 +82,9 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
         $manager->flush();
     }
 
-    private function mediaFolers(ObjectManager $manager, $collectionKey, $parentCollectionKey, $locales): CollectionInterface
+    private function mediaFolers(ObjectManager $manager, $collectionKey, $parentCollectionKey, $translations): CollectionInterface
     {
-        if (!empty($locales)) {
+        if (!empty($translations)) {
             $systemCollections = $manager->getRepository(Collection::class)->findOneBy(['key' => $parentCollectionKey]);
 
             $collection = new Collection();
@@ -108,7 +95,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
             $manager->persist($collection);
 
-            foreach ($locales as $locale => $title) {
+            foreach ($translations as $locale => $title) {
                 $collectionMeta = new CollectionMeta();
                 $collectionMeta->setTitle($title);
                 $collectionMeta->setLocale($locale);
@@ -123,7 +110,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
             $manager->flush();
         } else {
-            throw new \RuntimeException('Locales not found');
+            throw new \RuntimeException('Translations not found');
         }
 
         return $collection;
@@ -133,7 +120,9 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
         ObjectManager $manager,
         CollectionInterface $collection,
         User $user,
+        $locales,
     ): void {
+        $output = new ConsoleOutput();
         $finder = new Finder();
         $pattern = '/_block_(.*?)_\d+\./';
         $blockName = null;
@@ -141,7 +130,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
         $this->purgeBlocksAndMedias($manager);
 
-        $this->io->title('Initialisation des blocs...');
+        $output->writeln('Initialisation des blocs...');
 
         foreach ($finder->files()->in(__DIR__ . '/images/blocks') as $file) {
             $finder = new Finder();
@@ -151,13 +140,13 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
             }
 
             if (!$blockName || '_block_default' === $file->getBasename()) {
-                $this->io->error('Le nom du bloc n\'a pas été trouvé pour l\'image "' . $file->getBasename() . '"');
+                $output->writeln('<error>Le nom du bloc n\'a pas été trouvé pour l\'image "' . $file->getBasename() . '"</error>');
             } else {
-                $blockDirectory = __DIR__ . '/../../templates/common/blocks/' . $blockName;
+                $blockDirectory = __DIR__ . '/../../templates/blocks/' . $blockName;
                 $twigFile = \pathinfo($file->getFilename(), \PATHINFO_FILENAME) . '.html.twig';
 
                 if (!\is_dir($blockDirectory)) {
-                    $this->io->error('Le dossier "' . $blockDirectory . '" n\'existe pas');
+                    $output->writeln('<error>Le dossier "' . $blockDirectory . '" n\'existe pas</error>');
                 } else {
                     // On vérifie si le fichier TWIG qui comporte le même nom que l'image existe
                     if ($finder->files()->in($blockDirectory)->name($twigFile)->count() > 0) {
@@ -165,13 +154,14 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
                         $title = $file->getFilename();
 
                         if (!$manager->getRepository(FileVersion::class)->findOneBy(['name' => $fileName])) {
-                            $media = $this->createMedia($manager, $user, $collection, $file, $fileName, $title);
+                            $media = $this->createMedia($manager, $user, $collection, $file, $fileName, $title, $locales);
 
                             $block = new WebsiteSettingsBlocksStyles();
                             $block->setCreator($user);
                             $block->setChanger($user);
                             $block->setTwigFile(\str_replace('.html.twig', '', $twigFile));
                             $block->setImage($media);
+                            $block->setBlockType($blockName);
                             $block->setAnimation('none');
                             $block->setActive(false);
 
@@ -180,7 +170,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
                             $addedBlocks[] = $twigFile;
                         }
                     } else {
-                        $this->io->error('Le fichier TWIG "' . $twigFile . '" n\'existe pas pour l\'image "' . $file->getBasename() . '"');
+                        $output->writeln('<error>Le fichier TWIG "' . $twigFile . '" n\'existe pas pour l\'image "' . $file->getBasename() . '"</error>');
                     }
                 }
             }
@@ -188,11 +178,11 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
         $manager->flush();
 
-        $this->io->success('Les blocs suivants ont été ajoutés :');
-        $this->io->listing($addedBlocks);
+        // $this->io->listing($addedBlocks);
+        $output->writeln('Les blocs suivants ont été ajoutés :');
     }
 
-    private function createMedia(ObjectManager $manager, User $user, $collection, $fileInfo, $fileName, $title): Media
+    private function createMedia(ObjectManager $manager, User $user, $collection, $fileInfo, $fileName, $title, $locales): Media
     {
         $uploadedFile = new UploadedFile($fileInfo->getPathname(), $fileName);
 
@@ -234,7 +224,7 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
         $file->addFileVersion($fileVersion);
 
-        foreach (self::LOCALES as $locale) {
+        foreach ($locales as $locale) {
             $fileVersionMeta = new FileVersionMeta();
             $fileVersionMeta->setTitle($title)
                 ->setDescription('')
@@ -259,7 +249,8 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
     private function purgeBlocksAndMedias(ObjectManager $manager): void
     {
-        $this->io->title('Purge des blocs et des médias...');
+        $output = new ConsoleOutput();
+        $output->writeln('Purge des blocs et des médias...');
 
         $blocks = $manager->getRepository(WebsiteSettingsBlocksStyles::class)->findAll();
         foreach ($blocks as $block) {
@@ -271,6 +262,6 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 
         $manager->flush();
 
-        $this->io->success('Les blocs et les médias ont été purgés');
+        $output->writeln('Les blocs et les médias ont été purgés');
     }
 }

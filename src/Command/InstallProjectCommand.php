@@ -57,7 +57,7 @@ class InstallProjectCommand extends BaseCommand
         }
 
         // Installation des dépendances NODES
-        $installNpm = $io->ask('Voulez-vous installer les dépendances NODES ?', 'Y', function (string $response): bool {
+        $installNpm = $io->ask('Voulez-vous installer les dépendances NODES ?', 'Y', function (string $response) use ($io): bool {
             if (!\in_array($response, self::ALL_VALID_RESPONSES, true)) {
                 throw new \RuntimeException(self::SENTENCE_INVALID_RESPONSE);
             }
@@ -65,14 +65,49 @@ class InstallProjectCommand extends BaseCommand
             if (\in_array($response, self::YES_RESPONSES, true)) {
                 $npmCommand = ['npm', 'install'];
                 $npmProcess = new Process($npmCommand);
-                $npmProcess->start();
+
+                // On lance le processus tout en capturant la sortie en temps réel
+                $npmProcess->run(function ($type, $buffer) use ($io) {
+                    $io->write($buffer);
+                });
+
+                if (!$npmProcess->isSuccessful()) {
+                    throw new \RuntimeException('La commande npm install a échoué.');
+                }
             }
 
             return \in_array($response, self::YES_RESPONSES, true);
         });
 
         if ($installNpm) {
-            $io->success('Commande NPM install lancée.');
+            $io->success('Commande NPM install terminée.');
+        }
+
+        // Build des assets
+        $buildAssets = $io->ask('Voulez-vous build les assets ?', 'Y', function (string $response) use ($io): bool {
+            if (!\in_array($response, self::ALL_VALID_RESPONSES, true)) {
+                throw new \RuntimeException(self::SENTENCE_INVALID_RESPONSE);
+            }
+
+            if (\in_array($response, self::YES_RESPONSES, true)) {
+                $npmCommand = ['npm', 'run', 'build'];
+                $npmProcess = new Process($npmCommand);
+
+                // On lance le processus tout en capturant la sortie en temps réel
+                $npmProcess->run(function ($type, $buffer) use ($io) {
+                    $io->write($buffer);
+                });
+
+                if (!$npmProcess->isSuccessful()) {
+                    throw new \RuntimeException('La commande npm run build a échoué.');
+                }
+            }
+
+            return \in_array($response, self::YES_RESPONSES, true);
+        });
+
+        if ($buildAssets) {
+            $io->success('Build des assets terminé.');
         }
 
         // Injection des données SULU
@@ -112,7 +147,7 @@ class InstallProjectCommand extends BaseCommand
 
             if (\in_array($response, self::YES_RESPONSES, true)) {
                 // Demander si on efface les anciennes données
-                $io->ask('Voulez-vous purger la base de donnée ?', 'N', function (string $response) use ($io, $output): int {
+                $commandResponse = $io->ask('Voulez-vous purger la base de donnée ?', 'N', function (string $response) use ($io, $output): int {
                     if (!\in_array($response, self::ALL_VALID_RESPONSES, true)) {
                         throw new \RuntimeException(self::SENTENCE_INVALID_RESPONSE);
                     }
@@ -131,8 +166,8 @@ class InstallProjectCommand extends BaseCommand
 
                         if (\in_array($response, self::YES_RESPONSES, true)) {
                             $fixturesGroups = $io->choice('Veuillez spécifier les groupes de fixtures à charger séparés par une virgule :', self::FIXTURES_GROUPS, multiSelect: true);
-                            foreach ($fixturesGroups as $fixturesGroup) {
-                                $arguments['--group'][] = \trim($fixturesGroup);
+                            if (!empty($fixturesGroups)) {
+                                $arguments['--group'] = $fixturesGroups;
                             }
                         }
                     });
@@ -143,6 +178,10 @@ class InstallProjectCommand extends BaseCommand
 
                     return Command::SUCCESS;
                 });
+
+                if (0 === $commandResponse) {
+                    return true;
+                }
             }
 
             return \in_array($response, self::YES_RESPONSES, true);
@@ -189,14 +228,36 @@ class InstallProjectCommand extends BaseCommand
         }
 
         // Build de l'administration
-        $buildAdmin = $io->ask('Voulez-vous build l\'administration ?', 'Y', function (string $response) use ($io, $output): bool {
+        $buildAdmin = $io->ask('Voulez-vous build l\'administration ?', 'Y', function (string $response) use ($io): bool {
             if (!\in_array($response, self::ALL_VALID_RESPONSES, true)) {
                 throw new \RuntimeException(self::SENTENCE_INVALID_RESPONSE);
             }
 
             if (\in_array($response, self::YES_RESPONSES, true)) {
-                if (!$this->runCommand('sulu:admin:update-build', $output)) {
-                    $io->warning('Impossible de build l\'administration.');
+                $npmCommandInstall = ['npm', 'install'];
+                $npmProcessInstall = new Process($npmCommandInstall, 'assets/admin');
+
+                // On lance le processus tout en capturant la sortie en temps réel
+                $npmProcessInstall->run(function ($type, $buffer) use ($io) {
+                    $io->write($buffer);
+                });
+
+                if (!$npmProcessInstall->isSuccessful()) {
+                    throw new \RuntimeException('La commande npm install pour l\'admin a échoué.');
+                }
+
+                $io->success('Commande NPM install pour l\'admin terminée.');
+
+                $npmCommand = ['npm', 'run', 'build'];
+                $npmProcess = new Process($npmCommand, 'assets/admin');
+
+                // On lance le processus tout en capturant la sortie en temps réel
+                $npmProcess->run(function ($type, $buffer) use ($io) {
+                    $io->write($buffer);
+                });
+
+                if (!$npmProcess->isSuccessful()) {
+                    throw new \RuntimeException('La commande npm run build pour l\'admin a échoué.');
                 }
             }
 
@@ -204,7 +265,7 @@ class InstallProjectCommand extends BaseCommand
         });
 
         if ($buildAdmin) {
-            $io->success('Build de l\'administration effectué.');
+            $io->success('Build de l\'admin terminé.');
         }
 
         $io->success('Séquence d\'installation du projet terminée avec succès.');

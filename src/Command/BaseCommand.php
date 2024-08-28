@@ -20,13 +20,25 @@ abstract class BaseCommand extends Command
         $arguments = \array_merge(['command' => $commandName], $arguments);
         $input = new ArrayInput($arguments);
 
+        // Utiliser une commande comme s'il s'agissait d'une commande CLI
+        $command = $this->getApplication()->find($commandName);
+
         try {
-            $this->getApplication()->doRun($input, $output);
+            $resultCode = $command->run($input, $output);
         } catch (\Exception|\Throwable $e) {
+            $output->writeln("<error>{$e->getMessage()}</error>");
             return false;
         }
 
-        return true;
+        return $resultCode === Command::SUCCESS;
+
+//        try {
+//            $this->getApplication()->doRun($input, $output);
+//        } catch (\Exception|\Throwable $e) {
+//            return false;
+//        }
+//
+//        return true;
     }
 
     protected function serverStart(OutputInterface $output): int

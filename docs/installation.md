@@ -159,7 +159,27 @@ Ajouter la configuration suivante dans le fichier ```./assets/styles/app.Scss```
 @import "@otd/sudcms-config-bundle/styles/app";
 ```
 
-### 2.7 - Build
+### 2.7 - Environment
+Configurer les LOCALES et les CATEGORIES dans le fichier ```./.env``` (ou ```./.env.local```) pour le chargement des fixtures.
+<br>Exemple :
+```env
+# FIXTURES -->
+# Ces paramètres sont utilisés pour les fixtures de données des bundles SUDCMS
+
+## LOCALES
+### Les locales disponibles sur le FRONT du site
+LOCALES=fr,en
+### La locale par défaut
+DEFAULT_LOCALE=fr
+
+## CATEGORIES
+### Les catégories disponibles correspondent aux modules : news, events
+CATEGORIES=news,events
+
+#<-- FIXTURES
+```
+
+### 2.8 - Build
 
 ```bash
 npm install
@@ -178,7 +198,7 @@ npm install --force
 npm run build
 ```
 
-### 2.8 - Base de données
+### 2.9 - Base de données
 Lancer la commande :
 ```bash
 php bin/console sudcms:install-project
