@@ -13,15 +13,16 @@ class ComposerController extends AbstractController
     #[Route('/composer', name: 'otd_sudcmsconfig_website_composer_getdata', methods: ['GET'])]
     public function getData(): JsonResponse
     {
-        $composerLock = \json_decode(\file_get_contents($this->getParameter('kernel.project_dir') . '/composer.lock'), true);
-        $packages = $composerLock['packages'] ?? [];
+        $composerLock = \json_decode(\file_get_contents($this->getParameter('kernel.project_dir') . '/composer.json'), true);
+        $packages = $composerLock['require'] ?? [];
 
         $result = [];
-        foreach ($packages as $package) {
-            $packageName = $this->formatPackageName($package['name']);
+        foreach ($packages as $name => $version) {
+            $packageName = $this->formatPackageName($name);
             $result[] = [
                 'name' => $packageName,
-                'installedVersion' => $package['version'],
+                'package' => $name,
+                'installedVersion' => $version,
             ];
         }
 
