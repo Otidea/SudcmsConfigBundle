@@ -270,6 +270,22 @@ services:
         alias: otd_sudcms_config.content_controller
         public: true
 
+    otd_sudcms_config.composer_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Website\ComposerController
+        public: true
+        tags:
+            - { name: 'container.service_subscriber' }
+            - { name: 'controller.service_arguments' }
+        calls:
+            -   method: setContainer
+                argument:
+                    -   type: service
+                        id: Psr\Container\ContainerInterface
+
+    Otd\SudcmsConfigBundle\Controller\Website\ComposerController:
+        alias: otd_sudcms_config.composer_controller
+        public: true
+
     # CONTENT/TYPE
     otd_sudcms_config.color_picker_block:
         class: Otd\SudcmsConfigBundle\Content\Types\ColorPickerBlock
@@ -368,6 +384,14 @@ services:
     otd_sudcms_config.service.string_utils:
         class: Otd\SudcmsConfigBundle\Service\StringUtils
         public: true
+
+    # SECURITY
+    otd_sudcms_config.security.composer_token_authenticator:
+        class: Otd\SudcmsConfigBundle\Security\ComposerTokenAuthenticator
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_security.system_store'
 
     # TWIG EXTENSIONS
     otd_sudcms_config.twig_extension:

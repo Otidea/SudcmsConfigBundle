@@ -25,14 +25,12 @@ class OtdSudcmsConfigBundle extends AbstractBundle
     ): void {
         //        $container->import('../config/services.xml');
         $container->import('../config/services.yaml');
-        //        dd($this->getContainerExtension());
     }
 
     public function prependExtension(
         ContainerConfigurator $container,
         ContainerBuilder $builder,
     ): void {
-
         if ($builder->hasExtension('sulu_admin')) {
             $builder->prependExtensionConfig(
                 'sulu_admin',

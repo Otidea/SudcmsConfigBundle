@@ -23,6 +23,25 @@ otd_sudcms_config_api:
     prefix: /admin/api
 ```
 
+Ajouter la configuration suivante dans le fichier ```./config/routes.yaml``` si elle n'existe pas :
+```yaml
+otd_sudcms_config:
+    resource: '@OtdSudcmsConfigBundle/src/Controller/'
+    type: annotation
+```
+
+#### 2.1.3 - Ajout du firewall
+Ajouter la configuration suivante dans le fichier ```./config/packages/security.yaml``` si elle n'existe pas :
+```yaml
+firewalls:
+    composer:
+        pattern: ^/composer
+        stateless: true
+        provider: sulu
+        custom_authenticators:
+            - otd_sudcms_config.security.composer_token_authenticator
+```
+
 ### 2.2 - Webspace
 Ajouter la configuration suivante dans le fichier ```./config/webspaces/website.xml``` si elle n'existe pas :
 ```xml
