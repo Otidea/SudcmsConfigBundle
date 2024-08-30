@@ -4,9 +4,16 @@
     "colon": " :",
     "contacts": "Contacts",
     "content": "Contenu",
+    "endDate": "Date de fin",
+    "event": {
+        "": "Événement",
+        "isOnline": "L'événement se déroule en ligne",
+        "isOnlineInfo": "Cocher si cet événement se déroule en ligne."
+    },
     "form": "Formulaire",
     "gallery": "Galerie",
     "hero_section_image": "Image haut de page",
+    "illustration_image": "Image d'illustration",
     "image": "Image",
     "images": "Images",
     "link": "Lien",
@@ -27,7 +34,19 @@
       "type": "Type de menu"
     },
     "name": "Nom",
+    "online": "En ligne",
+    "organizer": {
+        "": "Organisateur",
+        "add": "Ajouter un organisateur",
+        "create": "Créer un organisateur",
+        "customOrganizerInfo": "Si l'organisateur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
+        "select": "Sélectionner un organisateur"
+    },
     "phone": "Téléphone",
+    "seo": {
+        "importantInfo": "Information important pour le SEO"
+    },
+    "startDate": "Date de début",
     "subtitle": "Sous-titre",
     "text": "Texte",
     "text-image": "Texte / Image",

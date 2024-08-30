@@ -4,9 +4,17 @@
     "colon": ":",
     "contacts": "Contacts",
     "content": "Content",
+    "endDate": "End date",
+    "event": {
+        "": "Event",
+        "isOnline": "Event takes place online",
+        "isOnlineInfo": "Check if this event takes place online."
+    },
+    "events": "Events",
     "form": "Form",
     "gallery": "Gallery",
     "hero_section_image": "Hero section image",
+    "illustration_image": "Illustration image",
     "image": "Image",
     "images": "Images",
     "link": "Link",
@@ -27,7 +35,19 @@
       "type": "Type of menu"
     },
     "name": "Name",
+    "online": "Online",
+    "organizer": {
+        "": "Organizer",
+        "add": "Add organizer",
+        "create": "Create organizer",
+        "customOrganizerInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
+        "select": "Select an organizer"
+    },
     "phone": "Phone",
+    "seo": {
+        "important": "Important information for SEO"
+    },
+    "startDate": "Start date",
     "subtitle": "Subtitle",
     "text": "Text",
     "text-image": "Text / Image",

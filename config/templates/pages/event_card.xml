@@ -11,8 +11,7 @@
     <cacheLifetime>604800</cacheLifetime>
 
     <meta>
-        <title lang="fr">Événement</title>
-        <title lang="en">Event</title>
+        <title>sudcms.event.</title>
     </meta>
 
     <properties>
@@ -32,17 +31,15 @@
             </params>
         </property>
 
-        <property name="startDate" type="date" mandatory="true">
+        <property name="startDate" type="datetime" mandatory="true">
             <meta>
-                <title lang="fr">Date de début</title>
-                <title lang="en">Start date</title>
+                <title>sudcms.startDate</title>
             </meta>
         </property>
 
-        <property name="endDate" type="date">
+        <property name="endDate" type="datetime">
             <meta>
-                <title lang="fr">Date de fin</title>
-                <title lang="en">End date</title>
+                <title>sudcms.endDate</title>
             </meta>
         </property>
 
@@ -50,10 +47,8 @@
             <properties>
                 <property name="isOnline" type="checkbox" colspan="6">
                     <meta>
-                        <title lang="fr">En ligne</title>
-                        <title lang="en">Online event</title>
-                        <info_text lang="fr">Cocher si cet événement se déroule en ligne.</info_text>
-                        <info_text lang="en">Check if this event takes place online.</info_text>
+                        <title>sudcms.event.isOnline</title>
+                        <info_text>sudcms.event.isOnlineInfo</info_text>
                     </meta>
                 </property>
 
@@ -61,10 +56,8 @@
                           visibleCondition="__parent.isOnline == false" disabledCondition="__parent.isOnline == true"
                           colspan="6">
                     <meta>
-                        <title lang="fr">Localisation</title>
-                        <title lang="en">Location</title>
-                        <info_text lang="fr">Information important pour le SEO</info_text>
-                        <info_text lang="en">Important information for SEO</info_text>
+                        <title>sudcms.location</title>
+                        <info_text>sudcms.seo.importantInfo</info_text>
                     </meta>
                 </property>
 
@@ -72,10 +65,8 @@
                           visibleCondition="__parent.isOnline == true" disabledCondition="__parent.isOnline == false"
                           colspan="6">
                     <meta>
-                        <title lang="fr">Localisation</title>
-                        <title lang="en">Location</title>
-                        <info_text lang="fr">Information important pour le SEO</info_text>
-                        <info_text lang="en">Important information for SEO</info_text>
+                        <title>sudcms.location</title>
+                        <info_text>sudcms.seo.importantInfo</info_text>
                     </meta>
 
                     <params>
@@ -92,15 +83,13 @@
 
                 <block name="organizer" default-type="customOrganizer" minOccurs="1" maxOccurs="1">
                     <meta>
-                        <title lang="fr">Organisateur</title>
-                        <title lang="en">Organizer</title>
+                        <title>sudcms.organizer.</title>
                     </meta>
 
                     <params>
                         <param name="add_button_text">
                             <meta>
-                                <title lang="fr">Ajouter l'organisateur</title>
-                                <title lang="en">Add organizer</title>
+                                <title>sudcms.organizer.add</title>
                             </meta>
                         </param>
                         <param name="movable" value="false"/>
@@ -110,25 +99,13 @@
                     <types>
                         <type name="customOrganizer">
                             <meta>
-                                <title lang="fr">Créer l'organisateur</title>
-                                <title lang="en">Create organizer</title>
+                                <title>sudcms.organizer.create</title>
                             </meta>
                             <properties>
                                 <property name="customOrganizer" type="text_line">
                                     <meta>
-                                        <title lang="fr">Organisateur</title>
-                                        <title lang="en">Organizer</title>
-                                        <info_text lang="fr">
-                                            Si l'organisateur n'existe pas, vous pouvez le créer ici. La saisie doit
-                                            être au
-                                            format
-                                            "Prénom Nom".
-                                        </info_text>
-                                        <info_text lang="en">
-                                            If the organizer does not exist, you can create it here. The entry must be
-                                            in the
-                                            format "First Name Last Name".
-                                        </info_text>
+                                        <title>sudcms.organizer.</title>
+                                        <info_text>sudcms.organizer.customOrganizerInfo</info_text>
                                     </meta>
                                     <params>
                                         <param name="min_length" value="3"/>
@@ -138,14 +115,12 @@
                         </type>
                         <type name="contactOrganizer">
                             <meta>
-                                <title lang="fr">Sélectionner l'organisateur</title>
-                                <title lang="en">Select organizer</title>
+                                <title>sudcms.organizer.select</title>
                             </meta>
                             <properties>
                                 <property name="contactOrganizer" type="contact_account_selection">
                                     <meta>
-                                        <title lang="fr">Organisateur</title>
-                                        <title lang="en">Organizer</title>
+                                        <title>sudcms.organizer.</title>
                                     </meta>
                                     <params>
                                         <param name="min" value="1"/>
@@ -159,8 +134,7 @@
 
                 <property name="image" type="media_selection">
                     <meta>
-                        <title lang="fr">Image d'illustration</title>
-                        <title lang="en">Illustration image</title>
+                        <title>sudcms.illustration_image</title>
                     </meta>
                     <params>
                         <param name="mediaType" value="image"/>
