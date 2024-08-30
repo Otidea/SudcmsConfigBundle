@@ -5,8 +5,7 @@
 
     <property name="title" type="text_line" mandatory="true">
         <meta>
-            <title lang="fr">Titre</title>
-            <title lang="en">Title</title>
+            <title>sudcms.title</title>
         </meta>
         <params>
             <param name="headline" value="true"/>
@@ -17,10 +16,19 @@
 
     <property name="url" type="resource_locator" mandatory="true">
         <meta>
-            <title lang="fr">Permalien</title>
-            <title lang="en">Resourcelocator</title>
+            <title>sudcms.permalink</title>
         </meta>
 
         <tag name="sulu.rlp"/>
+    </property>
+
+    <property name="hero_section_image" type="media_selection">
+        <meta>
+            <title>sudcms.hero_section_image</title>
+        </meta>
+        <params>
+            <param name="mediaType" value="image"/>
+            <param name="max" value="1"/>
+        </params>
     </property>
 </properties>

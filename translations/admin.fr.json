@@ -42,6 +42,7 @@
         "customOrganizerInfo": "Si l'organisateur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
         "select": "Sélectionner un organisateur"
     },
+    "permalink": "Permalien",
     "phone": "Téléphone",
     "seo": {
         "importantInfo": "Information important pour le SEO"

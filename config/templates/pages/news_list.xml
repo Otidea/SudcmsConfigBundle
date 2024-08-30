@@ -32,15 +32,5 @@
                 </param>
             </params>
         </property>
-
-        <property name="hero_section_image" type="media_selection">
-            <meta>
-                <title>sudcms.hero_section_image</title>
-            </meta>
-            <params>
-                <param name="mediaType" value="image"/>
-                <param name="max" value="1"/>
-            </params>
-        </property>
     </properties>
 </template>

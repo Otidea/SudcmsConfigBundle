@@ -43,6 +43,7 @@
         "customOrganizerInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
         "select": "Select an organizer"
     },
+    "permalink": "Permalink",
     "phone": "Phone",
     "seo": {
         "important": "Important information for SEO"
