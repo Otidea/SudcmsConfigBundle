@@ -25,9 +25,6 @@ class ComposerController extends AbstractController
 
         $result = [];
         foreach ($packages as $package) {
-            if ('otd/sudcms-config-bundle' === $package['name']) {
-                dd($package);
-            }
             // Filtrer les packages en ne prenant que ceux présents dans 'require' du composer.json
             if (\in_array($package['name'], $requiredPackages, true)) {
                 $packageName = $this->formatPackageName($package['name']);
