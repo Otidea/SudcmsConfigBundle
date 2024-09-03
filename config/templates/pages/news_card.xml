@@ -11,15 +11,12 @@
     <cacheLifetime>604800</cacheLifetime>
 
     <meta>
-        <title lang="fr">Acutalité</title>
-        <title lang="en">News card</title>
+        <title>sudcms.news.card</title>
     </meta>
 
     <properties>
         <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
-                      xpointer(/sulu:properties/sulu:property[@name='title'])"/>
-        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
-                      xpointer(/sulu:properties/sulu:property[@name='url'])"/>
+                      xpointer(/sulu:properties/sulu:property)"/>
 
         <property name="categories" type="category_selection">
             <meta>
@@ -34,8 +31,7 @@
 
         <property name="datePublished" type="date">
             <meta>
-                <title lang="fr">Date de publication</title>
-                <title lang="en">Date published</title>
+                <title>sudcms.publishedDate</title>
             </meta>
         </property>
 
@@ -43,15 +39,13 @@
             <properties>
                 <block name="authors" default-type="customAuthor" minOccurs="1">
                     <meta>
-                        <title lang="fr">Auteurs</title>
-                        <title lang="en">Authors</title>
+                        <title>sudcms.authors</title>
                     </meta>
 
                     <params>
                         <param name="add_button_text">
                             <meta>
-                                <title lang="fr">Ajouter un auteur</title>
-                                <title lang="en">Add author</title>
+                                <title>sudcms.author.add</title>
                             </meta>
                         </param>
                         <param name="collapsable" value="false"/>
@@ -60,24 +54,13 @@
                     <types>
                         <type name="customAuthor">
                             <meta>
-                                <title lang="fr">Créer un auteur</title>
-                                <title lang="en">Create author</title>
+                                <title>sudcms.author.create</title>
                             </meta>
                             <properties>
                                 <property name="customAuthor" type="text_line">
                                     <meta>
-                                        <title lang="fr">Auteur</title>
-                                        <title lang="en">Author</title>
-                                        <info_text lang="fr">
-                                            Si l'auteur n'existe pas, vous pouvez le créer ici. La saisie doit être au
-                                            format
-                                            "Prénom Nom".
-                                        </info_text>
-                                        <info_text lang="en">
-                                            If the author does not exist, you can create it here. The entry must be in
-                                            the
-                                            format "First Name Last Name".
-                                        </info_text>
+                                        <title>sudcms.author.</title>
+                                        <info_text>sudcms.author.customAuthorInfo</info_text>
                                     </meta>
                                     <params>
                                         <param name="min_length" value="3"/>
@@ -87,14 +70,12 @@
                         </type>
                         <type name="contactAuthor">
                             <meta>
-                                <title lang="fr">Sélectionner un contact</title>
-                                <title lang="en">Select contact</title>
+                                <title>sudcms.author.select</title>
                             </meta>
                             <properties>
                                 <property name="contactAuthor" type="contact_account_selection">
                                     <meta>
-                                        <title lang="fr">Auteur</title>
-                                        <title lang="en">Author</title>
+                                        <title>sudcms.author.</title>
                                     </meta>
                                     <params>
                                         <param name="min" value="1"/>
@@ -107,8 +88,7 @@
 
                 <property name="image" type="media_selection">
                     <meta>
-                        <title lang="fr">Image d'illustration</title>
-                        <title lang="en">Illustration image</title>
+                        <title>sudcms.illustration_image</title>
                     </meta>
                     <params>
                         <param name="mediaType" value="image"/>

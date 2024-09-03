@@ -1,8 +1,7 @@
-# EditorConfig helps developers define and maintain consistent coding styles between different editors and IDEs
-# editorconfig.org
-
+# EditorConfig is awesome: https://EditorConfig.org
 root = true
 
+# Global settings for all files
 [*]
 indent_style = space
 indent_size = 4
@@ -10,8 +9,15 @@ end_of_line = lf
 charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
-max_line_length = 120
 
-# markdown uses two trailing spaces for explicit line breaks
-[*.md]
+# Match PHP files (PSR-2)
+[{*.php,*.xml,*.yml}]
+indent_size = 4
+
+# Match HTML files
+[{*.html,*.twig,*.js,*.json}]
+indent_style = tab
+
+# Match Twig files
+[*.twig]
 trim_trailing_whitespace = false

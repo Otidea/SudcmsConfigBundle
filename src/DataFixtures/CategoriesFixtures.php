@@ -16,12 +16,14 @@ class CategoriesFixtures extends Fixture implements FixtureGroupInterface
 {
     private const CATEGORIES_TRANSLATIONS = [
         'en' => [
-            'news' => 'News',
+            'address_book' => 'Address Book',
             'events' => 'Events',
+            'news' => 'News',
         ],
         'fr' => [
-            'news' => 'Actualités',
+            'address_book' => 'Carnet d\'adresses',
             'events' => 'Événements',
+            'news' => 'Actualités',
         ],
     ];
 
@@ -38,10 +40,15 @@ class CategoriesFixtures extends Fixture implements FixtureGroupInterface
         $categories = \explode(',', $_ENV['CATEGORIES']);
 
         // On récupère l'utilisateur otidea
-        $user = $manager->getRepository(User::class)->findOneBy(['username' => 'otidea']) ?? $manager->getRepository(User::class)->findOneBy(['username' => 'Otidea']);
+        $user = $manager->getRepository(User::class)->findOneBy(['username' => 'otidea']) ?? $manager->getRepository(
+            User::class,
+        )->findOneBy(['username' => 'Otidea']);
 
         if (!$user) {
-            $output->writeln('<error>L\'utilisateur otidea n\'existe pas. Veuillez injecter les fixtures SULU.</error>');
+            $output->writeln(
+                '<error>L\'utilisateur otidea n\'existe pas. Veuillez injecter les fixtures SULU.</error>',
+            );
+
             return;
         }
 

@@ -11,15 +11,12 @@
     <cacheLifetime>604800</cacheLifetime>
 
     <meta>
-        <title lang="fr">Liste des événements</title>
-        <title lang="en">Events list</title>
+        <title>sudcms.event.list</title>
     </meta>
 
     <properties>
         <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
-                      xpointer(/sulu:properties/sulu:property[@name='title'])"/>
-        <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
-                      xpointer(/sulu:properties/sulu:property[@name='url'])"/>
+                      xpointer(/sulu:properties/sulu:property)"/>
 
         <property name="categories" type="category_selection">
             <meta>

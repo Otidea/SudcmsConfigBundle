@@ -1,37 +1,37 @@
 {
-    "name": "@otd/sudcms-config-bundle",
-    "description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
-    "license": "MIT",
-    "version": "0.1.5",
-    "config": {
-        "css_source": "styles/app.scss"
-    },
-    "symfony": {
-        "controllers": {
-            "burger_button_menu": {
-                "main": "controllers/burger_button_menu.js",
-                "enabled": true,
-                "fetch": "lazy"
-            },
-            "categories_list": {
-                "main": "controllers/categories_list.js",
-                "enabled": true,
-                "fetch": "lazy"
-            },
-            "bloc_text_image_1": {
-                "main": "controllers/bloc_text_image_1.js",
-                "enabled": true,
-                "fetch": "lazy"
-            }
-        },
-        "importmap": {
-            "@hotwired/stimulus": "^3.0.0"
-        }
-    },
-    "peerDependencies": {
-        "@hotwired/stimulus": "^3.0.0"
-    },
-    "devDependencies": {
-        "@hotwired/stimulus": "^3.0.0"
-    }
+	"name": "@otd/sudcms-config-bundle",
+	"description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
+	"license": "MIT",
+	"version": "0.1.6",
+	"config": {
+		"css_source": "styles/app.scss"
+	},
+	"symfony": {
+		"controllers": {
+			"burger_button_menu": {
+				"main": "controllers/burger_button_menu.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"categories_list": {
+				"main": "controllers/categories_list.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"bloc_text_image_1": {
+				"main": "controllers/bloc_text_image_1.js",
+				"enabled": true,
+				"fetch": "lazy"
+			}
+		},
+		"importmap": {
+			"@hotwired/stimulus": "^3.0.0"
+		}
+	},
+	"peerDependencies": {
+		"@hotwired/stimulus": "^3.0.0"
+	},
+	"devDependencies": {
+		"@hotwired/stimulus": "^3.0.0"
+	}
 }

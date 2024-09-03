@@ -1,0 +1,57 @@
+{% extends "base.html.twig" %}
+
+{% block header %}
+	{{ parent() }}
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+	{% if content.categories is defined %}
+		{% include '@OtdSudcmsConfig/common/_catagories_list.html.twig' with {
+			'content': content
+		} %}
+	{% endif %}
+
+	{% set cards = [] %}
+	{% for contact in content.contacts %}
+
+		{% set title = '' %}
+		{% set description = '' %}
+		{% set media = null %}
+
+		{% if contact.fullName is defined %}
+			{% set title = contact.fullName %}
+			{% set description = contact.note %}
+			{% if  contact.avatar|length > 0 %}
+				{% set media = sulu_resolve_media(contact.avatar.id, 'fr') %}
+			{% endif %}
+		{% elseif contact.name is defined %}
+			{% set title = contact.name %}
+			{% set description = contact.note %}
+			{% if  contact.logo|length > 0 %}
+				{% set media = sulu_resolve_media(contact.logo.id, 'fr') %}
+			{% endif %}
+		{% endif %}
+
+		{# On récupère les ID des catégories de l'élément #}
+		{% set categsId = [] %}
+		{% for category in contact.categories %}
+			{% set categsId = categsId|merge([category.id]) %}
+		{% endfor %}
+
+
+		{% set cards = cards|merge([{
+			'categsId': categsId,
+			'title': title,
+			'description': description,
+			'content_url': '',
+			'media': media,
+			"more_button": '',
+			'see_more': false
+		}]) %}
+	{% endfor %}
+
+	{% include '@OtdSudcmsConfig/common/_grid_cards.html.twig' with {
+		'cards': cards
+	} only %}
+{% endblock %}

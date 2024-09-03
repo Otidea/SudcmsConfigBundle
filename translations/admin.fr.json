@@ -1,164 +1,198 @@
 {
-  "sudcms": {
-    "add_block": "Ajouter un bloc",
-    "colon": " :",
-    "contacts": "Contacts",
-    "content": "Contenu",
-    "endDate": "Date de fin",
-    "event": {
-        "": "Événement",
-        "isOnline": "L'événement se déroule en ligne",
-        "isOnlineInfo": "Cocher si cet événement se déroule en ligne."
-    },
-    "form": "Formulaire",
-    "gallery": "Galerie",
-    "hero_section_image": "Image haut de page",
-    "illustration_image": "Image d'illustration",
-    "image": "Image",
-    "images": "Images",
-    "link": "Lien",
-    "linked_pages": "Pages liées",
-    "location": "Emplacement",
-    "menu": {
-      "": "Menu",
-      "activate_click_parent_page": "Activer le clic sur la page parente",
-      "animation": "Animation du menu",
-      "bottom_to_top": "De bas en haut",
-      "burger": "Burger",
-      "full_width": "Plein largeur",
-      "left_to_right": "De gauche à droite",
-      "nb_child_in_menu": "Nombre d'enfants dans le menu",
-      "nb_child_in_menu_info": "Nombre d'enfants à afficher dans le menu entre 1 et 10 (3 par défaut)",
-      "right_to_left": "De droite à gauche",
-      "top_to_bottom": "De haut en bas",
-      "type": "Type de menu"
-    },
-    "name": "Nom",
-    "online": "En ligne",
-    "organizer": {
-        "": "Organisateur",
-        "add": "Ajouter un organisateur",
-        "create": "Créer un organisateur",
-        "customOrganizerInfo": "Si l'organisateur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
-        "select": "Sélectionner un organisateur"
-    },
-    "permalink": "Permalien",
-    "phone": "Téléphone",
-    "seo": {
-        "importantInfo": "Information important pour le SEO"
-    },
-    "startDate": "Date de début",
-    "subtitle": "Sous-titre",
-    "text": "Texte",
-    "text-image": "Texte / Image",
-    "text-images": "Texte / Galerie",
-    "title": "Titre",
-    "website_settings": {
-      "": "Paramètres du site",
-      "advanced": "Paramètres avancés",
-      "animation": "Animation",
-      "blocks": "Blocs",
-      "blocks_colors": "Couleurs de blocs",
-      "block_color": {
-        "": "Couleur de bloc",
-        "backgroundColor": "Couleur de fond",
-        "no_selection": "Aucune sélection de couleur",
-        "selection": "Sélection de couleur"
-      },
-      "blocks_styles": "Styles de blocs",
-      "block_style": {
-        "": "Style de bloc",
-        "titleColor": "Couleur du titre",
-        "titleFont": "Police du titre",
-        "titleAlign": "Alignement du titre",
-        "subTitleColor": "Couleur du sous-titre",
-        "subTitleFont": "Police du sous-titre",
-        "subTitleAlign": "Alignement du sous-titre",
-        "paragraphColor": "Couleur du paragraphe",
-        "paragraphFont": "Police du paragraphe",
-        "backgroundColor": "Couleur de fond",
-        "hrColor": "Couleur de la ligne",
-        "no_selection": "Aucune sélection de style",
-        "selection": "Sélection de style",
-        "twigFile": "Fichier Twig"
-      },
-        "block_type": {
-            "": "Type de bloc",
-            "contacts": "Contacts",
-            "form": "Formulaire",
-            "gallery": "Galerie",
-            "image": "Image",
-            "link": "Lien",
-            "linked_pages": "Pages liées",
-            "location": "Emplacement",
-            "phone": "Téléphone",
-            "text": "Texte",
-            "text_image": "Texte / Image",
-            "text_images": "Texte / Galerie"
-        },
-      "class": "Class",
-      "color": {
-        "": "Couleur",
-        "background": "Couleur de fond",
-        "information": "ATTENTION : ajouter le nom de la couleur dans la SAFELIST de TailwindCSS pour qu'elle soit prise en compte sur un serveur mutualisé",
-        "name_info": "Doit être écrit en minuscules et sans espace",
-        "no_selection": "Aucune couleur sélectionnée",
-        "primary": "Primaire",
-        "quaternary": "Quaternaire",
-        "secondary": "Secondaire",
-        "selection": "Sélection de couleur",
-        "subtitle": "Couleur du sous-titre",
-        "tertiary": "Tertiaire",
-        "text": "Couleur du texte",
-        "title": "Couleur du titre"
-      },
-      "colors": "Couleurs",
-      "color_selection": "Sélectionner une couleur",
-      "cssClass": "Classe CSS",
-      "fonts": {
-        "": "Polices",
-        "family": "Famille",
-        "googleApiFontFamily": "Famille de police Google",
-        "no_selection": "Aucune police sélectionnée",
-        "selection": "Sélection de la police",
-        "style": {
-          "": "Style",
-          "bold": "Gras",
-          "italic": "Italique",
-          "normal": "Normal"
-        },
-        "subtitle": "Police du sous-titre",
-        "title": "Police du titre",
-        "weight": "Poids"
-      },
-      "general": "Général",
-      "isActive": "Activé",
-      "layout": {
-        "": "Disposition",
-        "normal": "Normal",
-        "offset": "Décalé"
-      },
-      "locale": "Langue",
-      "menu": "Menu",
-      "properties": "Propriétés",
-      "reference": {
-          "website_settings_blocks": "Paramètres de blocs",
-          "website_settings_blocks_colors": "Couleurs de blocs",
-          "website_settings_fonts_properties": "Propriétés de police"
-      },
-      "reference_page_title": "Titre de la page de référence :",
-      "serverNode": "Serveur compatible node",
-      "shape": {
-        "": "Forme",
-        "circle": "Cercle",
-        "radius": "Rayon",
-        "rounded": "Arrondi",
-        "square": "Carré"
-      },
-      "style": "Style",
-      "twig_file": "Fichier Twig",
-      "website": "Site web",
-      "website_colors": "Couleurs du site"
-    }
-  }
+	"sudcms": {
+		"add_block": "Ajouter un bloc",
+		"address_book": {
+			"": "Carnet d'adresses",
+			"add": "Ajouter un contact",
+			"contacts": "Contacts",
+			"create": "Créer un contact",
+			"customContactInfo": "Si le contact n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
+			"list": "Liste des contacts",
+			"select": "Sélectionner un contact"
+		},
+		"author": {
+			"": "Auteur",
+			"add": "Ajouter un auteur",
+			"create": "Créer un auteur",
+			"customAuthorInfo": "Si l'auteur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
+			"select": "Sélectionner un auteur"
+		},
+		"authors": "Auteurs",
+		"colon": " :",
+		"contacts": "Contacts",
+		"content": "Contenu",
+		"directory": {
+			"": "Annuaire",
+			"add": "Ajouter un annuaire",
+			"create": "Créer un annuaire",
+			"customDirectoryInfo": "Si l'annuaire n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Nom de l'annuaire\".",
+			"list": "Liste des annuaires",
+			"select": "Sélectionner un annuaire"
+		},
+		"directories": "Annuaires",
+		"endDate": "Date de fin",
+		"event": {
+			"": "Événement",
+			"isOnline": "L'événement se déroule en ligne",
+			"isOnlineInfo": "Cocher si cet événement se déroule en ligne.",
+			"list": "Liste des événements"
+		},
+		"form": "Formulaire",
+		"gallery": "Galerie",
+		"hero_section_image": "Image haut de page",
+		"illustration_image": "Image d'illustration",
+		"image": "Image",
+		"images": "Images",
+		"link": "Lien",
+		"linked_pages": "Pages liées",
+		"location": "Emplacement",
+		"menu": {
+			"": "Menu",
+			"activate_click_parent_page": "Activer le clic sur la page parente",
+			"animation": "Animation du menu",
+			"bottom_to_top": "De bas en haut",
+			"burger": "Burger",
+			"full_width": "Plein largeur",
+			"left_to_right": "De gauche à droite",
+			"nb_child_in_menu": "Nombre d'enfants dans le menu",
+			"nb_child_in_menu_info": "Nombre d'enfants à afficher dans le menu entre 1 et 10 (3 par défaut)",
+			"right_to_left": "De droite à gauche",
+			"top_to_bottom": "De haut en bas",
+			"type": "Type de menu"
+		},
+		"name": "Nom",
+		"news": {
+			"": "Actualités",
+			"card": "Fiche actualité",
+			"list": "Liste des actualités"
+		},
+		"online": "En ligne",
+		"organizer": {
+			"": "Organisateur",
+			"add": "Ajouter un organisateur",
+			"create": "Créer un organisateur",
+			"customOrganizerInfo": "Si l'organisateur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
+			"select": "Sélectionner un organisateur"
+		},
+		"page": "Page",
+		"permalink": "Permalien",
+		"phone": "Téléphone",
+		"publishedDate": "Date de publication",
+		"seo": {
+			"importantInfo": "Information important pour le SEO"
+		},
+		"startDate": "Date de début",
+		"subtitle": "Sous-titre",
+		"text": "Texte",
+		"text-image": "Texte / Image",
+		"text-images": "Texte / Galerie",
+		"title": "Titre",
+		"website_settings": {
+			"": "Paramètres du site",
+			"advanced": "Paramètres avancés",
+			"animation": "Animation",
+			"blocks": "Blocs",
+			"blocks_colors": "Couleurs de blocs",
+			"block_color": {
+				"": "Couleur de bloc",
+				"backgroundColor": "Couleur de fond",
+				"no_selection": "Aucune sélection de couleur",
+				"selection": "Sélection de couleur"
+			},
+			"blocks_styles": "Styles de blocs",
+			"block_style": {
+				"": "Style de bloc",
+				"titleColor": "Couleur du titre",
+				"titleFont": "Police du titre",
+				"titleAlign": "Alignement du titre",
+				"subTitleColor": "Couleur du sous-titre",
+				"subTitleFont": "Police du sous-titre",
+				"subTitleAlign": "Alignement du sous-titre",
+				"paragraphColor": "Couleur du paragraphe",
+				"paragraphFont": "Police du paragraphe",
+				"backgroundColor": "Couleur de fond",
+				"hrColor": "Couleur de la ligne",
+				"no_selection": "Aucune sélection de style",
+				"selection": "Sélection de style",
+				"twigFile": "Fichier Twig"
+			},
+			"block_type": {
+				"": "Type de bloc",
+				"contacts": "Contacts",
+				"form": "Formulaire",
+				"gallery": "Galerie",
+				"image": "Image",
+				"link": "Lien",
+				"linked_pages": "Pages liées",
+				"location": "Emplacement",
+				"phone": "Téléphone",
+				"text": "Texte",
+				"text_image": "Texte / Image",
+				"text_images": "Texte / Galerie"
+			},
+			"class": "Class",
+			"color": {
+				"": "Couleur",
+				"background": "Couleur de fond",
+				"information": "ATTENTION : ajouter le nom de la couleur dans la SAFELIST de TailwindCSS pour qu'elle soit prise en compte sur un serveur mutualisé",
+				"name_info": "Doit être écrit en minuscules et sans espace",
+				"no_selection": "Aucune couleur sélectionnée",
+				"primary": "Primaire",
+				"quaternary": "Quaternaire",
+				"secondary": "Secondaire",
+				"selection": "Sélection de couleur",
+				"subtitle": "Couleur du sous-titre",
+				"tertiary": "Tertiaire",
+				"text": "Couleur du texte",
+				"title": "Couleur du titre"
+			},
+			"colors": "Couleurs",
+			"color_selection": "Sélectionner une couleur",
+			"cssClass": "Classe CSS",
+			"fonts": {
+				"": "Polices",
+				"family": "Famille",
+				"googleApiFontFamily": "Famille de police Google",
+				"no_selection": "Aucune police sélectionnée",
+				"selection": "Sélection de la police",
+				"style": {
+					"": "Style",
+					"bold": "Gras",
+					"italic": "Italique",
+					"normal": "Normal"
+				},
+				"subtitle": "Police du sous-titre",
+				"title": "Police du titre",
+				"weight": "Poids"
+			},
+			"general": "Général",
+			"isActive": "Activé",
+			"layout": {
+				"": "Disposition",
+				"normal": "Normal",
+				"offset": "Décalé"
+			},
+			"locale": "Langue",
+			"menu": "Menu",
+			"properties": "Propriétés",
+			"reference": {
+				"website_settings_blocks": "Paramètres de blocs",
+				"website_settings_blocks_colors": "Couleurs de blocs",
+				"website_settings_fonts_properties": "Propriétés de police"
+			},
+			"reference_page_title": "Titre de la page de référence :",
+			"serverNode": "Serveur compatible node",
+			"shape": {
+				"": "Forme",
+				"circle": "Cercle",
+				"radius": "Rayon",
+				"rounded": "Arrondi",
+				"square": "Carré"
+			},
+			"style": "Style",
+			"twig_file": "Fichier Twig",
+			"website": "Site web",
+			"website_colors": "Couleurs du site"
+		}
+	}
 }

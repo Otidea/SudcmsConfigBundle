@@ -1,65 +1,15 @@
 <div id="grid-cards" class="grid grid-cols-3 gap-4">
-    {% for navigation_element in navigation_elements %}
-        {% if navigation_element.template == template %}
-
-            {# Récupération des données de l'élément #}
-            {# On ne récupère que ce dont on a besoin pour la liste #}
-            {% set navigation_element_datas = sulu_content_load(navigation_element.uuid, {
-                'title': 'title',
-                'categories': 'categories',
-                'image': 'image',
-                'url': 'url'
-            }) %}
-
-            {# On récupère les données de l'extrait de l'élément' #}
-            {% set navigation_element_datas = navigation_element_datas|merge({'excerpt':navigation_element.excerpt}) %}
-
-            {# On récupère les ID des catégories de l'élément #}
-            {% set categsId = [] %}
-            {% for category in navigation_element_datas.content.categories %}
-                {% set categsId = categsId|merge([category.id]) %}
-            {% endfor %}
-
-            {# On affiche l'élément si on n'a pas de filtre sur les catégories ou si l'élément appartient à une des catégories sélectionnées #}
-            {% if not app.request.query.get('categories') or app.request.query.get('categories') in categsId %}
-                <div
-                        class="max-w-sm bg-white border border-gray-200 rounded-lg shadow"
-                        data-categs="{{ categsId|json_encode }}"
-                        data-element
-                >
-
-                    <a href="{{ navigation_element_datas.content.url }}">
-                        {% if  navigation_element_datas.content.image|length > 0 %}
-                            <img class="rounded-t-lg"
-                                 src="{{ navigation_element_datas.content.image[0].url }}"
-                                 alt="{{ navigation_element_datas.content.image[0].title }}"
-                                 title="{{ navigation_element_datas.content.image[0].description|default(navigation_element_datas.content.image[0].title) }}"/>
-                        {% endif %}
-                    </a>
-
-                    <div class="p-5">
-                        <a href="{{ navigation_element_datas.content.url }}">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">
-                                {{ navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title }}
-                            </h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700">
-                            {{ navigation_element_datas.excerpt.description|u.truncate(50, '...') }}
-                        </p>
-                        <a href="{{ navigation_element_datas.content.url }}"
-                           class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
-                            {{ navigation_element_datas.excerpt.more|default('Lire plus') }}
-                            <svg class="rtl:rotate-180 w-3.5 h-3.5 ms-2" aria-hidden="true"
-                                 xmlns="http://www.w3.org/2000/svg"
-                                 fill="none" viewBox="0 0 14 10">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                      stroke-width="2"
-                                      d="M1 5h12m0 0L9 1m4 4L9 9"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            {% endif %}
-        {% endif %}
-    {% endfor %}
+	{% for card in cards %}
+		{% if not app.request.query.get('categories') or app.request.query.get('categories') in card.categsId %}
+			{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
+				'categsId': card.categsId,
+				'title': card.title,
+				'description': card.description,
+				'content_url': card.content_url,
+				'media': card.media,
+				"more_button": card.more_button,
+				'see_more': card.see_more
+			} only %}
+		{% endif %}
+	{% endfor %}
 </div>

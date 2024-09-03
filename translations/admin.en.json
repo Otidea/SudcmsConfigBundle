@@ -1,165 +1,198 @@
 {
-  "sudcms": {
-    "add_block": "Add block",
-    "colon": ":",
-    "contacts": "Contacts",
-    "content": "Content",
-    "endDate": "End date",
-    "event": {
-        "": "Event",
-        "isOnline": "Event takes place online",
-        "isOnlineInfo": "Check if this event takes place online."
-    },
-    "events": "Events",
-    "form": "Form",
-    "gallery": "Gallery",
-    "hero_section_image": "Hero section image",
-    "illustration_image": "Illustration image",
-    "image": "Image",
-    "images": "Images",
-    "link": "Link",
-    "linked_pages": "Linked pages",
-    "location": "Location",
-    "menu": {
-      "": "Menu",
-      "activate_click_parent_page": "Activate click on parent page",
-      "animation": "Menu animation",
-      "bottom_to_top": "Bottom to top",
-      "burger": "Burger",
-      "full_width": "Full width",
-      "left_to_right": "Left to right",
-      "nb_child_in_menu": "Number of children in the menu",
-      "nb_child_in_menu_info": "Number of children to display in the menu between 1 and 10 (3 by default)",
-      "right_to_left": "Right to left",
-      "top_to_bottom": "Top to bottom",
-      "type": "Type of menu"
-    },
-    "name": "Name",
-    "online": "Online",
-    "organizer": {
-        "": "Organizer",
-        "add": "Add organizer",
-        "create": "Create organizer",
-        "customOrganizerInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
-        "select": "Select an organizer"
-    },
-    "permalink": "Permalink",
-    "phone": "Phone",
-    "seo": {
-        "important": "Important information for SEO"
-    },
-    "startDate": "Start date",
-    "subtitle": "Subtitle",
-    "text": "Text",
-    "text-image": "Text / Image",
-    "text-images": "Text / Gallery",
-    "title": "Title",
-    "website_settings": {
-      "": "Website settings",
-      "advanced": "Advanced settings",
-      "animation": "Animation",
-      "blocks": "Blocks",
-      "blocks_colors": "Block colors",
-      "block_color": {
-        "": "Block colors",
-        "backgroundColor": "Background color",
-        "no_selection": "No color selection",
-        "selection": "Color selection"
-      },
-      "blocks_styles": "Block styles",
-      "block_style": {
-          "": "Block style",
-          "titleColor": "Title color",
-          "titleFont": "Title font",
-          "titleAlign": "Title alignment",
-          "subTitleColor": "Subtitle color",
-          "subTitleFont": "Subtitle font",
-          "subTitleAlign": "Subtitle alignment",
-          "paragraphColor": "Paragraph color",
-          "paragraphFont": "Paragraph font",
-          "backgroundColor": "Background color",
-          "hrColor": "Color of the horizontal line",
-          "no_selection": "No style selection",
-          "selection": "Style selection",
-          "twigFile": "Twig file"
-      },
-      "block_type": {
-          "": "Block type",
-          "contacts": "Contacts",
-          "form": "Form",
-          "gallery": "Gallery",
-          "image": "Image",
-          "link": "Link",
-          "linked_pages": "Linked pages",
-          "location": "Location",
-          "phone": "Phone",
-          "text": "Text",
-          "text_image": "Text / Image",
-          "text_images": "Text / Gallery"
-      },
-      "class": "Class",
-      "color": {
-        "": "Color",
-        "background": "Background color",
-        "information": "WARNING: Add the color name to the SAFELIST in TailwindCSS to ensure it is recognized on a shared server",
-        "name_info": "Must be written in lowercase and without spaces",
-        "no_selection": "No color selection",
-        "primary": "Primary",
-        "quaternary": "Quaternary",
-        "secondary": "Secondary",
-        "selection": "Color selection",
-        "subtitle": "Subtitle color",
-        "tertiary": "Tertiary",
-        "text": "Text color",
-        "title": "Title color"
-      },
-      "colors": "Colors",
-      "color_selection": "Select a color",
-      "cssClass": "CSS class",
-      "fonts": {
-          "": "Fonts",
-          "family": "Family",
-          "googleApiFontFamily": "Google font family",
-          "no_selection": "No font selected",
-          "selection": "Font selection",
-          "style": {
-            "": "Style",
-            "bold": "Bold",
-            "italic": "Italic",
-            "normal": "Normal"
-          },
-          "subtitle": "Subtitle font",
-          "title": "Title font",
-          "weight": "Weight"
-      },
-      "general": "General",
-      "isActive": "Activated",
-      "layout": {
-        "": "Layout",
-        "normal": "Normal",
-        "offset": "Offset"
-      },
-      "locale": "Language",
-      "menu": "Menu",
-      "properties": "Properties",
-      "reference": {
-          "website_settings_blocks": "Blocks settings",
-          "website_settings_blocks_colors": "Block colors",
-          "website_settings_fonts_properties": "Font properties"
-      },
-      "reference_page_title": "Reference page title:",
-      "serverNode": "Node-compatible server",
-      "shape": {
-        "": "Shape",
-        "circle": "Circle",
-        "radius": "Radius",
-        "rounded": "Rounded",
-        "square": "Square"
-      },
-      "style": "Style",
-      "twig_file": "Twig file",
-      "website": "Website",
-      "website_colors": "Website colors"
-    }
-  }
+	"sudcms": {
+		"add_block": "Add block",
+		"address_book": {
+			"": "Address book",
+			"add": "Add contact",
+			"contacts": "Contacts",
+			"create": "Create contact",
+			"customContactInfo": "If the contact does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
+			"list": "Contacts list",
+			"select": "Select a contact"
+		},
+		"author": {
+			"": "Author",
+			"add": "Add author",
+			"create": "Create author",
+			"customAuthorInfo": "If the author does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
+			"select": "Select an author"
+		},
+		"authors": "Authors",
+		"colon": ":",
+		"contacts": "Contacts",
+		"content": "Content",
+		"directory": {
+			"": "Directory",
+			"add": "Add directory",
+			"create": "Create directory",
+			"customDirectoryInfo": "If the directory does not exist, you can create it here. The entry must be in the format \"Directory Name\".",
+			"list": "Directories list",
+			"select": "Select a directory"
+		},
+		"directories": "Directories",
+		"endDate": "End date",
+		"event": {
+			"": "Event",
+			"isOnline": "Event takes place online",
+			"isOnlineInfo": "Check if this event takes place online.",
+			"list": "Events list"
+		},
+		"events": "Events",
+		"form": "Form",
+		"gallery": "Gallery",
+		"hero_section_image": "Hero section image",
+		"illustration_image": "Illustration image",
+		"image": "Image",
+		"images": "Images",
+		"link": "Link",
+		"linked_pages": "Linked pages",
+		"location": "Location",
+		"menu": {
+			"": "Menu",
+			"activate_click_parent_page": "Activate click on parent page",
+			"animation": "Menu animation",
+			"bottom_to_top": "Bottom to top",
+			"burger": "Burger",
+			"full_width": "Full width",
+			"left_to_right": "Left to right",
+			"nb_child_in_menu": "Number of children in the menu",
+			"nb_child_in_menu_info": "Number of children to display in the menu between 1 and 10 (3 by default)",
+			"right_to_left": "Right to left",
+			"top_to_bottom": "Top to bottom",
+			"type": "Type of menu"
+		},
+		"name": "Name",
+		"news": {
+			"": "News",
+			"card": "News card",
+			"list": "News list"
+		},
+		"online": "Online",
+		"organizer": {
+			"": "Organizer",
+			"add": "Add organizer",
+			"create": "Create organizer",
+			"customOrganizerInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
+			"select": "Select an organizer"
+		},
+		"permalink": "Permalink",
+		"phone": "Phone",
+		"publishedDate": "Published date",
+		"seo": {
+			"important": "Important information for SEO"
+		},
+		"startDate": "Start date",
+		"subtitle": "Subtitle",
+		"text": "Text",
+		"text-image": "Text / Image",
+		"text-images": "Text / Gallery",
+		"title": "Title",
+		"website_settings": {
+			"": "Website settings",
+			"advanced": "Advanced settings",
+			"animation": "Animation",
+			"blocks": "Blocks",
+			"blocks_colors": "Block colors",
+			"block_color": {
+				"": "Block colors",
+				"backgroundColor": "Background color",
+				"no_selection": "No color selection",
+				"selection": "Color selection"
+			},
+			"blocks_styles": "Block styles",
+			"block_style": {
+				"": "Block style",
+				"titleColor": "Title color",
+				"titleFont": "Title font",
+				"titleAlign": "Title alignment",
+				"subTitleColor": "Subtitle color",
+				"subTitleFont": "Subtitle font",
+				"subTitleAlign": "Subtitle alignment",
+				"paragraphColor": "Paragraph color",
+				"paragraphFont": "Paragraph font",
+				"backgroundColor": "Background color",
+				"hrColor": "Color of the horizontal line",
+				"no_selection": "No style selection",
+				"selection": "Style selection",
+				"twigFile": "Twig file"
+			},
+			"block_type": {
+				"": "Block type",
+				"contacts": "Contacts",
+				"form": "Form",
+				"gallery": "Gallery",
+				"image": "Image",
+				"link": "Link",
+				"linked_pages": "Linked pages",
+				"location": "Location",
+				"phone": "Phone",
+				"text": "Text",
+				"text_image": "Text / Image",
+				"text_images": "Text / Gallery"
+			},
+			"class": "Class",
+			"color": {
+				"": "Color",
+				"background": "Background color",
+				"information": "WARNING: Add the color name to the SAFELIST in TailwindCSS to ensure it is recognized on a shared server",
+				"name_info": "Must be written in lowercase and without spaces",
+				"no_selection": "No color selection",
+				"primary": "Primary",
+				"quaternary": "Quaternary",
+				"secondary": "Secondary",
+				"selection": "Color selection",
+				"subtitle": "Subtitle color",
+				"tertiary": "Tertiary",
+				"text": "Text color",
+				"title": "Title color"
+			},
+			"colors": "Colors",
+			"color_selection": "Select a color",
+			"cssClass": "CSS class",
+			"fonts": {
+				"": "Fonts",
+				"family": "Family",
+				"googleApiFontFamily": "Google font family",
+				"no_selection": "No font selected",
+				"selection": "Font selection",
+				"style": {
+					"": "Style",
+					"bold": "Bold",
+					"italic": "Italic",
+					"normal": "Normal"
+				},
+				"subtitle": "Subtitle font",
+				"title": "Title font",
+				"weight": "Weight"
+			},
+			"general": "General",
+			"isActive": "Activated",
+			"layout": {
+				"": "Layout",
+				"normal": "Normal",
+				"offset": "Offset"
+			},
+			"locale": "Language",
+			"menu": "Menu",
+			"properties": "Properties",
+			"reference": {
+				"website_settings_blocks": "Blocks settings",
+				"website_settings_blocks_colors": "Block colors",
+				"website_settings_fonts_properties": "Font properties"
+			},
+			"reference_page_title": "Reference page title:",
+			"serverNode": "Node-compatible server",
+			"shape": {
+				"": "Shape",
+				"circle": "Circle",
+				"radius": "Radius",
+				"rounded": "Rounded",
+				"square": "Square"
+			},
+			"style": "Style",
+			"twig_file": "Twig file",
+			"website": "Website",
+			"website_colors": "Website colors"
+		}
+	}
 }

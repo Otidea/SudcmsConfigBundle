@@ -1,0 +1,48 @@
+{% if content.categories is defined %}
+	{% include '@OtdSudcmsConfig/common/_catagories_list.html.twig' with {
+		'content': content
+	} %}
+{% endif %}
+
+{% set cards = [] %}
+{% for navigation_element in sulu_navigation_tree(uuid, null, 1, true) %}
+	{% if navigation_element.template == template %}
+		{# Récupération des données de l'élément #}
+		{# On ne récupère que ce dont on a besoin pour la liste #}
+		{% set navigation_element_datas = sulu_content_load(navigation_element.uuid, {
+			'title': 'title',
+			'categories': 'categories',
+			'image': 'image',
+			'url': 'url'
+		}) %}
+
+		{# On récupère les données de l'extrait de l'élément' #}
+		{% set navigation_element_datas = navigation_element_datas|merge({'excerpt':navigation_element.excerpt}) %}
+
+		{# On récupère les ID des catégories de l'élément #}
+		{% set categsId = [] %}
+		{% for category in navigation_element_datas.content.categories %}
+			{% set categsId = categsId|merge([category.id]) %}
+		{% endfor %}
+
+		{% if  navigation_element_datas.content.image|length > 0 %}
+			{% set media = navigation_element_datas.content.image[0] %}
+		{% else %}
+			{% set media = null %}
+		{% endif %}
+
+		{% set cards = cards|merge([{
+			'categsId': categsId,
+			'title': navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title,
+			'description': navigation_element_datas.excerpt.description,
+			'content_url': navigation_element_datas.content.url,
+			'media': media,
+			"more_button": navigation_element_datas.excerpt.more|default('Lire plus'),
+			'see_more': true
+		}]) %}
+	{% endif %}
+{% endfor %}
+
+{% include '@OtdSudcmsConfig/common/_grid_cards.html.twig' with {
+	'cards': cards
+} only %}
