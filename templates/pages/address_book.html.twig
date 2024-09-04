@@ -36,7 +36,7 @@
 		{# On récupère les ID des catégories de l'élément #}
 		{% set categsId = [] %}
 		{% for category in contact.categories %}
-			{% set categsId = categsId|merge([category.id]) %}
+			{% set categsId = categsId|merge([category]) %}
 		{% endfor %}
 
 

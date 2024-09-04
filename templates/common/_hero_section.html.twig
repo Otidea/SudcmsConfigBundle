@@ -1,6 +1,16 @@
 {% block hero_section %}
-	<div class="bg-white"{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
-	style="background-image: url('{{ content.hero_section_image[0].url }}')"{% endif %}>
+
+	{% set backgroundImage = "" %}
+	{% set focus = "" %}
+
+	{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
+		{% set backgroundImage = "style=\"background-image: url('" ~ content.hero_section_image[0].url ~ "')\"" %}
+		{% if content.hero_section_image[0].fileVersion.focusPointX %}
+			{% set focus = "focus-" ~ content.hero_section_image[0].fileVersion.focusPointX ~ "-" ~ content.hero_section_image[0].fileVersion.focusPointY %}
+		{% endif %}
+	{% endif %}
+
+	<div class="bg-white{{ " " ~ focus }}"{{ backgroundImage|raw }}>
 		<div class="relative isolate px-6 pt-14 lg:px-8">
 			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
 				<div class="text-center">
