@@ -10,7 +10,8 @@
 		"symfony-ux",
 		"cms",
 		"content-management-system",
-		"php"
+		"php",
+		"config"
 	],
 	"authors": [
 		{
