@@ -31,6 +31,7 @@
 * Manage blocks templates settings
 * Manage colors settings
 * Manage fonts settings
+* Manage menus settings
 
 ## 🚀 Installation
 
