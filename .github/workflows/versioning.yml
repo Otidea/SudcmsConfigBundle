@@ -3,7 +3,7 @@ name: Update Version
 on:
     push:
         tags:
-            - 'Release *.*.*'
+            - '*.*.*'
 
 jobs:
     update_version:
