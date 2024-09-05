@@ -14,7 +14,7 @@ composer require otd/sudcms-config-bundle
 
 #### 2.1.1 - Ajout du bundle
 
-Ajouter le bundle dans le fichier ```./config/bundles.php``` si il n'existe pas :
+Ajouter le bundle dans le fichier `./config/bundles.php` s'il n'existe pas :
 
 ```php
 Otd\SudcmsConfigBundle\OtdSudcmsConfigBundle::class => ['all' => true],
@@ -22,7 +22,7 @@ Otd\SudcmsConfigBundle\OtdSudcmsConfigBundle::class => ['all' => true],
 
 #### 2.1.2 - Ajout des routes
 
-Ajouter la configuration suivante dans le fichier ```./config/packages/sulu_admin.yaml``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./config/packages/sulu_admin.yaml` si elle n'existe pas :
 
 ```yaml
 otd_sudcms_config_api:
@@ -31,7 +31,7 @@ otd_sudcms_config_api:
     prefix: /admin/api
 ```
 
-Ajouter la configuration suivante dans le fichier ```./config/routes.yaml``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./config/routes.yaml` si elle n'existe pas :
 
 ```yaml
 otd_sudcms_config:
@@ -41,7 +41,7 @@ otd_sudcms_config:
 
 #### 2.1.3 - Ajout du firewall
 
-Ajouter la configuration suivante dans le fichier ```./config/packages/security.yaml``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./config/packages/security.yaml` si elle n'existe pas :
 
 ```yaml
 firewalls:
@@ -55,7 +55,7 @@ firewalls:
 
 ### 2.2 - Webspace
 
-Ajouter la configuration suivante dans le fichier ```./config/webspaces/website.xml``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./config/webspaces/website.xml` si elle n'existe pas :
 
 ```xml
 
@@ -89,7 +89,7 @@ Ajouter la configuration suivante dans le fichier ```./config/webspaces/website.
 
 ### 2.3 - Tailwind
 
-Ajouter la configuration suivante dans le fichier ```./tailwind.config.js``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./tailwind.config.js` si elle n'existe pas :
 
 ```javascript
 module.exports = {
@@ -101,111 +101,27 @@ module.exports = {
 
 ### 2.4 - Twig
 
-Ajouter la configuration suivante dans le fichier ```./templates/base.html.twig``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` si elle n'existe pas :
 
 #### 2.4.1 - Dans la balise ```<head>``` :
 
-```html
-{# Création des variables CSS depuis les couleurs insérées en BO #}
-<style>
-    :root {
-    {
-    % for colors in website_settings() . colors %
-    }
-
-        -- {
-        {
-            colors.name
-        }
-        }: {
-    {
-        colors.hexadecimalColor
-    }
-    };
-    {
-    % endfor %
-    }
-    }
-</style>
-
-{# Chargement des FONTS GOOGLE insérées depuis le BO #}
-{% if website_settings().googleFonts and website_settings().googleFonts|length > 0 %}
-{% set allFonts = '' %}
-{% for font in website_settings().googleFonts %}
-{% if loop.first %}
-{% set allFonts = allFonts ~ font.googleApiFontFamily %}
-{% else %}
-{% set allFonts = allFonts ~ '&family=' ~ font.googleApiFontFamily %}
-{% endif %}
-{% endfor %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family={{ allFonts }}&display=swap" rel="stylesheet">
-{% endif %}
-
-{# Chargement du CSS associé aux FONTS GOOGLE insérées depuis le BO #}
-{% if website_settings().fonts and website_settings().fonts|length > 0 %}
-<style>
-    {
-    %
-    for
-    font
-    in
-    website_settings
-    (
-    )
-    .
-    fonts
-    %
-    }
-    . {
-    {
-        font.cssClass
-    }
-    }
-
-    {
-        font-family: '{{ font.fontFamily }}', sans-serif
-    ;
-        font-weight:
-    {
-    {
-    font.fontWeight
-
-    }
-    }
-    ;
-        font-style:
-    {
-    {
-    font.fontStyle
-
-    }
-    }
-    ;
-    }
-    {
-    %
-    endfor
-    %
-    }
-</style>
-{% endif %}
+```twig
+{% include '@OtdSudcmsConfig/head.html.twig' %}
 ```
 
 #### 2.4.2 - Dans la balise ```<header>``` :
 
-```html
+```twig
 {% block header %}
-{% include '@OtdSudcmsConfig/common/menu/_menu_full_screen.html.twig' %}
+    {% include '@OtdSudcmsConfig/common/menu/_menu_full_screen.html.twig' %}
 {% endblock %}
 ```
 
 #### 2.4.3 - Dans la balise ```<footer>``` :
 
-```html
+```twig
 {% block footer %}
-{% include '@OtdSudcmsConfig/common/footer/_footer.html.twig' %}
+    {% include '@OtdSudcmsConfig/common/footer/_footer.html.twig' %}
 {% endblock %}
 ```
 
@@ -214,18 +130,20 @@ Ajouter la configuration suivante dans le fichier ```./templates/base.html.twig`
 Ajouter la configuration suivante dans le fichier ```./assets/admin/package.json``` si elle n'existe pas :
 
 ```json
-"dependencies": {
-"sulu-otd-sudcms-config-bundle": "file:../../vendor/otd/sudcms-config-bundle/public/js"
+{
+    "dependencies": {
+        "sulu-otd-sudcms-config-bundle": "file:../../vendor/otd/sudcms-config-bundle/public/js"
+    }
 }
 ```
 
-Ajouter la configuration suivante dans le fichier ```./assets/admin/app.js``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./assets/admin/app.js` si elle n'existe pas :
 
 ```javascript
 import 'sulu-otd-sudcms-config-bundle';
 ```
 
-Ajouter la configuration suivante dans le fichier ```./assets/controllers.json``` si elle n'existe pas :
+Ajouter la configuration suivante dans le fichier `./assets/controllers.json` si elle n'existe pas :
 
 ```json
 {
@@ -238,8 +156,11 @@ Ajouter la configuration suivante dans le fichier ```./assets/controllers.json``
         }
     }
 }
+```
 
-Aller dans le dossier ```./assets/admin``` et lancer les commandes: ```bash
+Aller dans le dossier ```./assets/admin``` et lancer les commandes:
+
+```bash
 rm -r node_modules/
 ```
 
