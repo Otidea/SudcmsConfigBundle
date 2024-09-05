@@ -13,7 +13,12 @@ jobs:
         steps:
             # Étape 1 : Cloner le dépôt
             -   name: Checkout repository
-                uses: actions/checkout@v2
+                uses: actions/checkout@v4
+
+            -   name: Set up Node.js
+                uses: actions/setup-node@v4
+                with:
+                    node-version: '22'
 
             # Étape 2 : Extraire le numéro de version depuis le titre de la PR
             -   name: Extract version from PR title
