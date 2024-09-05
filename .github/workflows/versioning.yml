@@ -44,19 +44,28 @@ jobs:
 
                     echo "Updated files with version: $VERSION"
 
-            # Étape 4 : Commit et push des changements
-            -   name: Commit and push changes
+            # Étape 4 : Commit et push des changements sur dev
+            -   name: Commit and push changes to dev branch
+                run: |
+                    git config --local user.name "GitHub Action"
+                    git config --local user.email "action@github.com"
+                    git checkout dev
+                    git add README.md composer.json assets/package.json
+                    git commit -m "chore: update version to $VERSION"
+                    git push origin dev
+
+            # Étape 5 : Fusionner dev dans main
+            -   name: Merge dev into main
                 run: |
                     git config --local user.name "GitHub Action"
                     git config --local user.email "action@github.com"
                     git checkout main
-                    git add README.md composer.json assets/package.json
-                    git commit -m "chore: update version to v${{ env.VERSION }}"
+                    git pull origin dev
                     git push origin main
 
-            # Étape 5 : Créer un nouveau tag avec la version
+            # Étape 6 : Créer un nouveau tag avec la version
             -   name: Create and push tag
                 run: |
                     VERSION=${{ env.VERSION }}
-                    git tag -a "v$VERSION" -m "Release version $VERSION"
-                    git push origin "v$VERSION"
+                    git tag -a "$VERSION" -m "Release version $VERSION"
+                    git push origin "$VERSION"
