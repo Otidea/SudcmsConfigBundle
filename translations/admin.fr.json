@@ -130,6 +130,7 @@
 				"text_image": "Texte / Image",
 				"text_images": "Texte / Galerie"
 			},
+			"isActiveBreadcrumb": "Fil d'Ariane activé",
 			"class": "Class",
 			"color": {
 				"": "Couleur",

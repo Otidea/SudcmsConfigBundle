@@ -32,6 +32,8 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\Column(type: Types::BOOLEAN, nullable: false)]
     private bool $serverNode = false;
 
+    #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => true])]
+    private bool $breadcrumb = true;
 
     public function getId(): ?int
     {
@@ -46,5 +48,15 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setServerNode(?bool $serverNode): void
     {
         $this->serverNode = $serverNode;
+    }
+
+    public function getBreadcrumb(): bool
+    {
+        return $this->breadcrumb;
+    }
+
+    public function setBreadcrumb(bool $breadcrumb): void
+    {
+        $this->breadcrumb = $breadcrumb;
     }
 }

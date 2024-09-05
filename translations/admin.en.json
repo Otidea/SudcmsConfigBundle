@@ -130,6 +130,7 @@
 				"text_image": "Text / Image",
 				"text_images": "Text / Gallery"
 			},
+			"isActiveBreadcrumb": "Breadcrumb activated",
 			"class": "Class",
 			"color": {
 				"": "Color",

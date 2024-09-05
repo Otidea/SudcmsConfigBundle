@@ -17,24 +17,26 @@
 					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-white">
 						{{ content.title }}
 					</h1>
-					<div class="mt-10 flex items-center justify-center gap-x-6">
-						{% for item in sulu_breadcrumb(uuid) %}
-							<a class="text-white" href="{{ sulu_content_path(item.url) }}">
-								{{ item.title }}
-							</a>
-							{% if not loop.last %}
-								<svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-									 fill="none" viewBox="0 0 24 24">
-									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-										  stroke-width="2"
-										  d="M9 5l7 7-7 7"/>
-								</svg>
-							{% endif %}
-						{% endfor %}
-					</div>
+					{% if not website_settings().general or website_settings().general.breadcrumb %}
+						<div class="mt-10 flex items-center justify-center gap-x-6">
+							{% for item in sulu_breadcrumb(uuid) %}
+								<a class="text-white" href="{{ sulu_content_path(item.url) }}">
+									{{ item.title }}
+								</a>
+								{% if not loop.last %}
+									<svg class="w-4 h-4 text-gray-500" aria-hidden="true"
+										 xmlns="http://www.w3.org/2000/svg"
+										 fill="none" viewBox="0 0 24 24">
+										<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+											  stroke-width="2"
+											  d="M9 5l7 7-7 7"/>
+									</svg>
+								{% endif %}
+							{% endfor %}
+						</div>
+					{% endif %}
 				</div>
 			</div>
-
 		</div>
 	</div>
 {% endblock %}

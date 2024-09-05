@@ -11,5 +11,11 @@
                 <title>sudcms.website_settings.serverNode</title>
             </meta>
         </property>
+
+        <property name="breadcrumb" type="checkbox" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.isActiveBreadcrumb</title>
+            </meta>
+        </property>
     </properties>
 </form>

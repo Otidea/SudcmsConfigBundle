@@ -1,0 +1,45 @@
+name: Update Version
+
+on:
+    push:
+        tags:
+            - 'v*.*.*'
+
+jobs:
+    update_version:
+        runs-on: ubuntu-latest
+
+        steps:
+            # Étape 1 : Cloner le dépôt
+            -   name: Checkout repository
+                uses: actions/checkout@v2
+
+            # Étape 2 : Extraire la version à partir du tag
+            -   name: Get version from tag
+                id: get_version
+                run: echo "::set-output name=version::${GITHUB_REF/refs\/tags\/v/}"
+
+            # Étape 3 : Mettre à jour la version dans README.md, composer.json, et package.json
+            -   name: Update version in files
+                run: |
+                    VERSION=${{ steps.get_version.outputs.version }}
+
+                    # Mise à jour du badge dans README.md
+                    sed -i "s/release-v[0-9]*\.[0-9]*\.[0-9]*/release-v$VERSION/" README.md
+
+                    # Mise à jour de la version dans composer.json
+                    sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" composer.json
+
+                    # Mise à jour de la version dans assets/package.json
+                    sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" assets/package.json
+
+                    echo "Mise à jour avec la version : $VERSION dans README.md, composer.json et assets/package.json"
+
+            # Étape 4 : Commit et push des changements
+            -   name: Commit and push changes
+                run: |
+                    git config --local user.name "GitHub Action"
+                    git config --local user.email "action@github.com"
+                    git add README.md composer.json assets/package.json
+                    git commit -m "chore: update version to v${{ steps.get_version.outputs.version }}"
+                    git push origin main

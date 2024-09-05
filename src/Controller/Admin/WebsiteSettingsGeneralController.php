@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
@@ -24,6 +24,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  * @phpstan-type WebsiteSettingsGeneralData array{
  *     id: int|null,
  *     serverNode: bool,
+ *     breadcrumb: bool,
  * }
  */
 class WebsiteSettingsGeneralController extends AbstractRestController implements
@@ -92,6 +93,7 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         return [
             'id' => $entity->getId(),
             'serverNode' => $entity->getServerNode(),
+            'breadcrumb' => $entity->getBreadcrumb(),
         ];
     }
 
@@ -101,6 +103,7 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
     public function mapDataToEntity(array $data, WebsiteSettingsGeneral $entity): void
     {
         $entity->setServerNode($data['serverNode'] ?? false);
+        $entity->setBreadcrumb($data['breadcrumb'] ?? true);
     }
 
     public function getSecurityContext(): string
