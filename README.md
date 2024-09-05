@@ -29,6 +29,8 @@
 
 * Manage website settings
 * Manage blocks templates settings
+* Manage colors settings
+* Manage fonts settings
 
 ## 🚀 Installation
 
