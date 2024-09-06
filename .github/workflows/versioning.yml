@@ -11,11 +11,15 @@ jobs:
         if: github.event.pull_request.merged == true
 
         steps:
-            # Étape 1 : Cloner le dépôt
             -   name: Checkout repository
-                uses: actions/checkout@v2
+                uses: actions/checkout@v4
 
-            # Étape 2 : Extraire le numéro de version depuis le titre de la PR
+            -   name: Set up Node.js
+                uses: actions/setup-node@v4
+                with:
+                    node-version: '22'
+
+            # Étape 1 : Extraire le numéro de version depuis le titre de la PR
             -   name: Extract version from PR title
                 id: extract_version
                 run: |
@@ -27,7 +31,7 @@ jobs:
                     fi
                     echo "VERSION=$VERSION" >> $GITHUB_ENV
 
-            # Étape 3 : Mettre à jour la version dans les fichiers
+            # Étape 2 : Mettre à jour la version dans les fichiers
             -   name: Update version in files
                 run: |
                     VERSION=${{ env.VERSION }}
@@ -44,28 +48,27 @@ jobs:
 
                     echo "Updated files with version: $VERSION"
 
-            # Étape 4 : Commit et push des changements sur dev
-            -   name: Commit and push changes to dev branch
-                run: |
-                    git config --local user.name "GitHub Action"
-                    git config --local user.email "action@github.com"
-                    git checkout dev
-                    git add README.md composer.json assets/package.json
-                    git commit -m "chore: update version to $VERSION"
-                    git push origin dev
-
-            # Étape 5 : Fusionner dev dans main
-            -   name: Merge dev into main
+            # Étape 3 : Commit et push des changements
+            -   name: Commit and push changes
                 run: |
                     git config --local user.name "GitHub Action"
                     git config --local user.email "action@github.com"
                     git checkout main
-                    git pull origin dev
+                    git add README.md composer.json assets/package.json
+                    git commit -m "chore(release): update version to $VERSION"
                     git push origin main
 
-            # Étape 6 : Créer un nouveau tag avec la version
+            # Étape 4 : Créer un tag
             -   name: Create and push tag
                 run: |
                     VERSION=${{ env.VERSION }}
                     git tag -a "$VERSION" -m "Release version $VERSION"
                     git push origin "$VERSION"
+
+            # Étape 5 : Fusionner main dans dev pour synchroniser
+            -   name: Merge main into dev
+                run: |
+                    git checkout dev
+                    git pull origin dev
+                    git merge main
+                    git push origin dev
