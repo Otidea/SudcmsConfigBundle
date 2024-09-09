@@ -27,7 +27,7 @@
                         </meta>
                     </param>
 
-                    <param name="gallery">
+                    <param name="galery">
                         <meta>
                             <title>sudcms.website_settings.block_type.gallery</title>
                         </meta>
@@ -66,12 +66,6 @@
                     <param name="text">
                         <meta>
                             <title>sudcms.website_settings.block_type.text</title>
-                        </meta>
-                    </param>
-
-                    <param name="text_image">
-                        <meta>
-                            <title>sudcms.website_settings.block_type.text_image</title>
                         </meta>
                     </param>
 

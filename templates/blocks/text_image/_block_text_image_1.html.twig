@@ -1,17 +1,21 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 
 {% block block_content %}
-    <div class="grid {% if block.image|length > 0 %}lg:grid-cols-2{% endif %}" {{ stimulus_controller('bloc_text_image_1') }} data-animation="{{ block.block_style.animation }}">
-        <div class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} h-full flex flex-col justify-center sm:text-lg lg:px-6 p-6 ">
-            {% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-            {% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
-                'class': 'xl:w-4/5 mx-auto'
-            } %}
-        </div>
-        {% if block.image|length > 0 %}
-            {% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-                'class': ''
-            } %}
-        {% endif %}
-    </div>
+	<div
+		class="grid {% if block.image|length > 0 %}lg:grid-cols-2{% endif %}" {{ stimulus_controller('bloc_text_image_1') }}
+		data-animation="{{ block.block_style.animation }}">
+		<div
+			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} h-full flex flex-col justify-center sm:text-lg lg:px-6 p-6 ">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
+				'class': 'xl:w-4/5 mx-auto'
+			} %}
+		</div>
+		{% if block.image|length > 0 %}
+			{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+				'class': '',
+				'image' : block.image[0]
+			} %}
+		{% endif %}
+	</div>
 {% endblock %}

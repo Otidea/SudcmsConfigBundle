@@ -1,7 +1,7 @@
 {# Création des variables CSS depuis les couleurs insérées en BO #}
 <style>
 	:root {
-	{% for colors in website_settings().colors %} -- {{ colors.name }}: {{ colors.hexadecimalColor }};
+	{% for colors in website_settings().colors %} {{ '--'~colors.name }}: {{ colors.hexadecimalColor }};
 	{% endfor %}
 	}
 </style>

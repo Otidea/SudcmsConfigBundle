@@ -1,0 +1,59 @@
+{% block block_content %}
+<div {{ stimulus_controller('otd/sudcms-config-bundle/block_galery_2') }}>
+	<div class="text-center">
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+	</div>
+	<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+		{% for image in block.image %}
+			<div class="w-full">
+				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="{{ image.tilte }}">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-auto max-w-full object-cover',
+						'image' : image
+					} %}
+				</a>
+			</div>
+		{% endfor %}
+	</div>
+	<div class="grid gap-4">
+		{% for images in block.image %}
+
+		<div class="w-full">
+			<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
+				{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+					'class': 'h-auto max-w-full object-cover'
+				} %}
+			</a>
+			{% endif %}
+		</div>
+		{% endfor %}
+	</div>
+	<div class="grid gap-4">
+		{% for images in block.image %}
+			{% if block.image|length > 0 %}
+				<div class="w-full">
+				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-auto max-w-full object-cover'
+					} %}
+				</a>
+			{% endif %}
+			</div>
+		{% endfor %}
+	</div>
+	<div class="grid gap-4">
+		{% for images in block.image %}
+			{% if block.image|length > 0 %}
+				<div class="w-full">
+				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-auto max-w-full object-cover'
+					} %}
+				</a>
+			{% endif %}
+			</div>
+		{% endfor %}
+	</div>
+</div>
+</div>
+{% endblock %}

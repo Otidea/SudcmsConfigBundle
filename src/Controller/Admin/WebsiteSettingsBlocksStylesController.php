@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
@@ -234,7 +234,18 @@ class WebsiteSettingsBlocksStylesController extends AbstractRestController imple
                 $items[] = [
                     'id' => $content->getUuid(),
                     'resourceKey' => PageDocument::RESOURCE_KEY,
-                    'title' => $this->translator->trans('sudcms.website_settings.reference_page_title', [], 'admin') . ' ' . $content->getTitle() . ' / ' . $this->translator->trans('sudcms.website_settings.locale', [], 'admin') . $this->translator->trans('sudcms.colon', [], 'admin') . ' ' . $reference->getReferenceLocale(),
+                    'title' => $this->translator->trans(
+                            'sudcms.website_settings.reference_page_title',
+                            [],
+                            'admin'
+                        ) . ' ' . $content->getTitle() . ' / ' . $this->translator->trans(
+                            'sudcms.website_settings.locale', [],
+                            'admin'
+                        ) . $this->translator->trans(
+                            'sudcms.colon',
+                            [],
+                            'admin'
+                        ) . ' ' . $reference->getReferenceLocale(),
                 ];
             }
         }

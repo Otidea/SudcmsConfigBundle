@@ -1,0 +1,20 @@
+{% block block_content %}
+	<div
+		class="p-3 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings().blocks.shape ?? 'normal' }}{{ website_settings().blocks.radius ?? '' }}">
+		<div class="text-center">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		</div>
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+			{% for image in block.image %}
+				<div class="w-full">
+					<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}">
+						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+							'class': 'h-auto max-w-full object-cover',
+							'image' : image
+						} %}
+					</a>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+{% endblock %}

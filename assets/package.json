@@ -22,16 +22,42 @@
 				"main": "controllers/bloc_text_image_1.js",
 				"enabled": true,
 				"fetch": "lazy"
+			},
+			"block_map_1": {
+				"main": "controllers/block_map_1.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"block_galery_2": {
+				"main": "controllers/block_galery_2.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"block_galery_3": {
+				"main": "controllers/block_galery_3.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"block_galery_4": {
+				"main": "controllers/block_galery_4.js",
+				"enabled": true,
+				"fetch": "lazy"
 			}
 		},
 		"importmap": {
-			"@hotwired/stimulus": "^3.0.0"
+			"@hotwired/stimulus": "^3.0.0",
+			"ol": "^10.1.0",
+			"@fancyapps/ui": "^5.0.36"
 		}
 	},
 	"peerDependencies": {
-		"@hotwired/stimulus": "^3.0.0"
+		"@hotwired/stimulus": "^3.0.0",
+		"ol": "^10.1.0",
+		"@fancyapps/ui": "^5.0.36"
 	},
 	"devDependencies": {
-		"@hotwired/stimulus": "^3.0.0"
+		"@hotwired/stimulus": "^3.0.0",
+		"ol": "^10.1.0",
+		"@fancyapps/ui": "^5.0.36"
 	}
 }
