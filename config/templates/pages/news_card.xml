@@ -29,7 +29,7 @@
             </params>
         </property>
 
-        <property name="datePublished" type="date">
+        <property name="datePublished" type="datetime">
             <meta>
                 <title>sudcms.publishedDate</title>
             </meta>
