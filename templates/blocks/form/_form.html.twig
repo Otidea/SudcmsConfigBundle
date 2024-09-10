@@ -1,0 +1,36 @@
+<section class="mt-2 ">
+	<div
+		class="grid lg:grid-cols-1 pb-10 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings().blocks.shape ?? 'normal' }}{{ website_settings().blocks.radius ?? '' }}">
+		<div class="text-gray-500 flex flex-col justify-center sm:text-lg p-5 pb-0 max-w-screen-md mx-auto">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		</div>
+		<div>
+			<form class="md:max-w-screen-sm max-w-[80%] mx-auto pt-1">
+				<div class="mb-2">
+					<input type="text" id="prenom"
+						   class="bg-gray-50 text-gray-900 text-sm border-none block w-full p-2.5 " placeholder="Nom"
+						   required/>
+				</div>
+				<div class="mb-2">
+					<input type="text" id="nom" class="bg-gray-50 text-gray-900 text-sm border-none block w-full p-2.5 "
+						   placeholder="Prénom" required/>
+				</div>
+				<div class="mb-2">
+					<textarea id="story" name="story"
+							  class="bg-gray-50 text-gray-900 text-sm border-none block w-full p-2.5" rows="5" cols="33"
+							  placeholder="Méssage *"></textarea>
+				</div>
+				<div class="flex items-start mb-5">
+					<div class="flex items-center h-5">
+						<input id="remember" type="checkbox" value="" class="w-4 h-4bg-gray-50" required/>
+					</div>
+					<label for="remember" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">RGPD</label>
+				</div>
+				<button type="submit"
+						class="text-white bg-gray-400 uppercase font-medium  text-sm block px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-48 mx-auto">
+					Submit
+				</button>
+			</form>
+		</div>
+	</div>
+</section>

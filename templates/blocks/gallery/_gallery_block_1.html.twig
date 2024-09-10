@@ -1,6 +1,6 @@
 {% block block_content %}
 	<div
-		class="p-3 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings().blocks.shape ?? 'normal' }}{{ website_settings().blocks.radius ?? '' }}">
+		class="p-3 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} overflow-hidden {{ website_settings().blocks.shape ?? 'normal' }}{{ website_settings().blocks.radius ?? '' }}">
 		<div class="text-center">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
@@ -9,7 +9,7 @@
 				<div class="w-full">
 					<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}">
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-							'class': 'h-auto max-w-full object-cover',
+							'class': 'h-auto max-w-full object-cover overflow-hidden ' ~ (website_settings().blocks.shape ?? 'normal') ~ (website_settings().blocks.radius ?? ''),
 							'image' : image
 						} %}
 					</a>

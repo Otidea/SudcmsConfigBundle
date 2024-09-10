@@ -1,0 +1,21 @@
+<section
+	class="mt-2 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings().blocks.shape ?? 'normal' }}{{ website_settings().blocks.radius ?? '' }}">
+	<div class="lg:py-16 py-8">
+		<div>
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		</div>
+		<div class="grid lg:grid-cols-3 w-3/5 mx-auto gap-12">
+			{% for keyFigure in block.key_figures %}
+				<div class="flex justify-center items-center flex-col">
+					<span class="text-9xl font-bold">{{ keyFigure.number }}</span>
+					{% if  keyFigure.title %}
+						<span class="text-3xl uppercase font-bold">{{ keyFigure.title }}</span>
+					{% endif %}
+					{% if  keyFigure.subTitle %}
+						<span>{{ keyFigure.subTitle }}</span>
+					{% endif %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>

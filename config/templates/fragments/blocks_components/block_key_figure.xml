@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<properties xmlns="http://schemas.sulu.io/template/template"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <block name="key_figures" default-type="key-figure" minOccurs="0">
+        <meta>
+            <title lang="fr">Figures Clés</title>
+            <title lang="en">Key Figures</title>
+        </meta>
+
+        <params>
+            <param name="add_key_figure">
+                <meta>
+                    <title>Ajouter une figure clé</title>
+                </meta>
+            </param>
+        </params>
+
+        <types>
+            <type name="key-figure">
+                <meta>
+                    <title lang="de">Zahl</title>
+                    <title lang="en">Number</title>
+                </meta>
+
+                <properties>
+                    <property name="title" type="text_line" colspan="4">
+                        <meta>
+                            <title>sudcms.title</title>
+                        </meta>
+                    </property>
+                    <property name="subTitle" type="text_line" colspan="4">
+                        <meta>
+                            <title>sudcms.subtitle</title>
+                        </meta>
+                    </property>
+                    <property name="number" type="number" colspan="4">
+                        <meta>
+                            <title>sudcms.number</title>
+                        </meta>
+                    </property>
+                </properties>
+            </type>
+        </types>
+    </block>
+</properties>

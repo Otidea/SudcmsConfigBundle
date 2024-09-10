@@ -121,9 +121,9 @@
                 </properties>
             </type>
 
-            <type name="galery">
+            <type name="gallery">
                 <meta>
-                    <title>sudcms.galery</title>
+                    <title>sudcms.gallery</title>
                 </meta>
 
                 <properties>
@@ -141,7 +141,7 @@
                         <params>
                             <param name="request_parameters" type="collection">
                                 <param name="isActive" value="true"/>
-                                <param name="blockType" value="galery"/>
+                                <param name="blockType" value="gallery"/>
                             </param>
                         </params>
                     </property>
@@ -340,6 +340,32 @@
 
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                </properties>
+            </type>
+
+            <type name="key_figures">
+                <meta>
+                    <title>Figures Clés</title>
+                </meta>
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="../fragments/blocks_components/block_key_figure.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                              xpointer(/sulu:properties/sulu:block[@name='key_figures'])"/>
+                    <xi:include href="blocks_components/block_colors.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                    <property name="block_style" type="single_blocks_styles_selection">
+                        <meta>
+                            <title>Style du Bloc</title>
+                        </meta>
+                        <params>
+                            <param name="request_parameters" type="collection">
+                                <param name="isActive" value="true"/>
+                                <param name="blockType" value="key_figures"/>
+                            </param>
+                        </params>
+                    </property>
                 </properties>
             </type>
         </types>

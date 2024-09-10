@@ -38,7 +38,7 @@
 			"list": "Liste des événements"
 		},
 		"form": "Formulaire",
-		"galery": "Galerie",
+		"gallery": "Galerie",
 		"hero_section_image": "Image haut de page",
 		"illustration_image": "Image d'illustration",
 		"image": "Image",
@@ -84,6 +84,7 @@
 		"startDate": "Date de début",
 		"subtitle": "Sous-titre",
 		"text": "Texte",
+		"number": "Chiffre clé",
 		"text-image": "Texte / Image",
 		"text-images": "Texte / Galerie",
 		"title": "Titre",

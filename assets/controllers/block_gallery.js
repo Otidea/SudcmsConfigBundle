@@ -10,7 +10,7 @@ import {Autoplay} from "@fancyapps/ui/dist/carousel/carousel.autoplay.esm.js";
 export default class extends Controller {
 	connect() {
 		const key = parseFloat(this.element.dataset.configBundleKey);
-
+		console.log(key)
 		Fancybox.bind("[data-fancybox]", {
 			// Your custom options
 		});
@@ -18,6 +18,7 @@ export default class extends Controller {
 		const container = document.getElementById("carousel-gallery-" + key);
 		const options = {
 			infinite: true,
+			showProgress: false,
 			Autoplay: {
 				timeout: 5000,
 			},

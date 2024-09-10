@@ -28,18 +28,8 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
-			"block_galery_2": {
-				"main": "controllers/block_galery_2.js",
-				"enabled": true,
-				"fetch": "lazy"
-			},
-			"block_galery_3": {
-				"main": "controllers/block_galery_3.js",
-				"enabled": true,
-				"fetch": "lazy"
-			},
-			"block_galery_4": {
-				"main": "controllers/block_galery_4.js",
+			"block_gallery": {
+				"main": "controllers/block_gallery.js",
 				"enabled": true,
 				"fetch": "lazy"
 			}
