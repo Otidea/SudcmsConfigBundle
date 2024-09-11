@@ -1,0 +1,14 @@
+<div class="text-center bg-{{ block.block_color.backgroundColor.name ?? 'white' }}">
+	{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+	<div class="flex flex-wrap justify-center space-x-2 ">
+		{% for document in block.document %}
+			{% for doc in document.documents %}
+				<a href="{{ doc.url }}"
+				   class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium text-sm px-10 py-2.5 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800 {{ website_settings().blocks.shape == "rounded-full" ? website_settings().blocks.shape ?? 'normal' :  (website_settings().blocks.shape ?? 'normal') ~ (website_settings().blocks.radius ?? '') }} "
+				   download>
+					{{ doc.title ?? 'Download' }}
+				</a>
+			{% endfor %}
+		{% endfor %}
+	</div>
+</div>

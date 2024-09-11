@@ -1,6 +1,8 @@
 {
 	"sudcms": {
 		"add_block": "Add block",
+		"add_key_figure": "Ajouter un bloc Chiffres clés",
+		"add_document": "Ajouter un document",
 		"address_book": {
 			"": "Address book",
 			"add": "Add contact",
@@ -129,7 +131,9 @@
 				"phone": "Phone",
 				"text": "Text",
 				"text_image": "Text / Image",
-				"text_images": "Text / Gallery"
+				"text_images": "Text / Gallery",
+				"key_figures": "Key Figure",
+				"document": "Document"
 			},
 			"isActiveBreadcrumb": "Breadcrumb activated",
 			"class": "Class",

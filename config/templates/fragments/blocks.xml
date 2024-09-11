@@ -345,7 +345,7 @@
 
             <type name="key_figures">
                 <meta>
-                    <title>Figures Clés</title>
+                    <title>sudcms.website_settings.block_type.key_figures</title>
                 </meta>
                 <properties>
                     <xi:include href="blocks_components/block_header.xml"
@@ -363,6 +363,34 @@
                             <param name="request_parameters" type="collection">
                                 <param name="isActive" value="true"/>
                                 <param name="blockType" value="key_figures"/>
+                            </param>
+                        </params>
+                    </property>
+                </properties>
+            </type>
+
+            <type name="document">
+                <meta>
+                    <title>document</title>
+                </meta>
+                <properties>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <xi:include href="../fragments/blocks_components/block_document.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                              xpointer(/sulu:properties/sulu:block[@name='document'])"/>
+
+                    <xi:include href="blocks_components/block_colors.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+                    <property name="block_style" type="single_blocks_styles_selection">
+                        <meta>
+                            <title>Style du Bloc</title>
+                        </meta>
+                        <params>
+                            <param name="request_parameters" type="collection">
+                                <param name="isActive" value="true"/>
+                                <param name="blockType" value="document"/>
                             </param>
                         </params>
                     </property>

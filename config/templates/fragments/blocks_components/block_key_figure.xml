@@ -5,25 +5,19 @@
 
     <block name="key_figures" default-type="key-figure" minOccurs="0">
         <meta>
-            <title lang="fr">Figures Clés</title>
-            <title lang="en">Key Figures</title>
+            <title>sudcms.website_settings.block_type.key_figures</title>
         </meta>
 
         <params>
-            <param name="add_key_figure">
+            <param name="add_button_text">
                 <meta>
-                    <title>Ajouter une figure clé</title>
+                    <title>sudcms.add_key_figure</title>
                 </meta>
             </param>
         </params>
 
         <types>
             <type name="key-figure">
-                <meta>
-                    <title lang="de">Zahl</title>
-                    <title lang="en">Number</title>
-                </meta>
-
                 <properties>
                     <property name="title" type="text_line" colspan="4">
                         <meta>

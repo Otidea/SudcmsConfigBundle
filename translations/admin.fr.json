@@ -1,6 +1,8 @@
 {
 	"sudcms": {
 		"add_block": "Ajouter un bloc",
+		"add_key_figure": "Ajouter un bloc Chiffres clés",
+		"add_document": "Ajouter un document",
 		"address_book": {
 			"": "Carnet d'adresses",
 			"add": "Ajouter un contact",
@@ -129,7 +131,9 @@
 				"phone": "Téléphone",
 				"text": "Texte",
 				"text_image": "Texte / Image",
-				"text_images": "Texte / Galerie"
+				"text_images": "Texte / Galerie",
+				"key_figures": "Chiffres clés",
+				"document": "Documents"
 			},
 			"isActiveBreadcrumb": "Fil d'Ariane activé",
 			"class": "Class",

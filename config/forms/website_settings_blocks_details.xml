@@ -58,7 +58,7 @@
                                 </meta>
                             </param>
 
-                            <param name="circle">
+                            <param name="rounded-full">
                                 <meta>
                                     <title>sudcms.website_settings.shape.circle</title>
                                 </meta>

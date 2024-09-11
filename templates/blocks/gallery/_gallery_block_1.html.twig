@@ -8,9 +8,20 @@
 			{% for image in block.image %}
 				<div class="w-full">
 					<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}">
+
+						{% set shape_class = website_settings().blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings().blocks.shape ?? 'normal' %}
+
+						{% if shape_class == "rounded-full" %}
+							{% set full_class = shape_class %}
+							{% set size_classes = 'lg:w-[320px] lg:h-[320px] md:w-[300px] md:h-[300px] w-[300px] h-[300px] mx-auto ' %}
+						{% else %}
+							{% set full_class = shape_class ~ (website_settings().blocks.radius ?? '') %}
+							{% set size_classes = ' ' %}
+						{% endif %}
+
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-							'class': 'h-auto max-w-full object-cover overflow-hidden ' ~ (website_settings().blocks.shape ?? 'normal') ~ (website_settings().blocks.radius ?? ''),
-							'image' : image
+							'class': 'object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+							'image': image
 						} %}
 					</a>
 				</div>
