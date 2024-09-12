@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
@@ -12,19 +12,13 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Doctrine\ORM\EntityManagerInterface;
 use Twig\Extension\AbstractExtension;
+use Twig\Extension\GlobalsInterface;
 use Twig\TwigFunction;
 
-class WebsiteSettingsExtension extends AbstractExtension
+class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInterface
 {
-    public function __construct(private EntityManagerInterface $entityManager)
+    public function __construct(private readonly EntityManagerInterface $entityManager)
     {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('website_settings', [$this, 'websiteSettings']),
-        ];
     }
 
     public function websiteSettings(): array
@@ -43,6 +37,13 @@ class WebsiteSettingsExtension extends AbstractExtension
             'general' => $general,
             'googleFonts' => $googleFonts,
             'fonts' => $fonts,
+        ];
+    }
+
+    public function getGlobals(): array
+    {
+        return [
+            'website_settings' => $this->websiteSettings(),
         ];
     }
 }

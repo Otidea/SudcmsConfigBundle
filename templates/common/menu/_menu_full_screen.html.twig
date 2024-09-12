@@ -5,9 +5,9 @@
 			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
 		{% endif %}
 	</div>
-	
+
 	<div id="burger-button-menu" {{ stimulus_controller('otd/sudcms-config-bundle/burger_button_menu') }}
-		 data-animation="{{ website_settings().menu.animationMenu }}"
+		 data-animation="{{ website_settings.menu.animationMenu }}"
 		 data-burger-open-button-color="{{ burgerOpenButtonColor ?? 'bg-black' }}"
 		 data-burger-close-button-color="{{ burgerCloseButtonColor ?? 'bg-black' }}"
 		 data-display-logo="{{ displayLogo is defined and displayLogo ? 'true' : 'false' }}"
@@ -20,7 +20,7 @@
 </nav>
 
 <div id="fullscreen-menu"
-	 class="fixed top-0 right-0 w-full h-full {{ menuBackground ?? 'bg-white' }} flex justify-center items-center menu menu-hidden-{{ website_settings().menu.animationMenu }} z-40">
+	 class="fixed top-0 right-0 w-full h-full {{ menuBackground ?? 'bg-white' }} flex justify-center items-center menu menu-hidden-{{ website_settings.menu.animationMenu }} z-40">
 	<div class="{{ titleAlignment ?? 'text-center' }} {{ titleColor ?? 'text-black' }}">
 		{% if displayLogo is defined and displayLogo %}
 			{% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
@@ -35,7 +35,7 @@
 					</a>
 				</li>
 			{% endif %}
-			{% for item in sulu_navigation_root_tree('main', website_settings().menu.nbChildInMenu) %}
+			{% for item in sulu_navigation_root_tree('main', website_settings.menu.nbChildInMenu) %}
 				<li>
 					<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}" class="text-xl">
 						{{ item.title }}

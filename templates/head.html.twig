@@ -1,15 +1,15 @@
 {# Création des variables CSS depuis les couleurs insérées en BO #}
 <style>
 	:root {
-	{% for colors in website_settings().colors %} {{ '--'~colors.name }}: {{ colors.hexadecimalColor }};
+	{% for colors in website_settings.colors %} {{ '--'~colors.name }}: {{ colors.hexadecimalColor }};
 	{% endfor %}
 	}
 </style>
 
 {# Chargement des FONTS GOOGLE insérées depuis le BO #}
-{% if website_settings().googleFonts and website_settings().googleFonts|length > 0 %}
+{% if website_settings.googleFonts and website_settings.googleFonts|length > 0 %}
 	{% set allFonts = '' %}
-	{% for font in website_settings().googleFonts %}
+	{% for font in website_settings.googleFonts %}
 		{% if loop.first %}
 			{% set allFonts = allFonts ~ font.googleApiFontFamily %}
 		{% else %}
@@ -22,9 +22,9 @@
 {% endif %}
 
 {# Chargement du CSS associé aux FONTS GOOGLE insérées depuis le BO #}
-{% if website_settings().fonts and website_settings().fonts|length > 0 %}
+{% if website_settings.fonts and website_settings.fonts|length > 0 %}
 	<style>
-		{% for font in website_settings().fonts %}
+		{% for font in website_settings.fonts %}
 		.{{ font.cssClass }} {
 			font-family: '{{ font.fontFamily }}', sans-serif;
 			font-weight: {{ font.fontWeight }};
