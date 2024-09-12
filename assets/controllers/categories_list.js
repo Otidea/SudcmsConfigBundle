@@ -6,6 +6,7 @@ export default class extends Controller {
 
 	filter(datas) {
 		let elements = document.querySelectorAll('div[data-grid-card]');
+
 		elements.forEach(element => {
 			if (datas.params.category === 'all') {
 				element.style.display = 'block';
