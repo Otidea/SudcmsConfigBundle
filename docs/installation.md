@@ -133,7 +133,8 @@ Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` s
 ```twig
 {% block footer %}
     {% include '@OtdSudcmsConfig/common/footer/_footer.html.twig' with {
-        'footerBackground': 'bg-white',
+        'footerBackgroundColor': 'bg-white',
+        'footerTextColor': 'text-black',
         'logoHeight': 'h-8',
         'displayLogoTitle': true,
     } %}
