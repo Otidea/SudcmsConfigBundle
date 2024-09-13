@@ -18,13 +18,8 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
-			"bloc_text_image_1": {
-				"main": "controllers/bloc_text_image_1.js",
-				"enabled": true,
-				"fetch": "lazy"
-			},
-			"block_map_1": {
-				"main": "controllers/block_map_1.js",
+			"block_map": {
+				"main": "controllers/block_map.js",
 				"enabled": true,
 				"fetch": "lazy"
 			},

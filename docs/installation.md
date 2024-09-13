@@ -164,7 +164,19 @@ Ajouter la configuration suivante dans le fichier `./assets/controllers.json` si
 {
     "controllers": {
         "@otd/sudcms-config-bundle": {
-            "menu": {
+            "burger_button_menu": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "categories_list": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "block_gallery": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "block_map": {
                 "enabled": true,
                 "fetch": "lazy"
             }
