@@ -6,7 +6,7 @@
 	{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
 		{% set backgroundImage = "style=\"background-image: url('" ~ content.hero_section_image[0].url ~ "')\"" %}
 		{% if content.hero_section_image[0].fileVersion.focusPointX %}
-			{% set focus = "focus-" ~ content.hero_section_image[0].fileVersion.focusPointX ~ "-" ~ content.hero_section_image[0].fileVersion.focusPointY %}
+			{% set focus = "focus-bg-" ~ content.hero_section_image[0].fileVersion.focusPointX ~ "-" ~ content.hero_section_image[0].fileVersion.focusPointY %}
 		{% endif %}
 	{% endif %}
 
@@ -17,7 +17,7 @@
 					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-white">
 						{{ content.title }}
 					</h1>
-					{% if not website_settings().general or website_settings().general.breadcrumb %}
+					{% if not website_settings.general or website_settings.general.breadcrumb %}
 						<div class="mt-10 flex items-center justify-center gap-x-6">
 							{% for item in sulu_breadcrumb(uuid) %}
 								<a class="text-white" href="{{ sulu_content_path(item.url) }}">

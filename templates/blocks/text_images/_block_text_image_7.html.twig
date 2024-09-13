@@ -1,0 +1,16 @@
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+
+{% block block_content %}
+	<div
+		class="flex justify-center items-center lg:relative bg-cover bg-center {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }}"
+		style="background-image: url('{{ asset(block.image[0].url) }}');">
+		<div
+			class="text-gray-500 p-6 sm:text-lg w-9/12 bg-white my-14 lg:my-32 lg:py-5 {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }}">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
+				'class': 'xl:w-4/5 mx-auto'
+			} %}
+		</div>
+	</div>
+{% endblock %}
+

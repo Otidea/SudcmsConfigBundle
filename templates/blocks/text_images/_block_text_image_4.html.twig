@@ -1,0 +1,28 @@
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+
+{% block block_content %}
+	<div
+		class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} flex justify-center flex-col lg:flex-row overflow-hidden {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }}" {{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		data-config-bundle-key="{{ key }}" data-animation="{{ block.block_style.animation }}">
+		<div
+			class="lg:w-5/12 sm:text-lg p-4  flex flex-col justify-center">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
+				'class': 'xl:w-4/5 mx-auto'
+			} %}
+		</div>
+		<div id="carousel-gallery-{{ key }}"
+			 class="{% if block.image|length > 0 %}f-carousel{% endif %} grid lg:w-3/5 lg:mt-0 h-full {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }}">
+			{% for image in block.image %}
+				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				   class="f-carousel__slide">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-full max-w-full object-cover ' ~ (website_settings.blocks.shape ?? 'normal' )~( website_settings.blocks.radius ?? '' ),
+						'image' : image
+					} %}
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+{% endblock %}
+

@@ -1,16 +1,16 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
-	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_map_1') }}
-		data-config-bundle-lat="{{ block.location.lat }}"
-		data-config-bundle-long="{{ block.location.long }}"
-		data-config-bundle-zoom="{{ block.location.zoom }}"
-		data-config-bundle-key="{{ key }}"
-		class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings().blocks.shape ?? 'normal' }}{{ website_settings().blocks.radius ?? '' }}">
-		<div>
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
-		<div class="relative w-full h-96">
-			<div class="relative w-full h-96" id="map-{{ key }}"></div>
-		</div>
-	</div>
+    <div {{ stimulus_controller('otd/sudcms-config-bundle/block_map_1') }}
+            data-config-bundle-lat="{{ block.location.lat }}"
+            data-config-bundle-long="{{ block.location.long }}"
+            data-config-bundle-zoom="{{ block.location.zoom }}"
+            data-config-bundle-key="{{ key }}"
+            class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }}">
+        <div>
+            {% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+        </div>
+        <div class="relative w-full h-96">
+            <div class="relative w-full h-96" id="map-{{ key }}"></div>
+        </div>
+    </div>
 {% endblock %}

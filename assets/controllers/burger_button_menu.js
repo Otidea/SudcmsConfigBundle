@@ -15,8 +15,6 @@ export default class extends Controller {
 		this.element.addEventListener('click', () => {
 			this.element.classList.toggle('tham-active');
 
-			console.log(displayLogo);
-
 			if (this.element.classList.contains('tham-active')) {
 				body.classList.add('overflow-hidden');
 				fullscreenMenu.classList.toggle('menu-hidden-' + animationMenu);
