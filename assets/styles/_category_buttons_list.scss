@@ -1,25 +1,13 @@
 @layer components {
-  .category-buttons-list__section {
-    @apply w-full my-2 inline-flex rounded-md justify-center;
+    .category-buttons-list__section {
+        @apply w-full my-2 inline-flex rounded-md justify-center;
 
-    .category-buttons-list__button {
-      @apply px-4 py-2 text-sm font-medium text-gray-900 bg-white border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700;
+        .category-buttons-list__button {
+            @apply px-4 py-2 text-sm font-medium text-gray-900 bg-white border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700;
 
-      &.category-buttons-list__first {
-        @apply border rounded-s-lg;
-      }
-
-      &.category-buttons-list__last {
-        @apply border rounded-e-lg;
-      }
-
-      &.category-buttons-list__middle {
-        @apply border-t border-b;
-      }
-
-      &.category-buttons-list__active {
-        @apply text-blue-700;
-      }
+            &.category-buttons-list__active {
+                @apply text-blue-700;
+            }
+        }
     }
-  }
 }
