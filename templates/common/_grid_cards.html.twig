@@ -1,4 +1,4 @@
-<div id="grid-cards" class="grid grid-cols-3 gap-4">
+<div id="grid-cards" class="grid grid-cols-3 gap-4 my-2">
 	{% for card in cards %}
 		{% if not app.request.query.get('categories') or app.request.query.get('categories') in card.categsId %}
 			{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {

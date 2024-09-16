@@ -108,14 +108,28 @@ class WebsiteSettingsBlocksController extends AbstractRestController implements
      */
     public function mapDataToEntity(array $data, WebsiteSettingsBlocks $entity): void
     {
+        $radius = 'rounded' === $data['shape'] ? ($data['radius'] ?: '') : null;
+
         $entity->setLayout($data['layout'] ?? null);
         $entity->setShape($data['shape'] ?? null);
-        $entity->setRadius($data['radius'] ?? null);
-        $entity->setTitleFont($this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($data['titleFont']) ?? null);
+        $entity->setRadius($radius);
+        $entity->setTitleFont(
+            $data['titleFont']
+                ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($data['titleFont'])
+                : null,
+        );
         $entity->setTitleAlign($data['titleAlign'] ?? null);
-        $entity->setSubTitleFont($this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($data['subTitleFont']) ?? null);
+        $entity->setSubTitleFont(
+            $data['subTitleFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['subTitleFont'],
+            ) : null,
+        );
         $entity->setSubTitleAlign($data['subTitleAlign'] ?? null);
-        $entity->setParagraphFont($this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find($data['paragraphFont']) ?? null);
+        $entity->setParagraphFont(
+            $data['paragraphFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['paragraphFont'],
+            ) : null,
+        );
     }
 
     public function getSecurityContext(): string

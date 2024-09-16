@@ -1,19 +1,18 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
-use Doctrine\ORM\EntityManagerInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
-use Twig\TwigFunction;
 
 class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInterface
 {
@@ -37,6 +36,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             'general' => $general,
             'googleFonts' => $googleFonts,
             'fonts' => $fonts,
+            'isRounded' => 'rounded' === $blocks->getShape(),
         ];
     }
 

@@ -1,18 +1,18 @@
 <div
-	class="max-w-sm bg-white border border-gray-200 rounded-lg shadow"
+	class="max-w-sm bg-white border border-gray-200 {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} shadow"
 	data-categs="{{ categsId|json_encode }}"
 	data-grid-card
 >
 
 	{% if see_more and media %}
 		<a href="{{ content_url }}">
-			<img class="rounded-t-lg"
+			<img class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}"
 				 src="{{ media.url }}"
 				 alt="{{ media.title }}"
 				 title="{{ media.description|default(media.title) }}"/>
 		</a>
 	{% elseif media %}
-		<img class="rounded-t-lg"
+		<img class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}"
 			 src="{{ media.url }}"
 			 alt="{{ media.title }}"
 			 title="{{ media.description|default(media.title) }}"/>
@@ -44,7 +44,7 @@
 					 fill="none" viewBox="0 0 14 10">
 					<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
 						  stroke-width="2"
-						  d="M1 5h12m0 0L9 1m4 4L9 9"/>
+						  d="M1 5h12m0 0L9 1m4 4L9 9"></path>
 				</svg>
 			</a>
 		{% endif %}

@@ -73,7 +73,7 @@
                     </meta>
 
                     <params>
-                        <param name="default_value" value="rounded-none"/>
+                        <param name="default_value" value=""/>
 
                         <param name="values" type="collection">
                             <param name="-sm">
@@ -121,7 +121,7 @@
                     </params>
                 </property>
 
-                <property name="titleFont" type="single_font_selection" colspan="6" mandatory="true">
+                <property name="titleFont" type="single_font_selection" colspan="6">
                     <meta>
                         <title>sudcms.website_settings.block_style.titleFont</title>
                     </meta>
@@ -162,7 +162,7 @@
                     </params>
                 </property>
 
-                <property name="subTitleFont" type="single_font_selection" colspan="6" mandatory="true">
+                <property name="subTitleFont" type="single_font_selection" colspan="6">
                     <meta>
                         <title>sudcms.website_settings.block_style.subTitleFont</title>
                     </meta>
@@ -204,7 +204,7 @@
                     </params>
                 </property>
 
-                <property name="paragraphFont" type="single_font_selection" colspan="6" mandatory="true">
+                <property name="paragraphFont" type="single_font_selection" colspan="6">
                     <meta>
                         <title>sudcms.website_settings.block_style.paragraphFont</title>
                     </meta>
