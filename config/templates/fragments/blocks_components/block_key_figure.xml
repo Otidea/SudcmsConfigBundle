@@ -3,7 +3,7 @@
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
 
-    <block name="key_figures" default-type="key-figure" minOccurs="0">
+    <block name="key_figures" default-type="key-figure" maxOccurs="3">
         <meta>
             <title>sudcms.website_settings.block_type.key_figures</title>
         </meta>
@@ -19,6 +19,13 @@
         <types>
             <type name="key-figure">
                 <properties>
+                    <property name="image" type="media_selection">
+                        <meta>
+                            <title>sudcms.images</title>
+                        </meta>
+
+                        <tag name="sulu.block_preview" priority="512"/>
+                    </property>
                     <property name="title" type="text_line" colspan="4">
                         <meta>
                             <title>sudcms.title</title>

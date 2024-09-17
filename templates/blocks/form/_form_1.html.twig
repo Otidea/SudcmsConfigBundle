@@ -1,41 +1,41 @@
 <section class="mt-2">
-    <div
-            class="grid lg:grid-cols-1 pb-10 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }}">
-        <div class="text-gray-500 flex flex-col justify-center sm:text-lg p-5 pb-0 max-w-screen-md mx-auto">
-            {% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-        </div>
-        <div>
-            <div class="md:max-w-screen-sm max-w-[80%] mx-auto pt-1">
-                {{ form_start(block.form, {'attr': {'id': 'custom_form_id'}}) }}
+	<div
+		class="grid lg:grid-cols-1 pb-10 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		<div class="text-gray-500 flex flex-col justify-center sm:text-lg p-5 pb-0 max-w-screen-md mx-auto">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		</div>
+		<div>
+			<div class="md:max-w-screen-sm max-w-[80%] mx-auto pt-1">
+				{{ form_start(block.form, {'attr': {'id': 'custom_form_id'}}) }}
 
-                <div class="my-custom-class-for-errors">
-                    {{ form_errors(block.form) }}
-                </div>
+				<div class="my-custom-class-for-errors">
+					{{ form_errors(block.form) }}
+				</div>
 
-                {% for child in block.form %}
-                    {% if child.vars.name != 'submit' and child.vars.name not in ['locale', 'type', 'typeId', 'formId', 'formName', 'checksum'] %}
-                        <div
-                                class="mb-2 {{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }} overflow-hidden">
-                            {{ form_label(child) }}
-                            {{ form_widget(child, {'attr': {'class': 'bg-gray-50 text-gray-900 text-sm border-none block w-full p-2.5'}}) }}
-                        </div>
-                    {% endif %}
-                {% endfor %}
+				{% for child in block.form %}
+					{% if child.vars.name != 'submit' and child.vars.name not in ['locale', 'type', 'typeId', 'formId', 'formName', 'checksum'] %}
+						<div
+							class="mb-2 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} overflow-hidden">
+							{{ form_label(child) }}
+							{{ form_widget(child, {'attr': {'class': 'bg-gray-50 text-gray-900 text-sm border-none block w-full p-2.5'}}) }}
+						</div>
+					{% endif %}
+				{% endfor %}
 
-                <div
-                        class="form-group ">
-                    {{ form_widget(block.form.submit, {
-                        'attr': {
-                            'class': 'text-white bg-gray-400 uppercase font-medium text-sm block px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-48 mx-auto '
-                            ~ (website_settings.blocks.shape ?? 'normal')
-                            ~ (website_settings.blocks.radius ?? '')
-                            ~ ' overflow-hidden'
-                        }
-                    }) }}
-                </div>
+				<div
+					class="form-group ">
+					{{ form_widget(block.form.submit, {
+						'attr': {
+							'class': 'text-white bg-gray-400 uppercase font-medium text-sm block px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-48 mx-auto '
+							~ (website_settings.blocks.shape ?? ' ')
+							~ (website_settings.blocks.radius ?? '')
+							~ ' overflow-hidden'
+						}
+					}) }}
+				</div>
 
-                {{ form_end(block.form) }}
-            </div>
-        </div>
-    </div>
+				{{ form_end(block.form) }}
+			</div>
+		</div>
+	</div>
 </section>

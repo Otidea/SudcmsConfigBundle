@@ -6,14 +6,14 @@
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style.animation }}" data-config-bundle-key="{{ key }}">
 		<div
-			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} h-full flex flex-col justify-center sm:text-lg lg:px-6 p-6 lg:{{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }} {{ website_settings.blocks.shape ?? 'normal' }}-t{{ website_settings.blocks.radius ?? '' }}">
+			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} h-full flex flex-col justify-center sm:text-lg lg:px-6 p-6 lg:{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.blocks.shape  ?? '' }}-t{{ website_settings.blocks.radius ?? '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': 'xl:w-4/5 mx-auto'
 			} %}
 		</div>
 		<div id="carousel-gallery-{{ key }}"
-			 class="{% if block.image|length > 0 %}f-carousel{% endif %} h-full lg:mt-0 lg:top-8 lg:left-[-50px] overflow-hidden lg:{{ website_settings.blocks.shape ?? 'normal' }}{{ website_settings.blocks.radius ?? '' }} {{ website_settings.blocks.shape ?? 'normal' }}-b{{ website_settings.blocks.radius ?? '' }}">
+			 class="{% if block.image|length > 0 %}f-carousel{% endif %} h-full lg:mt-0 lg:top-8 lg:left-[-50px] overflow-hidden lg:{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.blocks.shape  ?? '' }}-b{{ website_settings.blocks.radius ?? '' }}">
 			{% for image in block.image %}
 				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
 				   class="f-carousel__slide">
