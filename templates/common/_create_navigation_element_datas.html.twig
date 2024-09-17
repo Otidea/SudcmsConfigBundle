@@ -37,7 +37,7 @@
 			'description': navigation_element_datas.excerpt.description,
 			'content_url': navigation_element_datas.content.url,
 			'media': media,
-			"more_button": navigation_element_datas.excerpt.more|default('Lire plus'),
+			"more_button": navigation_element_datas.excerpt.more|default(extension.excerpt.more|default('sudcms.read_more'|trans)),
 			'see_more': true
 		}]) %}
 	{% endif %}

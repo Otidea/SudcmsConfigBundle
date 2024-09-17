@@ -2,7 +2,7 @@
 	<button
 		{{ stimulus_action('otd/sudcms-config-bundle/categories_list', 'filter', 'click') }}
 		data-otd--sudcms-config-bundle--categories-list-category-param="all"
-		class="category-buttons-list__button category-buttons-list__first{% if not app.request.query.get('categories') %} category-buttons-list__active{% endif %}"
+		class="category-buttons-list__button border{{ website_settings.isRounded ? ' rounded-s' ~ website_settings.blocks.radius : '' }}{% if not app.request.query.get('categories') %} category-buttons-list__active{% endif %}"
 		{% if not app.request.query.get('categories') %}aria-current="page"{% endif %}
 	>
 		All
@@ -13,7 +13,7 @@
 			data-otd--sudcms-config-bundle--categories-list-category-param="{{ category.id }}"
 			id="{{ category.key }}"
 			{% if category.id == app.request.query.get('categories') %}aria-current="page"{% endif %}
-			class="category-buttons-list__button {% if loop.last %}category-buttons-list__last{% else %}category-buttons-list__middle{% endif %}{% if category.id == app.request.query.get('categories') %} category-buttons-list__active{% endif %}"
+			class="category-buttons-list__button {% if loop.last %}border{{ website_settings.isRounded ? ' rounded-e' ~ website_settings.blocks.radius : '' }}{% else %}border-t border-b{% endif %}{% if category.id == app.request.query.get('categories') %} category-buttons-list__active{% endif %}"
 		>
 			{{ category.name }}
 		</button>
