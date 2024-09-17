@@ -36,7 +36,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             'general' => $general,
             'googleFonts' => $googleFonts,
             'fonts' => $fonts,
-            'isRounded' => 'rounded' === $blocks->getShape(),
+            'isRounded' => $blocks && 'rounded' === $blocks->getShape(),
         ];
     }
 
