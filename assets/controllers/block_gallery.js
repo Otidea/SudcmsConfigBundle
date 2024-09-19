@@ -20,7 +20,7 @@ export default class extends Controller {
 			infinite: true,
 			showProgress: false,
 			Autoplay: {
-				timeout: 1500000,
+				timeout: 3000,
 			},
 		};
 
