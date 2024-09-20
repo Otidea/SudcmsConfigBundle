@@ -100,6 +100,11 @@
 		"permalink": "Permalink",
 		"phone": "Phone",
 		"publishedDate": "Published date",
+		"role_hierarchy": {
+			"error": {
+				"super_admin": "You are not allowed to assign the role Super Admin to a user."
+			}
+		},
 		"seo": {
 			"important": "Important information for SEO"
 		},
