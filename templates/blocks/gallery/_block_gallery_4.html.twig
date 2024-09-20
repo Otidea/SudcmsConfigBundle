@@ -1,7 +1,13 @@
 {% block block_content %}
 	<div
-		class="flex flex-col items-center pt-5" {{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
-		data-config-bundle-key="{{ key }}">
+		class="flex flex-col items-center pt-5"
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		data-animation="{{ block.block_style.animation }}"
+		data-config-bundle-key="{{ key }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+	>
 		<div
 			class="flex justify-center relative {% if block.image|length > 0 %}f-carousel{% endif %} w-full overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 			id="carousel-gallery-{{ key }}">

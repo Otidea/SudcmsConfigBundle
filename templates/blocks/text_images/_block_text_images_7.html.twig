@@ -3,6 +3,12 @@
 {% block block_content %}
 	<div
 		class="flex justify-center items-center lg:relative bg-cover bg-center {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		data-animation="{{ block.block_style.animation }}"
+		data-config-bundle-key="{{ key }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 		style="background-image: url('{{ asset(block.image[0].url) }}');">
 		<div
 			class="p-6 sm:text-lg lg:w-3/5 w-9/12 bg-white my-14 lg:my-32 lg:py-5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">

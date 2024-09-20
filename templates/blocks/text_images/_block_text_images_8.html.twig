@@ -3,8 +3,13 @@
 {% block block_content %}
 	<div
 		class="grid lg:grid-cols-2 items-center lg:relative bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:my-20"
-		data-animation="{{ block.block_style.animation }}" {{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
-		data-config-bundle-key="{{ key }}">
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		data-animation="{{ block.block_style.animation }}"
+		data-config-bundle-key="{{ key }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+	>
 		<div class="sm:text-lg lg:px-6 p-6 m-0 lg:my-10 xl:min-h-[300px]">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
