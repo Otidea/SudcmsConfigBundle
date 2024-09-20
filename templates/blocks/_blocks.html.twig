@@ -1,15 +1,5 @@
-{% for block in content.blocks %}
-    {% if block.type == 'text' %}
-        {% include '@OtdSudcmsConfig/blocks/_block_text.html.twig' %}
-    {% elseif block.type == 'text_image' %}
-        {% if block.block_style and block.block_style.twigFile %}
-            {% include '@OtdSudcmsConfig/blocks/text_image/'~block.block_style.twigFile~'.html.twig' %}
-        {% endif %}
-    {% elseif block.type == 'gallery' %}
-        {% include '@OtdSudcmsConfig/blocks/_block_gallery.html.twig' %}
-    {% elseif block.type == "form" %}
-        {% include '@OtdSudcmsConfig/blocks/_block_form.html.twig' %}
-    {% elseif block.type =="contacts" %}
-        {% include '@OtdSudcmsConfig/blocks/_block_contacts.html.twig' %}
-    {% endif %}
+{% for key, block in content.blocks %}
+	{% if block.block_style and block.block_style.twigFile %}
+		{% include '@OtdSudcmsConfig/blocks/' ~ block.type ~ '/' ~ block.block_style.twigFile ~ '.html.twig' %}
+	{% endif %}
 {% endfor %}

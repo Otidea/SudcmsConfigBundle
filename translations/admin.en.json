@@ -1,6 +1,8 @@
 {
 	"sudcms": {
 		"add_block": "Add block",
+		"add_key_figure": "Ajouter un bloc Chiffres clés",
+		"add_document": "Ajouter un document",
 		"address_book": {
 			"": "Address book",
 			"add": "Add contact",
@@ -19,6 +21,26 @@
 		},
 		"authors": "Authors",
 		"colon": ":",
+		"company": "Company",
+		"company_settings": {
+			"": "Company settings",
+			"email": "Email",
+			"phone": "Phone",
+			"name": "Name",
+			"location": "Location",
+			"openingHours": "Opening hours",
+			"addOpeningHour": "Add an opening hour",
+			"day": "Day",
+			"monday": "Monday",
+			"tuesday": "Tuesday",
+			"wednesday": "Wednesday",
+			"thursday": "Thursday",
+			"friday": "Friday",
+			"saturday": "Saturday",
+			"sunday": "Sunday",
+			"openHour": "Opening hour",
+			"closeHour": "Closing hour"
+		},
 		"contacts": "Contacts",
 		"content": "Content",
 		"directory": {
@@ -83,6 +105,7 @@
 		},
 		"startDate": "Start date",
 		"subtitle": "Subtitle",
+		"number": "Key figure",
 		"text": "Text",
 		"text-image": "Text / Image",
 		"text-images": "Text / Gallery",
@@ -128,7 +151,9 @@
 				"phone": "Phone",
 				"text": "Text",
 				"text_image": "Text / Image",
-				"text_images": "Text / Gallery"
+				"text_images": "Text / Gallery",
+				"key_figures": "Key Figure",
+				"document": "Document"
 			},
 			"isActiveBreadcrumb": "Breadcrumb activated",
 			"class": "Class",

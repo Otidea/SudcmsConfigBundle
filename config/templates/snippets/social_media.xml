@@ -24,17 +24,9 @@
                 <title lang="en">Social Media in the footer</title>
             </meta>
         </area>
-
-        <area key="troisieme_social_media_links" cache-invalidation="false">
-            <meta>
-                <title lang="fr">troisieme</title>
-                <title lang="en">troisieme</title>
-            </meta>
-        </area>
     </areas>
 
     <properties>
-        <!-- Titre du composant -->
         <property name="title" type="text_line" mandatory="true">
             <meta>
                 <title lang="fr">Titre du composant</title>
@@ -43,7 +35,6 @@
             <tag name="sulu.node.name"/>
         </property>
 
-        <!-- Bloc de réseaux sociaux -->
         <block name="blocks_social_medias" minOccurs="1">
             <meta>
                 <title lang="fr">Réseaux sociaux</title>

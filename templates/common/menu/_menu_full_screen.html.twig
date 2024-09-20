@@ -1,42 +1,50 @@
 <nav class="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 w-screen flex justify-between p-3 items-start">
 
-    {% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
-        {% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
-    {% else %}
-        <div></div>
-    {% endif %}
+	<div>
+		{% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
+			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+		{% endif %}
+	</div>
 
-    <div id="burger-button-menu" {{ stimulus_controller('otd/sudcms-config-bundle/burger_button_menu') }}
-         data-animation="{{ website_settings().menu.animationMenu }}"
-         class="tham tham-e-squeeze tham-w-6 flex-col h-full">
-        <div class="tham-box">
-            <div class="tham-inner bg-black"></div>
-        </div>
-        <div id="burger-button-menu-title" class="pt-2 [writing-mode:vertical-lr]">MENU</div>
-    </div>
+	<div id="burger-button-menu" {{ stimulus_controller('otd/sudcms-config-bundle/burger_button_menu') }}
+		 data-animation="{{ website_settings.menu.animationMenu }}"
+		 data-burger-open-button-color="{{ burgerOpenButtonColor ?? 'bg-black' }}"
+		 data-burger-close-button-color="{{ burgerCloseButtonColor ?? 'bg-black' }}"
+		 data-display-logo="{{ displayLogo is defined and displayLogo ? 'true' : 'false' }}"
+		 class="tham tham-e-squeeze tham-w-6 flex-col h-full">
+		<div class="tham-box">
+			<div class="tham-inner {{ burgerOpenButtonColor ?? 'bg-black' }}"></div>
+		</div>
+		{{ displayButtonMenuTitle is defined and displayButtonMenuTitle ? '<div id="burger-button-menu-title" class="pt-2 [writing-mode:vertical-lr]">MENU</div>' | raw : '' }}
+	</div>
 </nav>
 
-{# Fullscreen Menu #}
 <div id="fullscreen-menu"
-     class="fixed top-0 right-0 w-full h-full bg-white rounded-xl flex justify-center items-center menu menu-hidden-{{ website_settings().menu.animationMenu }} z-40">
-    <div class="text-center">
-        <h2 class="text-3xl font-bold mb-4">Menu</h2>
-        <ul class="space-y-4">
-            <li>
-                <a href="{{ sulu_content_root_path() }}" class="text-xl">
-                    Accueil
-                </a>
-            </li>
-            {% for item in sulu_navigation_root_tree('main', website_settings().menu.nbChildInMenu) %}
-                <li>
-                    <a href="{{ sulu_content_path(item.url, item.webspaceKey) }}" class="text-xl">
-                        {{ item.title }}
-                    </a>
-                    {% if item.children|length > 0 %}
-                        {% include '@OtdSudcmsConfig/common/menu/_menu_subpage.html.twig' with {'children': item.children} %}
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
-    </div>
+	 class="fixed top-0 right-0 w-full h-full {{ menuBackground ?? 'bg-white' }} flex justify-center items-center menu menu-hidden-{{ website_settings.menu.animationMenu }} z-40">
+	<div class="{{ titleAlignment ?? 'text-center' }} {{ titleColor ?? 'text-black' }}">
+		{% if displayLogo is defined and displayLogo %}
+			{% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
+				{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+			{% endif %}
+		{% endif %}
+		<ul class="space-y-4">
+			{% if displayHomePageInMenuis is defined and displayHomePageInMenu %}
+				<li>
+					<a href="{{ sulu_content_root_path() }}" class="text-xl">
+						Accueil
+					</a>
+				</li>
+			{% endif %}
+			{% for item in sulu_navigation_root_tree('main', website_settings.menu.nbChildInMenu) %}
+				<li>
+					<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}" class="text-xl">
+						{{ item.title }}
+					</a>
+					{% if item.children|length > 0 %}
+						{% include '@OtdSudcmsConfig/common/menu/_menu_subpage.html.twig' with {'children': item.children} %}
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
 </div>

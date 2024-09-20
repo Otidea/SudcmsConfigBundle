@@ -113,7 +113,18 @@ Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` s
 
 ```twig
 {% block header %}
-    {% include '@OtdSudcmsConfig/common/menu/_menu_full_screen.html.twig' %}
+    {% include '@OtdSudcmsConfig/common/menu/_menu_full_screen.html.twig' with {
+        'burgerOpenButtonColor': 'bg-black',
+        'burgerCloseButtonColor': 'bg-black',
+        'displayButtonMenuTitle': true,
+        'menuBackground': 'bg-white',
+        'titleColor': 'text-black',
+        'titleAlignment': 'text-center',
+        'displayHomePageInMenu': true,
+        'displayLogo': true,
+        'logoHeight': 'h-8',
+        'displayLogoTitle': true,
+    } %}
 {% endblock %}
 ```
 
@@ -121,7 +132,12 @@ Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` s
 
 ```twig
 {% block footer %}
-    {% include '@OtdSudcmsConfig/common/footer/_footer.html.twig' %}
+    {% include '@OtdSudcmsConfig/common/footer/_footer.html.twig' with {
+        'footerBackgroundColor': 'bg-white',
+        'footerTextColor': 'text-black',
+        'logoHeight': 'h-8',
+        'displayLogoTitle': true,
+    } %}
 {% endblock %}
 ```
 
@@ -149,7 +165,19 @@ Ajouter la configuration suivante dans le fichier `./assets/controllers.json` si
 {
     "controllers": {
         "@otd/sudcms-config-bundle": {
-            "menu": {
+            "burger_button_menu": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "categories_list": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "block_gallery": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "block_map": {
                 "enabled": true,
                 "fetch": "lazy"
             }

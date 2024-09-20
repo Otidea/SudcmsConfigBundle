@@ -18,20 +18,31 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
-			"bloc_text_image_1": {
-				"main": "controllers/bloc_text_image_1.js",
+			"block_map": {
+				"main": "controllers/block_map.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"block_gallery": {
+				"main": "controllers/block_gallery.js",
 				"enabled": true,
 				"fetch": "lazy"
 			}
 		},
 		"importmap": {
-			"@hotwired/stimulus": "^3.0.0"
+			"@hotwired/stimulus": "^3.0.0",
+			"ol": "^10.1.0",
+			"@fancyapps/ui": "^5.0.36"
 		}
 	},
 	"peerDependencies": {
-		"@hotwired/stimulus": "^3.0.0"
+		"@hotwired/stimulus": "^3.0.0",
+		"ol": "^10.1.0",
+		"@fancyapps/ui": "^5.0.36"
 	},
 	"devDependencies": {
-		"@hotwired/stimulus": "^3.0.0"
+		"@hotwired/stimulus": "^3.0.0",
+		"ol": "^10.1.0",
+		"@fancyapps/ui": "^5.0.36"
 	}
 }

@@ -1,6 +1,8 @@
 {
 	"sudcms": {
 		"add_block": "Ajouter un bloc",
+		"add_key_figure": "Ajouter un bloc Chiffres clés",
+		"add_document": "Ajouter un document",
 		"address_book": {
 			"": "Carnet d'adresses",
 			"add": "Ajouter un contact",
@@ -19,6 +21,26 @@
 		},
 		"authors": "Auteurs",
 		"colon": " :",
+		"company": "Société",
+		"company_settings": {
+			"": "Paramètres de la société",
+			"email": "Email",
+			"phone": "Téléphone",
+			"name": "Nom",
+			"location": "Adresse",
+			"openingHours": "Horaires d'ouverture",
+			"addOpeningHour": "Ajouter un horaire",
+			"day": "Jour",
+			"monday": "Lundi",
+			"tuesday": "Mardi",
+			"wednesday": "Mercredi",
+			"thursday": "Jeudi",
+			"friday": "Vendredi",
+			"saturday": "Samedi",
+			"sunday": "Dimanche",
+			"openHour": "Heure d'ouverture",
+			"closeHour": "Heure de fermeture"
+		},
 		"contacts": "Contacts",
 		"content": "Contenu",
 		"directory": {
@@ -84,6 +106,7 @@
 		"startDate": "Date de début",
 		"subtitle": "Sous-titre",
 		"text": "Texte",
+		"number": "Chiffre clé",
 		"text-image": "Texte / Image",
 		"text-images": "Texte / Galerie",
 		"title": "Titre",
@@ -128,7 +151,9 @@
 				"phone": "Téléphone",
 				"text": "Texte",
 				"text_image": "Texte / Image",
-				"text_images": "Texte / Galerie"
+				"text_images": "Texte / Galerie",
+				"key_figures": "Chiffres clés",
+				"document": "Documents"
 			},
 			"isActiveBreadcrumb": "Fil d'Ariane activé",
 			"class": "Class",

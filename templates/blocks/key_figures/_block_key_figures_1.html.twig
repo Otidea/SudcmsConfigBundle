@@ -1,0 +1,30 @@
+<section
+	class="mt-2 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+	<div class="lg:py-16 py-8">
+		<div>
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		</div>
+		<div class="grid lg:grid-cols-3 mx-auto gap-12">
+			{% for keyFigure in block.key_figures %}
+				<div class="flex justify-start items-center flex-col">
+					{% if keyFigure.image %}
+						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+							'class': 'object-cover h-[150px] w-[150px] object-cover ' ~
+							(website_settings.blocks.shape ?? '') ~(website_settings.blocks.radius ?? ''),
+							'image' : keyFigure.image[0]
+						} %}
+					{% else %}
+						<span class="w-[150px] h-[150px]"></span>
+					{% endif %}
+					<span class="text-9xl font-bold">{{ keyFigure.number }}</span>
+					{% if  keyFigure.title %}
+						<span class="text-3xl uppercase font-bold">{{ keyFigure.title }}</span>
+					{% endif %}
+					{% if  keyFigure.subTitle %}
+						<span>{{ keyFigure.subTitle }}</span>
+					{% endif %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>

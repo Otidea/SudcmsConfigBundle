@@ -1,0 +1,127 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>company_settings</key>
+
+    <meta>
+        <title>sudcms.company</title>
+    </meta>
+
+    <areas>
+        <area key="company_settings" cache-invalidation="true">
+            <meta>
+                <title>sudcms.company_settings.</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="fr">Titre du composant</title>
+                <title lang="en">Snippet Title</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="name" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.company_settings.name</title>
+            </meta>
+        </property>
+
+        <property name="email" type="text_line">
+            <meta>
+                <title>sudcms.company_settings.email</title>
+            </meta>
+        </property>
+
+        <property name="phone" type="phone">
+            <meta>
+                <title>sudcms.company_settings.phone</title>
+            </meta>
+        </property>
+
+        <property name="location" type="location">
+            <meta>
+                <title>sudcms.company_settings.location</title>
+            </meta>
+        </property>
+
+        <block name="openingHours">
+            <meta>
+                <title>sudcms.company_settings.openingHours</title>
+            </meta>
+            <params>
+                <param name="add_button_text">
+                    <meta>
+                        <title>sudcms.company_settings.addOpeningHour</title>
+                    </meta>
+                </param>
+            </params>
+            <types>
+                <type name="openingHour">
+                    <properties>
+                        <property name="day" type="single_select">
+                            <meta>
+                                <title>sudcms.company_settings.day</title>
+                            </meta>
+                            <params>
+                                <param name="default_value" value="monday"/>
+                                <param name="values" type="collection">
+                                    <param name="monday">
+                                        <meta>
+                                            <title>sudcms.company_settings.monday</title>
+                                        </meta>
+                                    </param>
+                                    <param name="tuesday">
+                                        <meta>
+                                            <title>sudcms.company_settings.tuesday</title>
+                                        </meta>
+                                    </param>
+                                    <param name="wednesday">
+                                        <meta>
+                                            <title>sudcms.company_settings.wednesday</title>
+                                        </meta>
+                                    </param>
+                                    <param name="thursday">
+                                        <meta>
+                                            <title>sudcms.company_settings.thursday</title>
+                                        </meta>
+                                    </param>
+                                    <param name="friday">
+                                        <meta>
+                                            <title>sudcms.company_settings.friday</title>
+                                        </meta>
+                                    </param>
+                                    <param name="saturday">
+                                        <meta>
+                                            <title>sudcms.company_settings.saturday</title>
+                                        </meta>
+                                    </param>
+                                    <param name="sunday">
+                                        <meta>
+                                            <title>sudcms.company_settings.sunday</title>
+                                        </meta>
+                                    </param>
+                                </param>
+                            </params>
+                        </property>
+                        <property name="openHour" type="time">
+                            <meta>
+                                <title>sudcms.company_settings.openHour</title>
+                            </meta>
+                        </property>
+                        <property name="closeHour" type="time">
+                            <meta>
+                                <title>sudcms.company_settings.closeHour</title>
+                            </meta>
+                        </property>
+                    </properties>
+                </type>
+            </types>
+        </block>
+    </properties>
+</template>

@@ -69,15 +69,19 @@
                         </meta>
                     </param>
 
-                    <param name="text_image">
-                        <meta>
-                            <title>sudcms.website_settings.block_type.text_image</title>
-                        </meta>
-                    </param>
-
                     <param name="text_images">
                         <meta>
                             <title>sudcms.website_settings.block_type.text_images</title>
+                        </meta>
+                    </param>
+                    <param name="key_figures">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.key_figures</title>
+                        </meta>
+                    </param>
+                    <param name="document">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.document</title>
                         </meta>
                     </param>
                 </param>

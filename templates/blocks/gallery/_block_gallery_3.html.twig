@@ -1,0 +1,22 @@
+{% block block_content %}
+	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		data-config-bundle-key="{{ key }}"
+		class="mt-5">
+		<div class="text-center">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		</div>
+		<div
+			class="flex justify-center relative w-full f-carousel overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+			id="carousel-gallery-{{ key }}">
+			{% for image in block.image %}
+				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				   class="f-carousel__slide">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-auto max-w-full object-cover',
+						'image' : image
+					} %}
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+{% endblock %}
