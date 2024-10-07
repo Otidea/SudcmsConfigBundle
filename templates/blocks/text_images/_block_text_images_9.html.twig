@@ -2,9 +2,15 @@
 
 {% block block_content %}
 	<div class="flex flex-col lg:flex-row justify-center lg:pb-[32px] lg:pl-[50px]"
-		 data-config-bundle-key="{{ key }}" {{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}>
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		 data-animation="{{ block.block_style.animation }}"
+		 data-config-bundle-key="{{ key }}"
+		 data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+		 data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		 data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+	>
 		<div
-			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:min-h-[500px] lg:w-1/2 sm:text-lg p-6 h-full flex items-center flex-col justify-center lg:pr-[74px]">
+			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:min-h-[500px] lg:w-1/2 sm:text-lg p-6 h-full flex items-center flex-col justify-center lg:pr-[74px] {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': 'xl:w-4/5 mx-auto'
@@ -19,7 +25,8 @@
 				   class="f-carousel__slide h-full">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'object-cover overflow-hidden h-full max-w-full rounded-full',
-						'image' : image
+						'image' : image,
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			{% endfor %}

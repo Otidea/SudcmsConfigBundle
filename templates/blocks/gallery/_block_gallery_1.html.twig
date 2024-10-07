@@ -1,6 +1,13 @@
 {% block block_content %}
 	<div
-		class="p-3 overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		class="p-3 overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+		data-animation="{{ block.block_style.animation }}"
+		data-config-bundle-key="{{ key }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+	>
 		<div class="text-center">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
@@ -15,7 +22,8 @@
 
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 							'class': 'object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
-							'image': image
+							'image': image,
+							'filter': block.image_filter ?? '1250x875-inset'
 						} %}
 					</a>
 				</div>

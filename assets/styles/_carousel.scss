@@ -1,0 +1,17 @@
+.f-carousel {
+    --f-carousel-spacing: 8px;
+    --f-progress-color: gray;
+}
+
+.f-carousel__dots {
+    bottom: 0 !important;
+}
+
+.f-carousel__dot {
+    background-color: white !important;
+    border: 1px solid #000 !important;
+}
+
+.f-carousel {
+    margin-bottom: 0 !important;
+}

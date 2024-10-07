@@ -9,7 +9,6 @@ use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Sulu\Component\Rest\AbstractRestController;
@@ -25,6 +24,9 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     id: int|null,
  *     serverNode: bool,
  *     breadcrumb: bool,
+ *     fancyBoxDuration: int,
+ *     fancyBoxShowProgress: bool,
+ *     fancyboxShowDots: bool,
  * }
  */
 class WebsiteSettingsGeneralController extends AbstractRestController implements
@@ -94,6 +96,9 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
             'id' => $entity->getId(),
             'serverNode' => $entity->getServerNode(),
             'breadcrumb' => $entity->getBreadcrumb(),
+            'fancyboxDuration' => $entity->getFancyboxDuration(),
+            'fancyboxShowProgress' => $entity->getFancyboxShowProgress(),
+            'fancyboxShowDots' => $entity->getFancyboxShowDots(),
         ];
     }
 
@@ -104,6 +109,9 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
     {
         $entity->setServerNode($data['serverNode'] ?? false);
         $entity->setBreadcrumb($data['breadcrumb'] ?? true);
+        $entity->setFancyboxDuration($data['fancyboxDuration'] ?? 1);
+        $entity->setFancyboxShowProgress($data['fancyboxShowProgress'] ?? false);
+        $entity->setFancyboxShowDots($data['fancyboxShowDots'] ?? false);
     }
 
     public function getSecurityContext(): string

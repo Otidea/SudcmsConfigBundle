@@ -10,18 +10,26 @@
 					{% if keyFigure.image %}
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 							'class': 'object-cover h-[150px] w-[150px] object-cover ' ~
-							(website_settings.blocks.shape ?? '') ~(website_settings.blocks.radius ?? ''),
-							'image' : keyFigure.image[0]
+							(website_settings.blocks.shape ?? '') ~ (website_settings.blocks.radius ?? ''),
+							'image' : keyFigure.image[0],
+							'filter': block.image_filter ?? '1250x875-inset'
 						} %}
 					{% else %}
 						<span class="w-[150px] h-[150px]"></span>
 					{% endif %}
-					<span class="text-9xl font-bold">{{ keyFigure.number }}</span>
+					<span class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+						{{ keyFigure.number }}
+					</span>
 					{% if  keyFigure.title %}
-						<span class="text-3xl uppercase font-bold">{{ keyFigure.title }}</span>
+						<span
+							class="text-3xl uppercase font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+							{{ keyFigure.title }}
+						</span>
 					{% endif %}
 					{% if  keyFigure.subTitle %}
-						<span>{{ keyFigure.subTitle }}</span>
+						<span class="text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+							{{ keyFigure.subTitle }}
+						</span>
 					{% endif %}
 				</div>
 			{% endfor %}

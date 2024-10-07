@@ -66,6 +66,11 @@
 		"illustration_image": "Illustration image",
 		"image": "Image",
 		"images": "Images",
+		"image_filter": {
+			"": "Image filter",
+			"landscape": "Landscape",
+			"portrait": "Portrait"
+		},
 		"link": "Link",
 		"linked_pages": "Linked pages",
 		"location": "Location",
@@ -100,6 +105,11 @@
 		"permalink": "Permalink",
 		"phone": "Phone",
 		"publishedDate": "Published date",
+		"role_hierarchy": {
+			"error": {
+				"super_admin": "You are not allowed to assign the role Super Admin to a user."
+			}
+		},
 		"seo": {
 			"important": "Important information for SEO"
 		},

@@ -17,5 +17,42 @@
                 <title>sudcms.website_settings.isActiveBreadcrumb</title>
             </meta>
         </property>
+
+        <section name="fancyBox">
+            <meta>
+                <title>sudcms.website_settings.fancyBox</title>
+            </meta>
+            <properties>
+                <property name="fancyboxDuration" type="number" colspan="4">
+                    <meta>
+                        <title>sudcms.website_settings.fancyboxDuration</title>
+                    </meta>
+
+                    <params>
+                        <param name="min" value="1"/>
+                        <param name="max" value="15"/>
+                        <param name="step" value="1"/>
+                    </params>
+                </property>
+
+                <property name="fancyboxShowProgress" type="checkbox" colspan="4">
+                    <meta>
+                        <title>sudcms.website_settings.fancyboxShowProgress</title>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                    </params>
+                </property>
+
+                <property name="fancyboxShowDots" type="checkbox" colspan="4">
+                    <meta>
+                        <title>sudcms.website_settings.fancyboxShowDots</title>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                    </params>
+                </property>
+            </properties>
+        </section>
     </properties>
 </form>

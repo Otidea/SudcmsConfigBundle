@@ -35,6 +35,15 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => true])]
     private bool $breadcrumb = true;
 
+    #[ORM\Column(type: Types::INTEGER, nullable: false, options: ['default' => 1])]
+    private int $fancyboxDuration = 1;
+
+    #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => false])]
+    private bool $fancyboxShowProgress = false;
+
+    #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => false])]
+    private bool $fancyboxShowDots = false;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -58,5 +67,35 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setBreadcrumb(bool $breadcrumb): void
     {
         $this->breadcrumb = $breadcrumb;
+    }
+
+    public function getFancyboxDuration(): int
+    {
+        return $this->fancyboxDuration;
+    }
+
+    public function setFancyboxDuration(int $fancyboxDuration): void
+    {
+        $this->fancyboxDuration = $fancyboxDuration;
+    }
+
+    public function getFancyboxShowProgress(): bool
+    {
+        return $this->fancyboxShowProgress;
+    }
+
+    public function setFancyboxShowProgress(bool $fancyboxShowProgress): void
+    {
+        $this->fancyboxShowProgress = $fancyboxShowProgress;
+    }
+
+    public function getFancyboxShowDots(): bool
+    {
+        return $this->fancyboxShowDots;
+    }
+
+    public function setFancyboxShowDots(bool $fancyboxShowDots): void
+    {
+        $this->fancyboxShowDots = $fancyboxShowDots;
     }
 }

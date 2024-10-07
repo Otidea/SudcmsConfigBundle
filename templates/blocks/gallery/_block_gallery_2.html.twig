@@ -1,5 +1,12 @@
 {% block block_content %}
-<div {{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}>
+<div
+	{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+	data-animation="{{ block.block_style.animation }}"
+	data-config-bundle-key="{{ key }}"
+	data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+	data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+	data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+>
 	<div class="text-center">
 		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 	</div>
@@ -9,7 +16,8 @@
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="{{ image.tilte }}">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-auto max-w-full object-cover',
-						'image' : image
+						'image' : image,
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			</div>
@@ -21,7 +29,8 @@
 		<div class="w-full">
 			<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 				{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-					'class': 'h-auto max-w-full object-cover'
+					'class': 'h-auto max-w-full object-cover',
+					'filter': block.image_filter ?? '1250x875-inset'
 				} %}
 			</a>
 			{% endif %}
@@ -34,7 +43,8 @@
 				<div class="w-full">
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-auto max-w-full object-cover'
+						'class': 'h-auto max-w-full object-cover',
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			{% endif %}
@@ -47,7 +57,8 @@
 				<div class="w-full">
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-auto max-w-full object-cover'
+						'class': 'h-auto max-w-full object-cover',
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			{% endif %}

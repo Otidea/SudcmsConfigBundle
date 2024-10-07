@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formats xmlns="http://schemas.sulu.io/media/formats"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://schemas.sulu.io/media/formats http://schemas.sulu.io/media/formats-1.1.xsd">
+
+    <!-- See: http://docs.sulu.io/en/latest/book/image-formats.html how to define image-formats -->
+
+    <!-- Format paysage FHD -->
+    <format key="1920x">
+        <scale x="1920"/>
+    </format>
+
+    <!-- Format paysage 800px -->
+    <format key="800x">
+        <scale x="800"/>
+    </format>
+
+    <!-- Format paysage 10,5x15 -->
+    <format key="1250x875-outbound">
+        <scale x="1250" y="875" mode="outbound"/>
+    </format>
+
+    <!-- Format portrait 10,5x15 -->
+    <format key="875x1250-outbound">
+        <scale x="875" y="1250" mode="outbound"/>
+    </format>
+</formats>
