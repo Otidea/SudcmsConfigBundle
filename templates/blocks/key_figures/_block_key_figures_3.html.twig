@@ -9,13 +9,19 @@
 				<div class="w-full flex justify-center items-center">
 					<div
 						class="flex justify-center items-center flex-col bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:py-10 lg:h-[300px] lg:w-[300px] w-[250px] h-[250px] rounded-full">
-						<span class="text-9xl font-bold">{{ keyFigure.number }}</span>
-
+						<span class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+							{{ keyFigure.number }}
+						</span>
 						{% if  keyFigure.title %}
-							<span class="text-3xl uppercase font-bold">{{ keyFigure.title }}</span>
+							<span
+								class="text-3xl uppercase font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+								{{ keyFigure.title }}
+							</span>
 						{% endif %}
 						{% if  keyFigure.subTitle %}
-							<span>{{ keyFigure.subTitle }}</span>
+							<span class="text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+								{{ keyFigure.subTitle }}
+							</span>
 						{% endif %}
 					</div>
 				</div>
