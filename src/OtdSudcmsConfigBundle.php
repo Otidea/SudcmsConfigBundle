@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle;
 
@@ -12,6 +12,11 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
+use Sulu\Bundle\MediaBundle\Media\FormatLoader\XmlFormatLoader10;
+use Sulu\Bundle\MediaBundle\Media\FormatLoader\XmlFormatLoader11;
+use Symfony\Component\Config\FileLocator;
+use Symfony\Component\Config\Loader\DelegatingLoader;
+use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -23,7 +28,48 @@ class OtdSudcmsConfigBundle extends AbstractBundle
         ContainerConfigurator $container,
         ContainerBuilder $builder,
     ): void {
-        //        $container->import('../config/services.xml');
+        // Charger le fichier image-formats.xml du bundle
+        $filePath = __DIR__ . '/../config/image-formats.xml';
+
+        if (\file_exists($filePath)) {
+            $folder = \dirname($filePath);
+            $file = \basename($filePath);
+
+            $locator = new FileLocator($folder);
+            $xmlLoader10 = new XmlFormatLoader10($locator);
+            $xmlLoader11 = new XmlFormatLoader11($locator);
+
+            // Crée un résolveur pour gérer les versions XML
+            $resolver = new LoaderResolver([$xmlLoader10, $xmlLoader11]);
+            $loader = new DelegatingLoader($resolver);
+
+            // Charge les formats à partir du fichier XML
+            $newFormats = $loader->load($file);
+
+            // Récupère les formats existants de Sulu
+            $existingFormats = $builder->hasParameter('sulu_media.image.formats')
+                ? $builder->getParameter('sulu_media.image.formats')
+                : [];
+
+            // Vérification des doublons
+            foreach ($newFormats as $newFormat) {
+                $newFormatKey = $newFormat['key'];
+
+                // Si la clé du nouveau format existe déjà dans les formats existants
+                if (\array_key_exists($newFormatKey, $existingFormats)) {
+                    throw new \InvalidArgumentException(\sprintf(
+                        'Le format média avec la clé "%s" existe déjà dans la configuration Sulu.',
+                        $newFormatKey,
+                    ));
+                }
+            }
+
+            // Fusionne les formats existants avec les nouveaux formats
+            $mergedFormats = \array_merge($existingFormats, $newFormats);
+
+            // Met à jour le paramètre avec les formats fusionnés
+            $builder->setParameter('sulu_media.image.formats', $mergedFormats);
+        }
         $container->import('../config/services.yaml');
     }
 

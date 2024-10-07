@@ -25,7 +25,8 @@
 				   class="f-carousel__slide h-full">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'object-cover overflow-hidden h-full max-w-full',
-						'image' : image
+						'image' : image,
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			{% endfor %}

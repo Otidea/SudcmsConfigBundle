@@ -66,6 +66,11 @@
 		"illustration_image": "Illustration image",
 		"image": "Image",
 		"images": "Images",
+		"image_filter": {
+			"": "Image filter",
+			"landscape": "Landscape",
+			"portrait": "Portrait"
+		},
 		"link": "Link",
 		"linked_pages": "Linked pages",
 		"location": "Location",

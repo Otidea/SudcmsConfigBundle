@@ -16,7 +16,8 @@
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="{{ image.tilte }}">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-auto max-w-full object-cover',
-						'image' : image
+						'image' : image,
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			</div>
@@ -28,7 +29,8 @@
 		<div class="w-full">
 			<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 				{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-					'class': 'h-auto max-w-full object-cover'
+					'class': 'h-auto max-w-full object-cover',
+					'filter': block.image_filter ?? '1250x875-inset'
 				} %}
 			</a>
 			{% endif %}
@@ -41,7 +43,8 @@
 				<div class="w-full">
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-auto max-w-full object-cover'
+						'class': 'h-auto max-w-full object-cover',
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			{% endif %}
@@ -54,7 +57,8 @@
 				<div class="w-full">
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-auto max-w-full object-cover'
+						'class': 'h-auto max-w-full object-cover',
+						'filter': block.image_filter ?? '1250x875-inset'
 					} %}
 				</a>
 			{% endif %}

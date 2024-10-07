@@ -10,4 +10,26 @@
 
         <tag name="sulu.block_preview" priority="512"/>
     </property>
+
+    <property name="image_filter" type="single_select">
+        <meta>
+            <title>sudcms.image_filter.</title>
+        </meta>
+        <params>
+            <param name="default_value" value="1250x875-outbound"/>
+            <param name="values" type="collection">
+                <param name="1250x875-outbound">
+                    <meta>
+                        <title>sudcms.image_filter.landscape</title>
+                    </meta>
+                </param>
+
+                <param name="875x1250-outbound">
+                    <meta>
+                        <title>sudcms.image_filter.portrait</title>
+                    </meta>
+                </param>
+            </param>
+        </params>
+    </property>
 </properties>
