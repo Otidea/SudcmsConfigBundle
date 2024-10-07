@@ -2,20 +2,32 @@
 
 {% block block_content %}
 	<div
-		class="flex justify-center items-center lg:relative bg-cover bg-center {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		class="grid lg:grid-cols-2 items-center lg:relative bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:my-20 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style.animation }}"
 		data-config-bundle-key="{{ key }}"
 		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
 		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
 		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
-		style="background-image: url('{{ asset(block.image[0].url) }}');">
-		<div
-			class="p-6 sm:text-lg lg:w-3/5 w-9/12 bg-white my-14 lg:my-32 lg:py-5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} bg-{{ block.block_color.backgroundColor.name ?? 'white' }}">
+	>
+		<div class="sm:text-lg lg:px-6 p-6 m-0 lg:my-10 xl:min-h-[300px]">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': 'xl:w-4/5 mx-auto'
 			} %}
+		</div>
+		<div id="carousel-gallery-{{ key }}"
+			 class="{% if block.image|length > 0 %}f-carousel{% endif %} flex lg:!absolute lg:left-3/4 aspect-square lg:h-[500px] md:h-[400px] h-full xl:-translate-x-[300px] mx-auto lg:-translate-x-[250px] overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+			{% for image in block.image %}
+				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				   class="f-carousel__slide">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-full object-cover rounded-full',
+						'image' : image,
+						'filter': block.image_filter ?? '1250x875-outbound'
+					} %}
+				</a>
+			{% endfor %}
 		</div>
 	</div>
 {% endblock %}
