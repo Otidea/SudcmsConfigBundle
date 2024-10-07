@@ -2,7 +2,7 @@
 
 {% block block_content %}
 	<div
-		class="flex items-center flex-col lg:flex-row justify-center overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		class="grid lg:grid-cols-2 items-center lg:relative bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} lg:my-20"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style.animation }}"
 		data-config-bundle-key="{{ key }}"
@@ -10,25 +10,19 @@
 		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
 		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
-
-		<div
-			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:w-1/2 lg:min-h-[500px] sm:text-lg p-6 h-full flex items-center flex-col justify-center lg:pr-[74px]">
+		<div class="sm:text-lg lg:px-6 p-6 m-0 lg:my-10 xl:min-h-[300px]">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': 'xl:w-4/5 mx-auto'
 			} %}
 		</div>
 		<div id="carousel-gallery-{{ key }}"
-			 class="{% if block.image|length > 0 %}f-carousel{% endif %} lg:w-[500px] lg:h-[500px]">
+			 class="{% if block.image|length > 0 %}f-carousel{% endif %} flex lg:!absolute lg:left-3/4 aspect-square xl:min-h-[500px] lg:min-h-[400px] xl:-translate-x-[300px] lg:-translate-x-[250px] overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% for image in block.image %}
 				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
 				   class="f-carousel__slide">
-					{% set radius = website_settings.blocks.radius ?? '' %}
-
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-full object-cover ' ~
-						(website_settings.isRounded ? 'rounded-b' ~ radius ~ ' lg:rounded-r' ~ radius ~
-						' lg:rounded-b-none' ~ ' lg:!rounded-r' ~ radius ~ ' lg:rounded-l-none' : ''),
+						'class': 'h-full object-cover ',
 						'image' : image,
 						'filter': block.image_filter ?? '1250x875-outbound'
 					} %}

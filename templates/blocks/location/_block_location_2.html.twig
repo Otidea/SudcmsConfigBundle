@@ -11,7 +11,7 @@
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
 		<div
-			class="relative w-full h-[32rem] {{ website_settings.isRounded  ? 'rounded-t-' ~ website_settings.blocks.radius : '' }}">
+			class="relative w-full h-[32rem] overflow-hidden {{ website_settings.isRounded  ? 'rounded-t' ~ website_settings.blocks.radius : '' }}">
 			<div class="relative w-full h-[32rem]" id="map-{{ key }}"></div>
 		</div>
 		<span
