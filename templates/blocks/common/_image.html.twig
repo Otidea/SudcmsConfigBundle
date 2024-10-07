@@ -4,7 +4,7 @@
 	{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 {% endif %}
 
-<img class=" overflow-hidden{{ " " ~ focus }} {{ class }}"
+<img class="overflow-hidden{{ " " ~ focus }} {{ class }}"
 	 src="{{ image.thumbnails[filter] }}"
 	 alt="{{ image.title }}"
 	 data-lazy-src="{{ image.thumbnails[filter] }}">

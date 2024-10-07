@@ -23,7 +23,7 @@
 				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-full max-w-full object-cover',
+						'class': 'h-full w-full object-cover',
 						'image' : image,
 						'filter': block.image_filter ?? '1250x875-outbound'
 					} %}
