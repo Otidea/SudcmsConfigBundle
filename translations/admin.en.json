@@ -202,6 +202,8 @@
 				"weight": "Weight"
 			},
 			"general": "General",
+			"input_color": "Input field color",
+			"input_text_color": "Input field text color",
 			"isActive": "Activated",
 			"layout": {
 				"": "Layout",

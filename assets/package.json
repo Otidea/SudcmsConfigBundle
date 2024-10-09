@@ -27,6 +27,11 @@
 				"main": "controllers/block_gallery.js",
 				"enabled": true,
 				"fetch": "lazy"
+			},
+			"block_form": {
+				"main": "controllers/block_form.js",
+				"enabled": true,
+				"fetch": "lazy"
 			}
 		},
 		"importmap": {

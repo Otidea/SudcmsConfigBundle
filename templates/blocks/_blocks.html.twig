@@ -1,5 +1,7 @@
 {% for key, block in content.blocks %}
 	{% if block.block_style and block.block_style.twigFile %}
-		{% include '@OtdSudcmsConfig/blocks/' ~ block.type ~ '/' ~ block.block_style.twigFile ~ '.html.twig' %}
+		{% include '@OtdSudcmsConfig/blocks/' ~ block.type ~ '/' ~ block.block_style.twigFile ~ '.html.twig' with {
+			'blockId': 'block-' ~ key,
+		} %}
 	{% endif %}
 {% endfor %}

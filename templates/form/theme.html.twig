@@ -1,8 +1,16 @@
 {% extends '@SuluForm/themes/dynamic.html.twig' %}
 
+{%- block form -%}
+	{{- parent() -}}
+{%- endblock form -%}
+
 {# Add class to <form> tag #}
 {%- block form_start -%}
-	{% set attr = attr|merge({ class: 'max-w-sm mx-auto' }) %}
+	{% set addClass = '' %}
+	{% if attr.class is defined %}
+		{% set addClass = ' ' ~ attr.class %}
+	{% endif %}
+	{% set attr = attr|merge({ class: '' ~ addClass }) %}
 	{{- parent() -}}
 {%- endblock -%}
 
@@ -30,7 +38,7 @@
 
 {# Add class to label #}
 {%- block form_label -%}
-	{% set label_attr = label_attr|merge({class: 'block text-sm font-medium text-gray-900 dark:text-white'}) %}
+	{% set label_attr = label_attr|merge({class: 'block text-sm font-medium'}) %}
 	{{- parent() -}}
 {%- endblock form_label -%}
 
@@ -42,7 +50,7 @@
 		{%- set required = false -%}
 	{%- endif -%}
 	<input type="{{ type }}" {{ block('widget_attributes') }}
-		   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}" {% if value is not empty %}value="{{ value }}" {% endif %}/>
+		   class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}" {% if value is not empty %}value="{{ value }}" {% endif %}/>
 {%- endblock form_widget_simple -%}
 
 {# Custom title #}
@@ -56,7 +64,7 @@
 
 {# Add classes to button #}
 {%- block button_widget -%}
-	{% set attr = attr|merge({ class: 'text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 ' ~ (website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '') }) %}
+	{% set attr = attr|merge({ class: 'text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium text-sm w-full sm:w-auto px-5 py-2.5 text-center ' ~ (website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '') }) %}
 	{{ parent() }}
 {%- endblock button_widget -%}
 
@@ -74,7 +82,7 @@
 
 {# Add class to textarea #}
 {%- block textarea_widget -%}
-	<textarea {{ block('widget_attributes') }} class="bg-gray-50 border border-gray-300 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+	<textarea {{ block('widget_attributes') }} class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		{{ value }}
 	</textarea>
 {%- endblock textarea_widget -%}
