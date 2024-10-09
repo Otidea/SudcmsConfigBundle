@@ -180,6 +180,10 @@ Ajouter la configuration suivante dans le fichier `./assets/controllers.json` si
             "block_map": {
                 "enabled": true,
                 "fetch": "lazy"
+            },
+            "block_form": {
+                "enabled": true,
+                "fetch": "lazy"
             }
         }
     }
