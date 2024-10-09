@@ -1,59 +1,65 @@
 @import 'sulu-admin-bundle/containers/Application/colors.scss';
 
 [class*=radio-container] {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 0 !important;
-  flex-wrap: wrap;
-
-  > label {
     display: flex;
-    align-items: center;
-    margin-bottom: 0.5em !important;
-  }
+    flex-direction: column;
+    margin-bottom: 0 !important;
+    flex-wrap: wrap;
 
-  > div {
-    margin-bottom: 1em;
+    > label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5em !important;
+    }
 
     > div {
-      > div[class*=color-picker-radiogroup] {
-        display: flex;
+        margin-bottom: 1em;
 
-        > label {
-          margin-top: unset !important;
-          margin-left: 1em;
+        > div {
+            > div[class*=color-picker-radiogroup] {
+                display: flex;
 
-          &:first-child {
-            margin-left: 0;
-          }
+                > label {
+                    margin-top: unset !important;
+                    margin-left: 1em;
 
-          > span {
-            min-height: 30px;
-            min-width: 40px;
-            border-radius: 10px;
-            border: none;
-            display: inline-block; /* Assure que le span est traité comme un bloc pour le scaling */
-            transition: transform 0.15s ease-in-out;
-            transform-origin: center center; /* Fixe le point d'origine au centre */
+                    &:first-child {
+                        margin-left: 0;
+                    }
 
-            &:hover {
-              transform: scale(1.1);
+                    > span {
+                        min-height: 30px;
+                        min-width: 40px;
+                        border-radius: 10px;
+                        display: inline-block; /* Assure que le span est traité comme un bloc pour le scaling */
+                        transition: transform 0.15s ease-in-out;
+                        transform-origin: center center; /* Fixe le point d'origine au centre */
+
+                        &:hover {
+                            transform: scale(1.1);
+                        }
+
+                        > input + span {
+                            min-height: 30px;
+                            min-width: 40px;
+                            border-radius: 10px;
+                            display: inline-block;
+                            top: -1px;
+                            left: -1px;
+                            position: relative;
+                        }
+
+                        > input:checked + span {
+                            border: 3px solid $mantis;
+                        }
+                    }
+                }
             }
-
-            > input+span {
-              min-height: 30px;
-              min-width: 40px;
-              border-radius: 10px;
-              display: inline-block;
-            }
-          }
         }
-      }
     }
-  }
 
-  > [class*=description-label],
-  > [class*=error-label] {
-    width: 100%;
-  }
+    > [class*=description-label],
+    > [class*=error-label] {
+        width: 100%;
+    }
 }

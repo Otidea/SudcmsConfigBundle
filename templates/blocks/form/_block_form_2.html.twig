@@ -1,46 +1,21 @@
-<section class="mt-2">
-	<div class="py-10">
-		<div
-			class="{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} overflow-hidden lg:max-w-screen-sm mx-auto">
-			<div
-				class="bg-{{ block.block_color.backgroundColor.name ?? '' }} flex flex-col sm:text-lg p-5 pb-0 ">
-				{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-			</div>
-			<div
-				class="bg-{{ block.block_color.backgroundColor.name ?? '' }} p-5 pt-1 ">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 
-				{{ form_start(block.form, {'attr': {'id': 'custom_form_id'}}) }}
-
-				<div class="my-custom-class-for-errors">
-					{{ form_errors(block.form) }}
-				</div>
-
-				{% for child in block.form %}
-					{% if child.vars.name != 'submit' and child.vars.name not in ['locale', 'type', 'typeId', 'formId', 'formName', 'checksum'] %}
-						<div
-							class="mb-2 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} overflow-hidden">
-							{{ form_widget(child, {
-								'attr': {
-									'class': 'bg-gray-50 text-gray-900 text-sm border-none block w-full p-2.5'
-								}
-							}) }}
-						</div>
-					{% endif %}
-				{% endfor %}
-
-				<div class="form-group">
-					{{ form_widget(block.form.submit, {
-						'attr': {
-							'class': 'text-white bg-gray-400 uppercase font-medium text-sm block px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-48 mx-auto '
-							~ (website_settings.blocks.shape ?? ' ')
-							~ (website_settings.blocks.radius ?? '')
-							~ ' overflow-hidden'
-						}
-					}) }}
-				</div>
-
-				{{ form_end(block.form) }}
-			</div>
+{% block block_content %}
+	<div
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_form') }}
+		data-form-id="{{ block.form.vars.id }}"
+		data-label-color="{{ block.block_color.paragraphColor.name ?? 'black' }}"
+		data-input-color="{{ block.input_color.name ?? 'gray-500' }}"
+		data-input-text-color="{{ block.input_text_color.name ?? 'black' }}"
+		class="p-5 md:max-w-screen-sm mx-auto bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		<div class="pt-1">
+			{% if app.request.get('send') != 'true' %}
+				{% form_theme block.form '@OtdSudcmsConfig/form/theme.html.twig' %}
+				{{ form(block.form) }}
+			{% else %}
+				{{ view.form.entity.successText|raw }}
+			{% endif %}
 		</div>
 	</div>
-</section>
+{% endblock %}

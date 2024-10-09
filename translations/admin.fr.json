@@ -202,6 +202,8 @@
 				"weight": "Poids"
 			},
 			"general": "Général",
+			"input_color": "Couleur des champs de saisie",
+			"input_text_color": "Couleur du texte des champs de saisie",
 			"isActive": "Activé",
 			"layout": {
 				"": "Disposition",

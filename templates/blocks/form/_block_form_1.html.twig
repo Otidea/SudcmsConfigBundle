@@ -1,18 +1,21 @@
-<section class="mt-2">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+
+{% block block_content %}
 	<div
-		class="grid lg:grid-cols-1 pb-10 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-		<div class="w-full text-gray-500 flex flex-col justify-center sm:text-lg p-5 pb-0 max-w-screen-md mx-auto">
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
-		<div>
-			<div class="md:max-w-screen-sm max-w-[80%] mx-auto pt-1">
-				{% if app.request.get('send') != 'true' %}
-					{% form_theme block.form '@OtdSudcmsConfig/form/theme.html.twig' %}
-					{{ form(block.form) }}
-				{% else %}
-					{{ view.form.entity.successText|raw }}
-				{% endif %}
-			</div>
+		id="{{ blockId }}"
+		{{ stimulus_controller('otd/sudcms-config-bundle/block_form') }}
+		data-label-color="{{ block.block_color.paragraphColor.name ?? 'black' }}"
+		data-input-color="{{ block.input_color.name ?? 'gray-500' }}"
+		data-input-text-color="{{ block.input_text_color.name ?? 'black' }}"
+		class="container mx-auto p-5 bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		<div class="md:max-w-screen-sm mx-auto pt-1">
+			{% if app.request.get('send') != 'true' %}
+				{% form_theme block.form '@OtdSudcmsConfig/form/theme.html.twig' %}
+				{{ form(block.form) }}
+			{% else %}
+				{{ view.form.entity.successText|raw }}
+			{% endif %}
 		</div>
 	</div>
-</section>
+{% endblock %}

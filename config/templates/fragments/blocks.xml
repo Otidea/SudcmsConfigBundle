@@ -103,6 +103,18 @@
                         </params>
                     </property>
 
+                    <property name="input_color" type="website_settings_colors_picker">
+                        <meta>
+                            <title>sudcms.website_settings.input_color</title>
+                        </meta>
+                    </property>
+
+                    <property name="input_text_color" type="website_settings_colors_picker">
+                        <meta>
+                            <title>sudcms.website_settings.input_text_color</title>
+                        </meta>
+                    </property>
+
                     <property name="block_style" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
