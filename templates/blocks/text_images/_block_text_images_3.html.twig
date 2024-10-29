@@ -3,7 +3,7 @@
 {% block block_content %}
 	<div class="flex flex-col lg:flex-row justify-center lg:pb-[32px] lg:pl-[50px]"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
-		 data-animation="{{ block.block_style.animation }}"
+		 data-animation="{{ block.block_style_text_images.animation }}"
 		 data-config-bundle-key="{{ key }}"
 		 data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
 		 data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
