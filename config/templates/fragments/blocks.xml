@@ -33,7 +33,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_contacts" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -66,7 +66,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_location" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -115,7 +115,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_form" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -145,7 +145,7 @@
                     <xi:include href="blocks_components/block_images.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_gallery" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -175,7 +175,7 @@
                     <xi:include href="blocks_components/block_link.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_link" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -214,7 +214,7 @@
                         </params>
                     </property>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_linked_pages" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -244,7 +244,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_phone" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -274,7 +274,7 @@
                     <xi:include href="blocks_components/block_text.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_text" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -307,7 +307,7 @@
                     <xi:include href="blocks_components/block_text.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_text_images" type="single_blocks_styles_selection">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -337,7 +337,7 @@
                               xpointer(/sulu:properties/sulu:block[@name='key_figures'])"/>
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_key_figures" type="single_blocks_styles_selection">
                         <meta>
                             <title>Style du Bloc</title>
                         </meta>
@@ -365,7 +365,7 @@
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style" type="single_blocks_styles_selection">
+                    <property name="block_style_document" type="single_blocks_styles_selection">
                         <meta>
                             <title>Style du Bloc</title>
                         </meta>
