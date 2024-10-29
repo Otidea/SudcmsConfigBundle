@@ -14,7 +14,9 @@ use Sulu\Component\Content\Compat\PropertyInterface;
 use Sulu\Component\Content\ContentTypeExportInterface;
 use Sulu\Component\Content\SimpleContentType;
 
-class SingleBlocksStylesSelection extends SimpleContentType implements ContentTypeExportInterface, ReferenceContentTypeInterface
+class SingleBlocksStylesSelection extends SimpleContentType implements
+    ContentTypeExportInterface,
+    ReferenceContentTypeInterface
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -35,6 +37,14 @@ class SingleBlocksStylesSelection extends SimpleContentType implements ContentTy
 
         if (!$entity) {
             return null;
+        }
+
+        if (isset($property->getParams()['request_parameters'])
+            && isset($property->getParams()['request_parameters']->getValue()['blockType'])) {
+            if ($property->getParams()['request_parameters']->getValue()['blockType']->getValue(
+            ) !== $entity->getBlockType()) {
+                return null;
+            }
         }
 
         $image = $entity->getImage();
@@ -63,13 +73,24 @@ class SingleBlocksStylesSelection extends SimpleContentType implements ContentTy
             return null;
         }
 
+        if (isset($property->getParams()['request_parameters'])
+            && isset($property->getParams()['request_parameters']->getValue()['blockType'])) {
+            if ($property->getParams()['request_parameters']->getValue()['blockType']->getValue(
+            ) !== $entity->getBlockType()) {
+                return null;
+            }
+        }
+
         return [
             'id' => $id,
         ];
     }
 
-    public function getReferences(PropertyInterface $property, ReferenceCollectorInterface $referenceCollector, string $propertyPrefix = ''): void
-    {
+    public function getReferences(
+        PropertyInterface $property,
+        ReferenceCollectorInterface $referenceCollector,
+        string $propertyPrefix = '',
+    ): void {
         $id = $property->getValue();
         if (!$id || !\is_int($id)) {
             return;

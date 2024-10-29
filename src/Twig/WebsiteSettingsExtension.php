@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
@@ -13,11 +13,19 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
+use Twig\TwigFunction;
 
 class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInterface
 {
     public function __construct(private readonly EntityManagerInterface $entityManager)
     {
+    }
+
+    public function getFunctions()
+    {
+        return [
+            new TwigFunction('file_exist', [$this, 'twigFileExist']),
+        ];
     }
 
     public function websiteSettings(): array
@@ -45,5 +53,10 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         return [
             'website_settings' => $this->websiteSettings(),
         ];
+    }
+
+    public function twigFileExist($file): bool
+    {
+        return \file_exists(__DIR__ . '/../../templates/blocks/' . $file . '.html.twig');
     }
 }
