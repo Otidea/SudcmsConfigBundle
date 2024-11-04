@@ -5,8 +5,6 @@ declare(strict_types = 1);
 namespace Otd\SudcmsConfigBundle\Admin;
 
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettings\WebsiteSettingsBlocksStyles;
-use Sulu\Bundle\ActivityBundle\Infrastructure\Sulu\Admin\View\ActivityViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
 use Sulu\Bundle\AdminBundle\Admin\View\ToolbarAction;

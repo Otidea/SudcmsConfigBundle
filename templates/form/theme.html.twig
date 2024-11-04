@@ -64,7 +64,7 @@
 
 {# Add classes to button #}
 {%- block button_widget -%}
-	{% set attr = attr|merge({ class: 'text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium text-sm w-full sm:w-auto px-5 py-2.5 text-center ' ~ (website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '') }) %}
+	{% set attr = attr|merge({ class: 'focus:ring-2 focus:outline-none font-medium text-sm w-full sm:w-auto px-5 py-2.5 text-center' }) %}
 	{{ parent() }}
 {%- endblock button_widget -%}
 

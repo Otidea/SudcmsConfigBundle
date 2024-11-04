@@ -1,12 +1,13 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle;
 
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
@@ -57,10 +58,12 @@ class OtdSudcmsConfigBundle extends AbstractBundle
 
                 // Si la clé du nouveau format existe déjà dans les formats existants
                 if (\array_key_exists($newFormatKey, $existingFormats)) {
-                    throw new \InvalidArgumentException(\sprintf(
-                        'Le format média avec la clé "%s" existe déjà dans la configuration Sulu.',
-                        $newFormatKey,
-                    ));
+                    throw new \InvalidArgumentException(
+                        \sprintf(
+                            'Le format média avec la clé "%s" existe déjà dans la configuration Sulu.',
+                            $newFormatKey,
+                        )
+                    );
                 }
             }
 
@@ -172,6 +175,12 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                             'routes' => [
                                 'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsBlocksColors::ROUTE_KEY,
                                 'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsBlocksColors::ROUTE_KEY,
+                            ],
+                        ],
+                        WebsiteSettingsButtonsStyles::RESOURCE_KEY => [
+                            'routes' => [
+                                'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsButtonsStyles::ROUTE_KEY,
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsButtonsStyles::ROUTE_KEY,
                             ],
                         ],
                         WebsiteSettingsBlocksStyles::RESOURCE_KEY => [

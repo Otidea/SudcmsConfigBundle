@@ -2,11 +2,18 @@
 
 {% block block_content %}
 	<div
+		id="{{ blockId }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_form') }}
 		data-form-id="{{ block.form.vars.id }}"
 		data-label-color="{{ block.block_color.paragraphColor.name ?? 'black' }}"
 		data-input-color="{{ block.input_color.name ?? 'gray-500' }}"
 		data-input-text-color="{{ block.input_text_color.name ?? 'black' }}"
+		data-button-text-color="{{ block.button_style.textColor ?? 'black' }}"
+		data-button-hover-text-color="{{ block.button_style.hoverTextColor ?? 'black' }}"
+		data-button-background-color="{{ block.button_style.backgroundColor ?? 'white' }}"
+		data-button-hover-background-color="{{ block.button_style.hoverBackgroundColor ?? 'white' }}"
+		data-button-border-color="{{ block.button_style.borderColor ?? 'gray-300' }}"
+		data-button-border-radius="{{ block.button_style.borderRadius ?? (website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : 'rounded-none') }}"
 		class="p-5 md:max-w-screen-sm mx-auto bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		<div class="pt-1">

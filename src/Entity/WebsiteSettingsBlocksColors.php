@@ -6,7 +6,6 @@ namespace Otd\SudcmsConfigBundle\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\ORM\Mapping\Entity;
 use JMS\Serializer\Annotation as Serializer;
 use Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository;
 use Sulu\Component\Persistence\Model\AuditableInterface;

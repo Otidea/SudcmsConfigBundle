@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
@@ -11,6 +11,7 @@ use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Service\StringUtils;
@@ -70,7 +71,9 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
         $view = $this->responseGetById(
             $id,
             function ($id) {
-                return $this->getDataForEntity($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id));
+                return $this->getDataForEntity(
+                    $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($id)
+                );
             },
         );
 
@@ -135,7 +138,14 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
             ->getQuery()
             ->getResult();
 
-        $references = \array_merge($references, $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->findAllRelatedBlocksByColor($id));
+        $references = \array_merge(
+            $references,
+            $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->findAllRelatedBlocksByColor($id)
+        );
+        $references = \array_merge(
+            $references,
+            $this->entityManager->getRepository(WebsiteSettingsButtonsStyles::class)->findAllRelatedButtonsByColor($id)
+        );
 
         if (\count($references) > 0) {
             $force = $request->query->get('force', false);
@@ -232,7 +242,10 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
         $items = [];
 
         foreach ($references as $reference) {
-            if (\method_exists($reference, 'getReferenceResourceKey') && 'pages' === $reference->getReferenceResourceKey()) {
+            if (\method_exists(
+                    $reference,
+                    'getReferenceResourceKey'
+                ) && 'pages' === $reference->getReferenceResourceKey()) {
                 $content = $this->documentManager->find(
                     $reference->getReferenceResourceId(),
                     $locale,
@@ -241,13 +254,27 @@ class WebsiteSettingsColorsController extends AbstractRestController implements
                 $items[] = [
                     'id' => $content->getUuid(),
                     'resourceKey' => PageDocument::RESOURCE_KEY,
-                    'title' => $this->translator->trans('sudcms.website_settings.reference_page_title', [], 'admin') . ' ' . $content->getTitle() . ' / ' . $this->translator->trans('sudcms.website_settings.locale', [], 'admin') . $this->translator->trans('sudcms.colon', [], 'admin') . ' ' . $reference->getReferenceLocale(),
+                    'title' => $this->translator->trans(
+                            'sudcms.website_settings.reference_page_title',
+                            [],
+                            'admin'
+                        ) . ' ' . $content->getTitle() . ' / ' . $this->translator->trans(
+                            'sudcms.website_settings.locale', [],
+                            'admin'
+                        ) . $this->translator->trans(
+                            'sudcms.colon',
+                            [],
+                            'admin'
+                        ) . ' ' . $reference->getReferenceLocale(),
                 ];
             } else {
                 $items[] = [
                     'id' => $reference->getId(),
                     'resourceKey' => WebsiteSettingsBlocksColors::RESOURCE_KEY,
-                    'title' => $this->translator->trans('sudcms.website_settings.reference.website_settings_blocks_colors', [], 'admin'),
+                    'title' => $this->translator->trans(
+                        'sudcms.website_settings.reference.website_settings_blocks_colors', [],
+                        'admin'
+                    ),
                 ];
             }
         }

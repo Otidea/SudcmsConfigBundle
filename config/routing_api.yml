@@ -39,3 +39,8 @@ otd_sudcms_config.website_settings_blocks_styles_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_blocks_styles_controller
     name_prefix: otd_sudcms_config.
+
+otd_sudcms_config.website_settings_buttons_styles_controller:
+    type: rest
+    resource: otd_sudcms_config.website_settings_buttons_styles_controller
+    name_prefix: otd_sudcms_config.

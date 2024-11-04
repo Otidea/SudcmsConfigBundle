@@ -132,7 +132,6 @@
 				"no_selection": "No color selection",
 				"selection": "Color selection"
 			},
-			"blocks_styles": "Block styles",
 			"block_style": {
 				"": "Block style",
 				"titleColor": "Title color",
@@ -165,6 +164,10 @@
 				"key_figures": "Key Figure",
 				"document": "Document"
 			},
+			"blocks_styles": "Blocks styles",
+			"borderColor": "Border color",
+			"buttons_styles": "Buttons styles",
+			"button_style_selection": "Select button style",
 			"isActiveBreadcrumb": "Breadcrumb activated",
 			"class": "Class",
 			"color": {
@@ -202,6 +205,8 @@
 				"weight": "Weight"
 			},
 			"general": "General",
+			"hoverBackgroundColor": "Hover background color",
+			"hoverTextColor": "Hover text color",
 			"input_color": "Input field color",
 			"input_text_color": "Input field text color",
 			"isActive": "Activated",
@@ -224,10 +229,12 @@
 				"": "Shape",
 				"circle": "Circle",
 				"radius": "Radius",
+				"radius_button_info": "If not used, the radius of the corners of the button will be the one of the template of the website.",
 				"rounded": "Rounded",
 				"square": "Square"
 			},
 			"style": "Style",
+			"textColor": "Text color",
 			"twig_file": "Twig file",
 			"website": "Website",
 			"website_colors": "Website colors"

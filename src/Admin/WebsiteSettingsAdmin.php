@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Admin;
 
@@ -50,6 +50,9 @@ class WebsiteSettingsAdmin extends Admin
             $navigationItemBlocksStyles = new NavigationItem('sudcms.website_settings.blocks_styles');
             $navigationItemBlocksStyles->setView(WebsiteSettingsBlocksStylesAdmin::LIST_VIEW);
 
+            $navigationItemButtonsStyles = new NavigationItem('sudcms.website_settings.buttons_styles');
+            $navigationItemButtonsStyles->setView(WebsiteSettingsButtonsStylesAdmin::LIST_VIEW);
+
             $rootNavigationItem->addChild($navigationItemGeneral);
             $rootNavigationItem->addChild($navigationItemMenu);
             $rootNavigationItem->addChild($navigationItemColors);
@@ -57,6 +60,7 @@ class WebsiteSettingsAdmin extends Admin
             $rootNavigationItem->addChild($navigationItemBlocks);
             $rootNavigationItem->addChild($navigationItemBlocksColors);
             $rootNavigationItem->addChild($navigationItemBlocksStyles);
+            $rootNavigationItem->addChild($navigationItemButtonsStyles);
 
             $navigationItemCollection->add($rootNavigationItem);
         }
