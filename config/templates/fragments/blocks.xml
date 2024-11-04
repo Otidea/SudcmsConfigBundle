@@ -359,14 +359,31 @@
 
             <type name="document">
                 <meta>
-                    <title>document</title>
+                    <title>sudcms.website_settings.block_type.document</title>
                 </meta>
                 <properties>
                     <xi:include href="blocks_components/block_header.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <xi:include href="../fragments/blocks_components/block_document.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
-                              xpointer(/sulu:properties/sulu:block[@name='document'])"/>
+                    <property name="documents" type="media_selection">
+                        <meta>
+                            <title>sudcms.website_settings.block_type.document</title>
+                        </meta>
+
+                        <params>
+                            <param name="types" value="document"/>
+
+                            <param name="min" value="1"/>
+
+                            <param name="sortable" value="true"/>
+                        </params>
+                    </property>
+
+                    <property name="button_style" type="website_settings_buttons_styles_picker">
+                        <meta>
+                            <title>sudcms.website_settings.button_style_selection</title>
+                        </meta>
+                    </property>
 
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
