@@ -1,0 +1,109 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_buttons_styles_details</key>
+
+    <properties>
+        <property name="textColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.textColor</title>
+            </meta>
+        </property>
+
+        <property name="hoverTextColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.hoverTextColor</title>
+            </meta>
+        </property>
+
+        <property name="borderColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.borderColor</title>
+            </meta>
+        </property>
+
+        <property name="backgroundColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.block_style.backgroundColor</title>
+            </meta>
+        </property>
+
+        <property name="hoverBackgroundColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.hoverBackgroundColor</title>
+            </meta>
+        </property>
+
+        <property name="borderRadius" type="single_select" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.shape.radius</title>
+                <info_text>sudcms.website_settings.shape.radius_button_info</info_text>
+            </meta>
+
+            <params>
+                <param name="default_value" value=""/>
+
+                <param name="values" type="collection">
+                    <param name="">
+                    </param>
+
+                    <param name="rounded-none">
+                        <meta>
+                            <title>none</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-sm">
+                        <meta>
+                            <title>2px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded">
+                        <meta>
+                            <title>4px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-md">
+                        <meta>
+                            <title>6px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-lg">
+                        <meta>
+                            <title>8px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-xl">
+                        <meta>
+                            <title>12px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-2xl">
+                        <meta>
+                            <title>16px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-3xl">
+                        <meta>
+                            <title>24px</title>
+                        </meta>
+                    </param>
+
+                    <param name="rounded-full">
+                        <meta>
+                            <title>full</title>
+                        </meta>
+                    </param>
+                </param>
+            </params>
+        </property>
+    </properties>
+</form>

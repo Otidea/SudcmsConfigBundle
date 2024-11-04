@@ -85,6 +85,17 @@ services:
             - { name: 'sulu.admin' }
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.website_settings_buttons_styles_admin:
+        class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsButtonsStylesAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_security.security_checker'
+            - '@sulu_reference.reference_list_view_builder_factory'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
     otd_sudcms_config.website_settings_blocks_styles_admin:
         class: Otd\SudcmsConfigBundle\Admin\WebsiteSettingsBlocksStylesAdmin
         public: true
@@ -239,6 +250,20 @@ services:
         tags:
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.website_settings_buttons_styles_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsButtonsStylesController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@otd_sudcms_config.doctrine_list_representation_factory'
+            - '@sulu_document_manager.document_manager'
+            - '@parameter_bag'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+            - '@translator'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
     otd_sudcms_config.website_settings_blocks_styles_controller:
         class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsBlocksStylesController
         public: true
@@ -349,6 +374,14 @@ services:
             - '@doctrine.orm.entity_manager'
         tags:
             - { name: 'sulu.content.type', alias: 'website_settings_colors_picker' }
+
+    otd_sudcms_config.website_settings_buttons_styles_picker:
+        class: Otd\SudcmsConfigBundle\Content\Types\WebsiteSettingsButtonsStylesPicker
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'sulu.content.type', alias: 'website_settings_buttons_styles_picker' }
 
     #EVENT LISTENERS
     otd_sudcms_config.event_listener.role_hierarchy_listener:

@@ -165,6 +165,9 @@
 				"key_figures": "Chiffres clés",
 				"document": "Documents"
 			},
+			"borderColor": "Couleur de la bordure",
+			"buttons_styles": "Styles des boutons",
+			"button_style_selection": "Sélectionnez le style du bouton",
 			"isActiveBreadcrumb": "Fil d'Ariane activé",
 			"class": "Class",
 			"color": {
@@ -202,6 +205,8 @@
 				"weight": "Poids"
 			},
 			"general": "Général",
+			"hoverBackgroundColor": "Couleur de fond au survol",
+			"hoverTextColor": "Couleur du texte au survol",
 			"input_color": "Couleur des champs de saisie",
 			"input_text_color": "Couleur du texte des champs de saisie",
 			"isActive": "Activé",
@@ -224,10 +229,12 @@
 				"": "Forme",
 				"circle": "Cercle",
 				"radius": "Rayon",
+				"radius_button_info": "Si non utilisé, le rayon des coins du bouton sera celui du template du site.",
 				"rounded": "Arrondi",
 				"square": "Carré"
 			},
 			"style": "Style",
+			"textColor": "Couleur du text",
 			"twig_file": "Fichier Twig",
 			"website": "Site web",
 			"website_colors": "Couleurs du site"

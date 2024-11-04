@@ -1,10 +1,9 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Entity;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use JMS\Serializer\Annotation as Serializer;
@@ -49,6 +48,21 @@ class WebsiteSettingsColors implements AuditableInterface
 
     #[ORM\OneToMany(mappedBy: 'hrColor', targetEntity: WebsiteSettingsBlocksColors::class, orphanRemoval: true)]
     private iterable $blockHr;
+
+    #[ORM\OneToMany(mappedBy: 'textColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
+    private iterable $buttonText;
+
+    #[ORM\OneToMany(mappedBy: 'hoverTextColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
+    private iterable $buttonHoverText;
+
+    #[ORM\OneToMany(mappedBy: 'borderColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
+    private iterable $buttonBorder;
+
+    #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
+    private iterable $buttonBackground;
+
+    #[ORM\OneToMany(mappedBy: 'hoverBackgroundColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
+    private iterable $buttonHoverBackground;
 
     public function getId(): ?int
     {
@@ -131,6 +145,66 @@ class WebsiteSettingsColors implements AuditableInterface
     public function addBlockHr(WebsiteSettingsBlocksColors $blockHr): self
     {
         $this->blockHr[] = $blockHr;
+
+        return $this;
+    }
+
+    public function getButtonText(): iterable
+    {
+        return $this->buttonText;
+    }
+
+    public function addButtonText(WebsiteSettingsButtonsStyles $buttonText): self
+    {
+        $this->buttonText[] = $buttonText;
+
+        return $this;
+    }
+
+    public function getButtonHoverText(): iterable
+    {
+        return $this->buttonHoverText;
+    }
+
+    public function addButtonHoverText(WebsiteSettingsButtonsStyles $buttonHoverText): self
+    {
+        $this->buttonHoverText[] = $buttonHoverText;
+
+        return $this;
+    }
+
+    public function getButtonBorder(): iterable
+    {
+        return $this->buttonBorder;
+    }
+
+    public function addButtonBorder(WebsiteSettingsButtonsStyles $buttonBorder): self
+    {
+        $this->buttonBorder[] = $buttonBorder;
+
+        return $this;
+    }
+
+    public function getButtonBackground(): iterable
+    {
+        return $this->buttonBackground;
+    }
+
+    public function addButtonBackground(WebsiteSettingsButtonsStyles $buttonBackground): self
+    {
+        $this->buttonBackground[] = $buttonBackground;
+
+        return $this;
+    }
+
+    public function getButtonHoverBackground(): iterable
+    {
+        return $this->buttonHoverBackground;
+    }
+
+    public function addButtonHoverBackground(WebsiteSettingsButtonsStyles $buttonHoverBackground): self
+    {
+        $this->buttonHoverBackground[] = $buttonHoverBackground;
 
         return $this;
     }

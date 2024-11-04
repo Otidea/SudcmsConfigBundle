@@ -1,7 +1,9 @@
 import {observer} from 'mobx-react';
 import React, {Component} from 'react';
 import {RadioGroup, Radio} from 'sulu-admin-bundle/components/Radio';
+import Select from 'sulu-admin-bundle/components/Select'
 import './ColorPickerField.scss';
+import CustomOption from "./CustomOption";
 
 const getBackgroundStyle = (colors) => {
 	const colorCount = colors.length;
@@ -83,10 +85,15 @@ class ColorPickerField extends Component {
 		const {colors} = this.state;
 		const {value, getColorValue} = this.props;
 		const colorlist = [];
+		this.colorlist = [];
+		let currentColor = null;
 
-		if (colors) {
+		if (colors && colors.length <= 6) {
 			colors.forEach((item, index) => {
 				const colorValue = getColorValue(item);
+				if (value === item.id) {
+					currentColor = colorValue;
+				}
 				this.colorlist.push({index: item.id, value: colorValue});
 				colorlist.push(
 					<Radio
@@ -95,11 +102,32 @@ class ColorPickerField extends Component {
 					/>
 				);
 			});
+		} else if (colors && colors.length > 6) {
+			colors.forEach((item, index) => {
+				const colorValue = getColorValue(item);
+				if (value === item.id) {
+					currentColor = colorValue;
+				}
+				this.colorlist.push({index: item.id, value: colorValue});
+				colorlist.push(
+					<CustomOption
+						key={item.id}
+						value={item.id}
+						anchorWidth={0}
+						disabled={false}
+						selected={value === item.id}
+						selectedVisualization="icon"
+						onClick={this.handleChange}
+						color={colorValue}
+					>
+					</CustomOption>
+				);
+			})
 		}
 
 		return (
 			<>
-				{colors ? (
+				{colors && colors.length <= 6 ? (
 					<RadioGroup
 						value={value}
 						onChange={this.handleChange}
@@ -107,9 +135,15 @@ class ColorPickerField extends Component {
 					>
 						{colorlist}
 					</RadioGroup>
-				) : (
-					<div>Loading...</div>
-				)}
+				) : colors ? (
+					<Select
+						closeOnSelect={true}
+						displayValue={currentColor}
+						isOptionSelected={this.handleChange}
+						onSelect={this.handleChange}
+						skin="default"
+					>{colorlist}</Select>
+				) : (<div>Loading...</div>)}
 			</>
 		);
 	}

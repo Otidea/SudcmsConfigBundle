@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace Otd\SudcmsConfigBundle\Content\Types;
 
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
@@ -42,8 +44,11 @@ class WebsiteSettingsColorsPicker extends SimpleContentType implements Reference
         ];
     }
 
-    public function getReferences(PropertyInterface $property, ReferenceCollectorInterface $referenceCollector, string $propertyPrefix = ''): void
-    {
+    public function getReferences(
+        PropertyInterface $property,
+        ReferenceCollectorInterface $referenceCollector,
+        string $propertyPrefix = ''
+    ): void {
         $id = $property->getValue();
 
         if (!$id || !\is_int($id)) {
@@ -52,7 +57,7 @@ class WebsiteSettingsColorsPicker extends SimpleContentType implements Reference
 
         $referenceCollector->addReference(
             WebsiteSettingsColors::RESOURCE_KEY,
-            (string) $id,
+            (string)$id,
             $propertyPrefix . $property->getName(),
         );
     }

@@ -1,0 +1,102 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>website_settings_buttons_styles</key>
+
+    <properties>
+        <property name="id" visibility="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles</entity-name>
+        </property>
+
+        <property name="backgroundColor" visibility="always" translation="sudcms.website_settings.color.background"
+                  type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>backgroundColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>backgroundColorEntity</entity-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>backgroundColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles.backgroundColor
+                    </condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="hoverBackgroundColor" visibility="no"
+                  translation="sudcms.website_settings.hoverBackgroundColor"
+                  type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>hoverBackgroundColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>hoverBackgroundColorEntity</entity-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>hoverBackgroundColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles.hoverBackgroundColor
+                    </condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="textColor" visibility="no" translation="sudcms.website_settings.textColor"
+                  type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>textColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>textColorEntity</entity-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>textColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles.textColor
+                    </condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="hoverTextColor" visibility="no" translation="sudcms.website_settings.hoverTextColor"
+                  type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>hoverTextColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>hoverTextColorEntity</entity-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>hoverTextColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles.hoverTextColor
+                    </condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="borderColor" visibility="no" translation="sudcms.website_settings.borderColor"
+                  type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>borderColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>borderColorEntity</entity-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>borderColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles.borderColor
+                    </condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="radius" visibility="no" translation="sudcms.website_settings.shape.radius" type="string">
+            <field-name>borderRadius</field-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles</entity-name>
+        </property>
+    </properties>
+</list>

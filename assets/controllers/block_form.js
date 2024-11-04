@@ -6,6 +6,12 @@ export default class extends Controller {
 		const labelColor = this.element.dataset.labelColor;
 		const inputColor = this.element.dataset.inputColor;
 		const inputTextColor = this.element.dataset.inputTextColor;
+		const buttonTextColor = this.element.dataset.buttonTextColor;
+		const buttonHoverTextColor = this.element.dataset.buttonHoverTextColor;
+		const buttonBackgroundColor = this.element.dataset.buttonBackgroundColor;
+		const buttonHoverBackgroundColor = this.element.dataset.buttonHoverBackgroundColor;
+		const buttonBorderColor = this.element.dataset.buttonBorderColor;
+		const buttonBorderRadius = this.element.dataset.buttonBorderRadius;
 
 		// get all label
 		const labels = form.querySelectorAll("label");
@@ -15,6 +21,8 @@ export default class extends Controller {
 		const selects = form.querySelectorAll("select");
 		// get all textarea
 		const textareas = form.querySelectorAll("textarea");
+		// submit button
+		const submitButton = form.querySelector("button[type='submit']");
 
 		labels.forEach(label => {
 			label.classList.add("text-" + labelColor);
@@ -24,13 +32,25 @@ export default class extends Controller {
 			input.classList.add("bg-" + inputColor);
 			input.classList.add("text-" + inputTextColor);
 		});
+
 		selects.forEach(select => {
 			select.classList.add("bg-" + inputColor);
 			select.classList.add("text-" + inputTextColor);
 		});
+
 		textareas.forEach(textarea => {
 			textarea.classList.add("bg-" + inputColor);
 			textarea.classList.add("text-" + inputTextColor);
 		});
+
+		submitButton.classList.add("bg-" + buttonBackgroundColor);
+		submitButton.classList.add("hover:bg-" + buttonHoverBackgroundColor);
+		submitButton.classList.add("text-" + buttonTextColor);
+		submitButton.classList.add("hover:text-" + buttonHoverTextColor);
+		submitButton.classList.add("border");
+		submitButton.classList.add("border-" + buttonBorderColor);
+		submitButton.classList.add("focus:border-" + buttonBackgroundColor);
+		submitButton.classList.add("focus:ring-" + buttonBackgroundColor);
+		submitButton.classList.add(buttonBorderRadius);
 	}
 }
