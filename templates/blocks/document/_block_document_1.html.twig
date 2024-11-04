@@ -1,18 +1,20 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 
 {% block block_content %}
-	<div class="container m-auto">
-		<div
-			class="w-full p-2 text-center bg-{{ block.block_color.backgroundColor.name ?? 'white' }} overflow-hidden {{ website_settings.blocks.shape == "rounded-full" ? website_settings.blocks.shape ?? ' ' :  (website_settings.blocks.shape ?? ' ') ~ (website_settings.blocks.radius ?? '') }}">
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-			<div class="flex flex-wrap justify-center space-x-2 ">
-				{% for document in block.documents %}
-					<a href="{{ document.url }}"
-					   class="bg-{{ block.button_style.backgroundColor }} px-7 py-2 {{ block.button_style.borderRadius }} text-white text-{{ block.button_style.textColor }} hover:text-{{ block.button_style.hoverTextColor }} uppercase hover:bg-{{ block.button_style.hoverBackgroundColor }} ease-in-out duration-300 font-bold">
-						{{ document.title ?? 'Download' }}
-					</a>
-				{% endfor %}
+	{% if block.documents|length > 0 and block.button_style %}
+		<div class="container m-auto">
+			<div
+				class="w-full p-2 text-center bg-{{ block.block_color.backgroundColor.name ?? 'white' }} overflow-hidden {{ website_settings.blocks.shape == "rounded-full" ? website_settings.blocks.shape ?? ' ' :  (website_settings.blocks.shape ?? ' ') ~ (website_settings.blocks.radius ?? '') }}">
+				{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+				<div class="flex flex-wrap justify-center space-x-2 ">
+					{% for document in block.documents %}
+						<a href="{{ document.url }}"
+						   class="bg-{{ block.button_style.backgroundColor }} px-7 py-2 {{ block.button_style.borderRadius }} text-white text-{{ block.button_style.textColor }} hover:text-{{ block.button_style.hoverTextColor }} uppercase hover:bg-{{ block.button_style.hoverBackgroundColor }} ease-in-out duration-300 font-bold">
+							{{ document.title ?? 'Download' }}
+						</a>
+					{% endfor %}
+				</div>
 			</div>
 		</div>
-	</div>
+	{% endif %}
 {% endblock %}
