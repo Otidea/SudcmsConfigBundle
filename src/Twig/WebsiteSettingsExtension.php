@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
@@ -74,10 +74,29 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
      */
     public function groupParams(array $data): array
     {
+        return $this->transformKeys($data);
+    }
+
+    /**
+     * Function to transform keys.
+     */
+    private function transformKeys(array $data): array
+    {
         $result = [];
 
         foreach ($data as $key => $value) {
-            $this->setNestedValue($result, \explode('/', $key), $value);
+            // Si la valeur est un tableau, on applique la transformation récursivement
+            if (\is_array($value)) {
+                $value = $this->transformKeys($value);
+            }
+
+            // Si la clé contient un slash, on utilise setNestedValue pour créer la structure
+            if (\str_contains($key, '/')) {
+                $this->setNestedValue($result, \explode('/', $key), $value);
+            } else {
+                // Si pas de slash, on assigne directement
+                $result[$key] = $value;
+            }
         }
 
         return $result;
@@ -85,18 +104,23 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
 
     /**
      * Function to set nested value.
+     *
+     * @param mixed $value
      */
     private function setNestedValue(array &$array, array $keys, $value): void
     {
         $key = \array_shift($keys);
 
         if (empty($keys)) {
+            // On est au dernier niveau de clé, on peut assigner la valeur
             $array[$key] = $value;
         } else {
+            // Si le sous-tableau n'existe pas, on le crée
             if (!isset($array[$key]) || !\is_array($array[$key])) {
                 $array[$key] = [];
             }
 
+            // Appel récursif pour créer les sous-niveaux
             $this->setNestedValue($array[$key], $keys, $value);
         }
     }
