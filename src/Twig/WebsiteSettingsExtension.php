@@ -21,13 +21,26 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
     {
     }
 
+    public function getGlobals(): array
+    {
+        return [
+            'website_settings' => $this->websiteSettings(),
+        ];
+    }
+
     public function getFunctions()
     {
         return [
             new TwigFunction('file_exist', [$this, 'twigFileExist']),
+            new TwigFunction('group_params', [$this, 'groupParams']),
         ];
     }
 
+    /**
+     * Function to get website settings.
+     *
+     * @return array
+     */
     public function websiteSettings(): array
     {
         $menu = $this->entityManager->getRepository(WebsiteSettingsMenu::class)->findOneBy([]);
@@ -48,15 +61,41 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         ];
     }
 
-    public function getGlobals(): array
-    {
-        return [
-            'website_settings' => $this->websiteSettings(),
-        ];
-    }
-
+    /**
+     * Function to check if a twig file exists.
+     *
+     * @param string $file
+     * @return bool
+     */
     public function twigFileExist($file): bool
     {
         return \file_exists(__DIR__ . '/../../templates/blocks/' . $file . '.html.twig');
+    }
+
+    /**
+     * Function to group params by parent/child.
+     *
+     * @param array $data
+     * @return array
+     */
+    public function groupParams(array $data): array
+    {
+        $result = [];
+
+        foreach ($data as $key => $value) {
+            if (\str_contains($key, '/')) {
+                [$parentKey, $childKey] = \explode('/', $key, 2);
+
+                if (!isset($result[$parentKey])) {
+                    $result[$parentKey] = [];
+                }
+
+                $result[$parentKey][$childKey] = $value;
+            } else {
+                $result[$key] = $value;
+            }
+        }
+
+        return $result;
     }
 }
