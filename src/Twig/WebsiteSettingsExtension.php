@@ -90,11 +90,11 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
                 $value = $this->transformKeys($value);
             }
 
-            // Si la clé contient un slash, on utilise setNestedValue pour créer la structure
-            if (\str_contains($key, '/')) {
+            // Vérifier que la clé est une chaîne et qu'elle contient un slash
+            if (\is_string($key) && \str_contains($key, '/')) {
                 $this->setNestedValue($result, \explode('/', $key), $value);
             } else {
-                // Si pas de slash, on assigne directement
+                // Si la clé est un entier ou n'a pas de slash, on l'assigne directement
                 $result[$key] = $value;
             }
         }
