@@ -38,8 +38,6 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
 
     /**
      * Function to get website settings.
-     *
-     * @return array
      */
     public function websiteSettings(): array
     {
@@ -65,7 +63,6 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
      * Function to check if a twig file exists.
      *
      * @param string $file
-     * @return bool
      */
     public function twigFileExist($file): bool
     {
@@ -74,28 +71,33 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
 
     /**
      * Function to group params by parent/child.
-     *
-     * @param array $data
-     * @return array
      */
     public function groupParams(array $data): array
     {
         $result = [];
 
         foreach ($data as $key => $value) {
-            if (\str_contains($key, '/')) {
-                [$parentKey, $childKey] = \explode('/', $key, 2);
-
-                if (!isset($result[$parentKey])) {
-                    $result[$parentKey] = [];
-                }
-
-                $result[$parentKey][$childKey] = $value;
-            } else {
-                $result[$key] = $value;
-            }
+            $this->setNestedValue($result, \explode('/', $key), $value);
         }
 
         return $result;
+    }
+
+    /**
+     * Function to set nested value.
+     */
+    private function setNestedValue(array &$array, array $keys, $value): void
+    {
+        $key = \array_shift($keys);
+
+        if (empty($keys)) {
+            $array[$key] = $value;
+        } else {
+            if (!isset($array[$key]) || !\is_array($array[$key])) {
+                $array[$key] = [];
+            }
+
+            $this->setNestedValue($array[$key], $keys, $value);
+        }
     }
 }
