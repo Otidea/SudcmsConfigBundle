@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
@@ -91,8 +91,8 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             }
 
             // Vérifier que la clé est une chaîne et qu'elle contient un slash
-            if (\is_string($key) && \str_contains($key, '/')) {
-                $this->setNestedValue($result, \explode('/', $key), $value);
+            if (\is_string($key) && \str_contains($key, '_')) {
+                $this->setNestedValue($result, \explode('_', $key), $value);
             } else {
                 // Si la clé est un entier ou n'a pas de slash, on l'assigne directement
                 $result[$key] = $value;
