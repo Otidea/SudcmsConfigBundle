@@ -62,7 +62,14 @@
                             </meta>
                         </property>
 
-                        <property name="url" colspan="9" type="url">
+                        <property name="fa-icon" colspan="3" type="text_line">
+                            <meta>
+                                <title lang="fr">Icon Font Awesome</title>
+                                <title lang="en">Font Awesome Icon</title>
+                            </meta>
+                        </property>
+
+                        <property name="url" colspan="9" type="url" mandatory="true">
                             <meta>
                                 <title lang="fr">Url</title>
                                 <title lang="en">Url</title>
