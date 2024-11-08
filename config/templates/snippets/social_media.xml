@@ -62,7 +62,7 @@
                             </meta>
                         </property>
 
-                        <property name="fa-icon" colspan="3" type="text_line">
+                        <property name="fa_icon" colspan="3" type="text_line">
                             <meta>
                                 <title lang="fr">Icon Font Awesome</title>
                                 <title lang="en">Font Awesome Icon</title>
