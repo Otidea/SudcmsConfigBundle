@@ -128,6 +128,7 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         $finder = new Finder();
         $pattern = '/_block_(.*?)_\d+\./';
         $blockName = null;
+        $addedBlocks = [];
 
         $this->purgeBlocksAndMedias($manager);
 
@@ -177,6 +178,8 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                             $block->setActive(false);
 
                             $manager->persist($block);
+
+                            $addedBlocks[] = $twigFile;
                         }
                     } else {
                         $output->writeln(
@@ -192,6 +195,10 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
 
         // $this->io->listing($addedBlocks);
         $output->writeln('Les blocs suivants ont été ajoutés :');
+
+        foreach ($addedBlocks as $block) {
+            $output->writeln($block);
+        }
     }
 
     private function createMedia(
