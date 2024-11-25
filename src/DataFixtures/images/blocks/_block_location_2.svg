@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 127.89">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #efefef;
+      }
+
+      .cls-1, .cls-2 {
+        stroke: #ededed;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-4 {
+        fill: #b7b7b7;
+      }
+
+      .cls-4, .cls-5, .cls-6 {
+        stroke-width: 0px;
+      }
+
+      .cls-5, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-6 {
+        fill: #d3d3d3;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #d3d3d3;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x="4.44" y="4.86" width="251.12" height="118.74"/>
+  <rect class="cls-4" x="4.44" y="30.23" width="251.12" height="93.37"/>
+  <path class="cls-5" d="m187.79,77.37c0,3.49-6.32,12.63-6.32,12.63,0,0-6.32-9.14-6.32-12.63s2.83-6.32,6.32-6.32,6.32,2.83,6.32,6.32Z"/>
+  <path class="cls-5" d="m109.73,91.01c0,3.49-6.32,12.63-6.32,12.63,0,0-6.32-9.14-6.32-12.63s2.83-6.32,6.32-6.32,6.32,2.83,6.32,6.32Z"/>
+  <path class="cls-5" d="m84.84,77.37c0,3.49-6.32,12.63-6.32,12.63,0,0-6.32-9.14-6.32-12.63s2.83-6.32,6.32-6.32,6.32,2.83,6.32,6.32Z"/>
+  <rect class="cls-1" x="84.84" y="4.86" width="90.32" height="46.74"/>
+  <rect class="cls-6" x="105.24" y="16.48" width="49.52" height="6.06"/>
+  <rect class="cls-6" x="112.82" y="26.02" width="34.36" height="4.21"/>
+  <line class="cls-3" x1="91.85" y1="41.24" x2="168.15" y2="41.24"/>
+</svg>

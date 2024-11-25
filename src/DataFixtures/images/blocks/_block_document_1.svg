@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 127.89">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #efefef;
+        stroke: #ededed;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-3 {
+        fill: #d3d3d3;
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #d3d3d3;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="4.88" y="4.39" width="251.12" height="118.92"/>
+  <rect class="cls-3" x="104.59" y="31.77" width="49.52" height="6.06"/>
+  <rect class="cls-3" x="112.17" y="41.31" width="34.36" height="4.21"/>
+  <rect class="cls-3" x="47.21" y="77.55" width="51.09" height="14.79"/>
+  <line class="cls-2" x1="91.2" y1="56.53" x2="167.49" y2="56.53"/>
+  <rect class="cls-3" x="103.36" y="77.55" width="51.09" height="14.79"/>
+  <rect class="cls-3" x="159.68" y="77.55" width="51.09" height="14.79"/>
+</svg>
