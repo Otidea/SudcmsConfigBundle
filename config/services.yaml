@@ -408,6 +408,13 @@ services:
         tags:
             - { name: 'doctrine.fixture.orm' }
 
+    otd_sudcms_config.fixtures.blocks:
+        class: Otd\SudcmsConfigBundle\DataFixtures\BlocksFixtures
+        arguments:
+            - '@sulu_media.storage.local'
+        tags:
+            - { name: 'doctrine.fixture.orm' }
+
     # REPOSITORIES
     otd_sudcms_config.repository.website_settings_blocks_colors:
         class: Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository
