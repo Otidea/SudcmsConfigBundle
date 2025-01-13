@@ -21,7 +21,7 @@ jobs:
                 with:
                     node-version: '22'
 
-            # Configurer SSH pour les pushs
+            # Étape 1 : Configurer SSH
             -   name: Configure SSH
                 run: |
                     mkdir -p ~/.ssh
@@ -30,7 +30,12 @@ jobs:
                     ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
                     echo -e "Host github.com\n\tIdentityFile ~/.ssh/deploy_key\n" >> ~/.ssh/config
 
-            # Étape 1 : Extraire le numéro de version depuis le titre de la PR
+            # Étape 2 : Forcer l'utilisation de SSH
+            -   name: Configure Git to use SSH
+                run: |
+                    git remote set-url origin git@github.com:Otidea/SudcmsConfigBundle.git
+
+            # Étape 3 : Extraire la version depuis le titre de la PR
             -   name: Extract version from PR title
                 id: extract_version
                 run: |
@@ -42,7 +47,7 @@ jobs:
                     fi
                     echo "VERSION=$VERSION" >> $GITHUB_ENV
 
-            # Étape 2 : Mettre à jour la version dans les fichiers
+            # Étape 4 : Mettre à jour la version dans les fichiers
             -   name: Update version in files
                 run: |
                     VERSION=${{ env.VERSION }}
@@ -59,7 +64,7 @@ jobs:
 
                     echo "Updated files with version: $VERSION"
 
-            # Étape 3 : Commit et push des changements
+            # Étape 5 : Commit et push des changements
             -   name: Commit and push changes
                 run: |
                     git config --local user.name "GitHub Action"
@@ -69,14 +74,14 @@ jobs:
                     git commit -m "chore(release): update version to $VERSION"
                     git push origin main
 
-            # Étape 4 : Créer un tag
+            # Étape 6 : Créer un tag
             -   name: Create and push tag
                 run: |
                     VERSION=${{ env.VERSION }}
                     git tag -a "$VERSION" -m "Release version $VERSION"
                     git push origin "$VERSION"
 
-            # Étape 5 : Fusionner main dans dev pour synchroniser
+            # Étape 7 : Fusionner main dans dev pour synchroniser
             -   name: Merge main into dev
                 run: |
                     git checkout dev
