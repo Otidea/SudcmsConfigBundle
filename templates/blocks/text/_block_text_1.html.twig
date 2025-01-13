@@ -1,4 +1,5 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
 	<div
 		class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} sm:text-lg p-6 h-full flex items-center mt-5 flex-col justify-center max-w-screen-sm mx-auto lg:pr-[74px]">
 		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
@@ -6,4 +7,4 @@
 			'class': ''
 		} %}
 	</div>
-</section>
+{% endblock %}

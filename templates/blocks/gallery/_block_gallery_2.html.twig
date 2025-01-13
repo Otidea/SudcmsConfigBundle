@@ -1,69 +1,70 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
-	<div
-		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
-		data-animation="{{ block.block_style_gallery.animation }}"
-		data-config-bundle-key="{{ key }}"
-		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
-		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
-		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
-	>
-		<div class="text-center">
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
-		<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-			{% for image in block.image %}
-				<div class="w-full">
-					<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="{{ image.tilte }}">
-						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-							'class': 'h-auto max-w-full object-cover',
-							'image' : image,
-							'filter': block.image_filter ?? '1250x875-outbound'
-						} %}
-					</a>
-				</div>
-			{% endfor %}
-		</div>
-		<div class="grid gap-4">
-			{% for images in block.image %}
-
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
+<div
+	{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
+	data-animation="{{ block.block_style_gallery.animation }}"
+	data-config-bundle-key="{{ key }}"
+	data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
+	data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+	data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+>
+	<div class="text-center">
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+	</div>
+	<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+		{% for image in block.image %}
 			<div class="w-full">
+				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="{{ image.tilte }}">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-auto max-w-full object-cover',
+						'image' : image,
+						'filter': block.image_filter ?? '1250x875-outbound'
+					} %}
+				</a>
+			</div>
+		{% endfor %}
+	</div>
+	<div class="grid gap-4">
+		{% for images in block.image %}
+
+		<div class="w-full">
+			<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
+				{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+					'class': 'h-auto max-w-full object-cover',
+					'filter': block.image_filter ?? '1250x875-outbound'
+				} %}
+			</a>
+			{% endif %}
+		</div>
+		{% endfor %}
+	</div>
+	<div class="grid gap-4">
+		{% for images in block.image %}
+			{% if block.image|length > 0 %}
+				<div class="w-full">
 				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-auto max-w-full object-cover',
 						'filter': block.image_filter ?? '1250x875-outbound'
 					} %}
 				</a>
-				{% endif %}
+			{% endif %}
 			</div>
-			{% endfor %}
-		</div>
-		<div class="grid gap-4">
-			{% for images in block.image %}
-				{% if block.image|length > 0 %}
-					<div class="w-full">
-					<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
-						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-							'class': 'h-auto max-w-full object-cover',
-							'filter': block.image_filter ?? '1250x875-outbound'
-						} %}
-					</a>
-				{% endif %}
-				</div>
-			{% endfor %}
-		</div>
-		<div class="grid gap-4">
-			{% for images in block.image %}
-				{% if block.image|length > 0 %}
-					<div class="w-full">
-					<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
-						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-							'class': 'h-auto max-w-full object-cover',
-							'filter': block.image_filter ?? '1250x875-outbound'
-						} %}
-					</a>
-				{% endif %}
-				</div>
-			{% endfor %}
-		</div>
+		{% endfor %}
 	</div>
-</section>
+	<div class="grid gap-4">
+		{% for images in block.image %}
+			{% if block.image|length > 0 %}
+				<div class="w-full">
+				<a href="{{ defaultImagePortrait }}" data-fancybox="gallery-2" data-caption="Image 1">
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'h-auto max-w-full object-cover',
+						'filter': block.image_filter ?? '1250x875-outbound'
+					} %}
+				</a>
+			{% endif %}
+			</div>
+		{% endfor %}
+	</div>
+</div>
+{% endblock %}

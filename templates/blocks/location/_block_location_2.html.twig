@@ -1,4 +1,5 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
 	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_map') }}
 		data-config-bundle-lat="{{ block.location.lat }}"
 		data-config-bundle-long="{{ block.location.long }}"
@@ -16,4 +17,4 @@
 		<span
 			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded-b' ~ website_settings.blocks.radius : '' }} p-4 w-full sm:p-6"></span>
 	</div>
-</section>
+{% endblock %}

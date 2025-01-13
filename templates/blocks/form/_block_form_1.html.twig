@@ -1,4 +1,5 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
 	<div
 		id="{{ blockId }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_form') }}
@@ -23,4 +24,4 @@
 			{% endif %}
 		</div>
 	</div>
-</section>
+{% endblock %}

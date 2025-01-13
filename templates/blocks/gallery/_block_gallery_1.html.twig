@@ -1,4 +1,5 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
 	<div
 		class="p-3 overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
@@ -30,4 +31,4 @@
 			{% endfor %}
 		</div>
 	</div>
-</section>
+{% endblock %}
