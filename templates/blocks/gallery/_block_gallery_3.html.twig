@@ -1,4 +1,4 @@
-{% block block_content %}
+<section class="{{ block.marginTop }} {{ block.marginBottom }}">
 	<div
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_gallery.animation }}"
@@ -25,4 +25,4 @@
 			{% endfor %}
 		</div>
 	</div>
-{% endblock %}
+</section>

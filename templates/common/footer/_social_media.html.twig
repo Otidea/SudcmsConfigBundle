@@ -1,5 +1,7 @@
 {% for social_media in sulu_snippet_load_by_area('footer_social_media_links').content.blocks_social_medias %}
-	<a href="{{ social_media.url }}" target="_blank" rel="noopener noreferrer">
-		<img src="{{ social_media.icon.url }}" alt="{{ social_media.name }}"/>
-	</a>
+	{% if social_media.url is not empty and social_media.url is not null %}
+		<a href="{{ social_media.url }}" target="_blank" rel="noopener noreferrer">
+			<img src="{{ social_media.icon.url }}" alt="{{ social_media.name }}"/>
+		</a>
+	{% endif %}
 {% endfor %}

@@ -1,5 +1,5 @@
 <section
-	class="mt-2  {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+	class="{{ block.marginTop }} {{ block.marginBottom }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 	<div class="lg:py-16 py-8">
 		<div>
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}

@@ -121,15 +121,9 @@
                     </params>
                 </property>
 
-                <property name="titleFont" type="single_font_selection" colspan="6">
-                    <meta>
-                        <title>sudcms.website_settings.block_style.titleFont</title>
-                    </meta>
-                </property>
-
                 <property name="titleAlign" type="single_select" colspan="6" mandatory="true">
                     <meta>
-                        <title>sudcms.website_settings.block_style.titleAlign</title>
+                        <title>sudcms.website_settings.block_style.titlesAlignment</title>
                     </meta>
                     <params>
                         <param name="default_value" value="text-left"/>
@@ -160,6 +154,12 @@
                             </param>
                         </param>
                     </params>
+                </property>
+
+                <property name="titleFont" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.titleFont</title>
+                    </meta>
                 </property>
 
                 <property name="subTitleFont" type="single_font_selection" colspan="6">
@@ -168,11 +168,16 @@
                     </meta>
                 </property>
 
-                <property name="subTitleAlign" type="single_select" colspan="6" mandatory="true">
+                <property name="paragraphFont" type="single_font_selection" colspan="6">
                     <meta>
-                        <title>sudcms.website_settings.block_style.subTitleAlign</title>
+                        <title>sudcms.website_settings.block_style.paragraphFont</title>
                     </meta>
+                </property>
 
+                <property name="listStyle" type="single_select" colspan="6" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.listStyle</title>
+                    </meta>
                     <params>
                         <param name="default_value" value="text-left"/>
 
@@ -202,12 +207,6 @@
                             </param>
                         </param>
                     </params>
-                </property>
-
-                <property name="paragraphFont" type="single_font_selection" colspan="6">
-                    <meta>
-                        <title>sudcms.website_settings.block_style.paragraphFont</title>
-                    </meta>
                 </property>
             </properties>
         </section>

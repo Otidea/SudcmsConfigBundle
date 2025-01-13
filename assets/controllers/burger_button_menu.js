@@ -21,13 +21,13 @@ export default class extends Controller {
 				burgerButtonMenuIcon.classList.remove(burgerOpenButtonColor);
 				burgerButtonMenuIcon.classList.add(burgerCloseButtonColor);
 				burgerButtonMenuTitle ? burgerButtonMenuTitle.textContent = 'FERMER' : null;
-				displayLogo === 'true' ? logo.classList.add('hidden') : null;
+				logo && displayLogo === 'true' ? logo.classList.add('hidden') : null;
 			} else {
 				fullscreenMenu.classList.add('menu-hidden-' + animationMenu);
 				burgerButtonMenuIcon.classList.remove(burgerCloseButtonColor);
 				burgerButtonMenuIcon.classList.add(burgerOpenButtonColor);
 				burgerButtonMenuTitle ? burgerButtonMenuTitle.textContent = 'MENU' : null;
-				displayLogo === 'true' ? logo.classList.remove('hidden') : null;
+				logo && displayLogo === 'true' ? logo.classList.remove('hidden') : null;
 				// On attend que l'animation soit terminée pour retirer la classe
 				setTimeout(() => {
 					body.classList.remove('overflow-hidden');

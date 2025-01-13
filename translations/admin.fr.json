@@ -70,6 +70,11 @@
 			"landscape": "Paysage",
 			"portrait": "Portrait"
 		},
+		"image_position": {
+			"": "Position de l'image",
+			"left": "Gauche",
+			"right": "Droite"
+		},
 		"link": "Lien",
 		"linked_pages": "Pages liées",
 		"location": "Emplacement",
@@ -135,18 +140,29 @@
 			"blocks_styles": "Styles de blocs",
 			"block_style": {
 				"": "Style de bloc",
-				"titleColor": "Couleur du titre",
-				"titleFont": "Police du titre",
-				"titleAlign": "Alignement du titre",
-				"subTitleColor": "Couleur du sous-titre",
-				"subTitleFont": "Police du sous-titre",
-				"subTitleAlign": "Alignement du sous-titre",
-				"paragraphColor": "Couleur du paragraphe",
-				"paragraphFont": "Police du paragraphe",
 				"backgroundColor": "Couleur de fond",
 				"hrColor": "Couleur de la ligne",
+				"listStyle": "Style de liste",
+				"margin": {
+					"bottom": "Marge inférieure",
+					"left": "Marge gauche",
+					"lateral": "Marges latérales",
+					"no": "Aucune",
+					"no_selection": "Aucune sélection de marge",
+					"right": "Marge droite",
+					"top": "Marge supérieure"
+				},
 				"no_selection": "Aucune sélection de style",
+				"paragraphColor": "Couleur du paragraphe",
+				"paragraphFont": "Police du paragraphe",
 				"selection": "Sélection de style",
+				"subTitleAlign": "Alignement du sous-titre",
+				"subTitleColor": "Couleur du sous-titre",
+				"subTitleFont": "Police du sous-titre",
+				"titleAlign": "Alignement du titre",
+				"titlesAlignment": "Alignement des titres",
+				"titleColor": "Couleur du titre",
+				"titleFont": "Police du titre",
 				"twigFile": "Fichier Twig"
 			},
 			"block_type": {
