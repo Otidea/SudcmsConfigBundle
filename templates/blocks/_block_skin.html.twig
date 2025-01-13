@@ -1,4 +1,12 @@
-<section class="mt-3.5">
+{% set blockStyle = null %}
+{% for key, value in block %}
+	{% if key starts with 'block_style_' %}
+		{% set blockStyle = value %}
+	{% endif %}
+{% endfor %}
+
+<section data-block-style="{{ blockStyle.twigFile }}"
+		 class="{{ block.marginTop }} {{ block.marginBottom }} {{ block.lateral_margins ? 'container mx-auto' : '' }}">
 	{% block block_content %}
 	{% endblock %}
 </section>

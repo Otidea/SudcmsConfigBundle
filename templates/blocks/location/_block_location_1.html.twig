@@ -1,5 +1,4 @@
-{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
-{% block block_content %}
+<section class="{{ block.marginTop }} {{ block.marginBottom }}">
 	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_map') }}
 		data-config-bundle-lat="{{ block.location.lat }}"
 		data-config-bundle-long="{{ block.location.long }}"
@@ -14,4 +13,4 @@
 			<div class="relative w-full h-96" id="map-{{ key }}"></div>
 		</div>
 	</div>
-{% endblock %}
+</section>

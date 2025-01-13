@@ -1,6 +1,6 @@
 {% set focus = "" %}
 
-{% if image.fileVersion.focusPointX >= 0 %}
+{% if image.fileVersion.focusPointX and image.fileVersion.focusPointX >= 0 %}
 	{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 {% endif %}
 

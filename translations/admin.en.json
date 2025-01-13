@@ -71,6 +71,11 @@
 			"landscape": "Landscape",
 			"portrait": "Portrait"
 		},
+		"image_position": {
+			"": "Image position",
+			"left": "Left",
+			"right": "Right"
+		},
 		"link": "Link",
 		"linked_pages": "Linked pages",
 		"location": "Location",
@@ -134,18 +139,29 @@
 			},
 			"block_style": {
 				"": "Block style",
-				"titleColor": "Title color",
-				"titleFont": "Title font",
-				"titleAlign": "Title alignment",
-				"subTitleColor": "Subtitle color",
-				"subTitleFont": "Subtitle font",
-				"subTitleAlign": "Subtitle alignment",
-				"paragraphColor": "Paragraph color",
-				"paragraphFont": "Paragraph font",
 				"backgroundColor": "Background color",
 				"hrColor": "Color of the horizontal line",
+				"listStyle": "List style",
+				"margin": {
+					"bottom": "Margin bottom",
+					"left": "Margin left",
+					"lateral": "Lateral margins",
+					"no": "No",
+					"no_selection": "No selection of margin",
+					"right": "Margin right",
+					"top": "Margin top"
+				},
 				"no_selection": "No style selection",
+				"paragraphColor": "Paragraph color",
+				"paragraphFont": "Paragraph font",
 				"selection": "Style selection",
+				"subTitleAlign": "Subtitle alignment",
+				"subTitleColor": "Subtitle color",
+				"subTitleFont": "Subtitle font",
+				"titleAlign": "Title alignment",
+				"titlesAlignment": "Titles alignment",
+				"titleColor": "Title color",
+				"titleFont": "Title font",
 				"twigFile": "Twig file"
 			},
 			"block_type": {

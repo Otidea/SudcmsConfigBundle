@@ -1,0 +1,169 @@
+<?xml version="1.0" ?>
+<properties xmlns="http://schemas.sulu.io/template/template"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <property name="marginTop" type="single_select" colspan="6" mandatory="true">
+        <meta>
+            <title>sudcms.website_settings.block_style.margin.top</title>
+        </meta>
+        <params>
+            <param name="default_value" value="mt-0"/>
+
+            <param name="values" type="collection">
+                <param name="mt-0">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.margin.no</title>
+                    </meta>
+                </param>
+
+                <param name="mt-1">
+                    <meta>
+                        <title>1</title>
+                    </meta>
+                </param>
+
+                <param name="mt-2">
+                    <meta>
+                        <title>2</title>
+                    </meta>
+                </param>
+
+                <param name="mt-3">
+                    <meta>
+                        <title>3</title>
+                    </meta>
+                </param>
+
+                <param name="mt-4">
+                    <meta>
+                        <title>4</title>
+                    </meta>
+                </param>
+
+                <param name="mt-5">
+                    <meta>
+                        <title>5</title>
+                    </meta>
+                </param>
+
+                <param name="mt-6">
+                    <meta>
+                        <title>6</title>
+                    </meta>
+                </param>
+
+                <param name="mt-7">
+                    <meta>
+                        <title>7</title>
+                    </meta>
+                </param>
+
+                <param name="mt-8">
+                    <meta>
+                        <title>8</title>
+                    </meta>
+                </param>
+
+                <param name="mt-9">
+                    <meta>
+                        <title>9</title>
+                    </meta>
+                </param>
+
+                <param name="mt-10">
+                    <meta>
+                        <title>10</title>
+                    </meta>
+                </param>
+            </param>
+        </params>
+    </property>
+
+    <property name="marginBottom" type="single_select" colspan="6" mandatory="true">
+        <meta>
+            <title>sudcms.website_settings.block_style.margin.bottom</title>
+        </meta>
+        <params>
+            <param name="default_value" value="mb-0"/>
+
+            <param name="values" type="collection">
+                <param name="mb-0">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.margin.no</title>
+                    </meta>
+                </param>
+
+                <param name="mb-1">
+                    <meta>
+                        <title>1</title>
+                    </meta>
+                </param>
+
+                <param name="mb-2">
+                    <meta>
+                        <title>2</title>
+                    </meta>
+                </param>
+
+                <param name="mb-3">
+                    <meta>
+                        <title>3</title>
+                    </meta>
+                </param>
+
+                <param name="mb-4">
+                    <meta>
+                        <title>4</title>
+                    </meta>
+                </param>
+
+                <param name="mb-5">
+                    <meta>
+                        <title>5</title>
+                    </meta>
+                </param>
+
+                <param name="mb-6">
+                    <meta>
+                        <title>6</title>
+                    </meta>
+                </param>
+
+                <param name="mb-7">
+                    <meta>
+                        <title>7</title>
+                    </meta>
+                </param>
+
+                <param name="mb-8">
+                    <meta>
+                        <title>8</title>
+                    </meta>
+                </param>
+
+                <param name="mb-9">
+                    <meta>
+                        <title>9</title>
+                    </meta>
+                </param>
+
+                <param name="mb-10">
+                    <meta>
+                        <title>10</title>
+                    </meta>
+                </param>
+            </param>
+        </params>
+    </property>
+
+    <property name="lateral_margins" type="checkbox">
+        <meta>
+            <title>sudcms.website_settings.block_style.margin.lateral</title>
+        </meta>
+        <params>
+            <param name="type" value="toggler"/>
+            <param name="default_value" value="true"/>
+        </params>
+    </property>
+</properties>

@@ -1,14 +1,13 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
-
 {% block block_content %}
 	<div
 		class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} flex justify-center flex-col lg:flex-row overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_text_images.animation }}"
 		data-config-bundle-key="{{ key }}"
-		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
-		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
-		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
+		data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
 			class="lg:w-5/12 sm:text-lg p-4 flex flex-col justify-center">
@@ -32,4 +31,3 @@
 		</div>
 	</div>
 {% endblock %}
-

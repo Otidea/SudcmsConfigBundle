@@ -11,7 +11,7 @@
         <tag name="sulu.block_preview" priority="512"/>
     </property>
 
-    <property name="image_filter" type="single_select">
+    <property name="image_filter" type="single_select" colspan="6">
         <meta>
             <title>sudcms.image_filter.</title>
         </meta>
@@ -27,6 +27,28 @@
                 <param name="875x1250-outbound">
                     <meta>
                         <title>sudcms.image_filter.portrait</title>
+                    </meta>
+                </param>
+            </param>
+        </params>
+    </property>
+
+    <property name="image_position" type="single_select" colspan="6">
+        <meta>
+            <title>sudcms.image_position.</title>
+        </meta>
+        <params>
+            <param name="default_value" value="order-last"/>
+            <param name="values" type="collection">
+                <param name="order-first">
+                    <meta>
+                        <title>sudcms.image_position.left</title>
+                    </meta>
+                </param>
+
+                <param name="order-last">
+                    <meta>
+                        <title>sudcms.image_position.right</title>
                     </meta>
                 </param>
             </param>

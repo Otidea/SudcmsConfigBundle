@@ -1,13 +1,12 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
-
 {% block block_content %}
 	<div class="flex flex-col lg:flex-row justify-center lg:pb-[32px] lg:pl-[50px]"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		 data-animation="{{ block.block_style_text_images.animation }}"
 		 data-config-bundle-key="{{ key }}"
-		 data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
-		 data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
-		 data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+		 data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
+		 data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		 data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
 			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:min-h-[500px] lg:w-1/2 sm:text-lg p-6 h-full flex items-center flex-col justify-center lg:pr-[74px] lg:{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.blocks.shape  ?? '' }}-t{{ website_settings.blocks.radius ?? '' }}">
@@ -33,4 +32,3 @@
 		</div>
 	</div>
 {% endblock %}
-
