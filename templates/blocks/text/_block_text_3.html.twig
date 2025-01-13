@@ -1,4 +1,5 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
 	<div class="grid lg:grid-cols-1 relative">
 		<div
 			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} h-[400px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full z-0 overflow-hidden"></div>
@@ -10,4 +11,4 @@
 			} %}
 		</div>
 	</div>
-</section>
+{% endblock %}

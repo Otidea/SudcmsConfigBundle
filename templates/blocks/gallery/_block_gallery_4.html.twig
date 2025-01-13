@@ -1,4 +1,5 @@
-<section class="{{ block.marginTop }} {{ block.marginBottom }}">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
 	<div
 		class="flex flex-col items-center pt-5"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
@@ -27,4 +28,4 @@
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
 	</div>
-</section>
+{% endblock %}

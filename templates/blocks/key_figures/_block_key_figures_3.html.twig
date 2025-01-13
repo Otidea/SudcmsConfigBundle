@@ -1,31 +1,34 @@
-<section
-	class="{{ block.marginTop }} {{ block.marginBottom }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-	<div class="lg:py-16 py-8">
-		<div>
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
-		<div class="grid lg:grid-cols-3 mx-auto gap-12">
-			{% for keyFigure in block.key_figures %}
-				<div class="w-full flex justify-center items-center">
-					<div
-						class="flex justify-center items-center flex-col bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:py-10 lg:h-[300px] lg:w-[300px] w-[250px] h-[250px] rounded-full">
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
+	<div
+		class="{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		<div class="lg:py-16 py-8">
+			<div>
+				{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+			</div>
+			<div class="grid lg:grid-cols-3 mx-auto gap-12">
+				{% for keyFigure in block.key_figures %}
+					<div class="w-full flex justify-center items-center">
+						<div
+							class="flex justify-center items-center flex-col bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:py-10 lg:h-[300px] lg:w-[300px] w-[250px] h-[250px] rounded-full">
 						<span class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
 							{{ keyFigure.number }}
 						</span>
-						{% if  keyFigure.title %}
-							<span
-								class="text-3xl uppercase font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+							{% if  keyFigure.title %}
+								<span
+									class="text-3xl uppercase font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
 								{{ keyFigure.title }}
 							</span>
-						{% endif %}
-						{% if  keyFigure.subTitle %}
-							<span class="text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+							{% endif %}
+							{% if  keyFigure.subTitle %}
+								<span class="text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
 								{{ keyFigure.subTitle }}
 							</span>
-						{% endif %}
+							{% endif %}
+						</div>
 					</div>
-				</div>
-			{% endfor %}
+				{% endfor %}
+			</div>
 		</div>
 	</div>
-</section>
+{% endblock %}
