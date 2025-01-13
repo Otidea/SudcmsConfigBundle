@@ -21,6 +21,15 @@ jobs:
                 with:
                     node-version: '22'
 
+            # Configurer SSH pour les pushs
+            -   name: Configure SSH
+                run: |
+                    mkdir -p ~/.ssh
+                    echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/deploy_key
+                    chmod 600 ~/.ssh/deploy_key
+                    ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
+                    echo -e "Host github.com\n\tIdentityFile ~/.ssh/deploy_key\n" >> ~/.ssh/config
+
             # Étape 1 : Extraire le numéro de version depuis le titre de la PR
             -   name: Extract version from PR title
                 id: extract_version
