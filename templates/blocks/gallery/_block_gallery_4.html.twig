@@ -5,9 +5,9 @@
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_gallery.animation }}"
 		data-config-bundle-key="{{ key }}"
-		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
-		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
-		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
+		data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
 			class="flex justify-center relative {% if block.image|length > 0 %}f-carousel{% endif %} w-full overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
@@ -16,7 +16,7 @@
 				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'h-auto max-w-full object-cover',
+						'class': 'h-auto w-full object-cover',
 						'image' : image,
 						'filter': block.image_filter ?? '1250x875-outbound'
 					} %}

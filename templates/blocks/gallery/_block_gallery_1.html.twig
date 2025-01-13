@@ -5,29 +5,152 @@
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_gallery.animation }}"
 		data-config-bundle-key="{{ key }}"
-		data-fancybox-duration="{{ website_settings.general.fancyboxDuration }}"
-		data-fancybox-show-progress="{{ website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
-		data-fancybox-show-dots="{{ website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
+		data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
+		data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
+		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div class="text-center">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+		{# Affichage des images sur 1 colonne #}
+		<div class="grid grid-cols-1 md:hidden gap-4">
 			{% for image in block.image %}
 				<div class="w-full">
-					<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}">
+					<a href="{{ image.url }}" class="w-full h-full" data-fancybox="gallery-{{ key }}-1"
+					   data-caption="{{ image.title }}">
 
 						{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
 						{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
 						{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
 
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-							'class': 'object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+							'class': 'w-full h-full object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
 							'image': image,
 							'filter': block.image_filter ?? '1250x875-outbound'
 						} %}
 					</a>
 				</div>
+			{% endfor %}
+		</div>
+
+		{# Affichage des images sur 2 colonnes #}
+		<div class="hidden md:grid md:grid-cols-2 lg:hidden gap-4">
+			{% set total_images = block.image|length %}
+			{% set last_row_items = total_images % 2 %}
+
+			{% for image in block.image %}
+				{% set is_last_item = loop.index == total_images %}
+				{% set is_last_row = loop.index > total_images - last_row_items %}
+
+				{% if is_last_row and last_row_items == 1 %}
+					{# Si une seule image sur la dernière ligne, elle occupe toute la ligne #}
+					<div class="col-span-2 flex justify-center">
+						<a href="{{ image.url }}" class="w-1/2 px-1.5 h-full" data-fancybox="gallery-{{ key }}-2"
+						   data-caption="{{ image.title }}">
+							{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
+							{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+							{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
+							{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+								'class': 'w-full h-full object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+								'image': image,
+								'filter': block.image_filter ?? '1250x875-outbound'
+							} %}
+						</a>
+					</div>
+				{% else %}
+					<div class="w-full">
+						<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}-2" data-caption="{{ image.title }}">
+
+							{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
+							{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+							{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
+
+							{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+								'class': 'object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+								'image': image,
+								'filter': block.image_filter ?? '1250x875-outbound'
+							} %}
+						</a>
+					</div>
+				{% endif %}
+			{% endfor %}
+		</div>
+
+		{# Affichage des images sur 3 colonnes #}
+		<div class="hidden lg:grid lg:grid-cols-3 gap-4">
+			{% set total_images = block.image|length %}
+			{% set last_row_items = total_images % 3 %}
+
+			{% for image in block.image %}
+				{% set is_last_item = loop.index == total_images %}
+				{% set is_second_last_item = loop.index == total_images - 1 %}
+				{% set is_last_row = loop.index > total_images - last_row_items %}
+
+				{% if is_last_row and last_row_items == 1 %}
+					{# Si une seule image sur la dernière ligne, elle occupe toute la ligne #}
+					<div class="col-span-3 flex justify-center">
+						<a href="{{ image.url }}" class="w-1/3 px-1.5 h-full" data-fancybox="gallery-{{ key }}-3"
+						   data-caption="{{ image.title }}">
+							{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
+							{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+							{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
+							{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+								'class': 'w-full h-full object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+								'image': image,
+								'filter': block.image_filter ?? '1250x875-outbound'
+							} %}
+						</a>
+					</div>
+				{% elseif is_last_row and last_row_items == 2 %}
+					{# Si 2 images sur la dernière ligne, les centrer dans une div #}
+					{% if is_second_last_item %}
+						<div class="col-span-3 flex justify-center gap-4">
+						<div class="w-1/3 px-1.5">
+							<a href="{{ image.url }}" class="w-full h-full" data-fancybox="gallery-{{ key }}-3"
+							   data-caption="{{ image.title }}">
+								{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
+								{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+								{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
+								{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+									'class': 'w-full h-full object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+									'image': image,
+									'filter': block.image_filter ?? '1250x875-outbound'
+								} %}
+							</a>
+						</div>
+					{% else %}
+						<div class="w-1/3 px-1.5">
+							<a href="{{ image.url }}" class="w-full h-full" data-fancybox="gallery-{{ key }}-3"
+							   data-caption="{{ image.title }}">
+								{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
+								{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+								{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
+								{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+									'class': 'w-full h-full object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+									'image': image,
+									'filter': block.image_filter ?? '1250x875-outbound'
+								} %}
+							</a>
+						</div>
+						</div>
+					{% endif %}
+
+				{% else %}
+					{# Pour les autres images, les afficher normalement #}
+					<div class="w-full">
+						<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}">
+							{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
+							{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+							{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
+							{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+								'class': 'object-cover overflow-hidden ' ~ size_classes ~ '' ~ full_class,
+								'image': image,
+								'filter': block.image_filter ?? '1250x875-outbound'
+							} %}
+						</a>
+					</div>
+				{% endif %}
 			{% endfor %}
 		</div>
 	</div>
