@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Website;
 
@@ -36,7 +36,11 @@ class ComposerController extends AbstractController
             }
         }
 
-        return new JsonResponse($result);
+        return new JsonResponse($result, 200, [
+            'Access-Control-Allow-Origin' => '*', // Autorise toutes les origines
+            'Access-Control-Allow-Methods' => 'GET', // Méthodes autorisées
+            'Access-Control-Allow-Headers' => 'Content-Type', // En-têtes autorisés
+        ]);
     }
 
     private function formatPackageName(string $packageName): string
