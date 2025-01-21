@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
@@ -23,8 +23,18 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *
  * @phpstan-type WebsiteSettingsBlocksData array{
  *     id: int|null,
- *     primaryColor: string,
- *     secondaryColor: string,
+ *     shape: string,
+ *     radius: string,
+ *     titleFont: int|null,
+ *     titleAlign: string,
+ *     subTitleFont: int|null,
+ *     listStyleUlLevel1: string,
+ *     listStyleUlLevel2: string,
+ *     listStyleUlLevel3: string,
+ *     listStyleOlLevel1: string,
+ *     listStyleOlLevel2: string,
+ *     listStyleOlLevel3: string,
+ *     paragraphFont: int|null,
  * }
  */
 class WebsiteSettingsBlocksController extends AbstractRestController implements
@@ -92,13 +102,17 @@ class WebsiteSettingsBlocksController extends AbstractRestController implements
     ): array {
         return [
             'id' => $entity->getId(),
-            'layout' => $entity->getLayout(),
             'shape' => $entity->getShape(),
             'radius' => $entity->getRadius(),
             'titleFont' => $entity->getTitleFont()?->getId(),
             'titleAlign' => $entity->getTitleAlign(),
             'subTitleFont' => $entity->getSubTitleFont()?->getId(),
-            'subTitleAlign' => $entity->getSubTitleAlign(),
+            'listStyleUlLevel1' => $entity->getListStyleUlLevel1(),
+            'listStyleUlLevel2' => $entity->getListStyleUlLevel2(),
+            'listStyleUlLevel3' => $entity->getListStyleUlLevel3(),
+            'listStyleOlLevel1' => $entity->getListStyleOlLevel1(),
+            'listStyleOlLevel2' => $entity->getListStyleOlLevel2(),
+            'listStyleOlLevel3' => $entity->getListStyleOlLevel3(),
             'paragraphFont' => $entity->getParagraphFont()?->getId(),
         ];
     }
@@ -110,7 +124,6 @@ class WebsiteSettingsBlocksController extends AbstractRestController implements
     {
         $radius = 'rounded' === $data['shape'] ? ($data['radius'] ?: '') : null;
 
-        $entity->setLayout($data['layout'] ?? null);
         $entity->setShape($data['shape'] ?? null);
         $entity->setRadius($radius);
         $entity->setTitleFont(
@@ -124,7 +137,12 @@ class WebsiteSettingsBlocksController extends AbstractRestController implements
                 $data['subTitleFont'],
             ) : null,
         );
-        $entity->setSubTitleAlign($data['subTitleAlign'] ?? null);
+        $entity->setListStyleUlLevel1($data['listStyleUlLevel1'] ?? 'disc');
+        $entity->setListStyleUlLevel2($data['listStyleUlLevel2'] ?? 'disc');
+        $entity->setListStyleUlLevel3($data['listStyleUlLevel3'] ?? 'disc');
+        $entity->setListStyleOlLevel1($data['listStyleOlLevel1'] ?? 'lower-latin');
+        $entity->setListStyleOlLevel2($data['listStyleOlLevel2'] ?? 'lower-latin');
+        $entity->setListStyleOlLevel3($data['listStyleOlLevel3'] ?? 'lower-latin');
         $entity->setParagraphFont(
             $data['paragraphFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
                 $data['paragraphFont'],

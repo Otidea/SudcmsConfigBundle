@@ -1,0 +1,22 @@
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
+	<div
+		class="{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		<div class="flex flex-wrap gap-4">
+			{% for linked_page in block.linked_pages %}
+				<a
+					href="{{ linked_page.url }}"
+					class="grow shrink-0 basis-1/5 flex justify-center items-center py-5 bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+				>
+					{% if  linked_page.title %}
+						<span
+							class="text-3xl uppercase font-bold text-center text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
+						> 
+                            {{ linked_page.title }} 
+						</span>
+					{% endif %}
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+{% endblock %}

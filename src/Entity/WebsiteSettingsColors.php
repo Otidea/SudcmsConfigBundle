@@ -43,6 +43,12 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'paragraphColor', targetEntity: WebsiteSettingsBlocksColors::class, orphanRemoval: true)]
     private iterable $blockParagraph;
 
+    #[ORM\OneToMany(mappedBy: 'listColor', targetEntity: WebsiteSettingsBlocksColors::class, orphanRemoval: true)]
+    private iterable $blockList;
+
+    #[ORM\OneToMany(mappedBy: 'backgroundParagraphColor', targetEntity: WebsiteSettingsBlocksColors::class, orphanRemoval: true)]
+    private iterable $blockBackgroundParagraph;
+
     #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsBlocksColors::class, orphanRemoval: true)]
     private iterable $blockBackground;
 
@@ -121,6 +127,18 @@ class WebsiteSettingsColors implements AuditableInterface
     public function addBlockParagraph(WebsiteSettingsBlocksColors $blockParagraph): self
     {
         $this->blockParagraph[] = $blockParagraph;
+
+        return $this;
+    }
+
+    public function getBlockBackgroundParagraph(): iterable
+    {
+        return $this->blockBackgroundParagraph;
+    }
+
+    public function addBlockBackgroundParagraph(WebsiteSettingsBlocksColors $blockBackgroundParagraph): self
+    {
+        $this->blockBackgroundParagraph[] = $blockBackgroundParagraph;
 
         return $this;
     }

@@ -151,6 +151,13 @@ services:
             - { name: 'console.command' }
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.command.update_database_command:
+        class: Otd\SudcmsConfigBundle\Command\UpdateDatabseCommand
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'console.command' }
+
     # COMMON
     otd_sudcms_config.doctrine_list_representation_factory:
         class: Otd\SudcmsConfigBundle\Common\DoctrineListRepresentationFactory
@@ -392,6 +399,14 @@ services:
             - '@translator'
         tags:
             - { name: 'kernel.event_listener', event: 'kernel.request', method: 'onKernelRequest' }
+
+    otd_sudcms_config.event_listener.website_settings_blocks_colors_listener:
+        class: Otd\SudcmsConfigBundle\EventListener\WebsiteSettingsBlocksColorsListener
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: 'doctrine.event_listener', event: 'prePersist' }
+            - { name: 'doctrine.event_listener', event: 'preUpdate' }
 
     # FIXTURES
     otd_sudcms_config.fixtures.website_settings:

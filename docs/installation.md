@@ -101,15 +101,15 @@ module.exports = {
 
 ### 2.4 - Twig
 
-Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` si elle n'existe pas :
+#### 2.4.1 - Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` si elle n'existe pas
 
-#### 2.4.1 - Dans la balise ```<head>``` :
+##### 2.4.1.1 - Dans la balise ```<head>``` :
 
 ```twig
 {% include '@OtdSudcmsConfig/head.html.twig' %}
 ```
 
-#### 2.4.2 - Dans la balise ```<header>``` :
+##### 2.4.1.2 - Dans la balise ```<header>``` :
 
 ```twig
 {% block header %}
@@ -128,7 +128,7 @@ Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` s
 {% endblock %}
 ```
 
-#### 2.4.3 - Dans la balise ```<footer>``` :
+##### 2.4.1.3 - Dans la balise ```<footer>``` :
 
 ```twig
 {% block footer %}
@@ -139,6 +139,36 @@ Ajouter la configuration suivante dans le fichier `./templates/base.html.twig` s
         'displayLogoTitle': true,
     } %}
 {% endblock %}
+```
+
+#### 2.4.2 - Ajouter la configuration suivante dans le fichier `./templates/bundles/SuluAdminBundle/Admin/main.html.twig` si elle n'existe pas
+
+```twig
+<style>
+    ul {
+        list-style-type: {{ website_settings.blocks.listStyleUlLevel1 }} !important;
+    }
+
+    ul ul {
+        list-style-type: {{ website_settings.blocks.listStyleUlLevel2 }} !important;
+    }
+
+    ul ul ul {
+        list-style-type: {{ website_settings.blocks.listStyleUlLevel3 }} !important;
+    }
+
+    ol {
+        list-style-type: {{ website_settings.blocks.listStyleOlLevel1 }} !important;
+    }
+
+    ol ol {
+        list-style-type: {{ website_settings.blocks.listStyleOlLevel2 }} !important;
+    }
+
+    ol ol ol {
+        list-style-type: {{ website_settings.blocks.listStyleOlLevel3 }} !important;
+    }
+</style>
 ```
 
 ### 2.5 - JS

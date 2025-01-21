@@ -25,7 +25,7 @@
 {%- block sulu_form_row_class_name -%}
 	{% set col = attr.widthNumber|default(12) %}
 	{% set col = col == 'full' ? 12 : col == 'half' ? 6 : col == 'one-third' ? 4 : col == 'one-quarter' ? 3 : col == 'three-quarters' ? 9 : col == 'two-thirds' ? 8 : col == 'one-sixth' ? 2 : col == 'five-sixths' ? 10 : col %}
-	{{- 'mb-2 grid__item col-span-' ~ col -}}
+	{{- 'mb-2 grid__item col-span-12 sm:col-span-' ~ col -}}
 
 	{#-
 	# The form bundle provides the following variables here:

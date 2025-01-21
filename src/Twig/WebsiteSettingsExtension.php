@@ -50,7 +50,20 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
 
         return [
             'menu' => $menu ?? new WebsiteSettingsMenu(),
-            'blocks' => $blocks,
+            'blocks' => [
+                'shape' => $blocks->getShape() ?? 'square',
+                'radius' => $blocks->getRadius() ?? '',
+                'titleFont' => $blocks->getTitleFont(),
+                'titleAlign' => $blocks->getTitleAlign() ?? 'text-left',
+                'subTitleFont' => $blocks->getSubTitleFont(),
+                'listStyleUlLevel1' => $blocks->getListStyleUlLevel1() ?? 'disc',
+                'listStyleUlLevel2' => $blocks->getListStyleUlLevel2() ?? 'disc',
+                'listStyleUlLevel3' => $blocks->getListStyleUlLevel3() ?? 'disc',
+                'listStyleOlLevel1' => $blocks->getListStyleOlLevel1() ?? 'lower-latin',
+                'listStyleOlLevel2' => $blocks->getListStyleOlLevel2() ?? 'lower-latin',
+                'listStyleOlLevel3' => $blocks->getListStyleOlLevel3() ?? 'lower-latin',
+                'paragraphFont' => $blocks->getParagraphFont(),
+            ],
             'colors' => $colors,
             'general' => $general,
             'googleFonts' => $googleFonts,

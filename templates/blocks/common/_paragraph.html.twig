@@ -1,5 +1,9 @@
 {% block content_paragraph %}
-    <div class="text-{{ block.block_color.paragraphColor.name ?? 'gray-500' }} {{ class }}">
-        {{ block.text|raw }}
-    </div>
+	<div
+		{{ stimulus_controller('otd/sudcms-config-bundle/paragraph') }}
+		data-list-color="{{ block.block_color.listColor.name ?? block.block_color.paragraphColor.name ?? 'black' }}"
+		class="text-{{ block.block_color.paragraphColor.name ?? 'gray-500' }} {{ class }}"
+	>
+		{{ block.text|raw }}
+	</div>
 {% endblock %}

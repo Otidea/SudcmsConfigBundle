@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
@@ -37,6 +37,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *     titleColor: int,
  *     subTitleColor: int,
  *     paragraphColor: int,
+ *     listColor: int,
+ *     backgroundParagraphColor: int,
  *     backgroundColor: int,
  * }
  */
@@ -164,6 +166,8 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
             'titleColor' => $entity->getTitleColor()->getId(),
             'subTitleColor' => $entity->getSubTitleColor()->getId(),
             'paragraphColor' => $entity->getParagraphColor()->getId(),
+            'listColor' => $entity->getListColor()->getId(),
+            'backgroundParagraphColor' => $entity->getBackgroundParagraphColor()->getId(),
             'backgroundColor' => $entity->getBackgroundColor()->getId(),
             'hrColor' => $entity->getHrColor()->getId(),
             'isActive' => $entity->isActive() ?? false,
@@ -175,10 +179,24 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
      */
     public function mapDataToEntity(array $data, WebsiteSettingsBlocksColors $entity): void
     {
-        $entity->setTitleColor($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['titleColor']));
-        $entity->setSubTitleColor($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['subTitleColor']));
-        $entity->setParagraphColor($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['paragraphColor']));
-        $entity->setBackgroundColor($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor']));
+        $entity->setTitleColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['titleColor'])
+        );
+        $entity->setSubTitleColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['subTitleColor'])
+        );
+        $entity->setParagraphColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['paragraphColor'])
+        );
+        $entity->setListColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['listColor'])
+        );
+        $entity->setBackgroundParagraphColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundParagraphColor'])
+        );
+        $entity->setBackgroundColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor'])
+        );
         $entity->setHrColor($this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['hrColor']));
         $entity->setActive($data['isActive'] ?? false);
     }
@@ -225,7 +243,19 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
                 $items[] = [
                     'id' => $content->getUuid(),
                     'resourceKey' => PageDocument::RESOURCE_KEY,
-                    'title' => $this->translator->trans('sudcms.website_settings.reference_page_title', [], 'admin') . ' ' . $content->getTitle() . ' / ' . $this->translator->trans('sudcms.website_settings.locale', [], 'admin') . $this->translator->trans('sudcms.colon', [], 'admin') . ' ' . $reference->getReferenceLocale(),
+                    'title' => $this->translator->trans(
+                            'sudcms.website_settings.reference_page_title',
+                            [],
+                            'admin'
+                        ) . ' ' . $content->getTitle() . ' / ' . $this->translator->trans(
+                            'sudcms.website_settings.locale',
+                            [],
+                            'admin'
+                        ) . $this->translator->trans(
+                            'sudcms.colon',
+                            [],
+                            'admin'
+                        ) . ' ' . $reference->getReferenceLocale(),
                 ];
             }
         }

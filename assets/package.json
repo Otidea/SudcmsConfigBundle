@@ -32,6 +32,11 @@
 				"main": "controllers/block_form.js",
 				"enabled": true,
 				"fetch": "lazy"
+			},
+			"paragraph": {
+				"main": "controllers/paragraph.js",
+				"enabled": true,
+				"fetch": "lazy"
 			}
 		},
 		"importmap": {
