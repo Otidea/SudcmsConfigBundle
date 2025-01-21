@@ -10,7 +10,7 @@
 		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
-			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} h-full flex flex-col justify-center sm:text-lg xl:px-6 p-6 xl:{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.blocks.shape  ?? '' }}{{ block.image_position == 'order-last' ? '-t' : '-b' }}{{ website_settings.blocks.radius ?? '' }}">
+			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} h-full flex flex-col justify-center sm:text-lg xl:px-6 p-6 xl:{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.blocks.shape  ?? '' }}{{ block.image_position == 'order-last' ? '-t' : '-b' }}{{ website_settings.blocks.radius ?? '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': 'xl:w-4/5 mx-auto'

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Entity;
 
@@ -40,6 +40,14 @@ class WebsiteSettingsBlocksColors implements AuditableInterface
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockParagraph')]
     #[ORM\JoinColumn(name: 'paragraph_color_id', referencedColumnName: 'id', nullable: false)]
     private WebsiteSettingsColors $paragraphColor;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockList')]
+    #[ORM\JoinColumn(name: 'list_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $listColor;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockBackgroundParagraph')]
+    #[ORM\JoinColumn(name: 'background_paragraph_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $backgroundParagraphColor;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockBackground')]
     #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: false)]
@@ -89,6 +97,30 @@ class WebsiteSettingsBlocksColors implements AuditableInterface
     public function setParagraphColor(WebsiteSettingsColors $paragraphColor): self
     {
         $this->paragraphColor = $paragraphColor;
+
+        return $this;
+    }
+
+    public function getListColor(): ?WebsiteSettingsColors
+    {
+        return $this->listColor;
+    }
+
+    public function setListColor(?WebsiteSettingsColors $listColor): self
+    {
+        $this->listColor = $listColor;
+
+        return $this;
+    }
+
+    public function getBackgroundParagraphColor(): ?WebsiteSettingsColors
+    {
+        return $this->backgroundParagraphColor;
+    }
+
+    public function setBackgroundParagraphColor(?WebsiteSettingsColors $backgroundParagraphColor): self
+    {
+        $this->backgroundParagraphColor = $backgroundParagraphColor;
 
         return $this;
     }

@@ -5,7 +5,7 @@
 		data-config-bundle-long="{{ block.location.long }}"
 		data-config-bundle-zoom="{{ block.location.zoom }}"
 		data-config-bundle-key="{{ key }}"
-		class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		<div>
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>

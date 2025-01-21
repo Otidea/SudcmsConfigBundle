@@ -9,7 +9,7 @@
 		 data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
-			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:min-h-[500px] lg:w-1/2 sm:text-lg p-6 h-full flex items-center flex-col justify-center lg:pr-[74px] {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} lg:min-h-[500px] lg:w-1/2 sm:text-lg p-6 h-full flex items-center flex-col justify-center lg:pr-[74px] {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': 'xl:w-4/5 mx-auto'
@@ -23,7 +23,7 @@
 				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
 				   class="f-carousel__slide h-full">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
-						'class': 'object-cover overflow-hidden h-full max-w-full rounded-full',
+						'class': 'object-cover overflow-hidden h-full max-w-full rounded-full aspect-square',
 						'image' : image,
 						'filter': block.image_filter ?? '1250x875-outbound'
 					} %}

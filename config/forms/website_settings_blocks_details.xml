@@ -13,31 +13,7 @@
 
 
             <properties>
-                <property name="layout" type="single_select" colspan="4">
-                    <meta>
-                        <title>sudcms.website_settings.layout.</title>
-                    </meta>
-
-                    <params>
-                        <param name="default_value" value="normal"/>
-
-                        <param name="values" type="collection">
-                            <param name="normal">
-                                <meta>
-                                    <title>sudcms.website_settings.layout.normal</title>
-                                </meta>
-                            </param>
-
-                            <param name="offset">
-                                <meta>
-                                    <title>sudcms.website_settings.layout.offset</title>
-                                </meta>
-                            </param>
-                        </param>
-                    </params>
-                </property>
-
-                <property name="shape" type="single_select" colspan="4">
+                <property name="shape" type="single_select" colspan="6">
                     <meta>
                         <title>sudcms.website_settings.shape.</title>
                     </meta>
@@ -67,7 +43,7 @@
                     </params>
                 </property>
 
-                <property name="radius" type="single_select" colspan="4" disabledCondition="shape != 'rounded'">
+                <property name="radius" type="single_select" colspan="6" disabledCondition="shape != 'rounded'">
                     <meta>
                         <title>sudcms.website_settings.shape.radius</title>
                     </meta>
@@ -174,35 +150,390 @@
                     </meta>
                 </property>
 
-                <property name="listStyle" type="single_select" colspan="6" mandatory="true">
+                <property name="listStyleUlLevel1" type="single_select" colspan="4" mandatory="true">
                     <meta>
-                        <title>sudcms.website_settings.block_style.listStyle</title>
+                        <title>sudcms.website_settings.block_style.listStyleUlLevel1</title>
                     </meta>
                     <params>
-                        <param name="default_value" value="text-left"/>
+                        <param name="default_value" value="disc"/>
 
                         <param name="values" type="collection">
-                            <param name="text-left">
+                            <param name="disc">
                                 <meta>
-                                    <title>text-left</title>
+                                    <title>sudcms.website_settings.block_style.listStyleDisc</title>
                                 </meta>
                             </param>
 
-                            <param name="text-center">
+                            <param name="circle">
                                 <meta>
-                                    <title>text-center</title>
+                                    <title>sudcms.website_settings.block_style.listStyleCircle</title>
                                 </meta>
                             </param>
 
-                            <param name="text-right">
+                            <param name="square">
                                 <meta>
-                                    <title>text-right</title>
+                                    <title>sudcms.website_settings.block_style.listStyleSquare</title>
                                 </meta>
                             </param>
 
-                            <param name="text-justify">
+                            <param name="decimal">
                                 <meta>
-                                    <title>text-justify</title>
+                                    <title>sudcms.website_settings.block_style.listStyleDecimal</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="none">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleNone</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="listStyleUlLevel2" type="single_select" colspan="4" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.listStyleUlLevel2</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="disc"/>
+
+                        <param name="values" type="collection">
+                            <param name="disc">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDisc</title>
+                                </meta>
+                            </param>
+
+                            <param name="circle">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleCircle</title>
+                                </meta>
+                            </param>
+
+                            <param name="square">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleSquare</title>
+                                </meta>
+                            </param>
+
+                            <param name="decimal">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDecimal</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="none">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleNone</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="listStyleUlLevel3" type="single_select" colspan="4" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.listStyleUlLevel3</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="disc"/>
+
+                        <param name="values" type="collection">
+                            <param name="disc">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDisc</title>
+                                </meta>
+                            </param>
+
+                            <param name="circle">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleCircle</title>
+                                </meta>
+                            </param>
+
+                            <param name="square">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleSquare</title>
+                                </meta>
+                            </param>
+
+                            <param name="decimal">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDecimal</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="none">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleNone</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="listStyleOlLevel1" type="single_select" colspan="4" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.listStyleOlLevel1</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="lower-latin"/>
+
+                        <param name="values" type="collection">
+                            <param name="disc">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDisc</title>
+                                </meta>
+                            </param>
+
+                            <param name="circle">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleCircle</title>
+                                </meta>
+                            </param>
+
+                            <param name="square">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleSquare</title>
+                                </meta>
+                            </param>
+
+                            <param name="decimal">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDecimal</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="none">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleNone</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="listStyleOlLevel2" type="single_select" colspan="4" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.listStyleOlLevel2</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="lower-latin"/>
+
+                        <param name="values" type="collection">
+                            <param name="disc">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDisc</title>
+                                </meta>
+                            </param>
+
+                            <param name="circle">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleCircle</title>
+                                </meta>
+                            </param>
+
+                            <param name="square">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleSquare</title>
+                                </meta>
+                            </param>
+
+                            <param name="decimal">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDecimal</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="none">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleNone</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="listStyleOlLevel3" type="single_select" colspan="4" mandatory="true">
+                    <meta>
+                        <title>sudcms.website_settings.block_style.listStyleOlLevel3</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="lower-latin"/>
+
+                        <param name="values" type="collection">
+                            <param name="disc">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDisc</title>
+                                </meta>
+                            </param>
+
+                            <param name="circle">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleCircle</title>
+                                </meta>
+                            </param>
+
+                            <param name="square">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleSquare</title>
+                                </meta>
+                            </param>
+
+                            <param name="decimal">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleDecimal</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-roman">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperRoman</title>
+                                </meta>
+                            </param>
+
+                            <param name="lower-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleLowerLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="upper-latin">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleUpperLatin</title>
+                                </meta>
+                            </param>
+
+                            <param name="none">
+                                <meta>
+                                    <title>sudcms.website_settings.block_style.listStyleNone</title>
                                 </meta>
                             </param>
                         </param>

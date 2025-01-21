@@ -2,7 +2,7 @@
 {% block block_content %}
 	{% if block.documents|length > 0 and block.button_style %}
 		<div
-			class="w-full p-2 text-center bg-{{ block.block_color.backgroundColor.name ?? 'white' }} overflow-hidden {{ website_settings.blocks and website_settings.blocks.shape == "rounded-full" ? website_settings.blocks.shape ?? ' ' :  (website_settings.blocks.shape ?? ' ') ~ (website_settings.blocks.radius ?? '') }}">
+			class="w-full p-2 text-center bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ website_settings.blocks and website_settings.blocks.shape == "rounded-full" ? website_settings.blocks.shape ?? ' ' :  (website_settings.blocks.shape ?? ' ') ~ (website_settings.blocks.radius ?? '') }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			<div class="flex flex-wrap justify-center space-x-2 ">
 				{% for document in block.documents %}

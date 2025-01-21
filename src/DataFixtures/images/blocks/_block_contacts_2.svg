@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 127.89">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #efefef;
+      }
+
+      .cls-1, .cls-2 {
+        stroke: #ededed;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        stroke-width: 1px;
+      }
+
+      .cls-4 {
+        fill: #d3d3d3;
+        stroke-width: 0px;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #d3d3d3;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x="4.59" y="4.48" width="251.12" height="118.92"/>
+  <rect class="cls-1" x="22.52" y="54.33" width="63.4" height="61.87" rx="30.93" ry="30.93"/>
+  <rect class="cls-4" x="105.3" y="19.49" width="49.52" height="6.06"/>
+  <rect class="cls-4" x="112.88" y="29.03" width="34.36" height="4.21"/>
+  <rect class="cls-4" x="35.09" y="87.56" width="38.27" height="6.06"/>
+  <rect class="cls-4" x="40.95" y="97.1" width="26.56" height="4.21"/>
+  <line class="cls-3" x1="91.91" y1="44.25" x2="168.2" y2="44.25"/>
+  <rect class="cls-4" x="41.53" y="69.53" width="25.39" height="15.73"/>
+  <rect class="cls-1" x="97.93" y="54.33" width="63.4" height="61.87" rx="30.93" ry="30.93"/>
+  <rect class="cls-4" x="110.5" y="87.56" width="38.27" height="6.06"/>
+  <rect class="cls-4" x="116.36" y="97.1" width="26.56" height="4.21"/>
+  <rect class="cls-4" x="116.94" y="69.53" width="25.39" height="15.73"/>
+  <rect class="cls-1" x="173.95" y="54.33" width="63.4" height="61.87" rx="30.93" ry="30.93"/>
+  <rect class="cls-4" x="186.52" y="87.56" width="38.27" height="6.06"/>
+  <rect class="cls-4" x="192.38" y="97.1" width="26.56" height="4.21"/>
+  <rect class="cls-4" x="192.96" y="69.53" width="25.39" height="15.73"/>
+</svg>

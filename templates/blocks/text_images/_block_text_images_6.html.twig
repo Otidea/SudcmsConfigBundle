@@ -1,7 +1,7 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="grid lg:grid-cols-2 items-center p-6 lg:pb-0 lg:relative bg-{{ block.block_color.backgroundColor.name ?? 'white' }} lg:my-20 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		class="grid lg:grid-cols-2 items-center p-6 lg:pb-0 lg:relative bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} lg:my-20 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_text_images.animation }}"
 		data-config-bundle-key="{{ key }}"

@@ -4,6 +4,36 @@
 	{% for colors in website_settings.colors %} {{ '--'~colors.name }}: {{ colors.hexadecimalColor }};
 	{% endfor %}
 	}
+
+	ul {
+		list-style: {{ website_settings.blocks.listStyleUlLevel1 }};
+		margin-left: 2em;
+	}
+
+	ul ul {
+		list-style: {{ website_settings.blocks.listStyleUlLevel2 }};
+		margin-left: 1em;
+	}
+
+	ul ul ul {
+		list-style: {{ website_settings.blocks.listStyleUlLevel3 }};
+		margin-left: 1em;
+	}
+
+	ol {
+		list-style: {{ website_settings.blocks.listStyleOlLevel1 }};
+		margin-left: 2em;
+	}
+
+	ol ol {
+		list-style: {{ website_settings.blocks.listStyleOlLevel2 }};
+		margin-left: 1em;
+	}
+
+	ol ol ol {
+		list-style: {{ website_settings.blocks.listStyleOlLevel3 }};
+		margin-left: 1em;
+	}
 </style>
 
 {# Chargement des FONTS GOOGLE insérées depuis le BO #}

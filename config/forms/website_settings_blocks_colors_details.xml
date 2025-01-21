@@ -30,6 +30,18 @@
             </meta>
         </property>
 
+        <property name="listColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.listColor</title>
+            </meta>
+        </property>
+
+        <property name="backgroundParagraphColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.backgroundParagraphColor</title>
+            </meta>
+        </property>
+
         <property name="backgroundColor" type="website_settings_colors_picker" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.block_style.backgroundColor</title>

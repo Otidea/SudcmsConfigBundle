@@ -5,8 +5,10 @@
 	{% endif %}
 {% endfor %}
 
-<section data-block-style="{{ blockStyle.twigFile }}"
-		 class="{{ block.marginTop }} {{ block.marginBottom }} {{ block.lateral_margins ? 'container mx-auto' : '' }}">
+<section
+	data-block-style="{{ blockStyle.twigFile }}"
+	class="{{ block.marginTop }} {{ block.marginBottom }} {{ block.lateral_margins ? 'container mx-auto' : '' }}"
+>
 	{% block block_content %}
 	{% endblock %}
 </section>

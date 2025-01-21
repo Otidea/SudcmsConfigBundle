@@ -129,8 +129,9 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         $pattern = '/_block_(.*?)_\d+\./';
         $blockName = null;
         $addedBlocks = [];
-
-        $this->purgeBlocksAndMedias($manager);
+        
+        // TODO: purge blocks and medias - vérifier les dépendances avant de mettre en production
+        // $this->purgeBlocksAndMedias($manager);
 
         $output->writeln('Initialisation des blocs...');
 
@@ -157,6 +158,7 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                         $fileName = $file->getBasename();
                         $title = $file->getFilename();
 
+                        // On vérifie si le fichier n'existe pas déjà dans la base de données
                         if (!$manager->getRepository(FileVersion::class)->findOneBy(['name' => $fileName])) {
                             $media = $this->createMedia(
                                 $manager,
