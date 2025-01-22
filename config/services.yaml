@@ -426,8 +426,11 @@ services:
     otd_sudcms_config.fixtures.blocks:
         class: Otd\SudcmsConfigBundle\DataFixtures\BlocksFixtures
         arguments:
-            - '@sulu_media.storage.local'
+            - '@sulu_activity.domain_event_collector'
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.format_manager'
             - '@sulu_media.media_manager'
+            - '@sulu_media.storage.local'
         tags:
             - { name: 'doctrine.fixture.orm' }
 
