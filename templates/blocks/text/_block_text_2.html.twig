@@ -4,7 +4,7 @@
 		<div
 			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} absolute top-0 h-[350px] w-full z-0 overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"></div>
 		<div
-			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} max-w-[95%] flex flex-col justify-center sm:text-lg lg:px-6 p-12 md:min-w-[640px]  md:max-w-screen-sm mx-auto relative z-10 overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} shadow-outline">
+			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} max-w-[95%] flex flex-col justify-center sm:text-lg p-6 md:min-w-[640px] md:max-w-screen-sm mx-auto relative z-10 overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} shadow-outline">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 				'class': ''
