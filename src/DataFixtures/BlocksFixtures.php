@@ -4,8 +4,11 @@ namespace Otd\SudcmsConfigBundle\DataFixtures;
 
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
+use Sulu\Bundle\ActivityBundle\Application\Collector\DomainEventCollectorInterface;
+use Sulu\Bundle\MediaBundle\Domain\Event\MediaRemovedEvent;
 use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Bundle\MediaBundle\Entity\CollectionInterface;
 use Sulu\Bundle\MediaBundle\Entity\CollectionMeta;
@@ -13,7 +16,9 @@ use Sulu\Bundle\MediaBundle\Entity\File;
 use Sulu\Bundle\MediaBundle\Entity\FileVersion;
 use Sulu\Bundle\MediaBundle\Entity\FileVersionMeta;
 use Sulu\Bundle\MediaBundle\Entity\Media;
+use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Bundle\MediaBundle\Entity\MediaType;
+use Sulu\Bundle\MediaBundle\Media\FormatManager\FormatManagerInterface;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Bundle\MediaBundle\Media\Storage\StorageInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
@@ -24,8 +29,11 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 class BlocksFixtures extends Fixture implements FixtureGroupInterface
 {
     public function __construct(
-        private readonly StorageInterface $storage,
+        private readonly DomainEventCollectorInterface $domainEventCollector,
+        private readonly EntityManagerInterface $em,
+        private readonly FormatManagerInterface $formatManager,
         private readonly MediaManagerInterface $mediaManager,
+        private readonly StorageInterface $storage,
     ) {
     }
 
@@ -170,9 +178,8 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                         if ($media && !$manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(
                                 ['image' => $media]
                             )) {
-                            if ($this->deleteMedia($media)) {
-                                $output->writeln(sprintf('Le media du bloc %s a été supprimé', $title));
-                            }
+                            $this->deleteMedia($media);
+                            $output->writeln(sprintf('Le media du bloc %s a été supprimé', $title));
                         }
 
                         // Si le bloc n'existe pas, on le crée
@@ -297,14 +304,52 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         return $media;
     }
 
-    private function deleteMedia(Media $media): bool
+    private function deleteMedia(Media $media): void
     {
-        if ($media->getId()) {
-            $this->mediaManager->delete($media->getId());
-            return true;
+        $defaultFileVersionMeta = $this->getDefaultFileVersionMeta($media);
+        $mediaTitle = $defaultFileVersionMeta ? $defaultFileVersionMeta->getTitle() : null;
+        $locale = $defaultFileVersionMeta ? $defaultFileVersionMeta->getLocale() : null;
+        $collectionId = $media->getCollection()->getId();
+
+        foreach ($media->getFiles() as $file) {
+            /** @var FileVersion $fileVersion */
+            foreach ($file->getFileVersions() as $fileVersion) {
+                $this->formatManager->purge(
+                    $media->getId(),
+                    $fileVersion->getName(),
+                    $fileVersion->getMimeType()
+                );
+
+                $this->storage->remove($fileVersion->getStorageOptions());
+
+                foreach ($fileVersion->getMeta() as $fileVersionMeta) {
+                    // this will trigger massive-search deindex
+                    $this->em->remove($fileVersionMeta);
+                }
+                foreach ($fileVersion->getFormatOptions() as $formatOptions) {
+                    $this->em->detach($formatOptions);
+                }
+                $this->em->detach($fileVersion);
+            }
+            $this->em->detach($file);
         }
 
-        return false;
+
+        $this->em->remove($media);
+
+        $this->domainEventCollector->collect(
+            new MediaRemovedEvent($media->getId(), $collectionId, $mediaTitle, $locale)
+        );
+
+        $this->em->flush();
+    }
+
+    private function getDefaultFileVersionMeta(MediaInterface $media): ?FileVersionMeta
+    {
+        $file = $media->getFiles()[0] ?? null;
+        $fileVersion = $file ? $file->getLatestFileVersion() : null;
+
+        return $fileVersion ? $fileVersion->getDefaultMeta() : null;
     }
 
     private function purgeBlocksAndMedias(ObjectManager $manager): void
