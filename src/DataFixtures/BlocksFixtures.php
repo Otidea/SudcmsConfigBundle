@@ -14,6 +14,7 @@ use Sulu\Bundle\MediaBundle\Entity\FileVersion;
 use Sulu\Bundle\MediaBundle\Entity\FileVersionMeta;
 use Sulu\Bundle\MediaBundle\Entity\Media;
 use Sulu\Bundle\MediaBundle\Entity\MediaType;
+use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Bundle\MediaBundle\Media\Storage\StorageInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -22,8 +23,10 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class BlocksFixtures extends Fixture implements FixtureGroupInterface
 {
-    public function __construct(private readonly StorageInterface $storage)
-    {
+    public function __construct(
+        private readonly StorageInterface $storage,
+        private readonly MediaManagerInterface $mediaManager,
+    ) {
     }
 
     public static function getGroups(): array
@@ -129,7 +132,7 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         $pattern = '/_block_(.*?)_\d+\./';
         $blockName = null;
         $addedBlocks = [];
-        
+
         // TODO: purge blocks and medias - vérifier les dépendances avant de mettre en production
         // $this->purgeBlocksAndMedias($manager);
 
@@ -158,8 +161,23 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                         $fileName = $file->getBasename();
                         $title = $file->getFilename();
 
-                        // On vérifie si le fichier n'existe pas déjà dans la base de données
-                        if (!$manager->getRepository(FileVersion::class)->findOneBy(['name' => $fileName])) {
+                        $mediaFileVersionMeta = $manager->getRepository(FileVersionMeta::class)->findOneBy(
+                            ['title' => $fileName]
+                        );
+                        $media = $mediaFileVersionMeta->getFileVersion()->getFile()->getMedia();
+
+                        // Si le MEDIA existe mais que le block n'est plus en BDD, on le supprime
+                        if ($media && !$manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(
+                                ['image' => $media]
+                            )) {
+                            if ($this->deleteMedia($media)) {
+                                $output->writeln(sprintf('Le media du bloc %s a été supprimé', $title));
+                            }
+                        }
+
+                        // Si le bloc n'existe pas, on le crée
+                        if (!$manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(['image' => $media]
+                        )) {
                             $media = $this->createMedia(
                                 $manager,
                                 $user,
@@ -182,6 +200,11 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                             $manager->persist($block);
 
                             $addedBlocks[] = $twigFile;
+                        } else {
+                            // Le bloc existe déjà
+                            $output->writeln(
+                                '<info>Le bloc "' . $twigFile . '" existe déjà dans la base de données</info>',
+                            );
                         }
                     } else {
                         $output->writeln(
@@ -195,7 +218,6 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
 
         $manager->flush();
 
-        // $this->io->listing($addedBlocks);
         $output->writeln('Les blocs suivants ont été ajoutés :');
 
         foreach ($addedBlocks as $block) {
@@ -273,6 +295,16 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         $manager->persist($media);
 
         return $media;
+    }
+
+    private function deleteMedia(Media $media): bool
+    {
+        if ($media->getId()) {
+            $this->mediaManager->delete($media->getId());
+            return true;
+        }
+
+        return false;
     }
 
     private function purgeBlocksAndMedias(ObjectManager $manager): void
