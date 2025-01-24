@@ -10,7 +10,7 @@
 		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
-			class="flex justify-center relative {% if block.image|length > 0 %}f-carousel{% endif %} w-full overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+			class="flex justify-center relative {% if block.image|length > 0 %}f-carousel{% endif %} w-full overflow-hidden {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 			id="carousel-gallery-{{ key }}">
 			{% for image in block.image %}
 				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
@@ -24,7 +24,7 @@
 			{% endfor %}
 		</div>
 		<div
-			class="text-center bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} pt-7 pb-2 px-7 w-fit relative z-10 bottom-[75px] {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+			class="text-center bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} pt-7 pb-2 px-7 w-fit relative z-10 bottom-[75px] {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
 	</div>

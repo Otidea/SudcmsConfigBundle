@@ -1,21 +1,23 @@
 <div
-	class="max-w-sm bg-white border border-gray-200{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
+	class="max-w-sm bg-white border border-gray-200{{ block.lateral_margins and website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
 	data-categs="{{ categsId|json_encode }}"
 	data-grid-card
 >
 
 	{% if see_more and media %}
 		<a href="{{ content_url }}">
-			<img class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}"
-				 src="{{ media.url }}"
-				 alt="{{ media.title }}"
-				 title="{{ media.description|default(media.title) }}"/>
+			<img
+				class="{{ block.lateral_margins and website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}"
+				src="{{ media.url }}"
+				alt="{{ media.title }}"
+				title="{{ media.description|default(media.title) }}"/>
 		</a>
 	{% elseif media %}
-		<img class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}"
-			 src="{{ media.url }}"
-			 alt="{{ media.title }}"
-			 title="{{ media.description|default(media.title) }}"/>
+		<img
+			class="{{ block.lateral_margins and website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}"
+			src="{{ media.url }}"
+			alt="{{ media.title }}"
+			title="{{ media.description|default(media.title) }}"/>
 	{% endif %}
 
 	<div class="p-5">
@@ -37,7 +39,7 @@
 
 		{% if see_more %}
 			<a href="{{ content_url }}"
-			   class="btn btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
+			   class="btn btn-default{{ block.lateral_margins and website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
 				{{ more_button }}
 				<svg class="rtl:rotate-180 w-3.5 h-3.5 ms-2" aria-hidden="true"
 					 xmlns="http://www.w3.org/2000/svg"

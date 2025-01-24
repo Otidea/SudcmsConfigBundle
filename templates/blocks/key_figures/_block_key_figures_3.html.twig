@@ -1,7 +1,7 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		class="{{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		<div>
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
