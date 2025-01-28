@@ -11,7 +11,8 @@ class WebsiteSettingsBlocksColorsPicker extends React.Component {
 	}
 
 	getColorValue(item) {
-		return [item.backgroundColor, item.titleColor, item.subTitleColor, item.paragraphColor];
+		console.log(item);
+		return [item.backgroundColor, item.backgroundParagraphColor, item.titleColor, item.paragraphColor];
 	}
 
 	render() {

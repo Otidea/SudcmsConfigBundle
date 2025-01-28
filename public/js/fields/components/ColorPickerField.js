@@ -8,6 +8,8 @@ import CustomOption from "./CustomOption";
 const getBackgroundStyle = (colors) => {
 	const colorCount = colors.length;
 
+	console.log(colors);
+
 	if (colorCount === 1) {
 		return `background: ${colors[0]}`;
 	}
