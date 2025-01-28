@@ -69,7 +69,8 @@
 		"image_filter": {
 			"": "Image filter",
 			"landscape": "Landscape",
-			"portrait": "Portrait"
+			"portrait": "Portrait",
+			"square": "Square"
 		},
 		"image_position": {
 			"": "Image position",

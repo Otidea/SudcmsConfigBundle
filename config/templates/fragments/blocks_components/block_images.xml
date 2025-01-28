@@ -32,6 +32,12 @@
                         <title>sudcms.image_filter.portrait</title>
                     </meta>
                 </param>
+
+                <param name="1250x1250-outbound">
+                    <meta>
+                        <title>sudcms.image_filter.square</title>
+                    </meta>
+                </param>
             </param>
         </params>
     </property>

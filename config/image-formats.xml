@@ -24,4 +24,9 @@
     <format key="875x1250-outbound">
         <scale x="875" y="1250" mode="outbound"/>
     </format>
+
+    <!-- Format portrait 1x1 -->
+    <format key="1250x1250-outbound">
+        <scale x="1250" y="1250" mode="outbound"/>
+    </format>
 </formats>
