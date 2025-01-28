@@ -7,6 +7,9 @@
         <meta>
             <title>sudcms.images</title>
         </meta>
+        <params>
+            <param name="types" value="image"/>
+        </params>
 
         <tag name="sulu.block_preview" priority="512"/>
     </property>
