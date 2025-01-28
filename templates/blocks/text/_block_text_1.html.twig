@@ -1,7 +1,7 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} sm:text-lg p-6 h-full flex items-center flex-col justify-center max-w-screen-sm mx-auto lg:pr-[74px]">
+		class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} p-6 h-full flex items-center flex-col justify-center">
 		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
 			'class': ''

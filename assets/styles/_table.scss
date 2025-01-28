@@ -1,0 +1,13 @@
+figure {
+    &.table {
+        @apply w-full;
+    }
+}
+
+table {
+    @apply w-full;
+}
+
+table, td, th {
+    border: 1px solid;
+}

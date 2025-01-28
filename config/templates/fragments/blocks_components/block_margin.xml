@@ -76,6 +76,18 @@
                         <title>10</title>
                     </meta>
                 </param>
+
+                <param name="mt-20">
+                    <meta>
+                        <title>20</title>
+                    </meta>
+                </param>
+
+                <param name="mt-32">
+                    <meta>
+                        <title>32</title>
+                    </meta>
+                </param>
             </param>
         </params>
     </property>
@@ -151,6 +163,18 @@
                 <param name="mb-10">
                     <meta>
                         <title>10</title>
+                    </meta>
+                </param>
+
+                <param name="mb-20">
+                    <meta>
+                        <title>20</title>
+                    </meta>
+                </param>
+
+                <param name="mb-32">
+                    <meta>
+                        <title>32</title>
                     </meta>
                 </param>
             </param>

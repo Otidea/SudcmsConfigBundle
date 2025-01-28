@@ -1,7 +1,7 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="{{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		class="{{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		<div class="flex flex-wrap justify-center items-center gap-4">
 			{% for contact in block.contacts %}
 				{% set image = sulu_resolve_media(contact.avatar, app.request.locale) %}
@@ -10,13 +10,13 @@
 				>
 					{% if image %}
 						<img
-							class="object-cover max-w-full {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+							class="object-cover max-w-full {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 							src="{{ image.thumbnails['sulu-170x170'] }}"
 							alt="{{ contact.fullName }}"
 						>
 					{% else %}
 						<div
-							class="bg-gray-200 w-full max-w-[170px] h-full max-h-[170px] ratio-square {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+							class="bg-gray-200 w-full max-w-[170px] h-full max-h-[170px] ratio-square {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 						</div>
 					{% endif %}
 					{% if  contact.fullName %}

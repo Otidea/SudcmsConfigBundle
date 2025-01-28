@@ -7,14 +7,14 @@
 		data-config-bundle-key="{{ key }}"
 		class="text-center flex flex-col justify-start items-center mt-28 relative">
 		<div
-			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }} p-7 w-fit absolute z-10 -top-[75px]">
+			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} p-7 w-fit absolute z-10 -top-[75px]">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		</div>
 		<div
-			class="relative w-full h-[32rem] overflow-hidden {{ website_settings.isRounded  ? 'rounded-t' ~ website_settings.blocks.radius : '' }}">
+			class="relative w-full h-[32rem] overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}">
 			<div class="relative w-full h-[32rem]" id="map-{{ key }}"></div>
 		</div>
 		<span
-			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ website_settings.isRounded  ? 'rounded-b' ~ website_settings.blocks.radius : '' }} p-4 w-full sm:p-6"></span>
+			class="bg-{{ block.block_color.backgroundColor.name ?? 'white' }} {{ block.lateral_margins and website_settings.isRounded ? 'rounded-b' ~ website_settings.blocks.radius : '' }} p-4 w-full sm:p-6"></span>
 	</div>
 {% endblock %}

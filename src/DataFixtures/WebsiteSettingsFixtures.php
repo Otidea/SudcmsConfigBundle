@@ -7,6 +7,7 @@ namespace Otd\SudcmsConfigBundle\DataFixtures;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\MediaBundle\Entity\Collection;
@@ -57,6 +58,12 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
             $this->menuSettings($manager);
         }
 
+        // Paramètres des blocks
+        $existingWebsiteSettingsBlocks = $manager->getRepository(WebsiteSettingsBlocks::class)->findAll();
+        if (!$existingWebsiteSettingsBlocks) {
+            $this->blocksSettings($manager);
+        }
+
         // Dossier de médias pour les paramètres du site
         $websiteSettingsCollection = $manager->getRepository(Collection::class)->findOneBy(
             ['key' => 'website_settings'],
@@ -80,6 +87,25 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
         $websiteSettingsMenu->setNbChildInMenu(3);
 
         $manager->persist($websiteSettingsMenu);
+        $manager->flush();
+    }
+
+    private function blocksSettings(ObjectManager $manager): void
+    {
+        $websiteSettingsBlocks = new WebsiteSettingsBlocks();
+        $websiteSettingsBlocks->setTitleFont(null);
+        $websiteSettingsBlocks->setSubTitleFont(null);
+        $websiteSettingsBlocks->setParagraphFont(null);
+        $websiteSettingsBlocks->setShape('square');
+        $websiteSettingsBlocks->setRadius(null);
+        $websiteSettingsBlocks->setTitleAlign('text-left');
+        $websiteSettingsBlocks->setListStyleUlLevel1('disc');
+        $websiteSettingsBlocks->setListStyleUlLevel2('circle');
+        $websiteSettingsBlocks->setListStyleOlLevel1('decimal');
+        $websiteSettingsBlocks->setListStyleOlLevel2('lower-alpha');
+        $websiteSettingsBlocks->setListStyleOlLevel3('lower-roman');
+
+        $manager->persist($websiteSettingsBlocks);
         $manager->flush();
     }
 

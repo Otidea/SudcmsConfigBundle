@@ -158,7 +158,7 @@
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
                     <xi:include href="blocks_components/block_images.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='image'])"/>
 
                     <property name="block_style_gallery" type="single_blocks_styles_selection">
                         <meta>
