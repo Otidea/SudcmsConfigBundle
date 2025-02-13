@@ -18,7 +18,8 @@
 		<div id="carousel-gallery-{{ key }}"
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} flex lg:!absolute lg:left-3/4 aspect-square xl:min-h-[500px] lg:min-h-[400px] xl:-translate-x-[300px] lg:-translate-x-[250px] overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% for image in block.image %}
-				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				<a href="{{ image.url }}" data-fancybox="text-images-5-{{ key }}"
+				   {% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-full object-cover ',

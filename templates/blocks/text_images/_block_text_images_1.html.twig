@@ -19,7 +19,8 @@
 		<div id="carousel-gallery-{{ key }}"
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} h-full {{ block.image_position ?? 'order-last' }}">
 			{% for image in block.image %}
-				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				<a href="{{ image.url }}" data-fancybox="text-images-1-{{ key }}"
+				   data-caption="{{ block.show_images_name ? image.title : '' }}"
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-full w-full object-cover',

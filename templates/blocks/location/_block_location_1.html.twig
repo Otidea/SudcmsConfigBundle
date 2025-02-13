@@ -5,13 +5,14 @@
 		data-config-bundle-long="{{ block.location.long }}"
 		data-config-bundle-zoom="{{ block.location.zoom }}"
 		data-config-bundle-key="{{ key }}"
-		class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-		<div>
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
+		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		<div
-			class="relative w-full h-96">
-			<div class="relative w-full h-96" id="map-{{ key }}"></div>
+			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ (block.lateral_margins or block.background) and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+			<div
+				class="relative w-full h-96">
+				<div class="relative w-full h-96" id="map-{{ key }}"></div>
+			</div>
 		</div>
 	</div>
 {% endblock %}

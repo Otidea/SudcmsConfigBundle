@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>metas_settings</key>
+
+    <meta>
+        <title>sudcms.metas</title>
+    </meta>
+
+    <areas>
+        <area key="metas_settings" cache-invalidation="true">
+            <meta>
+                <title lang="fr">Métas</title>
+                <title lang="en">Metas</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.title_snippet</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="publisher" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.meta.publisher</title>
+            </meta>
+        </property>
+
+        <property name="author_name" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.meta.author</title>
+            </meta>
+        </property>
+
+        <property name="copyright" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.meta.copyright</title>
+            </meta>
+        </property>
+
+        <property name="image" type="single_media_selection">
+            <meta>
+                <title>sudcms.meta.image</title>
+            </meta>
+
+            <params>
+                <param name="types" value="image"/>
+            </params>
+        </property>
+    </properties>
+</template>

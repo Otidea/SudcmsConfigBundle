@@ -8,21 +8,13 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
-use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Bundle\MediaBundle\Entity\CollectionInterface;
 use Sulu\Bundle\MediaBundle\Entity\CollectionMeta;
-use Sulu\Bundle\MediaBundle\Entity\File;
-use Sulu\Bundle\MediaBundle\Entity\FileVersion;
-use Sulu\Bundle\MediaBundle\Entity\FileVersionMeta;
-use Sulu\Bundle\MediaBundle\Entity\Media;
-use Sulu\Bundle\MediaBundle\Entity\MediaType;
 use Sulu\Bundle\MediaBundle\Media\Storage\StorageInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Symfony\Component\Console\Output\ConsoleOutput;
-use Symfony\Component\Finder\Finder;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 {

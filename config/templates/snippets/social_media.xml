@@ -29,8 +29,7 @@
     <properties>
         <property name="title" type="text_line" mandatory="true">
             <meta>
-                <title lang="fr">Titre du composant</title>
-                <title lang="en">Snippet Title</title>
+                <title>sudcms.title_snippet</title>
             </meta>
             <tag name="sulu.node.name"/>
         </property>

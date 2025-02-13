@@ -8,9 +8,7 @@
 	data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
 	data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 >
-	<div class="text-center">
-		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-	</div>
+	{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 	<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
 		{% for image in block.image %}
 			<div class="w-full">

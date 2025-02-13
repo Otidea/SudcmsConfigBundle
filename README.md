@@ -35,7 +35,7 @@
 
 ## 🚀 Installation
 
-Visit the [bundle documentation](docs).
+Visit the [bundle documentation](docs/installation.md).
 to your specific needs.
 
 ## 📘&nbsp; License

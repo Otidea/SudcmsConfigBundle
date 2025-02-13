@@ -7,6 +7,7 @@ namespace Otd\SudcmsConfigBundle\Entity;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use JMS\Serializer\Annotation as Serializer;
+use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Component\Persistence\Model\AuditableInterface;
 use Sulu\Component\Persistence\Model\AuditableTrait;
 use Sulu\Component\Persistence\Model\TimestampableTrait;
@@ -34,6 +35,10 @@ class WebsiteSettingsGeneral implements AuditableInterface
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => true])]
     private bool $breadcrumb = true;
+
+    #[ORM\ManyToOne(targetEntity: MediaInterface::class)]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?MediaInterface $defaultImage = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: false, options: ['default' => 1])]
     private int $fancyboxDuration = 1;
@@ -67,6 +72,16 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setBreadcrumb(bool $breadcrumb): void
     {
         $this->breadcrumb = $breadcrumb;
+    }
+
+    public function getDefaultImage(): ?MediaInterface
+    {
+        return $this->defaultImage;
+    }
+
+    public function setDefaultImage(?MediaInterface $defaultImage): void
+    {
+        $this->defaultImage = $defaultImage;
     }
 
     public function getFancyboxDuration(): int

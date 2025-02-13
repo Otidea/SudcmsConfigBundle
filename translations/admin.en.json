@@ -43,6 +43,7 @@
 		},
 		"contacts": "Contacts",
 		"content": "Content",
+		"defaultImage": "Default image",
 		"directory": {
 			"": "Directory",
 			"add": "Add directory",
@@ -94,6 +95,14 @@
 			"top_to_bottom": "Top to bottom",
 			"type": "Type of menu"
 		},
+		"meta": {
+			"author": "Author",
+			"copyright": "Copyright",
+			"image": "Image",
+			"publisher": "Publisher"
+		},
+		"metas": "Metas",
+		"metas_settings": "Metas settings",
 		"name": "Name",
 		"news": {
 			"": "News",
@@ -119,6 +128,7 @@
 		"seo": {
 			"important": "Important information for SEO"
 		},
+		"show_images_name_carousel": "Show images name in carousel",
 		"startDate": "Start date",
 		"subtitle": "Subtitle",
 		"number": "Key figure",
@@ -126,6 +136,7 @@
 		"text-image": "Text / Image",
 		"text-images": "Text / Gallery",
 		"title": "Title",
+		"title_snippet": "Title snippet",
 		"website_settings": {
 			"": "Website settings",
 			"advanced": "Advanced settings",
@@ -143,6 +154,7 @@
 				"backgroundColor": "Background color",
 				"backgroundParagraphColor": "Background paragraph color",
 				"hrColor": "Color of the horizontal line",
+				"linkColor": "Link color",
 				"listColor": "List color",
 				"listStyle": "List style",
 				"listStyleUl": "UL List style",

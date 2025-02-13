@@ -1,18 +1,17 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="py-5 bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-		<div>
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
+		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		<div class="grid lg:grid-cols-3 mx-auto gap-12">
 			{% for keyFigure in block.key_figures %}
 				<div class="flex justify-start items-center flex-col">
-					{% if keyFigure.image %}
+					{% set image = keyFigure.image[0]|default(sulu_resolve_media(website_settings.general.defaultImage, app.request.locale)) %}
+					{% if image %}
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 							'class': 'object-cover h-[150px] w-[150px] object-cover ' ~
 							(website_settings.blocks.shape ?? '') ~ (website_settings.blocks.radius ?? ''),
-							'image' : keyFigure.image[0],
+							'image' : image,
 							'filter': block.image_filter ?? '1250x875-outbound'
 						} %}
 					{% else %}

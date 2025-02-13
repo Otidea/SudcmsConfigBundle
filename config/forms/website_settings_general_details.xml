@@ -6,16 +6,25 @@
     <key>website_settings_general_details</key>
 
     <properties>
-        <property name="serverNode" type="checkbox" colspan="6">
+        <property name="serverNode" type="checkbox" colspan="4">
             <meta>
                 <title>sudcms.website_settings.serverNode</title>
             </meta>
         </property>
 
-        <property name="breadcrumb" type="checkbox" colspan="6">
+        <property name="breadcrumb" type="checkbox" colspan="4">
             <meta>
                 <title>sudcms.website_settings.isActiveBreadcrumb</title>
             </meta>
+        </property>
+
+        <property name="defaultImage" type="single_media_selection" colspan="4" mandatory="true">
+            <meta>
+                <title>sudcms.defaultImage</title>
+            </meta>
+            <params>
+                <param name="types" value="image"/>
+            </params>
         </property>
 
         <section name="fancyBox">

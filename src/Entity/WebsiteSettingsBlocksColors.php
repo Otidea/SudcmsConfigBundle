@@ -41,6 +41,10 @@ class WebsiteSettingsBlocksColors implements AuditableInterface
     #[ORM\JoinColumn(name: 'paragraph_color_id', referencedColumnName: 'id', nullable: false)]
     private WebsiteSettingsColors $paragraphColor;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockLink')]
+    #[ORM\JoinColumn(name: 'link_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $linkColor;
+
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'blockList')]
     #[ORM\JoinColumn(name: 'list_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $listColor;
@@ -97,6 +101,18 @@ class WebsiteSettingsBlocksColors implements AuditableInterface
     public function setParagraphColor(WebsiteSettingsColors $paragraphColor): self
     {
         $this->paragraphColor = $paragraphColor;
+
+        return $this;
+    }
+
+    public function getLinkColor(): ?WebsiteSettingsColors
+    {
+        return $this->linkColor;
+    }
+
+    public function setLinkColor(?WebsiteSettingsColors $linkColor): self
+    {
+        $this->linkColor = $linkColor;
 
         return $this;
     }

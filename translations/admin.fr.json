@@ -43,6 +43,7 @@
 		},
 		"contacts": "Contacts",
 		"content": "Contenu",
+		"defaultImage": "Image par défaut",
 		"directory": {
 			"": "Annuaire",
 			"add": "Ajouter un annuaire",
@@ -93,6 +94,14 @@
 			"top_to_bottom": "De haut en bas",
 			"type": "Type de menu"
 		},
+		"meta": {
+			"author": "Auteur",
+			"copyright": "Droit d'auteur (copyright)",
+			"image": "Image",
+			"publisher": "Éditeur"
+		},
+		"metas": "Métas",
+		"metas_settings": "Paramètres des métas",
 		"name": "Nom",
 		"news": {
 			"": "Actualités",
@@ -119,6 +128,7 @@
 		"seo": {
 			"importantInfo": "Information important pour le SEO"
 		},
+		"show_images_name_carousel": "Afficher le nom des images dans la carousel",
 		"startDate": "Date de début",
 		"subtitle": "Sous-titre",
 		"text": "Texte",
@@ -126,6 +136,7 @@
 		"text-image": "Texte / Image",
 		"text-images": "Texte / Galerie",
 		"title": "Titre",
+		"title_snippet": "Titre du composant",
 		"website_settings": {
 			"": "Paramètres du site",
 			"advanced": "Paramètres avancés",
@@ -144,6 +155,7 @@
 				"backgroundColor": "Couleur de fond",
 				"backgroundParagraphColor": "Couleur de fond du paragraphe",
 				"hrColor": "Couleur de la ligne",
+				"linkColor": "Couleur du lien",
 				"listColor": "Couleur de la liste",
 				"listStyle": "Style de liste",
 				"listStyleUl": "Style de liste UL",

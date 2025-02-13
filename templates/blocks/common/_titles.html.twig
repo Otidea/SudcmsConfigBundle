@@ -1,13 +1,22 @@
-{% if block.title and block.title is not empty %}
-	<h2 class="mb-2 text-4xl tracking-tight font-extrabold text-{{ block.block_color.titleColor.name ?? 'gray-900' }} {{ website_settings.blocks ? ((website_settings.blocks.titleAlign ?? 'text-center') ~ ' ' ~ (website_settings.blocks.titleFont ? website_settings.blocks.titleFont.cssClass : '')) : 'text-center' }} pt-2">
-		{{ block.title }}
-	</h2>
-{% endif %}
-{% if block.subTitle and block.subTitle is not empty %}
-	<h3 class="mb-2 text-3xl tracking-tight font-extrabold text-{{ block.block_color.subTitleColor.name ?? 'gray-900' }} {{ website_settings.blocks ? ((website_settings.blocks.titleAlign ?? 'text-center') ~ ' ' ~ (website_settings.blocks.subTitleFont ? website_settings.blocks.subTitleFont.cssClass : '')) : 'text-center' }}">
-		{{ block.subTitle }}
-	</h3>
-{% endif %}
 {% if (block.title and block.title is not empty) or (block.subTitle and block.subTitle is not empty) %}
-	<hr class="bg-{{ block.block_color.hrColor.name ?? 'black' }} w-14 mx-auto mb-8 h-0.5 border-none"/>
+	<div>
+		{% if block.title and block.title is not empty %}
+			<h2 class="mb-2 text-4xl tracking-tight font-extrabold text-{{ block.block_color.titleColor.name ?? 'gray-900' }} {{ website_settings.blocks ? ((website_settings.blocks.titleAlign ?? 'text-center') ~ ' ' ~ (website_settings.blocks.titleFont ? website_settings.blocks.titleFont.cssClass : '')) : 'text-center' }} pt-2">
+				{{ block.title }}
+				{% if block.subTitle and block.subTitle is not empty %}
+					<span
+						class="block mb-2 text-3xl tracking-tight font-extrabold text-{{ block.block_color.subTitleColor.name ?? 'gray-900' }} {{ website_settings.blocks ? ((website_settings.blocks.titleAlign ?? 'text-center') ~ ' ' ~ (website_settings.blocks.subTitleFont ? website_settings.blocks.subTitleFont.cssClass : '')) : 'text-center' }}">
+					{{ block.subTitle }}
+				</span>
+				{% endif %}
+			</h2>
+		{% elseif block.subTitle and block.subTitle is not empty %}
+			<h3 class="mb-2 text-3xl tracking-tight font-extrabold text-{{ block.block_color.subTitleColor.name ?? 'gray-900' }} {{ website_settings.blocks ? ((website_settings.blocks.titleAlign ?? 'text-center') ~ ' ' ~ (website_settings.blocks.subTitleFont ? website_settings.blocks.subTitleFont.cssClass : '')) : 'text-center' }}">
+				{{ block.subTitle }}
+			</h3>
+		{% endif %}
+		{% if (block.title and block.title is not empty) or (block.subTitle and block.subTitle is not empty) %}
+			<hr class="bg-{{ block.block_color.hrColor.name ?? 'black' }} w-14 mx-auto mb-8 h-0.5 border-none"/>
+		{% endif %}
+	</div>
 {% endif %}

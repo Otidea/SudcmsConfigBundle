@@ -63,4 +63,15 @@
             </param>
         </params>
     </property>
+
+    <property name="show_images_name" type="checkbox" colspan="12">
+        <params>
+            <param name="type" value="toggler"/>
+            <param name="label">
+                <meta>
+                    <title>sudcms.show_images_name_carousel</title>
+                </meta>
+            </param>
+        </params>
+    </property>
 </properties>

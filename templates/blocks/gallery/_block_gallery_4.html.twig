@@ -1,7 +1,7 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="flex flex-col items-center pt-5"
+		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_gallery.animation }}"
 		data-config-bundle-key="{{ key }}"
@@ -13,7 +13,8 @@
 			class="flex justify-center relative {% if block.image|length > 0 %}f-carousel{% endif %} w-full overflow-hidden {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 			id="carousel-gallery-{{ key }}">
 			{% for image in block.image %}
-				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}"
+				   {% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-auto w-full object-cover',
@@ -23,9 +24,11 @@
 				</a>
 			{% endfor %}
 		</div>
-		<div
-			class="text-center bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} pt-7 pb-2 px-7 w-fit relative z-10 bottom-[75px] {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		<div class="w-full flex justify-center">
+			<div
+				class="text-center bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} pt-7 pb-2 px-7 w-fit relative z-10 bottom-[75px] {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+				{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+			</div>
 		</div>
 	</div>
 {% endblock %}

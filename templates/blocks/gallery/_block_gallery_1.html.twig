@@ -1,19 +1,16 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="p-3 overflow-hidden {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} overflow-hidden {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 	>
-		<div class="text-center">
-			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		</div>
-
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		<div class="flex flex-wrap justify-center items-center gap-4">
 			{% for image in block.image %}
 				<a
 					href="{{ image.url }}"
 					class="grow shrink-0 basis-1/5 flex justify-center items-center bg-none min-w-[250px] max-w-[300px] {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
-					data-caption="{{ image.title }}"
-					data-fancybox="gallery-{{ key }}-1"
+					{% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
+					data-fancybox="gallery-1-{{ key }}"
 				>
 					{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full' : website_settings.blocks.shape ?? ' ' %}
 					{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
