@@ -41,7 +41,7 @@ class UpdateDatabaseCommand extends BaseCommand
 
         // Mise à jour des blocs
         if (!$this->runCommand('doctrine:fixtures:load', $output, [
-            '--group' => 'blocks',
+            '--group' => ['blocks'],
             '--append' => true
         ])) {
             return Command::FAILURE;
