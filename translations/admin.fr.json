@@ -1,8 +1,9 @@
 {
 	"sudcms": {
 		"add_block": "Ajouter un bloc",
-		"add_key_figure": "Ajouter un bloc Chiffres clés",
 		"add_document": "Ajouter un document",
+		"add_key_figure": "Ajouter un bloc Chiffres clés",
+		"add_link": "Ajouter un lien",
 		"address_book": {
 			"": "Carnet d'adresses",
 			"add": "Ajouter un contact",
@@ -20,6 +21,7 @@
 			"select": "Sélectionner un auteur"
 		},
 		"authors": "Auteurs",
+		"breadcrumb_color": "Couleur du fil d'ariane",
 		"colon": " :",
 		"company": "Société",
 		"company_settings": {
@@ -43,6 +45,7 @@
 		},
 		"contacts": "Contacts",
 		"content": "Contenu",
+		"defaultImage": "Image par défaut",
 		"directory": {
 			"": "Annuaire",
 			"add": "Ajouter un annuaire",
@@ -59,6 +62,8 @@
 			"isOnlineInfo": "Cocher si cet événement se déroule en ligne.",
 			"list": "Liste des événements"
 		},
+		"events": "Événements",
+		"external_link": "Lien externe",
 		"form": "Formulaire",
 		"gallery": "Galerie",
 		"hero_section_image": "Image haut de page",
@@ -68,7 +73,8 @@
 		"image_filter": {
 			"": "Filtre d'image",
 			"landscape": "Paysage",
-			"portrait": "Portrait"
+			"portrait": "Portrait",
+			"square": "Carré"
 		},
 		"image_position": {
 			"": "Position de l'image",
@@ -76,6 +82,8 @@
 			"right": "Droite"
 		},
 		"link": "Lien",
+		"links": "Liens",
+		"linked_page": "Page liée",
 		"linked_pages": "Pages liées",
 		"location": "Emplacement",
 		"menu": {
@@ -92,12 +100,21 @@
 			"top_to_bottom": "De haut en bas",
 			"type": "Type de menu"
 		},
+		"meta": {
+			"author": "Auteur",
+			"copyright": "Droit d'auteur (copyright)",
+			"image": "Image",
+			"publisher": "Éditeur"
+		},
+		"metas": "Métas",
+		"metas_settings": "Paramètres des métas",
 		"name": "Nom",
 		"news": {
 			"": "Actualités",
 			"card": "Fiche actualité",
 			"list": "Liste des actualités"
 		},
+		"number": "Chiffre clé",
 		"online": "En ligne",
 		"organizer": {
 			"": "Organisateur",
@@ -118,13 +135,15 @@
 		"seo": {
 			"importantInfo": "Information important pour le SEO"
 		},
+		"show_images_name_carousel": "Afficher le nom des images dans la carousel",
 		"startDate": "Date de début",
 		"subtitle": "Sous-titre",
 		"text": "Texte",
-		"number": "Chiffre clé",
 		"text-image": "Texte / Image",
 		"text-images": "Texte / Galerie",
 		"title": "Titre",
+		"title_color": "Couleur du titre",
+		"title_snippet": "Titre du composant",
 		"website_settings": {
 			"": "Paramètres du site",
 			"advanced": "Paramètres avancés",
@@ -143,6 +162,7 @@
 				"backgroundColor": "Couleur de fond",
 				"backgroundParagraphColor": "Couleur de fond du paragraphe",
 				"hrColor": "Couleur de la ligne",
+				"linkColor": "Couleur du lien",
 				"listColor": "Couleur de la liste",
 				"listStyle": "Style de liste",
 				"listStyleUl": "Style de liste UL",

@@ -4,7 +4,7 @@
 		class="grid {% if block.image|length > 0 %}lg:grid-cols-2{% endif %} overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_text_images.animation }}"
-		data-config-bundle-key="{{ key }}"
+		data-config-bundle-key="{{ keyBlock }}"
 		data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
 		data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
 		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
@@ -16,10 +16,11 @@
 				'class': 'xl:w-4/5 mx-auto'
 			} %}
 		</div>
-		<div id="carousel-gallery-{{ key }}"
+		<div id="carousel-gallery-{{ keyBlock }}"
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} h-full {{ block.image_position ?? 'order-last' }}">
 			{% for image in block.image %}
-				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				<a href="{{ image.url }}" data-fancybox="text-images-1-{{ keyBlock }}"
+				   data-caption="{{ block.show_images_name ? image.title : '' }}"
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'h-full w-full object-cover',

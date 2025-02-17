@@ -1,8 +1,9 @@
 {
 	"sudcms": {
 		"add_block": "Add block",
-		"add_key_figure": "Ajouter un bloc Chiffres clés",
-		"add_document": "Ajouter un document",
+		"add_document": "Add document",
+		"add_key_figure": "Add key figure",
+		"add_link": "Add link",
 		"address_book": {
 			"": "Address book",
 			"add": "Add contact",
@@ -20,6 +21,7 @@
 			"select": "Select an author"
 		},
 		"authors": "Authors",
+		"breadcrumb_color": "Breadcrumb color",
 		"colon": ":",
 		"company": "Company",
 		"company_settings": {
@@ -43,6 +45,7 @@
 		},
 		"contacts": "Contacts",
 		"content": "Content",
+		"defaultImage": "Default image",
 		"directory": {
 			"": "Directory",
 			"add": "Add directory",
@@ -60,6 +63,7 @@
 			"list": "Events list"
 		},
 		"events": "Events",
+		"external_link": "External link",
 		"form": "Form",
 		"gallery": "Gallery",
 		"hero_section_image": "Hero section image",
@@ -69,7 +73,8 @@
 		"image_filter": {
 			"": "Image filter",
 			"landscape": "Landscape",
-			"portrait": "Portrait"
+			"portrait": "Portrait",
+			"square": "Square"
 		},
 		"image_position": {
 			"": "Image position",
@@ -77,6 +82,8 @@
 			"right": "Right"
 		},
 		"link": "Link",
+		"links": "Links",
+		"linked_page": "Linked page",
 		"linked_pages": "Linked pages",
 		"location": "Location",
 		"menu": {
@@ -93,12 +100,21 @@
 			"top_to_bottom": "Top to bottom",
 			"type": "Type of menu"
 		},
+		"meta": {
+			"author": "Author",
+			"copyright": "Copyright",
+			"image": "Image",
+			"publisher": "Publisher"
+		},
+		"metas": "Metas",
+		"metas_settings": "Metas settings",
 		"name": "Name",
 		"news": {
 			"": "News",
 			"card": "News card",
 			"list": "News list"
 		},
+		"number": "Key figure",
 		"online": "Online",
 		"organizer": {
 			"": "Organizer",
@@ -107,6 +123,7 @@
 			"customOrganizerInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
 			"select": "Select an organizer"
 		},
+		"page": "Page",
 		"permalink": "Permalink",
 		"phone": "Phone",
 		"publishedDate": "Published date",
@@ -118,13 +135,15 @@
 		"seo": {
 			"important": "Important information for SEO"
 		},
+		"show_images_name_carousel": "Show images name in carousel",
 		"startDate": "Start date",
 		"subtitle": "Subtitle",
-		"number": "Key figure",
 		"text": "Text",
 		"text-image": "Text / Image",
 		"text-images": "Text / Gallery",
 		"title": "Title",
+		"title_color": "Title color",
+		"title_snippet": "Title snippet",
 		"website_settings": {
 			"": "Website settings",
 			"advanced": "Advanced settings",
@@ -142,6 +161,7 @@
 				"backgroundColor": "Background color",
 				"backgroundParagraphColor": "Background paragraph color",
 				"hrColor": "Color of the horizontal line",
+				"linkColor": "Link color",
 				"listColor": "List color",
 				"listStyle": "List style",
 				"listStyleUl": "UL List style",

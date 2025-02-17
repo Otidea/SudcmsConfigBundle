@@ -3,34 +3,41 @@
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
 
-    <block name="links" default-type="link" minOccurs="0">
+    <block name="links" default-type="linked_page" minOccurs="0">
         <meta>
-            <title>sudcms.content</title>
+            <title>sudcms.links</title>
         </meta>
 
         <params>
             <param name="add_button_text">
                 <meta>
-                    <title>sudcms.add_block</title>
+                    <title>sudcms.add_link</title>
                 </meta>
             </param>
         </params>
 
         <types>
-            <type name="link">
+            <type name="linked_page">
                 <properties>
-                    <property name="link" type="link">
+                    <property name="linked_page" type="single_page_selection">
                         <meta>
-                            <title>sudcms.link</title>
+                            <title>sudcms.linked_page</title>
+                        </meta>
+                    </property>
+                </properties>
+            </type>
+            <type name="external_link">
+                <properties>
+                    <property name="external_link" type="link">
+                        <meta>
+                            <title>sudcms.external_link</title>
                         </meta>
 
                         <params>
                             <param name="enable_anchor" value="true"/>
                             <param name="enable_attributes" value="true"/>
                             <param name="types" type="collection">
-                                <param name="page"/>
                                 <param name="external"/>
-                                <param name="media"/>
                             </param>
                         </params>
                     </property>

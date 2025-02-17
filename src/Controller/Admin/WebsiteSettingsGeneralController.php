@@ -10,6 +10,8 @@ use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
+use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
+use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Sulu\Component\Rest\AbstractRestController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,6 +26,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     id: int|null,
  *     serverNode: bool,
  *     breadcrumb: bool,
+ *     defaultImage: string,
  *     fancyBoxDuration: int,
  *     fancyBoxShowProgress: bool,
  *     fancyboxShowDots: bool,
@@ -35,6 +38,7 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly MediaManagerInterface $mediaManager,
         private readonly ViewHandlerInterface $viewHandler,
         private readonly ?TokenStorageInterface $tokenStorage,
     ) {
@@ -92,10 +96,15 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
     public function getDataForEntity(
         WebsiteSettingsGeneral $entity,
     ): array {
+        $defaultImage = $entity->getDefaultImage();
+
         return [
             'id' => $entity->getId(),
             'serverNode' => $entity->getServerNode(),
             'breadcrumb' => $entity->getBreadcrumb(),
+            'defaultImage' => $defaultImage instanceof MediaInterface
+                ? ['id' => $defaultImage->getId()]
+                : null,
             'fancyboxDuration' => $entity->getFancyboxDuration(),
             'fancyboxShowProgress' => $entity->getFancyboxShowProgress(),
             'fancyboxShowDots' => $entity->getFancyboxShowDots(),
@@ -107,8 +116,11 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
      */
     public function mapDataToEntity(array $data, WebsiteSettingsGeneral $entity): void
     {
+        $defaultImageId = $data['defaultImage']['id'] ?? null;
+
         $entity->setServerNode($data['serverNode'] ?? false);
         $entity->setBreadcrumb($data['breadcrumb'] ?? true);
+        $entity->setDefaultImage($defaultImageId ? $this->mediaManager->getEntityById($defaultImageId) : null);
         $entity->setFancyboxDuration($data['fancyboxDuration'] ?? 1);
         $entity->setFancyboxShowProgress($data['fancyboxShowProgress'] ?? false);
         $entity->setFancyboxShowDots($data['fancyboxShowDots'] ?? false);

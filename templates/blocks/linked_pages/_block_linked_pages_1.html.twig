@@ -1,22 +1,38 @@
-{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
-{% block block_content %}
-	<div
-		class="{{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-		<div class="flex flex-wrap gap-4">
-			{% for linked_page in block.linked_pages %}
-				<a
-					href="{{ linked_page.url }}"
-					class="grow shrink-0 basis-1/5 flex justify-center items-center py-5 bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
-				>
-					{% if  linked_page.title %}
-						<span
-							class="text-3xl uppercase font-bold text-center text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
-						> 
-                            {{ linked_page.title }} 
-						</span>
-					{% endif %}
-				</a>
-			{% endfor %}
-		</div>
-	</div>
-{% endblock %}
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %} 
+ {% block block_content %}
+	 <div
+		 class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		 {% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		 <div class="flex flex-wrap justify-center items-center gap-4">
+			 {% for link in block.links %}
+				 {% set page = get_linked_page(link, app.request.locale, view, keyBlock, loop.index0) %}
+				 <a
+					 href="{{ page.url }}"
+					 {{ page.target ? 'target='~page.target : '' }}
+					 {{ page.rel ? 'rel='~page.rel : '' }}
+					 class="group overflow-hidden grow shrink-0 basis-1/5 flex flex-col justify-center items-center p-8 min-w-[360px] max-w-[400px] bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+				 >
+					 {% if page.image %}
+						 {% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+							 'class': 'group-hover:scale-110 transition-all duration-300 ease-in-out object-cover ' ~
+							 (website_settings.blocks.shape ? website_settings.blocks.shape ~ ' aspect-square w-[250px]' : 'w-[300px] h-[200px]') ~ (website_settings.blocks.radius ?? ''),
+							 'image' : page.image,
+							 'filter': '300x200-inset'
+						 } %}
+					 {% else %}
+						 <div
+							 class="bg-gray-200 w-[300px] h-full ratio-square {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+						 </div>
+					 {% endif %}
+					 {% if  page.title %}
+						 <span
+							 class="truncate w-[300px] overflow-hidden text-2xl mt-4 font-bold text-center text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
+						 > 
+							 {{ page.title }} 
+						 </span>
+					 {% endif %}
+				 </a>
+			 {% endfor %}
+		 </div>
+	 </div>
+ {% endblock %}

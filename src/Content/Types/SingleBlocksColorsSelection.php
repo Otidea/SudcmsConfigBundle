@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Content\Types;
 
@@ -12,7 +12,8 @@ use Sulu\Component\Content\Compat\PropertyInterface;
 use Sulu\Component\Content\ContentTypeExportInterface;
 use Sulu\Component\Content\SimpleContentType;
 
-class SingleBlocksColorsSelection extends SimpleContentType implements ContentTypeExportInterface, ReferenceContentTypeInterface
+class SingleBlocksColorsSelection extends SimpleContentType implements ContentTypeExportInterface,
+                                                                       ReferenceContentTypeInterface
 {
     public function __construct(private readonly EntityManagerInterface $entityManager)
     {
@@ -35,6 +36,7 @@ class SingleBlocksColorsSelection extends SimpleContentType implements ContentTy
         return [
             'titleColor' => $entity->getTitleColor()->getName(),
             'subTitleColor' => $entity->getSubTitleColor()->getName(),
+            'backgroundParagraphColor' => $entity->getBackgroundParagraphColor()->getName(),
             'paragraphColor' => $entity->getParagraphColor()->getName(),
             'backgroundColor' => $entity->getBackgroundColor()->getName(),
         ];
@@ -53,8 +55,11 @@ class SingleBlocksColorsSelection extends SimpleContentType implements ContentTy
         ];
     }
 
-    public function getReferences(PropertyInterface $property, ReferenceCollectorInterface $referenceCollector, string $propertyPrefix = ''): void
-    {
+    public function getReferences(
+        PropertyInterface $property,
+        ReferenceCollectorInterface $referenceCollector,
+        string $propertyPrefix = ''
+    ): void {
         $id = $property->getValue();
         if (!$id || !\is_int($id)) {
             return;
@@ -62,7 +67,7 @@ class SingleBlocksColorsSelection extends SimpleContentType implements ContentTy
 
         $referenceCollector->addReference(
             WebsiteSettingsBlocksColors::RESOURCE_KEY,
-            (string) $id,
+            (string)$id,
             $propertyPrefix . $property->getName(),
         );
     }

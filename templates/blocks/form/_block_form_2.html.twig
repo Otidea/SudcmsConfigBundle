@@ -13,7 +13,7 @@
 		data-button-hover-background-color="{{ block.button_style.hoverBackgroundColor ?? 'white' }}"
 		data-button-border-color="{{ block.button_style.borderColor ?? 'gray-300' }}"
 		data-button-border-radius="{{ block.button_style.borderRadius ?? (website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : 'rounded-none') }}"
-		class="p-5 md:max-w-screen-sm mx-auto bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		class="{{ block.lateral_margins ? 'md:max-w-screen-sm mx-auto' : '' }} {{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 		<div class="pt-1">
 			{% if app.request.get('send') != 'true' %}

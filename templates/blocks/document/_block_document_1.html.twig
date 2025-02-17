@@ -2,12 +2,12 @@
 {% block block_content %}
 	{% if block.documents|length > 0 and block.button_style %}
 		<div
-			class="w-full p-2 text-center bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ website_settings.blocks and website_settings.blocks.shape == "rounded-full" ? website_settings.blocks.shape ?? ' ' :  (website_settings.blocks.shape ?? ' ') ~ (website_settings.blocks.radius ?? '') }}">
+			class="p-2 md:p-0 w-full text-center {{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} overflow-hidden {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-			<div class="flex flex-wrap justify-center space-x-2 ">
+			<div class="flex flex-wrap justify-center gap-4">
 				{% for document in block.documents %}
 					<a href="{{ document.url }}"
-					   class="bg-{{ block.button_style.backgroundColor }} px-7 py-2 {{ block.button_style.borderRadius }} text-white text-{{ block.button_style.textColor }} hover:text-{{ block.button_style.hoverTextColor }} uppercase hover:bg-{{ block.button_style.hoverBackgroundColor }} ease-in-out duration-300 font-bold">
+					   class="min-w-[200px] grow-0 shrink-0 basis-1/4 bg-{{ block.button_style.backgroundColor }} px-7 py-2 {{ block.button_style.borderRadius }} text-white text-{{ block.button_style.textColor }} hover:text-{{ block.button_style.hoverTextColor }} uppercase hover:bg-{{ block.button_style.hoverBackgroundColor }} ease-in-out duration-300 font-bold">
 						{{ document.title ?? 'Download' }}
 					</a>
 				{% endfor %}

@@ -17,7 +17,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
     aliases: ['sudcms:u:db'],
     hidden: false,
 )]
-class UpdateDatabseCommand extends BaseCommand
+class UpdateDatabaseCommand extends BaseCommand
 {
     public function __construct(private readonly EntityManagerInterface $entityManager)
     {
@@ -66,6 +66,10 @@ class UpdateDatabseCommand extends BaseCommand
 
             if ($websiteSettingsBlocksColor->getListColor() === null) {
                 $websiteSettingsBlocksColor->setListColor($defaultColor);
+            }
+
+            if ($websiteSettingsBlocksColor->getLinkColor() === null) {
+                $websiteSettingsBlocksColor->setLinkColor($defaultColor);
             }
 
             $this->entityManager->persist($websiteSettingsBlocksColor);

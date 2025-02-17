@@ -11,14 +11,20 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
+use Sulu\Bundle\MediaBundle\Twig\MediaTwigExtension;
+use Sulu\Bundle\WebsiteBundle\Twig\Content\ContentTwigExtensionInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
 use Twig\TwigFunction;
 
 class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInterface
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
-    {
+    public function __construct(
+        private readonly ContentTwigExtensionInterface $contentTwigExtension,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly MediaTwigExtension $mediaTwigExtension,
+    ) {
     }
 
     public function getGlobals(): array
@@ -33,6 +39,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         return [
             new TwigFunction('file_exist', [$this, 'twigFileExist']),
             new TwigFunction('group_params', [$this, 'groupParams']),
+            new TwigFunction('get_linked_page', [$this, 'getLinkedPage']),
         ];
     }
 
@@ -136,5 +143,43 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             // Appel récursif pour créer les sous-niveaux
             $this->setNestedValue($array[$key], $keys, $value);
         }
+    }
+
+    /**
+     * Function to get linked pages.
+     */
+    public function getLinkedPage(
+        array $page,
+        string $locale,
+        ?array $view = null,
+        ?int $keyBlock = null,
+        ?int $index = null
+    ): array {
+        $page['title'] = null;
+        $page['url'] = null;
+        $page['image'] = null;
+
+        if ($page['type'] == "linked_page") {
+            $page = $this->contentTwigExtension->load($page['linked_page'], [
+                'title' => 'title',
+                'url' => 'url',
+                'image' => 'hero_section_image',
+            ])['content'];
+            $page['target'] = null;
+            $page['rel'] = null;
+        } elseif ($page['type'] == "external_link" && $keyBlock !== null && $view !== null && $index !== null) {
+            $general = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
+            $page = [
+                'title' => ($view['blocks'][$keyBlock]['links'][$index]['external_link']['title'] ?? $page['external_link']),
+                'url' => $page['external_link'],
+                'image' => $general->getDefaultImage(),
+                'target' => $view['blocks'][$keyBlock]['links'][$index]['external_link']['target'] ?? null,
+                'rel' => $view['blocks'][$keyBlock]['links'][$index]['external_link']['rel'] ?? null,
+            ];
+        }
+
+        $page['image'] = $this->mediaTwigExtension->resolveMediaFunction($page['image'], $locale);
+
+        return $page;
     }
 }

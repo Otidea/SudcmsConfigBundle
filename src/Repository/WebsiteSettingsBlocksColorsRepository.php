@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Repository;
 
@@ -27,6 +27,7 @@ class WebsiteSettingsBlocksColorsRepository extends EntityRepository implements 
             ->where('b.titleColor = :colorId')
             ->orWhere('b.subTitleColor = :colorId')
             ->orWhere('b.paragraphColor = :colorId')
+            ->orWhere('b.backgroundParagraphColor = :colorId')
             ->orWhere('b.backgroundColor = :colorId')
             ->orWhere('b.hrColor = :colorId')
             ->setParameter('colorId', $colorId)

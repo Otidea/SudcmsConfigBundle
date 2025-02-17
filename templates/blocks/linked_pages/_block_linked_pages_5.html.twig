@@ -1,0 +1,31 @@
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+ {% block block_content %}
+	 <div
+		 class="relative {{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		 <div
+			 class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} absolute {{ block.background ? 'top-8 w-[calc(100%-4rem)]' : 'top-0 w-full' }} h-[160px] z-0 overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"></div>
+		 {% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		 <div class="relative z-10 flex flex-wrap justify-center items-center gap-4">
+			 {% for link in block.links %}
+				 {% set page = get_linked_page(link, app.request.locale, view, keyBlock, loop.index0) %}
+				 <a
+					 href="{{ page.url }}"
+					 {{ page.target ? 'target="'~page.target~'"' : '' }}
+					 {{ page.rel ? 'rel="'~page.rel~'"' : '' }}
+					 class="group overflow-hidden relative grow shrink-0 basis-1/5 flex flex-col justify-center items-center min-w-[250px] max-w-[300px] {{ website_settings.blocks.shape ?? '' }} {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} shadow-outline bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }}"
+				 >
+					 <div
+						 class="group-hover:opacity-10 transition-all duration-300 absolute top-0 left-0 right-0 bottom-0 z-10 bg-black opacity-0"
+					 ></div>
+					 {% if  page.title %}
+						 <span
+							 class="relative z-20 p-4 truncate w-[300px] overflow-hidden text-2xl font-bold text-center text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
+						 > 
+                            {{ page.title }} 
+                        </span>
+					 {% endif %}
+				 </a>
+			 {% endfor %}
+		 </div>
+	 </div>
+ {% endblock %}

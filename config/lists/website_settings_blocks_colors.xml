@@ -8,7 +8,8 @@
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors</entity-name>
         </property>
 
-        <property name="backgroundColor" visibility="always" translation="sudcms.website_settings.color.background" type="color">
+        <property name="backgroundColor" visibility="always" translation="sudcms.website_settings.color.background"
+                  type="color">
             <field-name>hexadecimalColor</field-name>
             <entity-name>backgroundColorEntity</entity-name>
 
@@ -17,12 +18,15 @@
                     <entity-name>backgroundColorEntity</entity-name>
                     <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
                     <method>LEFT</method>
-                    <condition>backgroundColorEntity.id = Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.backgroundColor</condition>
+                    <condition>backgroundColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.backgroundColor
+                    </condition>
                 </join>
             </joins>
         </property>
 
-        <property name="titleColor" visibility="always" translation="sudcms.website_settings.block_style.titleColor" type="color">
+        <property name="titleColor" visibility="always" translation="sudcms.website_settings.block_style.titleColor"
+                  type="color">
             <field-name>hexadecimalColor</field-name>
             <entity-name>titleColorEntity</entity-name>
 
@@ -31,12 +35,15 @@
                     <entity-name>titleColorEntity</entity-name>
                     <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
                     <method>LEFT</method>
-                    <condition>titleColorEntity.id = Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.titleColor</condition>
+                    <condition>titleColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.titleColor
+                    </condition>
                 </join>
             </joins>
         </property>
 
-        <property name="subTitleColor" visibility="always" translation="sudcms.website_settings.block_style.subTitleColor" type="color">
+        <property name="subTitleColor" visibility="no"
+                  translation="sudcms.website_settings.block_style.subTitleColor" type="color">
             <field-name>hexadecimalColor</field-name>
             <entity-name>subTitleColorEntity</entity-name>
 
@@ -45,12 +52,14 @@
                     <entity-name>subTitleColorEntity</entity-name>
                     <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
                     <method>LEFT</method>
-                    <condition>subTitleColorEntity.id = Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.subTitleColor</condition>
+                    <condition>subTitleColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.subTitleColor
+                    </condition>
                 </join>
             </joins>
         </property>
 
-        <property name="hrColor" visibility="always" translation="sudcms.website_settings.block_style.hrColor" type="color">
+        <property name="hrColor" visibility="no" translation="sudcms.website_settings.block_style.hrColor" type="color">
             <field-name>hexadecimalColor</field-name>
             <entity-name>hrColorEntity</entity-name>
 
@@ -59,12 +68,31 @@
                     <entity-name>hrColorEntity</entity-name>
                     <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
                     <method>LEFT</method>
-                    <condition>hrColorEntity.id = Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.hrColor</condition>
+                    <condition>hrColorEntity.id = Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.hrColor
+                    </condition>
                 </join>
             </joins>
         </property>
 
-        <property name="paragraphColor" visibility="always" translation="sudcms.website_settings.block_style.paragraphColor" type="color">
+        <property name="backgroundParagraphColor" visibility="always"
+                  translation="sudcms.website_settings.block_style.backgroundParagraphColor" type="color">
+            <field-name>hexadecimalColor</field-name>
+            <entity-name>backgroundParagraphColorEntity</entity-name>
+
+            <joins>
+                <join>
+                    <entity-name>backgroundParagraphColorEntity</entity-name>
+                    <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
+                    <method>LEFT</method>
+                    <condition>backgroundParagraphColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.backgroundParagraphColor
+                    </condition>
+                </join>
+            </joins>
+        </property>
+
+        <property name="paragraphColor" visibility="always"
+                  translation="sudcms.website_settings.block_style.paragraphColor" type="color">
             <field-name>hexadecimalColor</field-name>
             <entity-name>paragraphColorEntity</entity-name>
 
@@ -73,12 +101,15 @@
                     <entity-name>paragraphColorEntity</entity-name>
                     <field-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors</field-name>
                     <method>LEFT</method>
-                    <condition>paragraphColorEntity.id = Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.paragraphColor</condition>
+                    <condition>paragraphColorEntity.id =
+                        Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors.paragraphColor
+                    </condition>
                 </join>
             </joins>
         </property>
 
-        <property name="isActive" visibility="always" searchability="yes" translation="sudcms.website_settings.isActive" type="bool">
+        <property name="isActive" visibility="always" searchability="yes" translation="sudcms.website_settings.isActive"
+                  type="bool">
             <field-name>isActive</field-name>
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors</entity-name>
         </property>

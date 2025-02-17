@@ -18,8 +18,8 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
-			"block_map": {
-				"main": "controllers/block_map.js",
+			"block_form": {
+				"main": "controllers/block_form.js",
 				"enabled": true,
 				"fetch": "lazy"
 			},
@@ -28,8 +28,13 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
-			"block_form": {
-				"main": "controllers/block_form.js",
+			"block_key_figures": {
+				"main": "controllers/block_key_figures.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"block_location": {
+				"main": "controllers/block_location.js",
 				"enabled": true,
 				"fetch": "lazy"
 			},

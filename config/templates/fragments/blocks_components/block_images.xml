@@ -32,6 +32,12 @@
                         <title>sudcms.image_filter.portrait</title>
                     </meta>
                 </param>
+
+                <param name="1250x1250-outbound">
+                    <meta>
+                        <title>sudcms.image_filter.square</title>
+                    </meta>
+                </param>
             </param>
         </params>
     </property>
@@ -54,6 +60,17 @@
                         <title>sudcms.image_position.right</title>
                     </meta>
                 </param>
+            </param>
+        </params>
+    </property>
+
+    <property name="show_images_name" type="checkbox" colspan="12">
+        <params>
+            <param name="type" value="toggler"/>
+            <param name="label">
+                <meta>
+                    <title>sudcms.show_images_name_carousel</title>
+                </meta>
             </param>
         </params>
     </property>

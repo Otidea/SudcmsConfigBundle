@@ -37,6 +37,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *     titleColor: int,
  *     subTitleColor: int,
  *     paragraphColor: int,
+ *     linkColor: int,
  *     listColor: int,
  *     backgroundParagraphColor: int,
  *     backgroundColor: int,
@@ -166,6 +167,7 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
             'titleColor' => $entity->getTitleColor()->getId(),
             'subTitleColor' => $entity->getSubTitleColor()->getId(),
             'paragraphColor' => $entity->getParagraphColor()->getId(),
+            'linkColor' => $entity->getLinkColor()->getId(),
             'listColor' => $entity->getListColor()->getId(),
             'backgroundParagraphColor' => $entity->getBackgroundParagraphColor()->getId(),
             'backgroundColor' => $entity->getBackgroundColor()->getId(),
@@ -187,6 +189,9 @@ class WebsiteSettingsBlocksColorsController extends AbstractRestController imple
         );
         $entity->setParagraphColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['paragraphColor'])
+        );
+        $entity->setLinkColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['linkColor'])
         );
         $entity->setListColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['listColor'])

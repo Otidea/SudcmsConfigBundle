@@ -30,6 +30,12 @@
             </meta>
         </property>
 
+        <property name="linkColor" type="website_settings_colors_picker" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.block_style.linkColor</title>
+            </meta>
+        </property>
+
         <property name="listColor" type="website_settings_colors_picker" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.block_style.listColor</title>

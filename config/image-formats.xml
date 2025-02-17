@@ -24,4 +24,18 @@
     <format key="875x1250-outbound">
         <scale x="875" y="1250" mode="outbound"/>
     </format>
+
+    <!-- Format portrait 1x1 -->
+    <format key="1250x1250-outbound">
+        <scale x="1250" y="1250" mode="outbound"/>
+    </format>
+
+    <!-- Social Media -->
+    <format key="1200x630">
+        <meta>
+            <title lang="fr">Réseaux sociaux</title>
+            <title lang="en">Social Media</title>
+        </meta>
+        <scale x="1200" y="630"/>
+    </format>
 </formats>

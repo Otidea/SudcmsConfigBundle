@@ -3,7 +3,7 @@
 	<div class="flex flex-col lg:flex-row justify-center lg:pb-[32px] lg:pl-[50px]"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		 data-animation="{{ block.block_style_text_images.animation }}"
-		 data-config-bundle-key="{{ key }}"
+		 data-config-bundle-key="{{ keyBlock }}"
 		 data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
 		 data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
 		 data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
@@ -16,11 +16,12 @@
 			} %}
 		</div>
 		{#        {{ dump(block.image) }} #}
-		<div id="carousel-gallery-{{ key }}"
+		<div id="carousel-gallery-{{ keyBlock }}"
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} lg:w-[500px] lg:h-[500px] mb-0 lg:mt-0 relative lg:left-[-50px] overflow-hidden">
 			{% for image in block.image %}
 
-				<a href="{{ image.url }}" data-fancybox="gallery-{{ key }}" data-caption="{{ image.title }}"
+				<a href="{{ image.url }}" data-fancybox="text-images-8-{{ keyBlock }}"
+				   {% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 				   class="f-carousel__slide h-full">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
 						'class': 'object-cover overflow-hidden h-full max-w-full rounded-full aspect-square',

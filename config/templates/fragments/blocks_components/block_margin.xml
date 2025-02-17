@@ -8,7 +8,7 @@
             <title>sudcms.website_settings.block_style.margin.top</title>
         </meta>
         <params>
-            <param name="default_value" value="mt-0"/>
+            <param name="default_value" value="mt-10"/>
 
             <param name="values" type="collection">
                 <param name="mt-0">
@@ -97,7 +97,7 @@
             <title>sudcms.website_settings.block_style.margin.bottom</title>
         </meta>
         <params>
-            <param name="default_value" value="mb-0"/>
+            <param name="default_value" value="mb-10"/>
 
             <param name="values" type="collection">
                 <param name="mb-0">
@@ -181,13 +181,24 @@
         </params>
     </property>
 
-    <property name="lateral_margins" type="checkbox">
+    <property name="lateral_margins" type="checkbox" colspan="6">
         <meta>
             <title>sudcms.website_settings.block_style.margin.lateral</title>
         </meta>
         <params>
             <param name="type" value="toggler"/>
             <param name="default_value" value="true"/>
+        </params>
+    </property>
+
+    <!--    <property name="background" type="checkbox" visibleCondition="__parent.lateral_margins == false" colspan="6">-->
+    <property name="background" type="checkbox" colspan="6">
+        <meta>
+            <title>sudcms.website_settings.block_style.backgroundColor</title>
+        </meta>
+        <params>
+            <param name="type" value="toggler"/>
+            <param name="default_value" value="false"/>
         </params>
     </property>
 </properties>
