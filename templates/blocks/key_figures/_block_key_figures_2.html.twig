@@ -7,7 +7,10 @@
 			{% for keyFigure in block.key_figures %}
 				<div
 					class="flex justify-center items-center flex-col w-full py-5 bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-						<span class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+						<span
+							{{ stimulus_controller('otd/sudcms-config-bundle/block_key_figures') }}
+							data-number="{{ keyFigure.number }}"
+							class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
 							{{ keyFigure.number }}
 						</span>
 					{% if  keyFigure.title %}

@@ -19,8 +19,8 @@ use Sulu\Bundle\MediaBundle\Entity\Media;
 use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Bundle\MediaBundle\Entity\MediaType;
 use Sulu\Bundle\MediaBundle\Media\FormatManager\FormatManagerInterface;
-use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Bundle\MediaBundle\Media\Storage\StorageInterface;
+use Sulu\Bundle\MediaBundle\Media\TypeManager\TypeManagerInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Symfony\Component\Console\Output\ConsoleOutput;
 use Symfony\Component\Finder\Finder;
@@ -32,8 +32,8 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         private readonly DomainEventCollectorInterface $domainEventCollector,
         private readonly EntityManagerInterface $em,
         private readonly FormatManagerInterface $formatManager,
-        private readonly MediaManagerInterface $mediaManager,
         private readonly StorageInterface $storage,
+        protected readonly TypeManagerInterface $typeManager,
     ) {
     }
 
@@ -108,6 +108,8 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
 
             $manager->persist($collection);
 
+            $defaultMeta = null;
+
             foreach ($translations as $locale => $title) {
                 $collectionMeta = new CollectionMeta();
                 $collectionMeta->setTitle($title);
@@ -119,7 +121,13 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                 if ('en' === $locale) {
                     $collection->setDefaultMeta($collectionMeta);
                 }
+
+                if (null === $defaultMeta) {
+                    $defaultMeta = $collectionMeta;
+                }
             }
+
+            $collection->setDefaultMeta($defaultMeta);
 
             $manager->flush();
         } else {
@@ -140,13 +148,16 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         $pattern = '/_block_(.*?)_\d+\./';
         $blockName = null;
         $addedBlocks = [];
+        $updatedBlocks = [];
 
         // TODO: purge blocks and medias - vérifier les dépendances avant de mettre en production
         // $this->purgeBlocksAndMedias($manager);
 
         $output->writeln('Initialisation des blocs...');
 
-        foreach ($finder->files()->in(__DIR__ . '/images/blocks') as $file) {
+        $finder->files()->in(__DIR__ . '/images/blocks')->sortByName();
+
+        foreach ($finder as $file) {
             $finder = new Finder();
 
             if (\preg_match($pattern, $file->getBasename(), $matches)) {
@@ -175,17 +186,20 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                         $media = $mediaFileVersionMeta ? $mediaFileVersionMeta->getFileVersion()->getFile()->getMedia(
                         ) : null;
 
+                        $associatedBlock = $manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(
+                            ['image' => $media]
+                        );
+
                         // Si le MEDIA existe mais que le block n'est plus en BDD, on le supprime
-                        if ($media && !$manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(
-                                ['image' => $media]
-                            )) {
+                        if ($media && !$associatedBlock) {
                             $this->deleteMedia($media);
                             $output->writeln(sprintf('Le media du bloc %s a été supprimé', $title));
                         }
 
-                        // Si le bloc n'existe pas, on le crée
-                        if (!$manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(['image' => $media]
-                        )) {
+                        // Si le MEDIA existe et que le bloc est en BDD, on met à jour le MEDIA
+                        if ($media && $associatedBlock) {
+                            $this->deleteMedia($media);
+
                             $media = $this->createMedia(
                                 $manager,
                                 $user,
@@ -196,23 +210,39 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                                 $locales,
                             );
 
-                            $block = new WebsiteSettingsBlocksStyles();
-                            $block->setCreator($user);
-                            $block->setChanger($user);
-                            $block->setTwigFile(\str_replace('.html.twig', '', $twigFile));
-                            $block->setImage($media);
-                            $block->setBlockType($blockName);
-                            $block->setAnimation('none');
-                            $block->setActive(false);
+                            if ($media) {
+                                $associatedBlock->setImage($media);
+                                $manager->persist($associatedBlock);
+                                $updatedBlocks[] = $twigFile;
+                            }
+                        }
 
-                            $manager->persist($block);
-
-                            $addedBlocks[] = $twigFile;
-                        } else {
-                            // Le bloc existe déjà
-                            $output->writeln(
-                                '<info>Le bloc "' . $twigFile . '" existe déjà dans la base de données</info>',
+                        // Si le bloc n'existe pas, on le créé
+                        if (!$associatedBlock) {
+                            $media = $this->createMedia(
+                                $manager,
+                                $user,
+                                $collection,
+                                $file,
+                                $fileName,
+                                $title,
+                                $locales,
                             );
+
+                            if ($media) {
+                                $block = new WebsiteSettingsBlocksStyles();
+                                $block->setCreator($user);
+                                $block->setChanger($user);
+                                $block->setTwigFile(\str_replace('.html.twig', '', $twigFile));
+                                $block->setImage($media);
+                                $block->setBlockType($blockName);
+                                $block->setAnimation('none');
+                                $block->setActive(true);
+
+                                $manager->persist($block);
+
+                                $addedBlocks[] = $twigFile;
+                            }
                         }
                     } else {
                         $output->writeln(
@@ -226,9 +256,23 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
 
         $manager->flush();
 
-        $output->writeln('Les blocs suivants ont été ajoutés :');
+        $output->writeln('');
+
+        empty($addedBlocks) ? $output->writeln('<comment>Aucun bloc ajouté</comment>') : $output->writeln(
+            '<comment>Les blocs suivants ont été ajoutés :</comment>'
+        );
 
         foreach ($addedBlocks as $block) {
+            $output->writeln($block);
+        }
+
+        $output->writeln('');
+
+        empty($updatedBlocks) ? $output->writeln('<comment>Aucun bloc mis à jour</comment>') : $output->writeln(
+            '<comment>Les blocs suivants ont été mis à jour :</comment>'
+        );
+
+        foreach ($updatedBlocks as $block) {
             $output->writeln($block);
         }
     }
@@ -241,7 +285,7 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
         $fileName,
         $title,
         $locales,
-    ): Media {
+    ): ?Media {
         $uploadedFile = new UploadedFile($fileInfo->getPathname(), $fileName);
 
         try {
@@ -258,51 +302,55 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
             throw new \RuntimeException('MediaType "2" not found. Have you loaded the Sulu fixtures?');
         }
 
-        $media = new Media();
+        if ($uploadedFile) {
+            $media = new Media();
 
-        $file = new File();
-        $file->setVersion(1)
-            ->setMedia($media)
-            ->setCreator($user)
-            ->setChanger($user);
+            $file = new File();
+            $file->setVersion(1)
+                ->setMedia($media)
+                ->setCreator($user)
+                ->setChanger($user);
 
-        $media->addFile($file)
-            ->setType($mediaType)
-            ->setCollection($collection);
+            $media->addFile($file)
+                ->setType($mediaType)
+                ->setCollection($collection);
 
-        $fileVersion = new FileVersion();
-        $fileVersion->setVersion($file->getVersion())
-            ->setSize($uploadedFile->getSize())
-            ->setName($fileName)
-            ->setStorageOptions($storageOptions)
-            ->setMimeType($uploadedFile->getMimeType() ?: 'image/jpeg')
-            ->setFile($file)
-            ->setCreator($user)
-            ->setChanger($user);
+            $fileVersion = new FileVersion();
+            $fileVersion->setVersion($file->getVersion())
+                ->setSize($uploadedFile->getSize())
+                ->setName($fileName)
+                ->setStorageOptions($storageOptions)
+                ->setMimeType($uploadedFile->getMimeType() ?: 'image/jpeg')
+                ->setFile($file)
+                ->setCreator($user)
+                ->setChanger($user);
 
-        $file->addFileVersion($fileVersion);
+            $file->addFileVersion($fileVersion);
 
-        foreach ($locales as $locale) {
-            $fileVersionMeta = new FileVersionMeta();
-            $fileVersionMeta->setTitle($title)
-                ->setDescription('')
-                ->setLocale($locale)
-                ->setFileVersion($fileVersion);
+            foreach ($locales as $locale) {
+                $fileVersionMeta = new FileVersionMeta();
+                $fileVersionMeta->setTitle($title)
+                    ->setDescription('')
+                    ->setLocale($locale)
+                    ->setFileVersion($fileVersion);
 
-            $fileVersion->addMeta($fileVersionMeta);
+                $fileVersion->addMeta($fileVersionMeta);
 
-            if ('en' === $locale) {
-                $fileVersion->setDefaultMeta($fileVersionMeta);
+                if ('en' === $locale) {
+                    $fileVersion->setDefaultMeta($fileVersionMeta);
+                }
+
+                $manager->persist($fileVersionMeta);
             }
 
-            $manager->persist($fileVersionMeta);
+            $manager->persist($fileVersion);
+
+            $manager->persist($media);
+
+            return $media;
         }
 
-        $manager->persist($fileVersion);
-
-        $manager->persist($media);
-
-        return $media;
+        return null;
     }
 
     private function deleteMedia(Media $media): void

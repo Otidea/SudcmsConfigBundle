@@ -31,7 +31,7 @@
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style_key_figures" type="single_blocks_styles_selection">
+                    <property name="block_style_key_figures" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>Style du Bloc</title>
                         </meta>
@@ -63,7 +63,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style_contacts" type="single_blocks_styles_selection">
+                    <property name="block_style_contacts" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -106,7 +106,7 @@
                         </params>
                     </property>
 
-                    <property name="button_style" type="website_settings_buttons_styles_picker">
+                    <property name="button_style" type="website_settings_buttons_styles_picker" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.button_style_selection</title>
                         </meta>
@@ -147,7 +147,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style_location" type="single_blocks_styles_selection">
+                    <property name="block_style_location" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -205,7 +205,7 @@
                         </meta>
                     </property>
 
-                    <property name="block_style_form" type="single_blocks_styles_selection">
+                    <property name="block_style_form" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -241,7 +241,7 @@
                     <xi:include href="blocks_components/block_images.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='show_images_name'])"/>
 
-                    <property name="block_style_gallery" type="single_blocks_styles_selection">
+                    <property name="block_style_gallery" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -262,61 +262,19 @@
                 </properties>
             </type>
 
-            <!--            <type name="link">-->
-            <!--                <meta>-->
-            <!--                    <title>sudcms.link</title>-->
-            <!--                </meta>-->
-
-            <!--                <properties>-->
-            <!--                    <xi:include href="blocks_components/block_header.xml"-->
-            <!--                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>-->
-
-            <!--                    <xi:include href="blocks_components/block_link.xml"-->
-            <!--                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>-->
-
-            <!--                    <property name="block_style_link" type="single_blocks_styles_selection">-->
-            <!--                        <meta>-->
-            <!--                            <title>sudcms.website_settings.block_style.</title>-->
-            <!--                        </meta>-->
-
-            <!--                        <params>-->
-            <!--                            <param name="request_parameters" type="collection">-->
-            <!--                                <param name="isActive" value="true"/>-->
-            <!--                                <param name="blockType" value="link"/>-->
-            <!--                            </param>-->
-            <!--                        </params>-->
-            <!--                    </property>-->
-
-            <!--                    <xi:include href="blocks_components/block_colors.xml"-->
-            <!--                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>-->
-
-            <!--                    <xi:include href="blocks_components/block_margin.xml"-->
-            <!--                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>-->
-            <!--                </properties>-->
-            <!--            </type>-->
-
             <type name="linked_pages">
                 <meta>
                     <title>sudcms.linked_pages</title>
                 </meta>
 
                 <properties>
-                    <property name="linked_pages" type="page_selection">
-                        <meta>
-                            <title>sudcms.linked_pages</title>
-                        </meta>
+                    <xi:include href="blocks_components/block_header.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                        <params>
-                            <param name="properties" type="collection">
-                                <param name="title" value="title"/>
-                                <param name="article" value="article"/>
-                                <param name="excerptTitle" value="excerpt.title"/>
-                                <param name="excerptDescription" value="excerpt.description"/>
-                            </param>
-                        </params>
-                    </property>
+                    <xi:include href="blocks_components/block_link.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style_linked_pages" type="single_blocks_styles_selection">
+                    <property name="block_style_linked_pages" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -382,7 +340,7 @@
                     <xi:include href="blocks_components/block_text.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style_text" type="single_blocks_styles_selection">
+                    <property name="block_style_text" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>
@@ -424,7 +382,7 @@
                     <xi:include href="blocks_components/block_text.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="block_style_text_images" type="single_blocks_styles_selection">
+                    <property name="block_style_text_images" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
                         </meta>

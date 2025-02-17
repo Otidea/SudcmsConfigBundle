@@ -14,6 +14,18 @@
         <tag name="sulu.rlp.part"/>
     </property>
 
+    <property name="title_color" type="website_settings_colors_picker" colspan="6">
+        <meta>
+            <title>sudcms.title_color</title>
+        </meta>
+    </property>
+
+    <property name="breadcrumb_color" type="website_settings_colors_picker" colspan="6">
+        <meta>
+            <title>sudcms.breadcrumb_color</title>
+        </meta>
+    </property>
+
     <property name="url" type="resource_locator" mandatory="true">
         <meta>
             <title>sudcms.permalink</title>
@@ -22,13 +34,12 @@
         <tag name="sulu.rlp"/>
     </property>
 
-    <property name="hero_section_image" type="media_selection">
+    <property name="hero_section_image" type="single_media_selection">
         <meta>
             <title>sudcms.hero_section_image</title>
         </meta>
         <params>
             <param name="mediaType" value="image"/>
-            <param name="max" value="1"/>
         </params>
     </property>
 </properties>

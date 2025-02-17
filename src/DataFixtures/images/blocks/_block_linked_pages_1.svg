@@ -1,49 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 127.89">
-  <defs>
-    <style>
-      .cls-1 {
-        fill: #efefef;
-      }
-
-      .cls-1, .cls-2 {
-        stroke: #ededed;
-      }
-
-      .cls-1, .cls-2, .cls-3 {
-        stroke-miterlimit: 10;
-      }
-
-      .cls-2 {
-        fill: #fff;
-        stroke-width: 1px;
-      }
-
-      .cls-4 {
-        fill: #d3d3d3;
-        stroke-width: 0px;
-      }
-
-      .cls-3 {
-        fill: none;
-        stroke: #d3d3d3;
-      }
-    </style>
-  </defs>
-  <rect class="cls-2" x="4.59" y="4.39" width="251.12" height="118.92"/>
-  <rect class="cls-1" x="22.52" y="63.94" width="63.4" height="42.44"/>
-  <rect class="cls-4" x="105.3" y="19.4" width="49.52" height="6.06"/>
-  <rect class="cls-4" x="112.88" y="28.93" width="34.36" height="4.21"/>
-  <rect class="cls-4" x="35.09" y="87.47" width="38.27" height="6.06"/>
-  <rect class="cls-4" x="40.95" y="97.01" width="26.56" height="4.21"/>
-  <line class="cls-3" x1="91.91" y1="44.15" x2="168.2" y2="44.15"/>
-  <rect class="cls-4" x="41.53" y="69.44" width="25.39" height="15.73"/>
-  <rect class="cls-1" x="97.93" y="63.94" width="63.4" height="42.44"/>
-  <rect class="cls-4" x="110.5" y="87.47" width="38.27" height="6.06"/>
-  <rect class="cls-4" x="116.36" y="97.01" width="26.56" height="4.21"/>
-  <rect class="cls-4" x="116.94" y="69.44" width="25.39" height="15.73"/>
-  <rect class="cls-1" x="173.95" y="63.94" width="63.4" height="42.44"/>
-  <rect class="cls-4" x="186.52" y="87.47" width="38.27" height="6.06"/>
-  <rect class="cls-4" x="192.38" y="97.01" width="26.56" height="4.21"/>
-  <rect class="cls-4" x="192.96" y="69.44" width="25.39" height="15.73"/>
+<svg width="260" height="128" viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="260" height="128" fill="white"/>
+<path d="M255.62 4.67999H4.5V123.6H255.62V4.67999Z" fill="white" stroke="#EDEDED" stroke-miterlimit="10"/>
+<path d="M85.83 64.51H22.43V106.95H85.83V64.51Z" fill="#EFEFEF" stroke="#EDEDED" stroke-miterlimit="10"/>
+<path d="M161.24 64.51H97.84V106.95H161.24V64.51Z" fill="#EFEFEF" stroke="#EDEDED" stroke-miterlimit="10"/>
+<path d="M237.26 64.51H173.86V106.95H237.26V64.51Z" fill="#EFEFEF" stroke="#EDEDED" stroke-miterlimit="10"/>
+<path d="M154.73 19.68H105.21V25.74H154.73V19.68Z" fill="#D3D3D3"/>
+<path d="M147.15 29.22H112.79V33.43H147.15V29.22Z" fill="#D3D3D3"/>
+<path d="M73.27 91.76H35V97.82H73.27V91.76Z" fill="#D3D3D3"/>
+<path d="M91.82 44.44H168.11" stroke="#D3D3D3" stroke-miterlimit="10"/>
+<path d="M44.84 103.54H63.43" stroke="#D3D3D3" stroke-miterlimit="10"/>
+<path d="M119.51 103.54H138.11" stroke="#D3D3D3" stroke-miterlimit="10"/>
+<path d="M196.27 103.54H214.86" stroke="#D3D3D3" stroke-miterlimit="10"/>
+<path d="M66.83 71.38H41.44V89.46H66.83V71.38Z" fill="#B7B7B7"/>
+<path d="M148.68 91.76H110.41V97.82H148.68V91.76Z" fill="#D3D3D3"/>
+<path d="M142.24 71.38H116.85V89.46H142.24V71.38Z" fill="#B7B7B7"/>
+<path d="M224.7 91.76H186.43V97.82H224.7V91.76Z" fill="#D3D3D3"/>
+<path d="M218.26 71.38H192.87V89.46H218.26V71.38Z" fill="#B7B7B7"/>
 </svg>

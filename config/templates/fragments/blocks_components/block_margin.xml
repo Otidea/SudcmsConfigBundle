@@ -8,7 +8,7 @@
             <title>sudcms.website_settings.block_style.margin.top</title>
         </meta>
         <params>
-            <param name="default_value" value="mt-0"/>
+            <param name="default_value" value="mt-10"/>
 
             <param name="values" type="collection">
                 <param name="mt-0">
@@ -97,7 +97,7 @@
             <title>sudcms.website_settings.block_style.margin.bottom</title>
         </meta>
         <params>
-            <param name="default_value" value="mb-0"/>
+            <param name="default_value" value="mb-10"/>
 
             <param name="values" type="collection">
                 <param name="mb-0">

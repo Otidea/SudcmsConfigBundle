@@ -1,17 +1,17 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
-	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_map') }}
+	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_location') }}
 		data-config-bundle-lat="{{ block.location.lat }}"
 		data-config-bundle-long="{{ block.location.long }}"
 		data-config-bundle-zoom="{{ block.location.zoom }}"
-		data-config-bundle-key="{{ key }}"
+		data-config-bundle-key="{{ keyBlock }}"
 		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		<div
 			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} overflow-hidden {{ (block.lateral_margins or block.background) and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			<div
 				class="relative w-full h-96">
-				<div class="relative w-full h-96" id="map-{{ key }}"></div>
+				<div class="relative w-full h-96" id="map-{{ keyBlock }}"></div>
 			</div>
 		</div>
 	</div>

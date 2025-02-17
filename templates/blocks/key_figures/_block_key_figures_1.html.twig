@@ -17,7 +17,11 @@
 					{% else %}
 						<span class="w-[150px] h-[150px]"></span>
 					{% endif %}
-					<span class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
+					<span
+						{{ stimulus_controller('otd/sudcms-config-bundle/block_key_figures') }}
+						data-number="{{ keyFigure.number }}"
+						class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
+					>
 						{{ keyFigure.number }}
 					</span>
 					{% if  keyFigure.title %}

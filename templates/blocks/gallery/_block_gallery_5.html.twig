@@ -1,0 +1,24 @@
+{% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
+{% block block_content %}
+	<div
+		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} overflow-hidden {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+	>
+		{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
+		<div class="flex flex-wrap justify-center items-center w-full">
+			{% for image in block.image %}
+				<a
+					href="{{ image.url }}"
+					class="group overflow-hidden grow shrink-0 basis-1/3 flex justify-center items-center bg-none min-w-[250px] {{ block.lateral_margins ? 'max-w-[400px]' : '' }}"
+					{% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
+					data-fancybox="gallery-1-{{ keyBlock }}"
+				>
+					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
+						'class': 'group-hover:scale-110 transition-all duration-300 ease-in-out w-full h-full object-cover',
+						'image': image,
+						'filter': block.image_filter ?? '1250x875-outbound'
+					} %}
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+{% endblock %}

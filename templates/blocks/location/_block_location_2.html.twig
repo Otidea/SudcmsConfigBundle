@@ -1,10 +1,10 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
-	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_map') }}
+	<div {{ stimulus_controller('otd/sudcms-config-bundle/block_location') }}
 		data-config-bundle-lat="{{ block.location.lat }}"
 		data-config-bundle-long="{{ block.location.long }}"
 		data-config-bundle-zoom="{{ block.location.zoom }}"
-		data-config-bundle-key="{{ key }}"
+		data-config-bundle-key="{{ keyBlock }}"
 		class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		<div class="text-center flex flex-col justify-start items-center mt-28 relative">
 			<div
@@ -13,7 +13,7 @@
 			</div>
 			<div
 				class="relative w-full h-[32rem] overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }}">
-				<div class="relative w-full h-[32rem]" id="map-{{ key }}"></div>
+				<div class="relative w-full h-[32rem]" id="map-{{ keyBlock }}"></div>
 			</div>
 			<span
 				class="bg-{{ block.background ? block.block_color.backgroundParagraphColor.name : (block.block_color.backgroundColor.name ?? 'white') }} {{ (block.lateral_margins or block.background) and website_settings.isRounded ? 'rounded-b' ~ website_settings.blocks.radius : '' }} p-4 w-full sm:p-6"></span>

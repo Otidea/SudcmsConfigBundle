@@ -1,10 +1,10 @@
-{% for key, block in content.blocks %}
+{% for keyBlock, block in content.blocks %}
 	{% set blockStyleProperty = 'block_style_' ~ block.type %}
 	{% set blockStyle = attribute(block, blockStyleProperty) %}
 
 	{% if blockStyle and blockStyle.twigFile and file_exist(block.type ~ '/' ~ blockStyle.twigFile) %}
 		{% include '@OtdSudcmsConfig/blocks/' ~ block.type ~ '/' ~ blockStyle.twigFile ~ '.html.twig' with {
-			'blockId': 'block-' ~ key,
+			'blockId': 'block-' ~ keyBlock,
 		} %}
 	{% endif %}
 {% endfor %}

@@ -9,8 +9,10 @@
 					class="flex justify-center items-center flex-col aspect-square w-[250px] lg:w-[300px] rounded-full bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }}"
 				>
 					<span
+						{{ stimulus_controller('otd/sudcms-config-bundle/block_key_figures') }}
+						data-number="{{ keyFigure.number }}"
 						class="text-9xl font-bold text-{{ block.block_color.paragraphColor.name ?? 'white' }}">
-						{{ keyFigure.number }}
+						0
 					</span>
 					{% if  keyFigure.title %}
 						<span

@@ -353,12 +353,6 @@ services:
         tags:
             - { name: 'sulu.content.type', alias: 'single_color_selection' }
 
-    otd_sudcms_config.single_color_selector:
-        class: Otd\SudcmsConfigBundle\Content\Types\SingleColorSelector
-        public: true
-        tags:
-            - { name: 'sulu.content.type', alias: 'single_color_selector' }
-
     otd_sudcms_config.single_font_selection:
         class: Otd\SudcmsConfigBundle\Content\Types\SingleFontSelection
         public: true
@@ -430,8 +424,8 @@ services:
             - '@sulu_activity.domain_event_collector'
             - '@doctrine.orm.entity_manager'
             - '@sulu_media.format_manager'
-            - '@sulu_media.media_manager'
             - '@sulu_media.storage.local'
+            - '@sulu_media.type_manager'
         tags:
             - { name: 'doctrine.fixture.orm' }
 
@@ -468,6 +462,8 @@ services:
         class: Otd\SudcmsConfigBundle\Twig\WebsiteSettingsExtension
         public: true
         arguments:
+            - '@sulu_website.twig.content'
             - '@doctrine.orm.entity_manager'
+            - '@sulu_media.twig_extension.media'
         tags:
             - { name: 'twig.extension' }

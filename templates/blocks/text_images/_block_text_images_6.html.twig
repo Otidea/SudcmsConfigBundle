@@ -1,10 +1,10 @@
 {% extends '@OtdSudcmsConfig/blocks/_block_skin.html.twig' %}
 {% block block_content %}
 	<div
-		class="grid lg:grid-cols-2 items-center p-6 lg:pb-0 lg:relative bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} lg:my-20 {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		class="grid{% if block.image|length > 0 %}lg:grid-cols-2{% endif %} items-center p-6 lg:pb-0 lg:relative bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} lg:my-20 {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 		{{ stimulus_controller('otd/sudcms-config-bundle/block_gallery') }}
 		data-animation="{{ block.block_style_text_images.animation }}"
-		data-config-bundle-key="{{ key }}"
+		data-config-bundle-key="{{ keyBlock }}"
 		data-fancybox-duration="{{ website_settings.general.fancyboxDuration ?? '300' }}"
 		data-fancybox-show-progress="{{ website_settings.general and website_settings.general.fancyboxShowProgress == 'true' ? 'true' : 'false' }}"
 		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
@@ -15,10 +15,10 @@
 				'class': 'xl:w-4/5 mx-auto'
 			} %}
 		</div>
-		<div id="carousel-gallery-{{ key }}"
-			 class="{% if block.image|length > 0 %}f-carousel{% endif %} flex lg:!absolute lg:left-3/4 aspect-square lg:h-[500px] md:h-[400px] h-full xl:-translate-x-[300px] mx-auto mt-6 lg:mt-0 lg:-translate-x-[250px] overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}">
+		<div id="carousel-gallery-{{ keyBlock }}"
+			 class="{% if block.image|length > 0 %}f-carousel{% endif %} flex lg:!absolute {{ block.image_position != 'order-last' ? 'lg:left-3/4 lg:-translate-x-[250px] xl:-translate-x-[300px]' : 'lg:right-3/4 lg:translate-x-[250px] xl:translate-x-[300px]' }} aspect-square lg:h-[500px] md:h-[400px] h-full mx-auto mt-6 lg:mt-0 overflow-hidden {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} {{ block.image_position ?? 'order-last' }}">
 			{% for image in block.image %}
-				<a href="{{ image.url }}" data-fancybox="text-images-6-{{ key }}"
+				<a href="{{ image.url }}" data-fancybox="text-images-6-{{ keyBlock }}"
 				   {% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {
