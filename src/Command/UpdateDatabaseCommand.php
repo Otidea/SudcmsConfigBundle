@@ -39,6 +39,14 @@ class UpdateDatabaseCommand extends BaseCommand
             return Command::FAILURE;
         }
 
+        // Mise à jour des blocs
+        if (!$this->runCommand('doctrine:fixtures:load', $output, [
+            '--group' => 'blocks',
+            '--append' => true
+        ])) {
+            return Command::FAILURE;
+        }
+
         // Mise à jour des données
         $io->title('Mise à jour des données...');
         $this->updateWebsiteSettingsBlocksColors();
