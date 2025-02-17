@@ -12,7 +12,7 @@
         <img src="https://img.shields.io/badge/license-MIT-green" alt="GitHub license">
     </a>
     <a href="https://gitea.otidea.com/Steeven/SudcmsConfigBundle/releases" target="_blank">
-        <img src="https://img.shields.io/badge/release-v0.5.1-blue" alt="GitHub tag (latest SemVer)">
+        <img src="https://img.shields.io/badge/release-v0.5.2-blue" alt="GitHub tag (latest SemVer)">
     </a>
     <a href="https://github.com/Otidea/sulu-event-bundle/releases" target="_blank">
         <img src="https://img.shields.io/badge/sulu_compatibility-%3E=2.6-cyan" alt="Sulu compatibility">
