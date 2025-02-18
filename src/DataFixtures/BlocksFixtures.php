@@ -200,7 +200,7 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                         if ($media && $associatedBlock) {
                             $this->deleteMedia($media);
 
-                            $media = $this->createMedia(
+                            $newMedia = $this->createMedia(
                                 $manager,
                                 $user,
                                 $collection,
@@ -210,8 +210,8 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                                 $locales,
                             );
 
-                            if ($media) {
-                                $associatedBlock->setImage($media);
+                            if ($newMedia) {
+                                $associatedBlock->setImage($newMedia);
                                 $manager->persist($associatedBlock);
                                 $updatedBlocks[] = $twigFile;
                             } else {
@@ -223,7 +223,7 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
 
                         // Si le bloc n'existe pas, on le créé
                         if (!$associatedBlock) {
-                            $media = $this->createMedia(
+                            $newMedia = $this->createMedia(
                                 $manager,
                                 $user,
                                 $collection,
@@ -233,12 +233,12 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                                 $locales,
                             );
 
-                            if ($media) {
+                            if ($newMedia) {
                                 $block = new WebsiteSettingsBlocksStyles();
                                 $block->setCreator($user);
                                 $block->setChanger($user);
                                 $block->setTwigFile(\str_replace('.html.twig', '', $twigFile));
-                                $block->setImage($media);
+                                $block->setImage($newMedia);
                                 $block->setBlockType($blockName);
                                 $block->setAnimation('none');
                                 $block->setActive(true);
