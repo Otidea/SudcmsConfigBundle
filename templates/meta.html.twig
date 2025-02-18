@@ -10,7 +10,7 @@
 	{% set metaUrl = app.request.uri %}
 
 	{# Get meta title #}
-	{% set metaTitle = extension.seo.title|default(content.title|default('')) %}
+	{% set metaTitle = extension.seo.title|default((content.title ~ ' | ' ~ metasData.meta_title)|default(app.request.pathInfo|split('/')|last|replace({'-': '_'})|humanize)|default('')) %}
 
 	{# Get meta description #}
 	{% set metaDescription = extension.seo.description|default(content.description|default('')|striptags) %}
@@ -23,6 +23,7 @@
 	{% set metaImage = metaImage|default(extension.excerpt.images[0].thumbnails[metaImageFormat]|default()) %}
 	{% set metaImage = metaImage|default(content.images[0].thumbnails[metaImageFormat]|default()) %}
 	{% set metaImage = metaImage|default(metasData.image.thumbnails[metaImageFormat]|default()) %}
+	{% set metaImage = metaImage|default(website_settings.general.defaultImage.thumbnails[metaImageFormat]|default()) %}
 	{% set metaImage = metaImage|default('') %}
 	{% set metaImage = absolute_url(asset(metaImage)) %}
 
@@ -70,10 +71,7 @@
 	defaultLocale: request.defaultLocale|default('en')
 } -%}
 	{% block title %}
-		{% if not seoTitle -%}
-			{% set seoTitle = app.request.pathInfo|split('/')|last|replace({'-': '_'})|humanize %}
-		{%- endif -%}
-		<title>{{ seoTitle }} - {{ metaClientName }}</title>
+		<title>{{ metaTitle }}</title>
 	{%- endblock -%}
 {%- endembed %}
 

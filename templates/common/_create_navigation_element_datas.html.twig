@@ -1,6 +1,6 @@
-{% if content.categories is defined %}
+{% if categKey is defined %}
 	{% include '@OtdSudcmsConfig/common/_catagories_list.html.twig' with {
-		'content': content
+		'categKey': categKey
 	} %}
 {% endif %}
 
@@ -12,7 +12,7 @@
 		{% set navigation_element_datas = sulu_content_load(navigation_element.uuid, {
 			'title': 'title',
 			'categories': 'categories',
-			'image': 'image',
+			'hero_section_image': 'hero_section_image',
 			'url': 'url'
 		}) %}
 
@@ -25,11 +25,7 @@
 			{% set categsId = categsId|merge([category.id]) %}
 		{% endfor %}
 
-		{% if  navigation_element_datas.content.image|length > 0 %}
-			{% set media = navigation_element_datas.content.image[0] %}
-		{% else %}
-			{% set media = null %}
-		{% endif %}
+		{% set media = sulu_resolve_media(navigation_element_datas.content.hero_section_image|default(website_settings.general.defaultImage), app.request.locale) %}
 
 		{% set cards = cards|merge([{
 			'categsId': categsId,

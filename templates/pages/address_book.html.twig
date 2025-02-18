@@ -8,7 +8,7 @@
 {% block content %}
 	{% if content.categories is defined %}
 		{% include '@OtdSudcmsConfig/common/_catagories_list.html.twig' with {
-			'content': content
+			'categKey': 'address_book'
 		} %}
 	{% endif %}
 

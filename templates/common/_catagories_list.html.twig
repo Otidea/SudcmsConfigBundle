@@ -1,21 +1,39 @@
-<div class="category-buttons-list__section" {{ stimulus_controller('otd/sudcms-config-bundle/categories_list') }}>
-    <button
-            {{ stimulus_action('otd/sudcms-config-bundle/categories_list', 'filter', 'click') }}
-            data-otd--sudcms-config-bundle--categories-list-category-param="all"
-            class="category-buttons-list__button border{{ block.lateral_margins and website_settings.isRounded ? ' rounded-s' ~ website_settings.blocks.radius : '' }}{% if not app.request.query.get('categories') %} category-buttons-list__active{% endif %}"
-            {% if not app.request.query.get('categories') %}aria-current="page"{% endif %}
-    >
-        All
-    </button>
-    {% for category in content.categories %}
-        <button
-                {{ stimulus_action('otd/sudcms-config-bundle/categories_list', 'filter', 'click') }}
-                data-otd--sudcms-config-bundle--categories-list-category-param="{{ category.id }}"
-                id="{{ category.key }}"
-                {% if category.id == app.request.query.get('categories') %}aria-current="page"{% endif %}
-                class="category-buttons-list__button {% if loop.last %}border{{ block.lateral_margins and website_settings.isRounded ? ' rounded-e' ~ website_settings.blocks.radius : '' }}{% else %}border-t border-b{% endif %}{% if category.id == app.request.query.get('categories') %} category-buttons-list__active{% endif %}"
-        >
-            {{ category.name }}
-        </button>
-    {% endfor %}
-</div>
+<div
+	{{ stimulus_controller('otd/sudcms-config-bundle/categories_list') }}
+	class="w-full my-2 flex gap-4 justify-center items-center"
+>
+	<select
+		id="multi-cond-count"
+		multiple=""
+		data-select='{ 
+      "placeholder": "<span class=\"inline-flex items-center\"><span class=\"icon-[tabler--filter] flex-shrink-0 size-4 me-2\"></span> {{ 'sudcms.all_categories'|trans }}</span>", 
+      "toggleTag": "<button type=\"button\" aria-expanded=\"false\"></button>", 
+      "toggleClasses": "advance-select-toggle{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}", 
+      "toggleSeparators": { 
+        "betweenItemsAndCounter": "&" 
+      }, 
+      "toggleCountText": "+", 
+      "toggleCountTextPlacement": "prefix-no-space", 
+      "toggleCountTextMinItems": 3, 
+      "toggleCountTextMode": "nItemsAndCount", 
+      "dropdownClasses": "advance-select-menu max-h-44 vertical-scrollbar rounded-scrollbar !mt-0{{ website_settings.isRounded ? ' !rounded' ~ website_settings.blocks.radius : ' !rounded-none' }}", 
+      "optionClasses": "advance-select-option selected:active", 
+      "optionTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"icon-[tabler--check] flex-shrink-0 size-4 text-primary hidden selected:block \"></span></div>", 
+      "extraMarkup": "<span class=\"icon-[tabler--caret-up-down] flex-shrink-0 size-4 text-base-content absolute top-1/2 end-3 -translate-y-1/2 \"></span>" 
+    }'
+		class="hidden"
+	>
+		<option value="">{{ 'sudcms.all_categories'|trans }}</option>
+		{% for category in sulu_categories(app.request.locale, categKey)|sort((a, b) => a.name <=> b.name) %}
+			<option
+				value="{{ category.id }}"
+			>{{ category.name }}</option>
+		{% endfor %}
+	</select>
+
+	<button type="button"
+			id="categories-list-clear"
+			class="btn btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full">
+		{{ 'sudcms.clear'|trans }}
+	</button>
+</div> 
