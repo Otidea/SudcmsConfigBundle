@@ -4,9 +4,9 @@
 	{% set focus = "" %}
 
 	{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
-		{% set backgroundImage = "style=\"background-image: url('" ~ content.hero_section_image[0].url ~ "')\"" %}
-		{% if content.hero_section_image[0].fileVersion.focusPointX %}
-			{% set focus = "focus-bg-" ~ content.hero_section_image[0].fileVersion.focusPointX ~ "-" ~ content.hero_section_image[0].fileVersion.focusPointY %}
+		{% set backgroundImage = "style=\"background-image: url('" ~ content.hero_section_image.url ~ "')\"" %}
+		{% if content.hero_section_image.fileVersion.focusPointX %}
+			{% set focus = "focus-bg-" ~ content.hero_section_image.fileVersion.focusPointX ~ "-" ~ content.hero_section_image.fileVersion.focusPointY %}
 		{% endif %}
 	{% endif %}
 

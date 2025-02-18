@@ -214,6 +214,10 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                                 $associatedBlock->setImage($media);
                                 $manager->persist($associatedBlock);
                                 $updatedBlocks[] = $twigFile;
+                            } else {
+                                $output->writeln(
+                                    '<error>UPDATE : Le media "' . $twigFile . '" n\'a pas pu être créé</error>',
+                                );
                             }
                         }
 
@@ -242,6 +246,10 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                                 $manager->persist($block);
 
                                 $addedBlocks[] = $twigFile;
+                            } else {
+                                $output->writeln(
+                                    '<error>CREATE : Le media "' . $twigFile . '" n\'a pas pu être créé</error>',
+                                );
                             }
                         }
                     } else {

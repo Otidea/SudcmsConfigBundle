@@ -18,16 +18,5 @@
     <properties>
         <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
                       xpointer(/sulu:properties/sulu:property)"/>
-
-        <property name="categories" type="category_selection">
-            <meta>
-                <title>sulu_category.categories</title>
-            </meta>
-            <params>
-                <param name="request_parameters" type="collection">
-                    <param name="rootKey" value="news"/>
-                </param>
-            </params>
-        </property>
     </properties>
 </template>

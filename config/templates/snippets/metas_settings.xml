@@ -26,6 +26,12 @@
             <tag name="sulu.node.name"/>
         </property>
 
+        <property name="meta_title" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.meta.title</title>
+            </meta>
+        </property>
+
         <property name="publisher" type="text_line" mandatory="true">
             <meta>
                 <title>sudcms.meta.publisher</title>

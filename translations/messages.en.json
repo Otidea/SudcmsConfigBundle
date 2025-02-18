@@ -1,5 +1,7 @@
 {
 	"sudcms": {
+		"all_categories": "All categories",
+		"clear": "Clear",
 		"read_more": "Read more"
 	}
 }
