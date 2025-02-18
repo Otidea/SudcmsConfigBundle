@@ -1,5 +1,5 @@
 <div
-	class="h-80 grow-0 shrink-0 basis-1/5 bg-white border border-gray-200{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
+	class="min-w-[350px] grow-0 shrink-0 basis-1/5 bg-white border border-gray-200{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
 	data-categs="{{ categsId|json_encode }}"
 	data-grid-card
 >
@@ -11,14 +11,14 @@
 	{% if see_more and media %}
 		<a href="{{ content_url }}">
 			<img
-				class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }} aspect-video object-cover w-full h-full{{ focus }}"
+				class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }} aspect-video object-cover w-full{{ focus }}"
 				src="{{ media.thumbnails['sulu-260x'] }}"
 				alt="{{ media.title }}"
 				title="{{ media.description|default(media.title) }}"/>
 		</a>
 	{% elseif media %}
 		<img
-			class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }} aspect-video object-cover w-full h-full{{ focus }}"
+			class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }} aspect-video object-cover w-full{{ focus }}"
 			src="{{ media.thumbnails['sulu-260x'] }}"
 			alt="{{ media.title }}"
 			title="{{ media.description|default(media.title) }}"/>
