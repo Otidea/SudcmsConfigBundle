@@ -79,7 +79,7 @@
                     </params>
                 </property>
 
-                <block name="organizer" default-type="customOrganizer" minOccurs="1" maxOccurs="1">
+                <block name="organizer" default-type="custom" minOccurs="1" maxOccurs="1">
                     <meta>
                         <title>sudcms.organizer.</title>
                     </meta>
@@ -95,15 +95,15 @@
                     </params>
 
                     <types>
-                        <type name="customOrganizer">
+                        <type name="custom">
                             <meta>
                                 <title>sudcms.organizer.create</title>
                             </meta>
                             <properties>
-                                <property name="customOrganizer" type="text_line">
+                                <property name="custom" type="text_line">
                                     <meta>
-                                        <title>sudcms.organizer.</title>
-                                        <info_text>sudcms.organizer.customOrganizerInfo</info_text>
+                                        <title>sudcms.organizer.custom</title>
+                                        <info_text>sudcms.organizer.customInfo</info_text>
                                     </meta>
                                     <params>
                                         <param name="min_length" value="3"/>
@@ -111,19 +111,27 @@
                                 </property>
                             </properties>
                         </type>
-                        <type name="contactOrganizer">
+                        <type name="contact">
                             <meta>
-                                <title>sudcms.organizer.select</title>
+                                <title>sudcms.organizer.select_contact</title>
                             </meta>
                             <properties>
-                                <property name="contactOrganizer" type="contact_account_selection">
+                                <property name="contact" type="single_contact_selection">
                                     <meta>
-                                        <title>sudcms.organizer.</title>
+                                        <title>sudcms.organizer.contact</title>
                                     </meta>
-                                    <params>
-                                        <param name="min" value="1"/>
-                                        <param name="max" value="1"/>
-                                    </params>
+                                </property>
+                            </properties>
+                        </type>
+                        <type name="organization">
+                            <meta>
+                                <title>sudcms.organizer.select_organization</title>
+                            </meta>
+                            <properties>
+                                <property name="organization" type="single_account_selection">
+                                    <meta>
+                                        <title>sudcms.organizer.organization</title>
+                                    </meta>
                                 </property>
                             </properties>
                         </type>

@@ -1,5 +1,9 @@
 {% extends "base.html.twig" %}
 
+{% block head %}
+	{# Données structurées JSON-LD pour une liste d'actualités #}
+{% endblock %}
+
 {% block header %}
 	{{ parent() }}
 	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}

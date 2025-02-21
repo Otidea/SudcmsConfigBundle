@@ -1,16 +1,16 @@
 {% block hero_section %}
 
-	{% set backgroundImage = "style=\"background-image: url('/images/hero-default.jpg')\"" %}
+	{% set image = content.hero_section_image|default(sulu_resolve_media(website_settings.general.defaultImage, app.request.locale)) %}
+	{% set backgroundImage = "style=\"background-image: url('" ~ image.thumbnails["1920x"] ~ "')\"" %}
 	{% set focus = "" %}
 
 	{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
-		{% set backgroundImage = "style=\"background-image: url('" ~ content.hero_section_image.url ~ "')\"" %}
-		{% if content.hero_section_image.fileVersion.focusPointX %}
-			{% set focus = "focus-bg-" ~ content.hero_section_image.fileVersion.focusPointX ~ "-" ~ content.hero_section_image.fileVersion.focusPointY %}
+		{% if image.fileVersion.focusPointX %}
+			{% set focus = "focus-bg-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 		{% endif %}
 	{% endif %}
 
-	<div class="bg-white{{ " " ~ focus }}" {{ backgroundImage|raw }}>
+	<div class="bg-white {{ focus }} bg-cover" {{ backgroundImage|raw }}>
 		<div class="relative isolate px-6 pt-14 lg:px-8">
 			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
 				<div class="text-center">

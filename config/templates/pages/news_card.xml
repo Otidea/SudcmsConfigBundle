@@ -37,7 +37,7 @@
 
         <section name="" visibleCondition="id">
             <properties>
-                <block name="authors" default-type="customAuthor" minOccurs="1">
+                <block name="authors" default-type="custom" minOccurs="1">
                     <meta>
                         <title>sudcms.authors</title>
                     </meta>
@@ -52,15 +52,15 @@
                     </params>
 
                     <types>
-                        <type name="customAuthor">
+                        <type name="custom">
                             <meta>
                                 <title>sudcms.author.create</title>
                             </meta>
                             <properties>
-                                <property name="customAuthor" type="text_line">
+                                <property name="custom" type="text_line">
                                     <meta>
-                                        <title>sudcms.author.</title>
-                                        <info_text>sudcms.author.customAuthorInfo</info_text>
+                                        <title>sudcms.author.custom</title>
+                                        <info_text>sudcms.author.customInfo</info_text>
                                     </meta>
                                     <params>
                                         <param name="min_length" value="3"/>
@@ -68,18 +68,27 @@
                                 </property>
                             </properties>
                         </type>
-                        <type name="contactAuthor">
+                        <type name="contact">
                             <meta>
-                                <title>sudcms.author.select</title>
+                                <title>sudcms.author.select_contact</title>
                             </meta>
                             <properties>
-                                <property name="contactAuthor" type="contact_account_selection">
+                                <property name="contact" type="single_contact_selection">
                                     <meta>
-                                        <title>sudcms.author.</title>
+                                        <title>sudcms.author.contact</title>
                                     </meta>
-                                    <params>
-                                        <param name="min" value="1"/>
-                                    </params>
+                                </property>
+                            </properties>
+                        </type>
+                        <type name="organization">
+                            <meta>
+                                <title>sudcms.author.select_organization</title>
+                            </meta>
+                            <properties>
+                                <property name="organization" type="single_account_selection">
+                                    <meta>
+                                        <title>sudcms.author.organization</title>
+                                    </meta>
                                 </property>
                             </properties>
                         </type>

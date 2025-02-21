@@ -16,9 +16,14 @@
 		"author": {
 			"": "Auteur",
 			"add": "Ajouter un auteur",
+			"contact": "Contact",
 			"create": "Créer un auteur",
-			"customAuthorInfo": "Si l'auteur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
-			"select": "Sélectionner un auteur"
+			"custom": "Personnalisé",
+			"customInfo": "Si l'auteur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
+			"organization": "Organisation",
+			"select": "Sélectionner un auteur",
+			"select_contact": "Sélectionner un contact",
+			"select_organization": "Sélectionner une organisation"
 		},
 		"authors": "Auteurs",
 		"breadcrumb_color": "Couleur du fil d'ariane",
@@ -120,9 +125,14 @@
 		"organizer": {
 			"": "Organisateur",
 			"add": "Ajouter un organisateur",
+			"contact": "Contact",
 			"create": "Créer un organisateur",
-			"customOrganizerInfo": "Si l'organisateur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
-			"select": "Sélectionner un organisateur"
+			"custom": "Personnalisé",
+			"customInfo": "Si l'organisateur n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
+			"organization": "Organisation",
+			"select": "Sélectionner un organisateur",
+			"select_contact": "Sélectionner un contact",
+			"select_organization": "Sélectionner une organisation"
 		},
 		"page": "Page",
 		"permalink": "Permalien",

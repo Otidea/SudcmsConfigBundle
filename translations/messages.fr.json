@@ -2,6 +2,9 @@
 	"sudcms": {
 		"all_categories": "Toutes les catégories",
 		"clear": "Effacer",
-		"read_more": "Lire la suite"
+		"next": "Suivant",
+		"previous": "Précédent",
+		"read_more": "Lire la suite",
+		"search": "Rechercher"
 	}
 }

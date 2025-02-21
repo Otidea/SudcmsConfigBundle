@@ -186,9 +186,11 @@ class BlocksFixtures extends Fixture implements FixtureGroupInterface
                         $media = $mediaFileVersionMeta ? $mediaFileVersionMeta->getFileVersion()->getFile()->getMedia(
                         ) : null;
 
-                        $associatedBlock = $manager->getRepository(WebsiteSettingsBlocksStyles::class)->findOneBy(
+                        $associatedBlock = $media ? $manager->getRepository(
+                            WebsiteSettingsBlocksStyles::class
+                        )->findOneBy(
                             ['image' => $media]
-                        );
+                        ) : null;
 
                         // Si le MEDIA existe mais que le block n'est plus en BDD, on le supprime
                         if ($media && !$associatedBlock) {

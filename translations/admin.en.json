@@ -16,9 +16,14 @@
 		"author": {
 			"": "Author",
 			"add": "Add author",
+			"contact": "Contact",
 			"create": "Create author",
-			"customAuthorInfo": "If the author does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
-			"select": "Select an author"
+			"custom": "Custom",
+			"customInfo": "If the author does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
+			"organization": "Organization",
+			"select": "Select an author",
+			"select_contact": "Select a contact",
+			"select_organization": "Select an organization"
 		},
 		"authors": "Authors",
 		"breadcrumb_color": "Breadcrumb color",
@@ -120,9 +125,14 @@
 		"organizer": {
 			"": "Organizer",
 			"add": "Add organizer",
+			"contact": "Contact",
 			"create": "Create organizer",
-			"customOrganizerInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
-			"select": "Select an organizer"
+			"custom": "Custom",
+			"customInfo": "If the organizer does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
+			"organization": "Organization",
+			"select": "Select an organizer",
+			"select_contact": "Select a contact",
+			"select_organization": "Select an organization"
 		},
 		"page": "Page",
 		"permalink": "Permalink",

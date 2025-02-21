@@ -1,46 +1,80 @@
-{#
-Informations sur la construction schématique des fiches d'événements
-
-Schema.org : https://schema.org/Event
-Google : https://developers.google.com/search/docs/appearance/structured-data/event?hl=fr
-#}
 {% extends "base.html.twig" %}
 
+{% set datas = sulu_content_load(uuid) %}
+
+{% set location = "" %}
+{% if content.isOnline %}
+	{% set location = {
+		"@type": "VirtualLocation",
+		"url": content.locationUrl
+	} %}
+{% else %}
+	{% set location = {
+		"@type": "Place",
+		"address": {
+			"@type": "PostalAddress",
+			"addressLocality": content.location.town,
+			"postalCode": content.location.code,
+			"streetAddress": content.location.street,
+			"addressCountry": content.location.country
+		},
+		"name": content.location.title
+	} %}
+{% endif %}
+
+{% set images = [] %}
+{% for image in datas.extension.excerpt.images %}
+	{% set images = images|merge([image.formats['1920x']]) %}
+{% endfor %}
+
+{% set organizer = {} %}
+
+{% if content.organizer.type in ['contact', 'organization'] %}
+	{% set type = content.organizer.type == 'contact' ? 'Person' : 'Organization' %}
+	{% set name = content.organizer.type == 'contact' ? content.organizer.contact.fullName : content.organizer.organization.name %}
+	{% set mainUrl = content.organizer.type == 'contact' ? content.organizer.contact.mainUrl : content.organizer.organization.mainUrl %}
+
+	{% set organizer = {
+		"@type": type,
+		"name": name
+	} %}
+
+	{% if mainUrl is not null %}
+		{% set organizer = organizer|merge({"url": mainUrl}) %}
+	{% endif %}
+{% else %}
+	{% set organizer = {
+		"@type": "Person",
+		"name": content.organizer.custom
+	} %}
+{% endif %}
+
+{% block head %}
+	{{ parent() }}
+	{# Données structurées JSON-LD pour une actualité : https://developers.google.com/search/docs/appearance/structured-data/event?hl=fr #}
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Event",
+			"name": "{{ content.title }}",
+			"startDate": "{{ content.startDate|date('c') }}",
+			"endDate": "{{ content.endDate|date('c') }}",
+			"eventAttendanceMode": "{{ content.isOnline ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode' }}",
+			"eventStatus": "https://schema.org/EventScheduled",
+			"location": {{ location|json_encode|raw }},
+			"image": {{ images|json_encode|raw }},
+			"description": "{{ datas.extension.excerpt.description }}",
+			"organizer": {{ organizer|json_encode|raw }}
+		}
+	</script>
+{% endblock %}
+
 {% block header %}
-    {{ parent() }}
-    {% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+	{{ parent() }}
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
 {% endblock %}
 
 {% block content %}
-    {% set datas = sulu_content_load(uuid) %}
-
-    {# Titre / Nom #}
-    <h1>{{ content.title }}</h1>
-
-    {# Catégories #}
-    {{ dump(content.categories) }}
-
-    {# Date de début #}
-    {{ dump(content.startDate) }}
-
-    {# Date de find #}
-    {{ dump(content.endDate) }}
-
-    {# Si l'évènement est Online #}
-    {% if content.isOnline %}
-        {# URL de l'évènement Online #}
-        {{ dump(content.locationUrl) }}
-    {% else %}
-        {# Localisation #}
-        {{ dump(content.location) }}
-    {% endif %}
-
-    {# Date de modification #}
-    {{ dump(datas.changed) }}
-
-    {# Image #}
-    {{ dump(content.image) }}
-
-    {# Contenu #}
-    {{ dump(content.blocks) }}
+	{{ dump(datas) }}
+	{{ dump(content) }}
 {% endblock %}
