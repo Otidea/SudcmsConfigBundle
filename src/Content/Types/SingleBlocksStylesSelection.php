@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Content\Types;
 
@@ -42,7 +42,7 @@ class SingleBlocksStylesSelection extends SimpleContentType implements
         if (isset($property->getParams()['request_parameters'])
             && isset($property->getParams()['request_parameters']->getValue()['blockType'])) {
             if ($property->getParams()['request_parameters']->getValue()['blockType']->getValue(
-            ) !== $entity->getBlockType()) {
+                ) !== $entity->getBlockType()) {
                 return null;
             }
         }
@@ -76,13 +76,13 @@ class SingleBlocksStylesSelection extends SimpleContentType implements
         if (isset($property->getParams()['request_parameters'])
             && isset($property->getParams()['request_parameters']->getValue()['blockType'])) {
             if ($property->getParams()['request_parameters']->getValue()['blockType']->getValue(
-            ) !== $entity->getBlockType()) {
+                ) !== $entity->getBlockType()) {
                 return null;
             }
         }
 
         return [
-            'id' => $id,
+            'id' => $id
         ];
     }
 
@@ -98,7 +98,7 @@ class SingleBlocksStylesSelection extends SimpleContentType implements
 
         $referenceCollector->addReference(
             WebsiteSettingsBlocksStyles::RESOURCE_KEY,
-            (string) $id,
+            (string)$id,
             $propertyPrefix . $property->getName(),
         );
     }

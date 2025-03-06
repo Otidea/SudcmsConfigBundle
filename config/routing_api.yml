@@ -44,3 +44,24 @@ otd_sudcms_config.website_settings_buttons_styles_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_buttons_styles_controller
     name_prefix: otd_sudcms_config.
+
+otd_sudcms_config.contact_seo_controller:
+    type: rest
+    resource: otd_sudcms_config.contact_seo_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
+otd_sudcms_config.contact_excerpt_controller:
+    type: rest
+    resource: otd_sudcms_config.contact_excerpt_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
+otd_sudcms_config.contact_content_controller:
+    type: rest
+    resource: otd_sudcms_config.contact_content_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true

@@ -1,10 +1,23 @@
 {
 	"sudcms": {
+		"address_book": {
+			"url_account": "organization",
+			"url_contact": "contact"
+		},
 		"all_categories": "All categories",
+		"by": "By:",
 		"clear": "Clear",
+		"dateFrom": "From",
+		"dateTo": "To",
+		"from": "From:",
+		"location": "Location:",
 		"next": "Next",
+		"online": "Online",
+		"organized_by": "Organized by",
 		"previous": "Previous",
 		"read_more": "Read more",
-		"search": "Search"
+		"search": "Search",
+		"share": "Share:",
+		"to": "To:"
 	}
 }

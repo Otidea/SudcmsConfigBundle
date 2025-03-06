@@ -75,6 +75,45 @@
 {% endblock %}
 
 {% block content %}
-	{{ dump(datas) }}
-	{{ dump(content) }}
+	{% set datas = sulu_content_load(uuid) %}
+	{% set images = [] %}
+	{% for image in datas.extension.excerpt.images %}
+		{% set images = images|merge([image.formats['1920x']]) %}
+	{% endfor %}
+
+	<div class="container mx-auto flex flex-col">
+		{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full aspect-square max-w-[600px] mx-auto' : website_settings.blocks.shape ?? ' ' %}
+		{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+
+		{% if images|length > 0 %}
+			<img src="{{ images[0] }}"
+				 alt="{{ content.title }}"
+				 class="object-cover w-full h-full mt-8 {{ full_class }}">
+		{% endif %}
+		<div class="flex flex-col lg:flex-row gap-4 justify-between mt-2">
+			<div class="flex flex-col gap-2">
+				<span
+					class="italic">{{ 'sudcms.dateFrom'|trans }} <strong>{{ content.startDate|format_datetime(locale=app.request.locale, date_format='long', time_format='short') }}</strong> {{ 'sudcms.dateTo'|trans }} <strong>{{ content.endDate|format_datetime(locale=app.request.locale, date_format='long', time_format='short') }}</strong></span>
+				<span>{{ 'sudcms.organized_by'|trans }}
+				<strong>{{ content.organizer.type == 'contact' ? content.organizer.contact.fullName : (content.organizer.type == 'organization' ? content.organizer.organization.name : content.organizer.custom) }}</strong></span>
+				{% if not content.isOnline and content.location %}
+					<span>{{ 'sudcms.location'|trans }}
+					<strong>{{ content.location.number }} {{ content.location.street }} {{ content.location.town }} {{ content.location.code }} - {{ content.location.country }}</strong>
+					</span>
+				{% elseif content.isOnline %}
+					<span>{{ 'sudcms.location'|trans }} <strong><a href="{{ content.locationUrl }}"
+																   target="_blank">{{ 'sudcms.online'|trans }} <i
+									class="fa-solid fa-link"></i></a></strong></span>
+				{% endif %}
+			</div>
+
+			{% include '@OtdSudcmsConfig/common/_share.html.twig' with {
+				"shareUrl": get_current_url(),
+				"shareTitle": content.title,
+			} %}
+		</div>
+		<div class="mt-4">
+			{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
+		</div>
+	</div>
 {% endblock %}

@@ -9,6 +9,7 @@ use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
@@ -26,6 +27,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     id: int|null,
  *     serverNode: bool,
  *     breadcrumb: bool,
+ *     backgroundColor: int,
  *     defaultImage: string,
  *     fancyBoxDuration: int,
  *     fancyBoxShowProgress: bool,
@@ -102,6 +104,7 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
             'id' => $entity->getId(),
             'serverNode' => $entity->getServerNode(),
             'breadcrumb' => $entity->getBreadcrumb(),
+            'backgroundColor' => $entity->getBackgroundColor()?->getId(),
             'defaultImage' => $defaultImage instanceof MediaInterface
                 ? ['id' => $defaultImage->getId()]
                 : null,
@@ -120,6 +123,9 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
 
         $entity->setServerNode($data['serverNode'] ?? false);
         $entity->setBreadcrumb($data['breadcrumb'] ?? true);
+        $entity->setBackgroundColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor'])
+        );
         $entity->setDefaultImage($defaultImageId ? $this->mediaManager->getEntityById($defaultImageId) : null);
         $entity->setFancyboxDuration($data['fancyboxDuration'] ?? 1);
         $entity->setFancyboxShowProgress($data['fancyboxShowProgress'] ?? false);

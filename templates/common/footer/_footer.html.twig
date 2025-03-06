@@ -13,10 +13,10 @@
 					{{ company.name }}
 				</span>
 					<span>
-					{{ company.location.street }}
+					{{ company.location ? company.location.street : '' }}
 				</span>
 					<span>
-					{{ company.location.code }} {{ company.location.town }}
+					{{ company.location ? company.location.code }} {{ company.location ? company.location.town }}
 				</span>
 				{% endif %}
 			</div>

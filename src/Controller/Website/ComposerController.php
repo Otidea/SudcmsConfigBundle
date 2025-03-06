@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class ComposerController extends AbstractController
 {
+
     #[Route('/composer', name: 'otd_sudcmsconfig_website_composer_getdata', methods: ['GET'])]
     public function getData(): JsonResponse
     {

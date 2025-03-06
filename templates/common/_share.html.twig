@@ -1,0 +1,58 @@
+<div class="flex gap-2 items-center">
+	<span>
+		{{ 'sudcms.share'|trans }}
+	</span>
+	{# Facebook #}
+	<a href="https://www.facebook.com/sharer/sharer.php?u={{ shareUrl }}"
+	   target="_blank"
+	   rel="noopener noreferrer"
+	>
+		<i class="fa-brands fa-square-facebook h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# Instagram #}
+	<a href="https://www.instagram.com/share/url?url={{ shareUrl }}" target="_blank"
+	   rel="noopener noreferrer">
+		<i class="fa-brands fa-square-instagram h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# Threads #}
+	<a href="https://www.threads.net/share?url={{ shareUrl }}" target="_blank"
+	   rel="noopener noreferrer">
+		<i class="fa-brands fa-square-threads h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+	{# TikTok #}
+	<a href="https://www.tiktok.com/share/item?url={{ shareUrl }}" target="_blank"
+	   rel="noopener noreferrer">
+		<i class="fa-brands fa-tiktok h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# X #}
+	<a href="https://x.com/intent/tweet?url={{ shareUrl }}"
+	   target="_blank" rel="noopener noreferrer">
+		<i class="fa-brands fa-x-twitter h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# BlueSky #}
+	<a href="https://bluesky.com/share?url={{ shareUrl }}" target="_blank"
+	   rel="noopener noreferrer">
+		<i class="fa-brands fa-square-bluesky h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# LinkedIn #}
+	<a href="https://www.linkedin.com/sharing/share-offsite/?url={{ shareUrl }}" target="_blank"
+	   rel="noopener noreferrer">
+		<i class="fa-brands fa-linkedin h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# Mail #}
+	<a href="mailto:?subject={{ shareTitle }}&body={{ shareUrl }}" target="_blank"
+	   rel="noopener noreferrer">
+		<i class="fa-regular fa-envelope h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</a>
+
+	{# Copy #}
+	<button onclick="navigator.clipboard.writeText('{{ shareUrl }}')">
+		<i class="fa-solid fa-link h-8 w-8 hover:scale-110 transition-all duration-300 ease-in-out"></i>
+	</button>
+</div>

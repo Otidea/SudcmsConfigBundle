@@ -39,6 +39,26 @@
 									</svg>
 								{% endif %}
 							{% endfor %}
+							{% if additional_breadcrumb_datas is defined and additional_breadcrumb_datas|length > 0 %}
+								{% for additional_breadcrumb_data in additional_breadcrumb_datas %}
+									<svg class="w-4 h-4 text-gray-500"
+										 aria-hidden="true"
+										 xmlns="http://www.w3.org/2000/svg"
+										 fill="none"
+										 viewBox="0 0 24 24">
+										<path
+											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : 'white' }}"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M9 5l7 7-7 7"/>
+									</svg>
+									<a href="{{ additional_breadcrumb_data.url }}"
+									   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : 'white' }}">
+										{{ additional_breadcrumb_data.title }}
+									</a>
+								{% endfor %}
+							{% endif %}
 						</div>
 					{% endif %}
 				</div>

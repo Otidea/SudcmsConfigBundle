@@ -8,6 +8,7 @@
 			"": "Carnet d'adresses",
 			"add": "Ajouter un contact",
 			"contacts": "Contacts",
+			"contact_card_is_active": "Activer les liens vers les fiches contacts",
 			"create": "Créer un contact",
 			"customContactInfo": "Si le contact n'existe pas, vous pouvez le créer ici. L'entrée doit être au format \"Prénom Nom\".",
 			"list": "Liste des contacts",
@@ -51,6 +52,7 @@
 		"contacts": "Contacts",
 		"content": "Contenu",
 		"defaultImage": "Image par défaut",
+		"description": "Description",
 		"directory": {
 			"": "Annuaire",
 			"add": "Ajouter un annuaire",
@@ -155,6 +157,7 @@
 		"title": "Titre",
 		"title_color": "Couleur du titre",
 		"title_snippet": "Titre du composant",
+		"website_background_color": "Couleur de fond du site",
 		"website_settings": {
 			"": "Paramètres du site",
 			"advanced": "Paramètres avancés",

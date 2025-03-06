@@ -73,6 +73,9 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'hoverBackgroundColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
     private iterable $buttonHoverBackground;
 
+    #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteBackground;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -238,6 +241,18 @@ class WebsiteSettingsColors implements AuditableInterface
     public function addButtonHoverBackground(WebsiteSettingsButtonsStyles $buttonHoverBackground): self
     {
         $this->buttonHoverBackground[] = $buttonHoverBackground;
+
+        return $this;
+    }
+
+    public function getWebsiteBackground(): iterable
+    {
+        return $this->websiteBackground;
+    }
+
+    public function addWebsiteBackground(WebsiteSettingsBlocksColors $websiteBackground): self
+    {
+        $this->websiteBackground[] = $websiteBackground;
 
         return $this;
     }

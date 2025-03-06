@@ -35,76 +35,66 @@
             </meta>
         </property>
 
+        <block name="authors" default-type="custom" minOccurs="1">
+            <meta>
+                <title>sudcms.authors</title>
+            </meta>
+
+            <params>
+                <param name="add_button_text">
+                    <meta>
+                        <title>sudcms.author.add</title>
+                    </meta>
+                </param>
+                <param name="collapsable" value="false"/>
+            </params>
+
+            <types>
+                <type name="custom">
+                    <meta>
+                        <title>sudcms.author.create</title>
+                    </meta>
+                    <properties>
+                        <property name="custom" type="text_line" mandatory="true">
+                            <meta>
+                                <title>sudcms.author.custom</title>
+                                <info_text>sudcms.author.customInfo</info_text>
+                            </meta>
+                            <params>
+                                <param name="min_length" value="3"/>
+                            </params>
+                        </property>
+                    </properties>
+                </type>
+                <type name="contact">
+                    <meta>
+                        <title>sudcms.author.select_contact</title>
+                    </meta>
+                    <properties>
+                        <property name="contact" type="single_contact_selection" mandatory="true">
+                            <meta>
+                                <title>sudcms.author.contact</title>
+                            </meta>
+                        </property>
+                    </properties>
+                </type>
+                <type name="organization">
+                    <meta>
+                        <title>sudcms.author.select_organization</title>
+                    </meta>
+                    <properties>
+                        <property name="organization" type="single_account_selection" mandatory="true">
+                            <meta>
+                                <title>sudcms.author.organization</title>
+                            </meta>
+                        </property>
+                    </properties>
+                </type>
+            </types>
+        </block>
+
         <section name="" visibleCondition="id">
             <properties>
-                <block name="authors" default-type="custom" minOccurs="1">
-                    <meta>
-                        <title>sudcms.authors</title>
-                    </meta>
-
-                    <params>
-                        <param name="add_button_text">
-                            <meta>
-                                <title>sudcms.author.add</title>
-                            </meta>
-                        </param>
-                        <param name="collapsable" value="false"/>
-                    </params>
-
-                    <types>
-                        <type name="custom">
-                            <meta>
-                                <title>sudcms.author.create</title>
-                            </meta>
-                            <properties>
-                                <property name="custom" type="text_line">
-                                    <meta>
-                                        <title>sudcms.author.custom</title>
-                                        <info_text>sudcms.author.customInfo</info_text>
-                                    </meta>
-                                    <params>
-                                        <param name="min_length" value="3"/>
-                                    </params>
-                                </property>
-                            </properties>
-                        </type>
-                        <type name="contact">
-                            <meta>
-                                <title>sudcms.author.select_contact</title>
-                            </meta>
-                            <properties>
-                                <property name="contact" type="single_contact_selection">
-                                    <meta>
-                                        <title>sudcms.author.contact</title>
-                                    </meta>
-                                </property>
-                            </properties>
-                        </type>
-                        <type name="organization">
-                            <meta>
-                                <title>sudcms.author.select_organization</title>
-                            </meta>
-                            <properties>
-                                <property name="organization" type="single_account_selection">
-                                    <meta>
-                                        <title>sudcms.author.organization</title>
-                                    </meta>
-                                </property>
-                            </properties>
-                        </type>
-                    </types>
-                </block>
-
-                <property name="image" type="media_selection">
-                    <meta>
-                        <title>sudcms.illustration_image</title>
-                    </meta>
-                    <params>
-                        <param name="mediaType" value="image"/>
-                        <param name="max" value="1"/>
-                    </params>
-                </property>
-
                 <xi:include href="../fragments/blocks.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
                               xpointer(/sulu:properties/sulu:block[@name='blocks'])"/>
             </properties>

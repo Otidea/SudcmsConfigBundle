@@ -56,9 +56,45 @@
 {% endblock %}
 
 {% block content %}
-	<div class="container mx-auto">
+	{% set datas = sulu_content_load(uuid) %}
+	{% set images = [] %}
+	{% for image in datas.extension.excerpt.images %}
+		{% set images = images|merge([image.formats['1920x']]) %}
+	{% endfor %}
 
+	<div class="container mx-auto flex flex-col">
+		{% set shape_class = website_settings.blocks.shape == 'rounded-full' ? 'rounded-full aspect-square max-w-[600px] mx-auto' : website_settings.blocks.shape ?? ' ' %}
+		{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
+
+		{% if images|length > 0 %}
+			<img src="{{ images[0] }}"
+				 alt="{{ content.title }}"
+				 class="object-cover w-full h-full mt-8 {{ full_class }}">
+		{% endif %}
+		<div class="flex flex-col lg:flex-row gap-4 justify-between mt-2">
+			<div class="flex flex-col gap-2">
+				{% if content.authors|length == 1 %}
+					<span
+						class="italic">{{ content.datePublished|format_datetime(locale=app.request.locale, date_format='long', time_format='short') }} - {{ 'sudcms.by'|trans }} {{ content.authors[0].type == 'contact' ? content.authors[0].contact.fullName : (content.authors[0].type == 'organization' ? content.authors[0].organization.name : content.authors[0].custom) }}</span>
+				{% elseif content.authors|length > 1 %}
+					<span
+						class="italic">{{ content.datePublished|format_datetime(locale=app.request.locale, date_format='long', time_format='short') }} - {{ 'sudcms.by'|trans }}</span>
+					<ul class="list-disc">
+						{% for author in content.authors %}
+							<li class="italic">{{ author.type == 'contact' ? author.contact.fullName : (author.type == 'organization' ?author.organization.name : author.custom) }}</li>
+						{% endfor %}
+					</ul>
+				{% endif %}
+
+			</div>
+
+			{% include '@OtdSudcmsConfig/common/_share.html.twig' with {
+				"shareUrl": get_current_url(),
+				"shareTitle": content.title,
+			} %}
+		</div>
+		<div class="mt-4">
+			{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
+		</div>
 	</div>
-	{{ dump(datas) }}
-	{{ dump(content) }}
 {% endblock %}

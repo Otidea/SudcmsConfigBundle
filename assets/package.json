@@ -61,6 +61,7 @@
 		"@fancyapps/ui": "^5.0.36"
 	},
 	"dependencies": {
+		"@fortawesome/fontawesome-free": "^6.7.2",
 		"flowbite": "^2.3.0",
 		"flyonui": "^1.3.0",
 		"tailwind-hamburgers": "^1.3.5"

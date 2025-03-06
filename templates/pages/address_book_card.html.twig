@@ -1,0 +1,19 @@
+{% extends "base.html.twig" %}
+
+{% block head %}
+	{{ parent() }}
+{% endblock %}
+
+{% block header %}
+	{{ parent() }}
+
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+	{{ dump() }}
+	<div class="container mx-auto flex flex-col my-4">
+	</div>
+
+	{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
+{% endblock %}

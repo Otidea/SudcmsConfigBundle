@@ -8,6 +8,7 @@
 			"": "Address book",
 			"add": "Add contact",
 			"contacts": "Contacts",
+			"contact_card_is_active": "Activate links to contact cards",
 			"create": "Create contact",
 			"customContactInfo": "If the contact does not exist, you can create it here. The entry must be in the format \"First Name Last Name\".",
 			"list": "Contacts list",
@@ -51,6 +52,7 @@
 		"contacts": "Contacts",
 		"content": "Content",
 		"defaultImage": "Default image",
+		"description": "Description",
 		"directory": {
 			"": "Directory",
 			"add": "Add directory",
@@ -155,6 +157,7 @@
 		"title": "Title",
 		"title_color": "Title color",
 		"title_snippet": "Title snippet",
+		"website_background_color": "Website background color",
 		"website_settings": {
 			"": "Website settings",
 			"advanced": "Advanced settings",
