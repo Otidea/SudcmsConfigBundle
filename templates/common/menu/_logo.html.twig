@@ -1,8 +1,13 @@
-<a href="/" class="flex items-start space-x-3 rtl:space-x-reverse" id="logo-header">
+<a href="/"
+   class="items-start space-x-3 {% if website_settings.menu.displayLogoDesktop is defined and not website_settings.menu.displayLogoMobile %}hidden{% else %}flex{% endif %} {% if website_settings.menu.displayLogoDesktop is defined and not website_settings.menu.displayLogoDesktop %}md:hidden{% else %}md:flex{% endif %}"
+>
 	<img src="{{ sulu_snippet_load_by_area('menu_logo').content.logo[0].url }}"
 		 class="{{ logoHeight ?? 'h-8' }}"
 		 alt="{{ sulu_snippet_load_by_area('menu_logo').content.logo[0].title }}"/>
-	{% if displayLogoTitle is defined and displayLogoTitle %}
-		<span class="self-start text-2xl font-semibold whitespace-nowrap dark:text-white">SudCMS</span>
+	{% if website_settings.menu.displayName is defined and website_settings.menu.displayName and sulu_snippet_load_by_area('company_settings') %}
+		<span
+			class="self-start text-2xl font-semibold whitespace-nowrap text-{{ website_settings.menu.textColor.name ?? 'white' }}">
+			{{ sulu_snippet_load_by_area('company_settings').content.name }}
+		</span>
 	{% endif %}
 </a>

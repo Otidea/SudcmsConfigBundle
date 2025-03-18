@@ -1,0 +1,54 @@
+<div id="mobile-menu"
+	 class="{{ website_settings.menu.navbarBackgroundColor ? ' top-16' : 'top-0 pt-16' }} fixed flex flex-col gap-0 lg:hidden w-full h-full bg-{{ website_settings.menu.thirdBackgroundColor.name ?? 'white' }} menu p-0 menu-hidden-{{ website_settings.menu.animationMenu }} rounded-none z-40">
+	{{ _self.render_menu(menus, 0, null, social_medias) }}
+</div>
+
+{% macro render_menu(items, level, parent, social_medias = null) %}
+	<ul class="!list-none ms-0 p-0 {% if level is even %}text-{{ website_settings.menu.textColor.name ?? 'white' }} bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }}{% else %}text-{{ website_settings.menu.secondTextColor.name ?? 'white' }} bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}{% endif %} {% if level == 0 %}overflow-y-auto border-t border-{{ website_settings.menu.dividerColor.name ?? 'white' }}{% endif %}">
+		{% if parent and website_settings.menu.activateClickParentPageMenu %}
+			<li>
+				<a href="{{ sulu_content_path(parent.url, parent.webspaceKey) }}"
+				   class="flex justify-center items-center text-xl font-bold uppercase rounded-none border-b border-{{ website_settings.menu.dividerColor.name ?? 'white' }} {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
+					{{ parent.title }}
+				</a>
+			</li>
+		{% endif %}
+		{% for item in items %}
+			<li>
+				{% if item.children|length > 0 %}
+					<button type="button"
+							class="collapse-toggle px-4 py-2 text-lg uppercase font-bold flex justify-start items-center text-left rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
+							id="mobile-menu-collapse-{{ item.id }}"
+							aria-expanded="false"
+							aria-controls="mobile-menu-collapse-heading-{{ item.id }}"
+							data-collapse="#mobile-menu-collapse-heading-{{ item.id }}"
+					>
+						{{ item.title }}
+						<span class="icon-[tabler--chevron-down] collapse-open:hidden size-4 animate-ping"></span>
+						<span class="icon-[tabler--chevron-up] hidden collapse-open:block size-4 animate-ping"></span>
+					</button>
+					<div id="mobile-menu-collapse-heading-{{ item.id }}"
+						 class="collapse hidden w-full overflow-hidden transition-[height] duration-300"
+						 aria-labelledby="mobile-menu-collapse-{{ item.id }}"
+					>
+						{{ _self.render_menu(item.children, level + 1, item) }}
+					</div>
+				{% else %}
+					<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
+					   class="flex justify-start items-center text-lg uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
+						{{ item.title }}
+					</a>
+				{% endif %}
+			</li>
+
+			{% if level == 0 and loop.last and social_medias %}
+				<div
+					class="w-full bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }} p-8 flex justify-center gap-4">
+					{% include '@OtdSudcmsConfig/common/menu/_social_media.html.twig' with {
+						'social_medias': social_medias
+					} %}
+				</div>
+			{% endif %}
+		{% endfor %}
+	</ul>
+{% endmacro %}

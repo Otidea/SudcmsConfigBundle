@@ -13,6 +13,26 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
+			"navbar_menu": {
+				"main": "controllers/navbar_menu.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"full_screen_columns_menu": {
+				"main": "controllers/full_screen_columns_menu.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"half_screen_image_menu": {
+				"main": "controllers/half_screen_image_menu.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
+			"mobile_panel_menu": {
+				"main": "controllers/mobile_panel_menu.js",
+				"enabled": true,
+				"fetch": "lazy"
+			},
 			"categories_list": {
 				"main": "controllers/categories_list.js",
 				"enabled": true,

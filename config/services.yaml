@@ -191,8 +191,9 @@ services:
         public: true
         arguments:
             - '@doctrine.orm.entity_manager'
-            - '@fos_rest.view_handler.default'
+            - '@sulu_media.media_manager'
             - '@security.token_storage'
+            - '@fos_rest.view_handler.default'
         tags:
             - { name: 'sulu.context', context: 'admin' }
 

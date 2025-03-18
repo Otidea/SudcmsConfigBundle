@@ -1,0 +1,76 @@
+{% set menu_logo = sulu_snippet_load_by_area('menu_logo') %}
+{% set social_medias = sulu_snippet_load_by_area('menu_social_media_links') %}
+{% set menus = sulu_navigation_root_tree('main', website_settings.menu.nbChildInMenu) %}
+{% macro render_menu(items, is_root) %}
+	{% import _self as macros %}
+	{% for item in items %}
+		<li>
+			{% set menu_type = is_root ? 'first_level' : 'second_level' %}
+
+			{% if item.children|length > 0 %}
+				<button id="dropdownButton-{{ item.id }}"
+					{{ stimulus_controller('otd/sudcms-config-bundle/navbar_menu') }}
+						data-menu-id="{{ item.id }}"
+						data-menu-type="{{ menu_type }}"
+						type="button"
+						class="flex items-center justify-between w-full px-4 py-2 hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}">
+					{{ item.title }}
+					<svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+						 fill="none" viewBox="0 0 10 6">
+						<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+							  stroke-width="2" d="m1 1 4 4 4-4"></path>
+					</svg>
+				</button>
+
+				<div id="dropdownMenu-{{ item.id }}"
+					 class="z-10 hidden bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }} divide-y divide-{{ website_settings.menu.dividerColor.name ?? 'white' }} shadow-sm w-64">
+					{% if website_settings.menu.activateClickParentPageMenu is defined and website_settings.menu.activateClickParentPageMenu %}
+						<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
+						   class="block font-medium px-4 py-2 hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}">
+							{{ item.title }}
+						</a>
+					{% endif %}
+					<ul class="py-2 text-sm text-{{ website_settings.menu.textColor.name ?? 'black' }} !list-none ms-0">
+						{{ macros.render_menu(item.children, false) }}
+					</ul>
+				</div>
+			{% else %}
+				<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
+				   class="block px-4 py-2 hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}">
+					{{ item.title }}
+				</a>
+			{% endif %}
+		</li>
+	{% endfor %}
+{% endmacro %}
+{% import _self as macros %}
+
+<nav class="absolute top-0 w-full z-50 bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }}">
+	<div class="max-w-screen-xl flex flex-wrap items-center justify-between lg:justify-start mx-auto p-4">
+		{% if menu_logo and menu_logo.content.logo | length > 0 %}
+			<div class="me-4">
+				{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+			</div>
+		{% endif %}
+
+		<div id="burger-button-menu" {{ stimulus_controller('otd/sudcms-config-bundle/burger_button_menu') }}
+			 data-animation="{{ website_settings.menu.animationMenu }}"
+			 data-burger-open-button-color="bg-{{ website_settings.menu.burgerOpenColor.name ?? 'white' }}"
+			 data-burger-close-button-color="bg-{{ website_settings.menu.burgerCloseColor.name ?? 'white' }}"
+			 class="tham tham-e-squeeze tham-w-8 flex-col h-full lg:hidden">
+			<div class="tham-box">
+				<div class="tham-inner bg-{{ website_settings.menu.burgerOpenColor.name ?? 'white' }}"></div>
+			</div>
+		</div>
+
+		<div class="hidden w-full lg:block md:w-auto">
+			<ul class="flex flex-row font-medium space-x-2 text-{{ website_settings.menu.textColor.name ?? 'white' }} !list-none ms-0">
+				{{ macros.render_menu(menus, true) }}
+			</ul>
+		</div>
+	</div>
+</nav>
+
+{% include '@OtdSudcmsConfig/common/menu/mobile/_panel_menu.html.twig' with {
+	'numberOfLevels': website_settings.menu.nbChildInMenu,
+} %}

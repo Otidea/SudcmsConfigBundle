@@ -112,23 +112,23 @@ class AddressBookController extends AbstractController
                 'hexadecimalColor' => '#ffffff'
             ],
             'hero_section_image' => null,
-            'description' => $translation->getDescription(),
-            'blocks' => $type == 'contact' ? $translation->getBlocks() : []
+            'description' => $translation?->getDescription(),
+            'blocks' => $type == 'contact' ? $translation?->getBlocks() : []
         ];
 
         $extension = [
             'seo' => [
-                'title' => $translation->getSeoTitle(),
-                'description' => $translation->getSeoDescription(),
-                'keywords' => $translation->getSeoKeywords(),
-                'canonicalUrl' => $translation->getSeoCanonicalUrl(),
-                'noIndex' => $translation->getSeoNoIndex(),
-                'noFollow' => $translation->getSeoNoFollow(),
+                'title' => $translation?->getSeoTitle(),
+                'description' => $translation?->getSeoDescription(),
+                'keywords' => $translation?->getSeoKeywords(),
+                'canonicalUrl' => $translation?->getSeoCanonicalUrl(),
+                'noIndex' => $translation?->getSeoNoIndex(),
+                'noFollow' => $translation?->getSeoNoFollow(),
             ],
             'excerpt' => [
-                'title' => $translation->getExcerptTitle(),
-                'description' => $translation->getExcerptDescription(),
-                'images' => $translation->getExcerptImages()
+                'title' => $translation?->getExcerptTitle(),
+                'description' => $translation?->getExcerptDescription(),
+                'images' => $translation?->getExcerptImages()
             ]
         ];
 
