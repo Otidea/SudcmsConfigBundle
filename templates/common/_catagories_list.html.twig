@@ -1,11 +1,18 @@
-<div
-	{{ stimulus_controller('otd/sudcms-config-bundle/categories_list') }}
-	class="w-full my-2 flex gap-4 justify-center items-center"
->
-	<select
-		id="multi-cond-count"
-		multiple=""
-		data-select='{ 
+{% if categories|length > 0 %}
+	<div
+		{{ stimulus_controller('otd/sudcms-config-bundle/categories_list') }}
+		class="w-full my-8 flex gap-4 justify-center items-center"
+	>
+		<button type="button"
+				id="categories-list-clear"
+				class="btn btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full">
+			{{ 'sudcms.clear'|trans }}
+		</button>
+
+		<select
+			id="multi-cond-count"
+			multiple=""
+			data-select='{ 
       "placeholder": "<span class=\"inline-flex items-center\"><span class=\"icon-[tabler--filter] flex-shrink-0 size-4 me-2\"></span> {{ 'sudcms.all_categories'|trans }}</span>", 
       "toggleTag": "<button type=\"button\" aria-expanded=\"false\"></button>", 
       "toggleClasses": "advance-select-toggle{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}", 
@@ -21,19 +28,24 @@
       "optionTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"icon-[tabler--check] flex-shrink-0 size-4 text-primary hidden selected:block \"></span></div>", 
       "extraMarkup": "<span class=\"icon-[tabler--caret-up-down] flex-shrink-0 size-4 text-base-content absolute top-1/2 end-3 -translate-y-1/2 \"></span>" 
     }'
-		class="hidden"
-	>
-		<option value="">{{ 'sudcms.all_categories'|trans }}</option>
-		{% for category in sulu_categories(app.request.locale, categKey)|sort((a, b) => a.name <=> b.name) %}
-			<option
-				value="{{ category.id }}"
-			>{{ category.name }}</option>
-		{% endfor %}
-	</select>
+			class="hidden"
+		>
+			{% set selectedCategories = app.request.query.get('categories')|default('') %}
+			<option value="">{{ 'sudcms.all_categories'|trans }}</option>
+			{% for category in categories %}
+				<option
+					value="{{ category.id }}"
+					{% if selectedCategories|length > 0 and category.id in selectedCategories %}
+						selected
+					{% endif %}
+				>{{ category.name }}</option>
+			{% endfor %}
+		</select>
 
-	<button type="button"
-			id="categories-list-clear"
-			class="btn btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full">
-		{{ 'sudcms.clear'|trans }}
-	</button>
-</div> 
+		<button type="button"
+				id="categories-list-search"
+				class="btn btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full">
+			{{ 'sudcms.search'|trans }}
+		</button>
+	</div>
+{% endif %}

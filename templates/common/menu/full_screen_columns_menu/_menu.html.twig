@@ -1,0 +1,99 @@
+{% set menu_logo = sulu_snippet_load_by_area('menu_logo') %}
+{% set menus = sulu_navigation_root_tree('main', 4) %}
+{% set social_medias = sulu_snippet_load_by_area('menu_social_media_links') %}
+<nav
+	class="fixed top-0 w-full flex justify-between items-center p-4 z-50 {% if website_settings.menu.navbarBackgroundColor %}bg-{{ website_settings.menu.navbarBackgroundColor.name }}{% endif %}">
+	{% if menu_logo and menu_logo.content.logo | length > 0 %}
+		<div class="me-4">
+			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+		</div>
+	{% endif %}
+
+	<div class="flex flex-row justify-end items-center gap-4">
+		{% if social_medias and website_settings.menu.displaySocialMediaInNavbar %}
+			<div
+				class="hidden lg:flex justify-center gap-4">
+				{% include '@OtdSudcmsConfig/common/menu/_social_media.html.twig' with {
+					'social_medias': social_medias
+				} %}
+			</div>
+		{% endif %}
+		<div id="burger-button-menu" {{ stimulus_controller('otd/sudcms-config-bundle/burger_button_menu') }}
+			 data-animation="{{ website_settings.menu.animationMenu }}"
+			 data-burger-open-button-color="bg-{{ website_settings.menu.burgerOpenColor.name ?? 'white' }}"
+			 data-burger-close-button-color="bg-{{ website_settings.menu.burgerCloseColor.name ?? 'white' }}"
+			 class="tham tham-e-squeeze tham-w-8 flex-col h-full">
+			<div class="tham-box">
+				<div class="tham-inner bg-{{ website_settings.menu.burgerOpenColor.name ?? 'white' }}"></div>
+			</div>
+			{# TODO : implémenter cette option dans les réglages du MENU dans le CMS #}
+			{{ displayButtonMenuTitle is defined and displayButtonMenuTitle ? '<div id="burger-button-menu-title" class="pt-2 [writing-mode:vertical-lr]">MENU</div>' | raw : '' }}
+		</div>
+	</div>
+</nav>
+
+<div id="fullscreen-menu"
+	{{ stimulus_controller('otd/sudcms-config-bundle/full_screen_columns_menu', {
+		'menus': menus,
+		'textColor': website_settings.menu.textColor.name ?? 'white',
+		'secondTextColor': website_settings.menu.secondTextColor.name ?? 'white',
+		'textBackgroundHoverColor': website_settings.menu.textBackgroundHoverColor.name ?? 'white',
+		'textHoverColor': website_settings.menu.textHoverColor.name ?? 'white',
+		'secondTextBackgroundHoverColor': website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white',
+		'secondTextHoverColor': website_settings.menu.secondTextHoverColor.name ?? 'white',
+	}) }}
+	 class="{% if website_settings.menu.navbarBackgroundColor %}fixed top-16 right-0{% else %}absolute top-0 pt-16{% endif %} w-full h-full bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }} hidden lg:flex flex-col transition-all duration-500 ease-in-out menu-hidden-{{ website_settings.menu.animationMenu }} z-40 border-t border-{{ website_settings.menu.dividerColor.name ?? 'white' }}">
+
+	<div
+		class="flex justify-around items-center w-full h-[70px] border-b border-{{ website_settings.menu.dividerColor.name ?? 'white' }}">
+		<ul class="flex justify-around items-center w-full h-full !list-none ms-0 text-{{ website_settings.menu.textColor.name ?? 'white' }}">
+			{% for menu in menus %}
+				<li
+					class="grow w-full h-full"
+				>
+					{% if menu.children|length > 0 %}
+						<button
+							id="dropdownButton-{{ menu.id }}"
+							data-menu-id="{{ menu.id }}"
+							{{ stimulus_controller('otd/sudcms-config-bundle/navbar_menu') }}
+							type="button"
+							class="parentmenu-button w-full h-full flex items-center justify-center gap-4 px-4 py-2">
+							{{ menu.title }}
+							<span class="icon-[tabler--chevron-down] size-4 animate-ping"></span>
+						</button>
+					{% else %}
+						<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
+						   class="parentmenu-button h-full flex items-center justify-center px-4 py-2">
+							{{ menu.title }}
+						</a>
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+
+	<div class="grid grid-cols-3 overflow-y-auto overflow-x-hidden h-full">
+
+		{# Colonne 1 : Sous-menus du menu principal #}
+		<ul
+			id="submenu-col-1"
+			class="col-span-1 flex flex-col justify-start gap-4 p-4 h-full overflow-y-auto overflow-x-hidden border-e border-{{ website_settings.menu.dividerColor.name ?? 'white' }} !list-none ms-0 bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}">
+		</ul>
+
+		{# Colonne 2 : Sous-menus du sous-menu sélectionné (si présent) #}
+		<ul
+			id="submenu-col-2"
+			class="col-span-1 flex flex-col justify-start gap-4 p-4 h-full overflow-y-auto overflow-x-hidden border-e border-{{ website_settings.menu.dividerColor.name ?? 'white' }} !list-none ms-0 bg-{{ website_settings.menu.thirdBackgroundColor.name ?? 'white' }}">
+		</ul>
+
+		{# Colonne 3 : Sous-menus du sous-menu sélectionné (si présent) #}
+		<ul
+			id="submenu-col-3"
+			class="col-span-1 flex flex-col justify-start gap-4 p-4 h-full overflow-y-auto overflow-x-hidden !list-none ms-0 bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}">
+		</ul>
+	</div>
+</div>
+
+{% include '@OtdSudcmsConfig/common/menu/mobile/_panel_menu.html.twig' with {
+	'numberOfLevels': 4,
+} %}

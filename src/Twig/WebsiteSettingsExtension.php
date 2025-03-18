@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Twig;
 
+use Doctrine\Common\Cache\Cache;
 use Doctrine\ORM\EntityManagerInterface;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
@@ -11,9 +12,11 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
+use Sulu\Bundle\ContactBundle\Entity\AccountInterface;
+use Sulu\Bundle\ContactBundle\Entity\AccountRepository;
 use Sulu\Bundle\MediaBundle\Twig\MediaTwigExtension;
 use Sulu\Bundle\WebsiteBundle\Twig\Content\ContentTwigExtensionInterface;
-use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
 use Twig\TwigFunction;
@@ -21,9 +24,12 @@ use Twig\TwigFunction;
 class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInterface
 {
     public function __construct(
+        private readonly Cache $cache,
+        private readonly AccountRepository $accountRepository,
         private readonly ContentTwigExtensionInterface $contentTwigExtension,
         private readonly EntityManagerInterface $entityManager,
         private readonly MediaTwigExtension $mediaTwigExtension,
+        private readonly RequestStack $requestStack,
     ) {
     }
 
@@ -40,6 +46,8 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             new TwigFunction('file_exist', [$this, 'twigFileExist']),
             new TwigFunction('group_params', [$this, 'groupParams']),
             new TwigFunction('get_linked_page', [$this, 'getLinkedPage']),
+            new TwigFunction('get_current_url', [$this, 'getCurrentUrl']),
+            new TwigFunction('sudcms_resolve_account', [$this, 'resolveAccountFunction']),
         ];
     }
 
@@ -181,5 +189,34 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         $page['image'] = $this->mediaTwigExtension->resolveMediaFunction($page['image'], $locale);
 
         return $page;
+    }
+
+    /**
+     * Function to get current url.
+     */
+    public function getCurrentUrl(): string
+    {
+        return $this->requestStack->getCurrentRequest()->getUri();
+    }
+
+    /**
+     * @param int $id id to resolve
+     *
+     * @return AccountInterface|null
+     */
+    public function resolveAccountFunction(int $id): ?AccountInterface
+    {
+        if ($this->cache->contains($id)) {
+            return $this->cache->fetch($id);
+        }
+
+        $account = $this->accountRepository->find($id);
+        if (null === $account) {
+            return null;
+        }
+
+        $this->cache->save($id, $account);
+
+        return $account;
     }
 }

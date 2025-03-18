@@ -1,0 +1,25 @@
+{% set image = media|default(sulu_resolve_media(website_settings.general.defaultImage, app.request.locale)) %}
+{% set focus = "" %}
+{% if image and image.fileVersion.focusPointX %}
+	{% set focus = " focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+{% endif %}
+
+{% if image %}
+	<img
+		class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }} aspect-video object-cover w-full{{ focus }}"
+		src="{{ image.thumbnails['sulu-260x'] }}"
+		alt="{{ image.title }}"
+		title="{{ image.description|default(image.title) }}"/>
+{% endif %}
+
+<div class="p-5">
+	<h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">
+		{{ title }}
+	</h5>
+
+	{% if description and description != '' %}
+		<p class="mb-3 font-normal text-gray-700">
+			{{ description|u.truncate(50, '...') }}
+		</p>
+	{% endif %}
+</div>

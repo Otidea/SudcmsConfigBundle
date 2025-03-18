@@ -1,7 +1,26 @@
 {
 	"sudcms": {
+		"address_book": {
+			"url_account": "organisation",
+			"url_contact": "contact"
+		},
 		"all_categories": "Toutes les catégories",
+		"back": "Retour",
+		"by": "Par :",
 		"clear": "Effacer",
-		"read_more": "Lire la suite"
+		"dateFrom": "Du",
+		"dateTo": "Au",
+		"from": "De :",
+		"location": "Lieu :",
+		"mega_menu_back_button": "Retour",
+		"next": "Suivant",
+		"online": "En ligne",
+		"open_main_menu": "Ouvrir le menu principal",
+		"organized_by": "Organisé par",
+		"previous": "Précédent",
+		"read_more": "Lire la suite",
+		"search": "Rechercher",
+		"share": "Partager :",
+		"to": "À :"
 	}
 }

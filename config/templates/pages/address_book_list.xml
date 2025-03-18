@@ -6,7 +6,7 @@
 
     <key>address_book_list</key>
 
-    <view>@OtdSudcmsConfig/pages/address_book</view>
+    <view>@OtdSudcmsConfig/pages/address_book_list</view>
     <controller>Sulu\Bundle\WebsiteBundle\Controller\DefaultController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 
@@ -32,6 +32,12 @@
         <property name="contacts" type="contact_account_selection">
             <meta>
                 <title>sudcms.address_book.contacts</title>
+            </meta>
+        </property>
+
+        <property name="contactCardIsActive" type="checkbox">
+            <meta>
+                <title>sudcms.address_book.contact_card_is_active</title>
             </meta>
         </property>
     </properties>

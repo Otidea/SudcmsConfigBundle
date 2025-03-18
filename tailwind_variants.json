@@ -10,8 +10,21 @@
 		800,
 		900
 	],
+	"typeVariants": [
+		"bg",
+		"text",
+		"border",
+		"ring",
+		"divide"
+	],
 	"classVariants": [
 		"hover",
+		"sm:hover",
+		"md:hover",
+		"lg:hover",
+		"xl:hover",
+		"2xl:hover",
+		"3xl:hover",
 		"focus",
 		"active",
 		"marker",

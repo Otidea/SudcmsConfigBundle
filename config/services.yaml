@@ -1,7 +1,3 @@
-#services:
-#  _defaults:
-#    autowire: true
-#    autoconfigure: true
 services:
     # ADMIN
     otd_sudcms_config.website_settings_admin:
@@ -108,6 +104,16 @@ services:
             - { name: 'sulu.admin' }
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.contact_extension_admin:
+        class: Otd\SudcmsConfigBundle\Admin\ContactExtensionAdmin
+        public: true
+        arguments:
+            - '@sulu_admin.view_builder_factory'
+            - '@sulu_core.webspace.webspace_manager'
+        tags:
+            - { name: 'sulu.admin' }
+            - { name: 'sulu.context', context: 'admin' }
+
     # COMMANDS
     otd_sudcms_config.command.check_admin_user_command:
         class: Otd\SudcmsConfigBundle\Command\CheckAdminUserCommand
@@ -185,8 +191,9 @@ services:
         public: true
         arguments:
             - '@doctrine.orm.entity_manager'
-            - '@fos_rest.view_handler.default'
+            - '@sulu_media.media_manager'
             - '@security.token_storage'
+            - '@fos_rest.view_handler.default'
         tags:
             - { name: 'sulu.context', context: 'admin' }
 
@@ -286,6 +293,36 @@ services:
         tags:
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.contact_seo_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\ContactSeoController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.contact_excerpt_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\ContactExcerptController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.contact_content_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\ContactContentController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
     # CONTROLLERS/WEBSITE
     otd_sudcms_config.content_controller:
         class: Otd\SudcmsConfigBundle\Controller\Website\ContentController
@@ -317,6 +354,28 @@ services:
 
     Otd\SudcmsConfigBundle\Controller\Website\ComposerController:
         alias: otd_sudcms_config.composer_controller
+        public: true
+
+    otd_sudcms_config.address_book_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Website\AddressBookController
+        public: true
+        arguments:
+            - '@sulu.repository.account'
+            - '@sulu_contact.twig.cache'
+            - '@otd_sudcms_config.service.contact_page_service'
+            - '@sulu.repository.contact'
+            - '@sulu_website.resolver.template_attribute'
+        tags:
+            - { name: 'container.service_subscriber' }
+            - { name: 'controller.service_arguments' }
+        calls:
+            -   method: setContainer
+                argument:
+                    -   type: service
+                        id: Psr\Container\ContainerInterface
+
+    Otd\SudcmsConfigBundle\Controller\Website\AddressBookController:
+        alias: otd_sudcms_config.address_book_controller
         public: true
 
     # CONTENT/TYPE
@@ -429,6 +488,17 @@ services:
         tags:
             - { name: 'doctrine.fixture.orm' }
 
+    # PREVIEW
+    otd_sudcms_config.preview.contact_content_object_provider:
+        class: Otd\SudcmsConfigBundle\Preview\ContactContentObjectProvider
+        public: true
+        arguments:
+            - '%sulu.model.contact.class%'
+            - '@doctrine.orm.entity_manager'
+            - '@jms_serializer'
+        tags:
+            - { name: 'sulu_preview.object_provider', provider-key: 'contact_content' }
+
     # REPOSITORIES
     otd_sudcms_config.repository.website_settings_blocks_colors:
         class: Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository
@@ -444,6 +514,20 @@ services:
                     service: doctrine.orm.entity_manager
                     method: getClassMetadata
 
+    otd_sudcms_config.repository.contact:
+        class: Otd\SudcmsConfigBundle\Repository\ContactRepository
+        public: true
+        lazy: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+
+    # ROUTING
+    Otd\SudcmsConfigBundle\Routing\ContactRouteDefaultsProvider:
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: sulu_route.defaults_provider }
+
     # SECURITY
     otd_sudcms_config.security.composer_token_authenticator:
         class: Otd\SudcmsConfigBundle\Security\ComposerTokenAuthenticator
@@ -457,13 +541,34 @@ services:
         class: Otd\SudcmsConfigBundle\Service\StringUtils
         public: true
 
+    otd_sudcms_config.service.contact_page_service:
+        class: Otd\SudcmsConfigBundle\Service\ContactPageService
+        public: true
+        arguments:
+            - '@sulu_core.webspace.request_analyzer'
+            - '@doctrine_phpcr.default_session'
+
+    # SITEMAP
+    otd_sudcms_config.sitemap.contact_extension_sitemap_provider:
+        class: Otd\SudcmsConfigBundle\Sitemap\ContactExtensionSitemapProvider
+        public: true
+        arguments:
+            - '@otd_sudcms_config.service.contact_page_service'
+            - '@otd_sudcms_config.repository.contact'
+            - '@sulu_core.webspace.webspace_manager'
+        tags:
+            - { name: sulu.sitemap.provider }
+
     # TWIG EXTENSIONS
     otd_sudcms_config.twig_extension:
         class: Otd\SudcmsConfigBundle\Twig\WebsiteSettingsExtension
         public: true
         arguments:
+            - '@sulu_contact.twig.cache'
+            - '@sulu.repository.account'
             - '@sulu_website.twig.content'
             - '@doctrine.orm.entity_manager'
             - '@sulu_media.twig_extension.media'
+            - '@request_stack'
         tags:
             - { name: 'twig.extension' }

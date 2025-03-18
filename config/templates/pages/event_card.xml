@@ -35,110 +35,109 @@
             </meta>
         </property>
 
-        <property name="endDate" type="datetime">
+        <property name="endDate" type="datetime" mandatory="true">
             <meta>
                 <title>sudcms.endDate</title>
             </meta>
         </property>
 
+        <property name="isOnline" type="checkbox" colspan="6">
+            <meta>
+                <title>sudcms.event.isOnline</title>
+                <info_text>sudcms.event.isOnlineInfo</info_text>
+            </meta>
+        </property>
+
+        <property name="location" type="location"
+                  visibleCondition="__parent.isOnline == false" disabledCondition="__parent.isOnline == true"
+                  colspan="6">
+            <meta>
+                <title>sudcms.location</title>
+                <info_text>sudcms.seo.importantInfo</info_text>
+            </meta>
+        </property>
+
+        <property name="locationUrl" type="url"
+                  visibleCondition="__parent.isOnline == true" disabledCondition="__parent.isOnline == false"
+                  colspan="6">
+            <meta>
+                <title>sudcms.location</title>
+                <info_text>sudcms.seo.importantInfo</info_text>
+            </meta>
+
+            <params>
+                <param name="defaults" type="collection">
+                    <param name="scheme" value="https://"/>
+                </param>
+
+                <param name="schemes" type="collection">
+                    <param name="http://"/>
+                    <param name="https://"/>
+                </param>
+            </params>
+        </property>
+
+        <block name="organizer" default-type="custom" minOccurs="1" maxOccurs="1">
+            <meta>
+                <title>sudcms.organizer.</title>
+            </meta>
+
+            <params>
+                <param name="add_button_text">
+                    <meta>
+                        <title>sudcms.organizer.add</title>
+                    </meta>
+                </param>
+                <param name="movable" value="false"/>
+                <param name="collapsable" value="false"/>
+            </params>
+
+            <types>
+                <type name="custom">
+                    <meta>
+                        <title>sudcms.organizer.create</title>
+                    </meta>
+                    <properties>
+                        <property name="custom" type="text_line" mandatory="true">
+                            <meta>
+                                <title>sudcms.organizer.custom</title>
+                                <info_text>sudcms.organizer.customInfo</info_text>
+                            </meta>
+                            <params>
+                                <param name="min_length" value="3"/>
+                            </params>
+                        </property>
+                    </properties>
+                </type>
+                <type name="contact">
+                    <meta>
+                        <title>sudcms.organizer.select_contact</title>
+                    </meta>
+                    <properties>
+                        <property name="contact" type="single_contact_selection" mandatory="true">
+                            <meta>
+                                <title>sudcms.organizer.contact</title>
+                            </meta>
+                        </property>
+                    </properties>
+                </type>
+                <type name="organization">
+                    <meta>
+                        <title>sudcms.organizer.select_organization</title>
+                    </meta>
+                    <properties>
+                        <property name="organization" type="single_account_selection" mandatory="true">
+                            <meta>
+                                <title>sudcms.organizer.organization</title>
+                            </meta>
+                        </property>
+                    </properties>
+                </type>
+            </types>
+        </block>
+
         <section name="" visibleCondition="id">
             <properties>
-                <property name="isOnline" type="checkbox" colspan="6">
-                    <meta>
-                        <title>sudcms.event.isOnline</title>
-                        <info_text>sudcms.event.isOnlineInfo</info_text>
-                    </meta>
-                </property>
-
-                <property name="location" type="location"
-                          visibleCondition="__parent.isOnline == false" disabledCondition="__parent.isOnline == true"
-                          colspan="6">
-                    <meta>
-                        <title>sudcms.location</title>
-                        <info_text>sudcms.seo.importantInfo</info_text>
-                    </meta>
-                </property>
-
-                <property name="locationUrl" type="url"
-                          visibleCondition="__parent.isOnline == true" disabledCondition="__parent.isOnline == false"
-                          colspan="6">
-                    <meta>
-                        <title>sudcms.location</title>
-                        <info_text>sudcms.seo.importantInfo</info_text>
-                    </meta>
-
-                    <params>
-                        <param name="defaults" type="collection">
-                            <param name="scheme" value="https://"/>
-                        </param>
-
-                        <param name="schemes" type="collection">
-                            <param name="http://"/>
-                            <param name="https://"/>
-                        </param>
-                    </params>
-                </property>
-
-                <block name="organizer" default-type="customOrganizer" minOccurs="1" maxOccurs="1">
-                    <meta>
-                        <title>sudcms.organizer.</title>
-                    </meta>
-
-                    <params>
-                        <param name="add_button_text">
-                            <meta>
-                                <title>sudcms.organizer.add</title>
-                            </meta>
-                        </param>
-                        <param name="movable" value="false"/>
-                        <param name="collapsable" value="false"/>
-                    </params>
-
-                    <types>
-                        <type name="customOrganizer">
-                            <meta>
-                                <title>sudcms.organizer.create</title>
-                            </meta>
-                            <properties>
-                                <property name="customOrganizer" type="text_line">
-                                    <meta>
-                                        <title>sudcms.organizer.</title>
-                                        <info_text>sudcms.organizer.customOrganizerInfo</info_text>
-                                    </meta>
-                                    <params>
-                                        <param name="min_length" value="3"/>
-                                    </params>
-                                </property>
-                            </properties>
-                        </type>
-                        <type name="contactOrganizer">
-                            <meta>
-                                <title>sudcms.organizer.select</title>
-                            </meta>
-                            <properties>
-                                <property name="contactOrganizer" type="contact_account_selection">
-                                    <meta>
-                                        <title>sudcms.organizer.</title>
-                                    </meta>
-                                    <params>
-                                        <param name="min" value="1"/>
-                                        <param name="max" value="1"/>
-                                    </params>
-                                </property>
-                            </properties>
-                        </type>
-                    </types>
-                </block>
-
-                <property name="image" type="media_selection">
-                    <meta>
-                        <title>sudcms.illustration_image</title>
-                    </meta>
-                    <params>
-                        <param name="mediaType" value="image"/>
-                    </params>
-                </property>
-
                 <xi:include href="../fragments/blocks.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
                               xpointer(/sulu:properties/sulu:block[@name='blocks'])"/>
             </properties>

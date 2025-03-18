@@ -27,6 +27,12 @@
             </params>
         </property>
 
+        <property name="backgroundColor" type="website_settings_colors_picker" colspan="6" mandatory="true">
+            <meta>
+                <title>sudcms.website_background_color</title>
+            </meta>
+        </property>
+
         <section name="fancyBox">
             <meta>
                 <title>sudcms.website_settings.fancyBox</title>

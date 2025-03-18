@@ -1,9 +1,12 @@
 import {observer} from 'mobx-react';
 import React, {Component} from 'react';
+import classNames from 'classnames';
 import {RadioGroup, Radio} from 'sulu-admin-bundle/components/Radio';
 import Select from 'sulu-admin-bundle/components/Select'
+import {translate} from 'sulu-admin-bundle/utils';
 import './ColorPickerField.scss';
 import CustomOption from "./CustomOption";
+import optionStyles from './options.scss';
 
 const getBackgroundStyle = (colors) => {
 	const colorCount = colors.length;
@@ -76,17 +79,45 @@ class ColorPickerField extends Component {
 			radioArray.push(label);
 			radiogroup[i].parentElement.parentElement.parentElement.classList.add("radio-container");
 			for (let j = 0; j < radioArray[i].length; j++) {
-				radioArray[i][j].children[0].style = getBackgroundStyle(this.colorlist[j]["value"]);
+				if (this.colorlist[j] !== undefined) {
+					radioArray[i][j].children[0].style = getBackgroundStyle(this.colorlist[j]["value"]);
+				}
 			}
 		}
 	}
 
 	render() {
 		const {colors} = this.state;
-		const {value, getColorValue} = this.props;
+		const {value, getColorValue, minOccurs} = this.props;
 		const colorlist = [];
 		this.colorlist = [];
 		let currentColor = null;
+
+		const spanClass = classNames(
+			optionStyles.colorRectangleSelected
+		);
+
+		if (value === null || value === undefined) {
+			currentColor = translate('sulu_admin.none_selected');
+		}
+
+		if ((minOccurs === 0 || minOccurs === null) && colors && colors.length > 6) {
+			// Add Custom Option with NULL value
+			colorlist.push(
+				<CustomOption
+					key={"null"}
+					value={null}
+					anchorWidth={0}
+					disabled={false}
+					selected={value === null}
+					selectedVisualization="icon"
+					onClick={this.handleChange}
+					color={""}
+					text={translate('sulu_admin.none_selected')}
+				>
+				</CustomOption>
+			);
+		}
 
 		if (colors && colors.length <= 6) {
 			colors.forEach((item, index) => {
@@ -106,7 +137,8 @@ class ColorPickerField extends Component {
 			colors.forEach((item, index) => {
 				const colorValue = getColorValue(item);
 				if (value === item.id) {
-					currentColor = colorValue;
+					// currentColor = colorValue;
+					currentColor = <span style={{backgroundColor: colorValue}} className={spanClass}></span>;
 				}
 				this.colorlist.push({index: item.id, value: colorValue});
 				colorlist.push(

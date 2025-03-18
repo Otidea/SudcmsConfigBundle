@@ -1,16 +1,16 @@
 {% block hero_section %}
-
-	{% set backgroundImage = "style=\"background-image: url('/images/hero-default.jpg')\"" %}
+	{% set image = content.hero_section_image|default(sulu_resolve_media(website_settings.general.defaultImage, app.request.locale)) %}
+	{% set backgroundImage = "style=\"background-image: url('" ~ image.thumbnails["1920x"] ~ "')\"" %}
 	{% set focus = "" %}
 
 	{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
-		{% set backgroundImage = "style=\"background-image: url('" ~ content.hero_section_image.url ~ "')\"" %}
-		{% if content.hero_section_image.fileVersion.focusPointX %}
-			{% set focus = "focus-bg-" ~ content.hero_section_image.fileVersion.focusPointX ~ "-" ~ content.hero_section_image.fileVersion.focusPointY %}
+		{% if image.fileVersion.focusPointX %}
+			{% set focus = "focus-bg-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 		{% endif %}
 	{% endif %}
 
-	<div class="bg-white{{ " " ~ focus }}" {{ backgroundImage|raw }}>
+	<div
+		class="bg-white {{ focus }} bg-cover" {{ backgroundImage|raw }}>
 		<div class="relative isolate px-6 pt-14 lg:px-8">
 			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
 				<div class="text-center">
@@ -39,6 +39,26 @@
 									</svg>
 								{% endif %}
 							{% endfor %}
+							{% if additional_breadcrumb_datas is defined and additional_breadcrumb_datas|length > 0 %}
+								{% for additional_breadcrumb_data in additional_breadcrumb_datas %}
+									<svg class="w-4 h-4 text-gray-500"
+										 aria-hidden="true"
+										 xmlns="http://www.w3.org/2000/svg"
+										 fill="none"
+										 viewBox="0 0 24 24">
+										<path
+											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : 'white' }}"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="2"
+											d="M9 5l7 7-7 7"/>
+									</svg>
+									<a href="{{ additional_breadcrumb_data.url }}"
+									   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : 'white' }}">
+										{{ additional_breadcrumb_data.title }}
+									</a>
+								{% endfor %}
+							{% endif %}
 						</div>
 					{% endif %}
 				</div>

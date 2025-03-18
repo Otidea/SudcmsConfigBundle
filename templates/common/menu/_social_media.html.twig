@@ -1,0 +1,18 @@
+{% for social_media in social_medias.content.blocks_social_medias %}
+
+	{% set image = null %}
+	{% if social_media.icon is defined and social_media.icon %}
+		{% set image = sulu_resolve_media(social_media.icon, app.request.locale) %}
+	{% endif %}
+	
+	{% if social_media.url is not empty and social_media.url is not null and (image or (social_media.fa_icon and social_media.fa_icon != '')) %}
+		<a href="{{ social_media.url }}" target="_blank" rel="noopener noreferrer"
+		   class="cursor-pointer {{ 'hover:text-' ~ website_settings.menu.socialMediaHoverColor.name ?? 'white' ~ ' text-' ~ website_settings.menu.socialMediaColor.name ?? 'black' }} {{ pictoSize ?? 'w-8 h-8' }}">
+			{% if image %}
+				<img src="{{ image.thumbnails["sulu-50x50"] }}" alt="{{ social_media.name }}"/>
+			{% else %}
+				{{ social_media.fa_icon|raw }}
+			{% endif %}
+		</a>
+	{% endif %}
+{% endfor %}

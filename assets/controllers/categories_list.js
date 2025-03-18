@@ -3,26 +3,36 @@ import {Controller} from '@hotwired/stimulus';
 export default class extends Controller {
 	connect() {
 		const clearBtn = this.element.querySelector('#categories-list-clear');
-		clearBtn.addEventListener('click', () => {
-			const clearSelectBtn = HSSelect.getInstance('#multi-cond-count', true)
+		const searchBtn = this.element.querySelector('#categories-list-search');
+		const select = this.element.querySelector('#multi-cond-count');
+		let cards = document.querySelectorAll('[data-grid-card]');
 
-			clearSelectBtn.element.setValue([])
+
+		clearBtn.addEventListener('click', () => {
+			let selected = Array.from(select.selectedOptions).map(option => option.value);
+			const url = new URL(window.location.href);
+
+			if (selected.length > 0) {
+				url.searchParams.delete('categories');
+				url.searchParams.set('page', '1');
+				window.location.href = url.toString();
+			}
 		})
 
-		const select = this.element.querySelector('#multi-cond-count');
-		let cards = document.querySelectorAll('div[data-grid-card]');
-
-		select.addEventListener('change', () => {
-			const selected = Array.from(select.selectedOptions).map(option => option.value);
-
+		searchBtn.addEventListener('click', () => {
+			let selected = Array.from(select.selectedOptions).map(option => option.value);
 			cards.forEach(card => {
-				const categs = JSON.parse(card.dataset.categs); // Tableau d'ID de la carte
-
-				// Vérifie s'il y a au moins une correspondance entre les catégories sélectionnées et celles de la carte
+				const categs = JSON.parse(card.dataset.categs);
 				const containsAny = selected.some(val => categs.includes(parseInt(val, 10)));
 
-				// Affiche ou cache la carte en fonction de la correspondance
 				card.style.display = containsAny || selected.length === 0 ? 'block' : 'none';
+
+				if (containsAny) {
+					const url = new URL(window.location.href);
+					url.searchParams.set('page', '1');
+					url.searchParams.set('categories', selected.join(','));
+					window.location.href = url.toString();
+				}
 			});
 		});
 	}

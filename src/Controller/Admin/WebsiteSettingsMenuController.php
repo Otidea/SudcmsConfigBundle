@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Admin;
 
@@ -9,7 +9,10 @@ use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
+use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
+use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,6 +29,27 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     typeMenu: string,
  *     activateClickParentPageMenu: bool,
  *     nbChildInMenu: int,
+ *     navbarBackgroundColor: int,
+ *     backgroundColor: int,
+ *     secondBackgroundColor: int,
+ *     thirdBackgroundColor: int,
+ *     dividerColor: int,
+ *     displayLogoDesktop: bool,
+ *     displayLogoMobile: bool,
+ *     displayName: bool,
+ *     textColor: int,
+ *     secondTextColor: int,
+ *     textBackgroundHoverColor: int,
+ *     secondTextBackgroundHoverColor: int,
+ *     textHoverColor: int,
+ *     secondTextHoverColor:
+ *     burgerOpenColor: int,
+ *     burgerCloseColor: int,
+ *     socialMediaColor: int,
+ *     socialMediaHoverColor: int,
+ *     socialMediaBackgroundColor: int,
+ *     displaySocialMediaInNavbar: bool,
+ *     image: array{id: int}|null,
  * }
  */
 class WebsiteSettingsMenuController extends AbstractRestController implements
@@ -34,8 +58,9 @@ class WebsiteSettingsMenuController extends AbstractRestController implements
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly ViewHandlerInterface $viewHandler,
+        private readonly MediaManagerInterface $mediaManager,
         private readonly ?TokenStorageInterface $tokenStorage,
+        private readonly ViewHandlerInterface $viewHandler,
     ) {
         parent::__construct($viewHandler, $tokenStorage);
     }
@@ -91,12 +116,37 @@ class WebsiteSettingsMenuController extends AbstractRestController implements
     public function getDataForEntity(
         WebsiteSettingsMenu $entity,
     ): array {
+        $image = $entity->getImage();
+
         return [
             'id' => $entity->getId(),
             'animationMenu' => $entity->getAnimationMenu(),
             'typeMenu' => $entity->getTypeMenu(),
             'activateClickParentPageMenu' => $entity->getActivateClickParentPageMenu(),
             'nbChildInMenu' => $entity->getNbChildInMenu(),
+            'navbarBackgroundColor' => $entity->getNavbarBackgroundColor()?->getId(),
+            'backgroundColor' => $entity->getBackgroundColor()?->getId(),
+            'secondBackgroundColor' => $entity->getSecondBackgroundColor()?->getId(),
+            'thirdBackgroundColor' => $entity->getThirdBackgroundColor()?->getId(),
+            'dividerColor' => $entity->getDividerColor()?->getId(),
+            'displayLogoDesktop' => $entity->getDisplayLogoDesktop(),
+            'displayLogoMobile' => $entity->getDisplayLogoMobile(),
+            'displayName' => $entity->getDisplayName(),
+            'textColor' => $entity->getTextColor()?->getId(),
+            'secondTextColor' => $entity->getSecondTextColor()?->getId(),
+            'textBackgroundHoverColor' => $entity->getTextBackgroundHoverColor()?->getId(),
+            'secondTextBackgroundHoverColor' => $entity->getSecondTextBackgroundHoverColor()?->getId(),
+            'textHoverColor' => $entity->getTextHoverColor()?->getId(),
+            'secondTextHoverColor' => $entity->getSecondTextHoverColor()?->getId(),
+            'burgerOpenColor' => $entity->getBurgerOpenColor()?->getId(),
+            'burgerCloseColor' => $entity->getBurgerCloseColor()?->getId(),
+            'socialMediaColor' => $entity->getSocialMediaColor()?->getId(),
+            'socialMediaHoverColor' => $entity->getSocialMediaHoverColor()?->getId(),
+            'socialMediaBackgroundColor' => $entity->getSocialMediaBackgroundColor()?->getId(),
+            'displaySocialMediaInNavbar' => $entity->getDisplaySocialMediaInNavbar(),
+            'image' => $image instanceof MediaInterface
+                ? ['id' => $image->getId()]
+                : null,
         ];
     }
 
@@ -105,10 +155,71 @@ class WebsiteSettingsMenuController extends AbstractRestController implements
      */
     public function mapDataToEntity(array $data, WebsiteSettingsMenu $entity): void
     {
+        $imageId = $data['image']['id'] ?? null;
+
         $entity->setAnimationMenu($data['animationMenu'] ?? null);
         $entity->setTypeMenu($data['typeMenu'] ?? null);
         $entity->setActivateClickParentPageMenu($data['activateClickParentPageMenu'] ?? null);
         $entity->setNbChildInMenu($data['nbChildInMenu'] ?? null);
+        $entity->setNavbarBackgroundColor(
+            $data['navbarBackgroundColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['navbarBackgroundColor']
+            ) : null
+        );
+        $entity->setBackgroundColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor'])
+        );
+        $entity->setSecondBackgroundColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondBackgroundColor'])
+        );
+        $entity->setThirdBackgroundColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['thirdBackgroundColor'])
+        );
+        $entity->setDividerColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['dividerColor'])
+        );
+        $entity->setDisplayLogoDesktop($data['displayLogoDesktop'] ?? null);
+        $entity->setDisplayLogoMobile($data['displayLogoMobile'] ?? null);
+        $entity->setDisplayName($data['displayName'] ?? null);
+        $entity->setTextColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textColor'])
+        );
+        $entity->setSecondTextColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondTextColor'])
+        );
+        $entity->setTextBackgroundHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textBackgroundHoverColor'])
+        );
+        $entity->setSecondTextBackgroundHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['secondTextBackgroundHoverColor']
+            )
+        );
+        $entity->setTextHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textHoverColor'])
+        );
+        $entity->setSecondTextHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondTextHoverColor'])
+        );
+        $entity->setBurgerOpenColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['burgerOpenColor'])
+        );
+        $entity->setBurgerCloseColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['burgerCloseColor'])
+        );
+        $entity->setSocialMediaColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['socialMediaColor'])
+        );
+        $entity->setSocialMediaHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['socialMediaHoverColor'])
+        );
+        $entity->setSocialMediaBackgroundColor(
+            $data['socialMediaBackgroundColor'] ? $this->entityManager->getRepository(
+                WebsiteSettingsColors::class
+            )->find($data['socialMediaBackgroundColor']) : null
+        );
+        $entity->setDisplaySocialMediaInNavbar($data['displaySocialMediaInNavbar'] ?? true);
+        $entity->setImage($imageId ? $this->mediaManager->getEntityById($imageId) : null);
     }
 
     public function getSecurityContext(): string

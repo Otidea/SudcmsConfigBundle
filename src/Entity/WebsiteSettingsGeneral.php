@@ -36,6 +36,10 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => true])]
     private bool $breadcrumb = true;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteBackground')]
+    #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $backgroundColor = null;
+
     #[ORM\ManyToOne(targetEntity: MediaInterface::class)]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?MediaInterface $defaultImage = null;
@@ -72,6 +76,18 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setBreadcrumb(bool $breadcrumb): void
     {
         $this->breadcrumb = $breadcrumb;
+    }
+
+    public function getBackgroundColor(): ?WebsiteSettingsColors
+    {
+        return $this->backgroundColor;
+    }
+
+    public function setBackgroundColor(?WebsiteSettingsColors $backgroundColor): self
+    {
+        $this->backgroundColor = $backgroundColor;
+
+        return $this;
     }
 
     public function getDefaultImage(): ?MediaInterface

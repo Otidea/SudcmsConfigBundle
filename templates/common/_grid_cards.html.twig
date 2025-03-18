@@ -1,18 +1,80 @@
+{% set currentPage = app.request.query.get('page')|default(1) %}
+{% set selectedCategories = app.request.query.get('categories')|default('') %}
+{% set selectedCategories = selectedCategories ? selectedCategories|split(',') : [] %}
+{% set cardsPerPage = 4 %}
+
+{# Filtrer les cartes par catégories sélectionnées #}
+{% set filteredCards = [] %}
+{% if selectedCategories|length > 0 %}
+	{% for card in cards %}
+		{% set isMatching = false %}
+		{% for categId in card.categsId %}
+			{% if categId in selectedCategories %}
+				{% set isMatching = true %}
+			{% endif %}
+		{% endfor %}
+		{% if isMatching %}
+			{% set filteredCards = filteredCards|merge([card]) %}
+		{% endif %}
+	{% endfor %}
+{% else %}
+	{% set filteredCards = cards %}
+{% endif %}
+
+{# Calculer le total des cartes et des pages #}
+{% set totalCards = filteredCards|length %}
+{% set totalPages = (totalCards / cardsPerPage)|round(0, 'ceil') %}
+
+{# Sécuriser l'index de départ et éviter les débordements #}
+{% set startIndex = (currentPage - 1) * cardsPerPage %}
+{% if startIndex >= totalCards %}
+	{% set startIndex = 0 %}
+{% endif %}
+
+{# Découpe propre du tableau après filtrage #}
+{% set paginatedCards = filteredCards|slice(startIndex, cardsPerPage) %}
+
 <div
 	id="grid-cards"
 	class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
 >
-	{% for card in cards %}
-		{% if not app.request.query.get('categories') or app.request.query.get('categories') in card.categsId %}
-			{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
-				'categsId': card.categsId,
-				'title': card.title,
-				'description': card.description,
-				'content_url': card.content_url,
-				'media': card.media,
-				"more_button": card.more_button,
-				'see_more': card.see_more
-			} only %}
-		{% endif %}
+	{% for card in paginatedCards %}
+		{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
+			'categsId': card.categsId,
+			'title': card.title,
+			'description': card.description,
+			'content_url': card.content_url,
+			'media': card.media,
+			"more_button": card.more_button,
+			'see_more': card.see_more
+		} only %}
 	{% endfor %}
+</div>
+
+<div class="container mx-auto flex flex-wrap justify-center items-center w-full my-8">
+	<nav aria-label="Page navigation example">
+		<ul class="inline-flex -space-x-px text-base h-10 ml-0 !list-none">
+			<li>
+				<a href="?page={{ currentPage > 1 ? currentPage - 1 : 1 }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
+				   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
+					{{ 'sudcms.previous'|trans }}
+				</a>
+			</li>
+
+			{% for i in 1..totalPages %}
+				<li>
+					<a href="?page={{ i }}"
+					   {% if currentPage == i %}aria-current="page"{% endif %}
+					   class="flex items-center justify-center px-4 h-10 border border-gray-300 {% if currentPage == i %}text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-700{% else %}leading-tight text-gray-500 bg-white hover:bg-gray-100 hover:text-gray-700{% endif %}">{{ i }}</a>
+				</li>
+			{% endfor %}
+
+			<li>
+				<a href="?page={{ currentPage < totalPages ? currentPage + 1 : totalPages }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
+				   class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
+					{{ 'sudcms.next'|trans }}
+				</a>
+			</li>
+		</ul>
+	</nav>
 </div>

@@ -1,0 +1,73 @@
+{% macro render_menu(menu, level, settings) %}
+	<li
+		data-id="{{ menu.id }}"
+		class="mobile-panel-next-button border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is odd %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
+	>
+		{% if menu.children|length > 0 %}
+			<button type="button" class="w-full h-full flex items-center justify-start gap-4 px-4 py-4 uppercase">
+				{{ menu.title }}
+				<span class="icon-[tabler--chevron-right] size-4 animate-ping"></span>
+			</button>
+		{% else %}
+			<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
+			   class="h-full flex items-center justify-start px-4 py-4 uppercase">
+				{{ menu.title }}
+			</a>
+		{% endif %}
+	</li>
+
+	{% if menu.children|length > 0 %}
+		<div
+			id="mobile-panel-menu-{{ menu.id }}"
+			class="{{ website_settings.menu.navbarBackgroundColor ? 'top-16' : 'top-0 pt-16' }} fixed flex flex-col gap-0 lg:hidden w-full h-full bg-{{ website_settings.menu.thirdBackgroundColor.name ?? 'white' }} menu p-0 menu-hidden-{{ website_settings.menu.animationMenu }} rounded-none z-40"
+		>
+			<ul class="!list-none ms-0 {% if level is even %}text-{{ website_settings.menu.textColor.name ?? 'white' }} bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }}{% else %}text-{{ website_settings.menu.secondTextColor.name ?? 'white' }} bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}{% endif %} overflow-y-auto">
+				<li class="mobile-panel-back-button border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
+					<button type="button"
+							class="w-full h-full flex items-center justify-start gap-4 px-4 py-4 uppercase">
+						<span class="icon-[tabler--chevron-left] size-4 animate-ping"></span>
+						{{ 'sudcms.back'|trans }}
+					</button>
+				</li>
+
+				{% if settings.menu.activateClickParentPageMenu %}
+					<li class="text-2xl border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
+						<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
+						   class="h-full flex items-center justify-start px-4 py-4 uppercase">
+							{{ menu.title }}
+						</a>
+					</li>
+				{% endif %}
+
+				{% for child in menu.children %}
+					{{ _self.render_menu(child, level + 1, settings) }}
+				{% endfor %}
+			</ul>
+		</div>
+	{% endif %}
+{% endmacro %}
+
+{% import _self as menu_macros %}
+
+<div id="mobile-menu"
+	 class="{{ website_settings.menu.navbarBackgroundColor ? 'top-16' : 'top-0 pt-16' }} fixed flex flex-col gap-0 lg:hidden w-full h-full bg-{{ website_settings.menu.thirdBackgroundColor.name ?? 'white' }} menu p-0 menu-hidden-{{ website_settings.menu.animationMenu }} rounded-none z-40"
+>
+	<ul {{ stimulus_controller('otd/sudcms-config-bundle/mobile_panel_menu') }}
+		data-animation="{{ website_settings.menu.animationMenu }}"
+		data-number-of-levels="{{ numberOfLevels }}"
+		class="!list-none ms-0 text-{{ website_settings.menu.textColor.name ?? 'white' }} bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }} overflow-y-auto">
+
+		{% for menu in menus %}
+			{{ menu_macros.render_menu(menu, 1, website_settings) }}
+		{% endfor %}
+	</ul>
+
+	{% if social_medias %}
+		<div
+			class="w-full bg-{{ website_settings.menu.socialMediaBackgroundColor.name ?? 'my-auto' }} p-8 flex justify-center gap-4">
+			{% include '@OtdSudcmsConfig/common/menu/_social_media.html.twig' with {
+				'social_medias': social_medias
+			} %}
+		</div>
+	{% endif %}
+</div>

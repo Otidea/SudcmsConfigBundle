@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle;
 
+use Otd\SudcmsConfigBundle\Entity\Contact;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
@@ -213,6 +214,21 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                                 'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneral::ROUTE_KEY,
                             ],
                         ],
+                        Contact::RESOURCE_KEY_SEO => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . Contact::ROUTE_KEY_SEO,
+                            ],
+                        ],
+                        Contact::RESOURCE_KEY_EXCERPT => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . Contact::ROUTE_KEY_EXCERPT,
+                            ],
+                        ],
+                        Contact::RESOURCE_KEY_CONTENT => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . Contact::ROUTE_KEY_CONTENT,
+                            ],
+                        ],
                     ],
                 ],
             );
@@ -236,6 +252,28 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                     ],
                 ],
             ],
+        );
+
+        $builder->prependExtensionConfig(
+            'sulu_contact',
+            [
+                'objects' => [
+                    'contact' => [
+                        'model' => Contact::class,
+                    ],
+                ]
+            ]
+        );
+
+        $builder->prependExtensionConfig(
+            'sulu_route',
+            [
+                'mappings' => [
+                    Contact::class => [
+                        'resource_key' => Contact::RESOURCE_KEY_CONTENT,
+                    ]
+                ],
+            ]
         );
     }
 }

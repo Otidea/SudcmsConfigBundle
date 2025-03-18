@@ -54,21 +54,23 @@
                             </meta>
                         </property>
 
-                        <property name="icon" colspan="3" type="single_media_selection">
+                        <property name="icon" colspan="6" type="single_media_selection">
                             <meta>
                                 <title lang="fr">Icon</title>
                                 <title lang="en">Icon</title>
                             </meta>
                         </property>
 
-                        <property name="fa_icon" colspan="3" type="text_line">
+                        <property name="fa_icon" colspan="6" type="text_line">
                             <meta>
                                 <title lang="fr">Icon Font Awesome</title>
                                 <title lang="en">Font Awesome Icon</title>
+                                <info_text lang="fr">Ajouter les classes w-8 et h-8</info_text>
+                                <info_text lang="en">Add the classes w-8 and h-8</info_text>
                             </meta>
                         </property>
 
-                        <property name="url" colspan="9" type="url" mandatory="true">
+                        <property name="url" type="url" mandatory="true">
                             <meta>
                                 <title lang="fr">Url</title>
                                 <title lang="en">Url</title>

@@ -8,13 +8,13 @@
 {% block content %}
 	{% if content.categories is defined %}
 		{% include '@OtdSudcmsConfig/common/_catagories_list.html.twig' with {
-			'categKey': 'address_book'
+			'categKey': 'address_book',
+			'categories': content.categories
 		} %}
 	{% endif %}
 
 	{% set cards = [] %}
 	{% for contact in content.contacts %}
-
 		{% set title = '' %}
 		{% set description = '' %}
 		{% set media = null %}
@@ -39,15 +39,23 @@
 			{% set categsId = categsId|merge([category]) %}
 		{% endfor %}
 
+		{% set contactName = contact.fullName is defined ? contact.fullName : contact.name %}
+		{% set contactNameUrl = contactName|replace({' ' : '-', '&' : ''})|lower %}
+		{% set contactNameUrl = contactNameUrl|trim('-') %}
 
 		{% set cards = cards|merge([{
 			'categsId': categsId,
 			'title': title,
 			'description': description,
-			'content_url': '',
+			'content_url': content.contactCardIsActive ? path('otd_sudcmsconfig_website_address_book_card', {
+				'baseUrl': app.request.attributes.get('_route_params').structure is not defined ?: app.request.attributes.get('_route_params').structure.getProperty('url').value|slice(1),
+				'type': contact.fullName is defined ? 'sudcms.address_book.url_contact'|trans : 'sudcms.address_book.url_account'|trans,
+				'fullName': contactNameUrl,
+				'id': contact.id
+			}) : '',
 			'media': media,
 			"more_button": '',
-			'see_more': false
+			'see_more': content.contactCardIsActive ? true : false
 		}]) %}
 	{% endfor %}
 

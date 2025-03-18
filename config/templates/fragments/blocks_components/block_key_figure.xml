@@ -19,9 +19,9 @@
         <types>
             <type name="key-figure">
                 <properties>
-                    <property name="image" type="media_selection">
+                    <property name="image" type="single_media_selection">
                         <meta>
-                            <title>sudcms.images</title>
+                            <title>sudcms.image</title>
                         </meta>
 
                         <tag name="sulu.block_preview" priority="512"/>
