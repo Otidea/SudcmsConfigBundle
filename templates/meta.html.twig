@@ -1,5 +1,6 @@
 {%- apply spaceless %}
-	{% set metasData = sulu_snippet_load_by_area('metas_settings').content %}
+	{% set metasSettings = sulu_snippet_load_by_area('metas_settings') %}
+	{% set metasData = metasSettings ? metasSettings.content : null %}
 	{% set metaPublisher = metasData.publisher|default('') %}
 	{% set metaClientName = metasData.author_name|default('') %}
 	{% set metaCopyright = metasData.copyright|default('') %}
@@ -10,7 +11,7 @@
 	{% set metaUrl = app.request.uri %}
 
 	{# Get meta title #}
-	{% set metaTitle = extension.seo.title|default((content.title ~ ' | ' ~ metasData.meta_title)|default(app.request.pathInfo|split('/')|last|replace({'-': '_'})|humanize)|default('')) %}
+	{% set metaTitle = extension.seo.title|default((content.title ~ ' | ' ~ metasData.meta_title|default(''))|default(app.request.pathInfo|split('/')|last|replace({'-': '_'})|humanize)|default('')) %}
 
 	{# Get meta description #}
 	{% set metaDescription = extension.seo.description|default(content.description|default('')|striptags) %}

@@ -13,12 +13,12 @@
 		"@type": "Place",
 		"address": {
 			"@type": "PostalAddress",
-			"addressLocality": content.location.town,
-			"postalCode": content.location.code,
-			"streetAddress": content.location.street,
-			"addressCountry": content.location.country
+			"addressLocality": content.location ? content.location.town : "",
+			"postalCode": content.location ? content.location.code : "",
+			"streetAddress": content.location ? content.location.street : "",
+			"addressCountry": content.location ? content.location.country : ""
 		},
-		"name": content.location.title
+		"name": content.location ? content.location.title : ""
 	} %}
 {% endif %}
 

@@ -19,36 +19,36 @@ export default class extends Controller {
 
 			if (this.element.classList.contains('tham-active')) {
 				body.classList.add('overflow-hidden');
-				halfscreenMenuLeft.classList.toggle('menu-hidden-left-to-right');
-				halfscreenMenuRight.classList.toggle('menu-hidden-right-to-left');
-				mobileMenu.classList.toggle('menu-hidden-' + animationMenu);
-				burgerButtonMenuIcon.classList.remove(burgerOpenButtonColor);
-				burgerButtonMenuIcon.classList.add(burgerCloseButtonColor);
+				halfscreenMenuLeft?.classList.toggle('menu-hidden-left-to-right');
+				halfscreenMenuRight?.classList.toggle('menu-hidden-right-to-left');
+				mobileMenu?.classList.toggle('menu-hidden-' + animationMenu);
+				burgerButtonMenuIcon?.classList.remove(burgerOpenButtonColor);
+				burgerButtonMenuIcon?.classList.add(burgerCloseButtonColor);
 
 				if (window.innerWidth >= 1024) {
 					if (navbarBackground) {
 						this.element.parentElement.parentElement.classList.remove(navbarBackground);
 					}
 
-					closeLogo.classList.toggle('hidden');
-					navbarSocialMedias.classList.add('lg:hidden');
+					closeLogo?.classList.toggle('hidden');
+					navbarSocialMedias?.classList.add('lg:hidden');
 					this.element.parentElement.parentElement.classList.remove('justify-between');
 					this.element.parentElement.parentElement.classList.add('justify-end');
 				}
 			} else {
-				halfscreenMenuLeft.classList.toggle('menu-hidden-left-to-right');
-				halfscreenMenuRight.classList.toggle('menu-hidden-right-to-left');
-				mobileMenu.classList.add('menu-hidden-' + animationMenu);
-				burgerButtonMenuIcon.classList.remove(burgerCloseButtonColor);
-				burgerButtonMenuIcon.classList.add(burgerOpenButtonColor);
+				halfscreenMenuLeft?.classList.toggle('menu-hidden-left-to-right');
+				halfscreenMenuRight?.classList.toggle('menu-hidden-right-to-left');
+				mobileMenu?.classList.add('menu-hidden-' + animationMenu);
+				burgerButtonMenuIcon?.classList.remove(burgerCloseButtonColor);
+				burgerButtonMenuIcon?.classList.add(burgerOpenButtonColor);
 
 				if (window.innerWidth >= 1024) {
 					if (navbarBackground) {
 						this.element.parentElement.parentElement.classList.add(navbarBackground);
 					}
 
-					closeLogo.classList.toggle('hidden');
-					navbarSocialMedias.classList.remove('lg:hidden');
+					closeLogo?.classList.toggle('hidden');
+					navbarSocialMedias?.classList.remove('lg:hidden');
 					this.element.parentElement.parentElement.classList.remove('justify-end');
 					this.element.parentElement.parentElement.classList.add('justify-between');
 				}

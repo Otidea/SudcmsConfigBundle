@@ -81,6 +81,17 @@ class ColorPickerField extends Component {
 			for (let j = 0; j < radioArray[i].length; j++) {
 				if (this.colorlist[j] !== undefined) {
 					radioArray[i][j].children[0].style = getBackgroundStyle(this.colorlist[j]["value"]);
+				} else {
+					// Attribuer le style CSS de la croix rouge
+					radioArray[i][j].children[0].style = `
+						background: white;
+						background-image:
+							linear-gradient(45deg, transparent 47%, red 47%, red 53%, transparent 53%),
+							linear-gradient(-45deg, transparent 47%, red 47%, red 53%, transparent 53%);
+						background-size: 100% 100%;
+						background-position: center;
+						background-repeat: no-repeat;
+					`;
 				}
 			}
 		}
@@ -93,33 +104,15 @@ class ColorPickerField extends Component {
 		this.colorlist = [];
 		let currentColor = null;
 
+		if (value === null || value === undefined) {
+			this.handleChange("none");
+		}
+
 		const spanClass = classNames(
 			optionStyles.colorRectangleSelected
 		);
 
-		if (value === null || value === undefined) {
-			currentColor = translate('sulu_admin.none_selected');
-		}
-
-		if ((minOccurs === 0 || minOccurs === null) && colors && colors.length > 6) {
-			// Add Custom Option with NULL value
-			colorlist.push(
-				<CustomOption
-					key={"null"}
-					value={null}
-					anchorWidth={0}
-					disabled={false}
-					selected={value === null}
-					selectedVisualization="icon"
-					onClick={this.handleChange}
-					color={""}
-					text={translate('sulu_admin.none_selected')}
-				>
-				</CustomOption>
-			);
-		}
-
-		if (colors && colors.length <= 6) {
+		if (colors && colors.length <= 5) {
 			colors.forEach((item, index) => {
 				const colorValue = getColorValue(item);
 				if (value === item.id) {
@@ -133,7 +126,37 @@ class ColorPickerField extends Component {
 					/>
 				);
 			});
-		} else if (colors && colors.length > 6) {
+
+			if (minOccurs === 0 || minOccurs === null) {
+				colorlist.push(
+					<Radio
+						value={"none"}
+						key={colors.length}
+					/>
+				);
+			}
+		} else if (colors && colors.length > 5) {
+			if (minOccurs === 0 || minOccurs === null) {
+				if (value === null || value === undefined || value === "none") {
+					currentColor = translate('sulu_admin.none_selected');
+				}
+				// Add Custom Option with NULL value
+				colorlist.push(
+					<CustomOption
+						key={"null"}
+						value={null}
+						anchorWidth={0}
+						disabled={false}
+						selected={value === "none"}
+						selectedVisualization="icon"
+						onClick={this.handleChange}
+						color={""}
+						text={translate('sulu_admin.none_selected')}
+					>
+					</CustomOption>
+				);
+			}
+
 			colors.forEach((item, index) => {
 				const colorValue = getColorValue(item);
 				if (value === item.id) {
@@ -159,7 +182,7 @@ class ColorPickerField extends Component {
 
 		return (
 			<>
-				{colors && colors.length <= 6 ? (
+				{colors && colors.length <= 5 ? (
 					<RadioGroup
 						value={value}
 						onChange={this.handleChange}

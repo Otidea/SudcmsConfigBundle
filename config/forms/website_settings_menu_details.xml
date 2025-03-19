@@ -212,40 +212,43 @@
                 <title>sudcms.menu.text</title>
             </meta>
             <properties>
-                <property name="textColor" type="website_settings_colors_picker" colspan="6" mandatory="true">
+                <property name="textColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
                     <meta>
                         <title>sudcms.menu.text_color</title>
                     </meta>
                 </property>
 
-                <property name="secondTextColor" type="website_settings_colors_picker" colspan="6" mandatory="true">
+                <property name="secondTextColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
                     <meta>
                         <title>sudcms.menu.second_text_color</title>
                     </meta>
                 </property>
 
                 <property name="textBackgroundHoverColor" type="website_settings_colors_picker" colspan="6"
-                          mandatory="true">
+                          mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.text_background_hover_color</title>
                     </meta>
                 </property>
 
                 <property name="secondTextBackgroundHoverColor" type="website_settings_colors_picker" colspan="6"
-                          mandatory="true">
+                          mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.second_text_background_hover_color</title>
                     </meta>
                 </property>
 
-                <property name="textHoverColor" type="website_settings_colors_picker" colspan="6" mandatory="true">
+                <property name="textHoverColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
                     <meta>
                         <title>sudcms.menu.text_hover_color</title>
                     </meta>
                 </property>
 
                 <property name="secondTextHoverColor" type="website_settings_colors_picker" colspan="6"
-                          mandatory="true">
+                          mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.second_text_hover_color</title>
                     </meta>
@@ -253,7 +256,7 @@
             </properties>
         </section>
 
-        <section name="text">
+        <section name="social_media">
             <meta>
                 <title>sudcms.menu.social_medias</title>
             </meta>
