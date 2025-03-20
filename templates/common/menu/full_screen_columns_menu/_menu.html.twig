@@ -2,10 +2,16 @@
 {% set menus = sulu_navigation_root_tree('main', 4) %}
 {% set social_medias = sulu_snippet_load_by_area('menu_social_media_links') %}
 <nav
-	class="fixed top-0 w-full flex justify-between items-center p-4 z-50 {% if website_settings.menu.navbarBackgroundColor %}bg-{{ website_settings.menu.navbarBackgroundColor.name }}{% endif %}">
-	{% if menu_logo and menu_logo.content.logo | length > 0 %}
-		<div class="me-4">
-			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+	class="fixed top-0 w-full flex justify-between items-start p-4 z-50 {% if website_settings.menu.navbarBackgroundColor %}bg-{{ website_settings.menu.navbarBackgroundColor.name }}{% endif %}">
+	{% if menu_logo and menu_logo.content.logo %}
+		<div
+			id="logo-top-left"
+			class="me-4"
+		>
+			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' with {
+				'menu_logo': menu_logo,
+				'max_height': 'max-h-[100px]'
+			} %}
 		</div>
 	{% endif %}
 

@@ -1,3 +1,4 @@
+{% set menu_logo = sulu_snippet_load_by_area('menu_logo') %}
 {% set menus = sulu_navigation_root_tree('main', 2) %}
 {% set social_medias = sulu_snippet_load_by_area('menu_social_media_links') %}
 {% set image = sulu_resolve_media(website_settings.menu.image|default(website_settings.general.defaultImage), app.request.locale) %}
@@ -6,13 +7,16 @@
 	{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 {% endif %}
 <nav
-	class="fixed top-0 w-full flex justify-between items-center p-4 z-50 transition-all duration-300 ease-in-out {% if website_settings.menu.navbarBackgroundColor %}bg-{{ website_settings.menu.navbarBackgroundColor.name }}{% endif %}">
-	{% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
+	class="fixed top-0 w-full flex justify-between items-start p-4 z-50 transition-all duration-300 ease-in-out {% if website_settings.menu.navbarBackgroundColor %}bg-{{ website_settings.menu.navbarBackgroundColor.name }}{% endif %}">
+	{% if menu_logo and menu_logo.content.logo %}
 		<div
 			id="close-menu-logo"
 			class="me-4"
 		>
-			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
+			{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' with {
+				'menu_logo': menu_logo,
+				'max_height': 'max-h-[100px]'
+			} %}
 		</div>
 	{% endif %}
 

@@ -35,14 +35,11 @@
             <tag name="sulu.node.name"/>
         </property>
 
-        <property name="logo" type="media_selection">
+        <property name="logo" type="single_media_selection">
             <meta>
                 <title lang="fr">Logo</title>
                 <title lang="en">Logo</title>
             </meta>
-            <params>
-                <param name="max" value="1"/>
-            </params>
         </property>
     </properties>
 </template>

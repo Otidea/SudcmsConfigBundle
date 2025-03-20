@@ -24,16 +24,16 @@ export default class extends Controller {
 				mobileMenu?.classList.toggle('menu-hidden-' + animationMenu);
 				burgerButtonMenuIcon?.classList.remove(burgerOpenButtonColor);
 				burgerButtonMenuIcon?.classList.add(burgerCloseButtonColor);
+				closeLogo?.classList.toggle('hidden');
+				this.element.parentElement.parentElement.classList.remove('justify-between');
+				this.element.parentElement.parentElement.classList.add('justify-end');
 
 				if (window.innerWidth >= 1024) {
 					if (navbarBackground) {
 						this.element.parentElement.parentElement.classList.remove(navbarBackground);
 					}
 
-					closeLogo?.classList.toggle('hidden');
 					navbarSocialMedias?.classList.add('lg:hidden');
-					this.element.parentElement.parentElement.classList.remove('justify-between');
-					this.element.parentElement.parentElement.classList.add('justify-end');
 				}
 			} else {
 				halfscreenMenuLeft?.classList.toggle('menu-hidden-left-to-right');
@@ -41,16 +41,16 @@ export default class extends Controller {
 				mobileMenu?.classList.add('menu-hidden-' + animationMenu);
 				burgerButtonMenuIcon?.classList.remove(burgerCloseButtonColor);
 				burgerButtonMenuIcon?.classList.add(burgerOpenButtonColor);
+				closeLogo?.classList.toggle('hidden');
+				this.element.parentElement.parentElement.classList.remove('justify-end');
+				this.element.parentElement.parentElement.classList.add('justify-between');
 
 				if (window.innerWidth >= 1024) {
 					if (navbarBackground) {
 						this.element.parentElement.parentElement.classList.add(navbarBackground);
 					}
 
-					closeLogo?.classList.toggle('hidden');
 					navbarSocialMedias?.classList.remove('lg:hidden');
-					this.element.parentElement.parentElement.classList.remove('justify-end');
-					this.element.parentElement.parentElement.classList.add('justify-between');
 				}
 
 				// On attend que l'animation soit terminée pour retirer la classe

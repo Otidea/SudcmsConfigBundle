@@ -1,7 +1,13 @@
+{% set footer_logo = sulu_snippet_load_by_area('footer_logo') %}
+{% set image = sulu_resolve_media(footer_logo.content.logo, app.request.locale) %}
+
 <a href="/" class="flex items-start space-x-3 rtl:space-x-reverse" id="logo-footer">
-	<img src="{{ sulu_snippet_load_by_area('footer_logo').content.logo[0].url }}"
-		 class="{{ logoHeight ?? 'h-8' }}"
-		 alt="{{ sulu_snippet_load_by_area('footer_logo').content.logo[0].title }}"/>
+	{% if image %}
+		<img src="{{ image.url }}"
+			 class="{{ footer_logo.content.height ?? 'h-8' }}"
+			 alt="{{ image.title }}"/>
+	{% endif %}
+
 	{% if displayLogoTitle is defined and displayLogoTitle %}
 		<span class="self-start text-2xl font-semibold whitespace-nowrap dark:text-white">SudCMS</span>
 	{% endif %}
