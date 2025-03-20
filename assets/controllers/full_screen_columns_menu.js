@@ -17,6 +17,20 @@ export default class extends Controller {
 			document.getElementById("submenu-col-2"),
 			document.getElementById("submenu-col-3")
 		];
+		const burgerButtonMenu = document.getElementById("burger-button-menu");
+		const logoTopLeft = document.getElementById("logo-top-left");
+
+		burgerButtonMenu.addEventListener("click", () => {
+			if (burgerButtonMenu.classList.contains('tham-active')) {
+				logoTopLeft.classList.add('hidden');
+				burgerButtonMenu.parentElement.parentElement.classList.remove('justify-between');
+				burgerButtonMenu.parentElement.parentElement.classList.add('justify-end');
+			} else {
+				logoTopLeft.classList.remove('hidden');
+				burgerButtonMenu.parentElement.parentElement.classList.remove('justify-end');
+				burgerButtonMenu.parentElement.parentElement.classList.add('justify-between');
+			}
+		});
 
 		this.parentMenuButtons = document.querySelectorAll(".parentmenu-button");
 
