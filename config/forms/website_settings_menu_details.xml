@@ -152,7 +152,7 @@
                     </meta>
                 </property>
 
-                <property name="navbarBackgroundColor" type="website_settings_colors_picker" colspan="6" minOccurs="0">
+                <property name="navbarBackgroundColor" type="website_settings_colors_picker" colspan="6">
                     <meta>
                         <title>sudcms.menu.navbar_background_color</title>
                     </meta>
@@ -286,8 +286,7 @@
                     </meta>
                 </property>
 
-                <property name="socialMediaBackgroundColor" type="website_settings_colors_picker" colspan="6"
-                          minOccurs="0">
+                <property name="socialMediaBackgroundColor" type="website_settings_colors_picker" colspan="6">
                     <meta>
                         <title>sudcms.menu.social_media_background_color</title>
                     </meta>

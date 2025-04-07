@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Entity;
 
@@ -53,6 +53,36 @@ class WebsiteSettingsFontsProperties implements AuditableInterface
 
     #[ORM\OneToMany(mappedBy: 'paragraphFont', targetEntity: WebsiteSettingsBlocks::class, orphanRemoval: false)]
     private iterable $blockParagraph;
+
+    #[ORM\OneToMany(mappedBy: 'h1Font', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteH1;
+
+    #[ORM\OneToMany(mappedBy: 'h2Font', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteH2;
+
+    #[ORM\OneToMany(mappedBy: 'h3Font', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteH3;
+
+    #[ORM\OneToMany(mappedBy: 'h4Font', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteH4;
+
+    #[ORM\OneToMany(mappedBy: 'h5Font', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteH5;
+
+    #[ORM\OneToMany(mappedBy: 'h6Font', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteH6;
+
+    #[ORM\OneToMany(mappedBy: 'paragraphFont', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteParagraph;
+
+    #[ORM\OneToMany(mappedBy: 'linkFont', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteLink;
+
+    #[ORM\OneToMany(mappedBy: 'listFont', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteList;
+
+    #[ORM\OneToMany(mappedBy: 'spanFont', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: false)]
+    private iterable $websiteSpan;
 
     public function getId(): ?int
     {
@@ -115,42 +145,6 @@ class WebsiteSettingsFontsProperties implements AuditableInterface
     public function setFontWeight(int $fontWeight): self
     {
         $this->fontWeight = $fontWeight;
-
-        return $this;
-    }
-
-    public function getBlockTitle(): iterable
-    {
-        return $this->blockTitle;
-    }
-
-    public function addBlockTitle(WebsiteSettingsBlocks $blockTitle): self
-    {
-        $this->blockTitle[] = $blockTitle;
-
-        return $this;
-    }
-
-    public function getBlockSubTitle(): iterable
-    {
-        return $this->blockSubTitle;
-    }
-
-    public function addBlockSubTitle(WebsiteSettingsBlocks $blockSubTitle): self
-    {
-        $this->blockSubTitle[] = $blockSubTitle;
-
-        return $this;
-    }
-
-    public function getBlockParagraph(): iterable
-    {
-        return $this->blockParagraph;
-    }
-
-    public function addBlockParagraph(WebsiteSettingsBlocks $blockParagraph): self
-    {
-        $this->blockParagraph[] = $blockParagraph;
 
         return $this;
     }

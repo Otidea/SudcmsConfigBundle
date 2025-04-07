@@ -69,6 +69,11 @@
 			"isOnlineInfo": "Cocher si cet événement se déroule en ligne.",
 			"list": "Liste des événements"
 		},
+		"event_card": {
+			"dateBackgroundColor": "Couleur de fond de la date",
+			"dateChevronColor": "Couleur du chevron de la date",
+			"dateTextColor": "Couleur du texte de la date"
+		},
 		"events": "Événements",
 		"external_link": "Lien externe",
 		"form": "Formulaire",
@@ -292,10 +297,25 @@
 			"fancyboxDuration": "Vitesse de l'animation",
 			"fancyboxShowDots": "Afficher les points",
 			"fancyboxShowProgress": "Afficher la progression de l'animation",
+			"font": {
+				"": "Police",
+				"h1": "Police H1",
+				"h2": "Police H2",
+				"h3": "Police H3",
+				"h4": "Police H4",
+				"h5": "Police H5",
+				"h6": "Police H6",
+				"link": "Police du lien",
+				"list": "Police de la liste",
+				"paragraph": "Police du paragraphe",
+				"span": "Police du span"
+			},
 			"fonts": {
 				"": "Polices",
 				"family": "Famille",
+				"family_info": "Récupérer la valeur entre guillemets depuis Google Fonts dans la propriété CSS font-family (ex : font-family: \"Open Sans\", sans-serif)",
 				"googleApiFontFamily": "Famille de police Google",
+				"googleApiFontFamily_info": "Récupérer la valeur depuis Google Fonts après le &family=nom_de_la_police (ex : https://fonts.google.com/specimen/Open+Sans?family=Open+Sans)",
 				"no_selection": "Aucune police sélectionnée",
 				"selection": "Sélection de la police",
 				"style": {
@@ -342,6 +362,7 @@
 			"twig_file": "Fichier Twig",
 			"website": "Site web",
 			"website_colors": "Couleurs du site"
-		}
+		},
+		"website_text_color": "Couleur du texte par défaut"
 	}
 }

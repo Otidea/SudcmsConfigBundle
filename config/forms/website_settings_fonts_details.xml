@@ -9,6 +9,7 @@
         <property name="googleApiFontFamily" type="text_line" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.fonts.googleApiFontFamily</title>
+                <info_text>sudcms.website_settings.fonts.googleApiFontFamily_info</info_text>
             </meta>
         </property>
     </properties>

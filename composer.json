@@ -23,6 +23,7 @@
 		}
 	],
 	"require": {
+		"odolbeau/phone-number-bundle": "^4.1",
 		"php": "^8.2",
 		"phpcr/phpcr-migrations-bundle": "^1.5",
 		"phpcr/phpcr-shell": "^1.5",

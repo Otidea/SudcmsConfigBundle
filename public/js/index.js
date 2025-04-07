@@ -23,7 +23,6 @@ ckeditorConfigRegistry.add((config) => ({
 	toolbar: [
 		...config.toolbar,
 		'indent',
-		'paragraph', 'heading1', 'heading2', 'heading3',
 		'|', 'sourceEditing'
 	],
 	heading: {

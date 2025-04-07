@@ -8,8 +8,11 @@
 		"back": "Back",
 		"by": "By:",
 		"clear": "Clear",
+		"close": "Close",
 		"dateFrom": "From",
 		"dateTo": "To",
+		"end_at": "End at:",
+		"fax": "Fax:",
 		"from": "From:",
 		"location": "Location:",
 		"mega_menu_back_button": "Back",
@@ -18,9 +21,14 @@
 		"open_main_menu": "Open main menu",
 		"organized_by": "Organized by",
 		"previous": "Previous",
+		"published_on": "Published on",
+		"published_on_by": "Published on %date% by %author%",
 		"read_more": "Read more",
 		"search": "Search",
+		"see_website": "See website",
 		"share": "Share:",
+		"share_social_network": "Share on social networks",
+		"start_at": "Start at:",
 		"to": "To:"
 	}
 }

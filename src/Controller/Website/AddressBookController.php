@@ -6,10 +6,13 @@ namespace Otd\SudcmsConfigBundle\Controller\Website;
 
 use Doctrine\Common\Cache\Cache;
 use FOS\RestBundle\Controller\Annotations\Route;
+use libphonenumber\PhoneNumberFormat;
+use libphonenumber\PhoneNumberUtil;
 use Otd\SudcmsConfigBundle\Entity\Contact;
 use Otd\SudcmsConfigBundle\Service\ContactPageService;
 use Sulu\Bundle\ContactBundle\Entity\AccountInterface;
 use Sulu\Bundle\ContactBundle\Entity\AccountRepository;
+use Sulu\Bundle\ContactBundle\Entity\Address;
 use Sulu\Bundle\ContactBundle\Entity\ContactInterface;
 use Sulu\Bundle\ContactBundle\Entity\ContactRepository;
 use Sulu\Bundle\PreviewBundle\Preview\Preview;
@@ -18,6 +21,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route(
     path: '/{_locale}',
@@ -29,7 +33,8 @@ class AddressBookController extends AbstractController
         private readonly Cache $cache,
         private readonly ContactPageService $contactPageService,
         private readonly ContactRepository $contactRepository,
-        private readonly TemplateAttributeResolverInterface $templateAttributeResolver
+        private readonly TemplateAttributeResolverInterface $templateAttributeResolver,
+        private readonly TranslatorInterface $translator
     ) {
     }
 
@@ -84,9 +89,16 @@ class AddressBookController extends AbstractController
         return $this->renderView('@SuluWebsite/Preview/preview.html.twig', $parameters);
     }
 
-    #[Route('/{baseUrl}/{type}/{fullName}/{id}', name: 'otd_sudcmsconfig_website_address_book_card', requirements: ['id' => '\d+'])]
-    public function show(Request $request, string $baseUrl, string $type, int $id): Response|array
-    {
+    #[Route('/{baseUrl}/{type}/{fullName}/{id}', name: 'otd_sudcmsconfig_website_address_book_card', requirements: [
+        'id' => '\d+',
+        'baseUrl' => '.+'
+    ])]
+    public function show(
+        Request $request,
+        string $baseUrl,
+        string $type,
+        int $id
+    ): Response|array {
         $contactPageBaseUrlAndUuid = $this->contactPageService->getContactPageBaseUrlAndUuid($baseUrl);
 
         if (!$contactPageBaseUrlAndUuid['expectedBaseUrl'] || (trim(
@@ -96,22 +108,70 @@ class AddressBookController extends AbstractController
             throw $this->createNotFoundException('Page introuvable');
         }
 
-        $contact = $type == 'contact' ? $this->getContactDatas($id) : $this->getAccountDatas($id);
-        $contactName = $type == 'contact' ? $contact->getFirstName() . ' ' . $contact->getLastName(
-            ) : $contact->getName();
+        $account = null;
 
-        $translation = $contact->getTranslation($request->getLocale());
+        if ($type == 'contact') {
+            $contact = $this->getContactDatas($id);
+            $logo = $contact->getAvatar();
+            $title = $contact->getFirstName() . ' ' . $contact->getLastName();
+            foreach ($contact->getAccountContacts() as $accountContact) {
+                if ($accountContact->getMain()) {
+                    $account = $this->getAccountDatas($accountContact->getAccount()->getId());
+                }
+            }
+            $mainAddress = $contact->getMainAddress() ? $this->addressMapDataToArray(
+                $contact->getMainAddress()
+            ) : null;
+            $mainPhone = $contact->getMainPhone();
+            $mainFax = $contact->getMainFax();
+            $mainUrl = $contact->getMainUrl();
+
+            $translation = $contact->getTranslation($request->getLocale());
+        } else {
+            $account = $this->getAccountDatas($id);
+            $logo = $account->getLogo();
+            $title = $account->getName();
+            $contact = $account->getMainContact() ? $this->getContactDatas($account->getMainContact()->getId()) : null;
+            $mainAddress = $account->getMainAddress() ? $this->addressMapDataToArray(
+                $account->getMainAddress()
+            ) : null;
+            $mainPhone = $account->getMainPhone();
+            $mainFax = $account->getMainFax();
+            $mainUrl = $account->getMainUrl();
+
+            $translation = null;
+        }
+
+        $phoneUtil = PhoneNumberUtil::getInstance();
+        try {
+            $numberProto = $phoneUtil->parse(
+                $mainPhone,
+                $mainAddress['countryCode']
+            );
+            $mainPhone = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
+        } catch (\Exception $e) {
+        }
 
         $content = [
-            'title' => $contactName,
+            'title' => $title,
             'title_color' => [
-                'name' => 'white'
+                'name' => $translation?->getTitleColor()?->getName(),
+                'hexadecimalColor' => $translation?->getTitleColor()?->getHexadecimalColor(),
             ],
             'breadcrumb_color' => [
-                'name' => 'white',
-                'hexadecimalColor' => '#ffffff'
+                'name' => $translation?->getBreadcrumbColor()?->getName(),
+                'hexadecimalColor' => $translation?->getBreadcrumbColor()?->getHexadecimalColor(),
             ],
             'hero_section_image' => null,
+            'mainLogo' => $logo,
+            'mainAddress' => $mainAddress,
+            'mainPhone' => $mainPhone,
+            'mainFax' => $mainFax,
+            'mainUrl' => $mainUrl,
+            'mainAccountContact' => $type == 'contact' && $account ? $this->mapDataToArray(
+                $account,
+                'account'
+            ) : ($type == 'account' && $contact ? $this->mapDataToArray($contact, 'contact') : null),
             'description' => $translation?->getDescription(),
             'blocks' => $type == 'contact' ? $translation?->getBlocks() : []
         ];
@@ -136,9 +196,9 @@ class AddressBookController extends AbstractController
 
         $additional_breadcrumb_datas = [
             [
-                'title' => $contactName,
+                'title' => $title,
                 'url' => '/' . $baseUrl . '/' . $type . '/' . strtolower(
-                        trim(preg_replace('/[^a-z0-9]+/i', '-', $contactName))
+                        trim(preg_replace('/[^a-z0-9]+/i', '-', $title))
                     ) . '/' . $id
             ]
         ];
@@ -208,5 +268,71 @@ class AddressBookController extends AbstractController
     private function getAccountDatas(int $id): ?AccountInterface
     {
         return $this->getDataFromCacheOrRepository($id, $this->accountRepository, 'account_');
+    }
+
+    private function mapDataToArray(ContactInterface|AccountInterface $data, string $type): array
+    {
+        $countryCode = $data->getMainAddress() ? $data->getMainAddress()->getCountryCode() : 'FR';
+
+        $dataArray = [];
+        $dataArray['id'] = $data->getId();
+        $dataArray['logo'] = $type == 'contact' ? $data->getAvatar() : $data->getLogo();
+        $dataArray['name'] = $type == 'contact' ? $data->getFirstName() . ' ' . $data->getLastName() : $data->getName();
+        $dataArray['title'] = $type == 'contact' ? $data->getTitle()?->getTitle() : null;
+        $dataArray['salutation'] = $type == 'contact' ? $data->getSalutation() : null;
+        $dataArray['gender'] = $type == 'contact' ? $data->getGender() : null;
+        $dataArray['mainAddress'] = $data->getMainAddress() ? $this->addressMapDataToArray(
+            $data->getMainAddress()
+        ) : null;
+        $dataArray['addresses'] = $type == 'contact' ? $data->getContactAddresses()->toArray(
+        ) : $data->getAccountAddresses()->toArray();
+
+        $phoneUtil = PhoneNumberUtil::getInstance();
+        try {
+            $numberProto = $phoneUtil->parse(
+                $data->getMainPhone(),
+                $countryCode
+            );
+            $dataArray['mainPhone'] = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
+        } catch (\Exception $e) {
+            $dataArray['mainPhone'] = $data->getMainPhone();
+        }
+        $dataArray['phones'] = $data->getPhones()->toArray();
+        $dataArray['mainFax'] = $data->getMainFax();
+        $dataArray['faxes'] = $data->getFaxes()->toArray();
+        $dataArray['mainUrl'] = $data->getMainUrl();
+        $dataArray['urls'] = $data->getUrls()->toArray();
+        $dataArray['note'] = $data->getNote();
+        $dataArray['socialMediaProfiles'] = $data->getSocialMediaProfiles()->toArray();
+        $dataArray['accountContacts'] = $data->getAccountContacts()->toArray();
+        $dataArray['countryCode'] = $countryCode;
+
+        return $dataArray;
+    }
+
+    private function addressMapDataToArray(Address $address): array
+    {
+        $addressArray = [];
+        $addressArray['id'] = $address->getId();
+        $addressArray['name'] = $address->getTitle();
+        $addressArray['latitude'] = $address->getLatitude();
+        $addressArray['longitude'] = $address->getLongitude();
+        $addressArray['note'] = $address->getNote();
+        $addressArray['type'] = $this->translator->trans($address->getAddressType()->getName(), [], 'admin');
+        $addressArray['primaryAddress'] = $address->getPrimaryAddress();
+        $addressArray['deliveryAddress'] = $address->getDeliveryAddress();
+        $addressArray['billingAddress'] = $address->getBillingAddress();
+        $addressArray['addition'] = $address->getAddition();
+        $addressArray['number'] = $address->getNumber();
+        $addressArray['street'] = $address->getStreet();
+        $addressArray['zip'] = $address->getZip();
+        $addressArray['city'] = $address->getCity();
+        $addressArray['state'] = $address->getState();
+        $addressArray['countryCode'] = $address->getCountryCode();
+        $addressArray['postboxNumber'] = $address->getPostboxNumber();
+        $addressArray['postboxPostcode'] = $address->getPostboxPostcode();
+        $addressArray['postboxCity'] = $address->getPostboxCity();
+
+        return $addressArray;
     }
 }

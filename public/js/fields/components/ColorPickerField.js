@@ -8,31 +8,62 @@ import './ColorPickerField.scss';
 import CustomOption from "./CustomOption";
 import optionStyles from './options.scss';
 
+// const getBackgroundStyle = (colors) => {
+// 	const colorCount = colors.length;
+//
+// 	if (colorCount === 1) {
+// 		return `background: ${colors[0]}`;
+// 	}
+//
+// 	if (colorCount === 2) {
+// 		return `background: linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 50%, ${colors[1]} 50%, ${colors[1]} 100%)`;
+// 	}
+//
+// 	if (colorCount === 3) {
+// 		return `
+//             background: linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 33%, ${colors[1]} 33%, ${colors[1]} 66%, ${colors[2]} 66%, ${colors[2]} 100%)
+//         `;
+// 	}
+//
+// 	if (colorCount === 4) {
+// 		return `
+//             background: linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 50%, ${colors[1]} 50%, ${colors[1]} 100%),
+//             linear-gradient(to right, ${colors[2]} 0%, ${colors[2]} 50%, ${colors[3]} 50%, ${colors[3]} 100%);
+//             background-size: 100% 50%;
+//             background-position: center top, center bottom;
+//             background-repeat: no-repeat;
+//         `;
+// 	}
+//
+// 	return {};
+// };
+
 const getBackgroundStyle = (colors) => {
 	const colorCount = colors.length;
 
 	if (colorCount === 1) {
-		return `background: ${colors[0]}`;
+		return {backgroundColor: colors[0]};
 	}
 
 	if (colorCount === 2) {
-		return `background: linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 50%, ${colors[1]} 50%, ${colors[1]} 100%)`;
+		return {
+			background: `linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 50%, ${colors[1]} 50%, ${colors[1]} 100%)`
+		};
 	}
 
 	if (colorCount === 3) {
-		return `
-            background: linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 33%, ${colors[1]} 33%, ${colors[1]} 66%, ${colors[2]} 66%, ${colors[2]} 100%)
-        `;
+		return {
+			background: `linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 33%, ${colors[1]} 33%, ${colors[1]} 66%, ${colors[2]} 66%, ${colors[2]} 100%)`
+		};
 	}
 
 	if (colorCount === 4) {
-		return `
-            background: linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 50%, ${colors[1]} 50%, ${colors[1]} 100%),
-            linear-gradient(to right, ${colors[2]} 0%, ${colors[2]} 50%, ${colors[3]} 50%, ${colors[3]} 100%);
-            background-size: 100% 50%;
-            background-position: center top, center bottom;
-            background-repeat: no-repeat;
-        `;
+		return {
+			background: `
+                linear-gradient(to right, ${colors[0]} 0%, ${colors[0]} 50%, ${colors[1]} 50%, ${colors[1]} 100%) center top / 100% 50% no-repeat,
+                linear-gradient(to right, ${colors[2]} 0%, ${colors[2]} 50%, ${colors[3]} 50%, ${colors[3]} 100%) center bottom
+            `,
+		};
 	}
 
 	return {};
@@ -44,8 +75,10 @@ class ColorPickerField extends Component {
 		super(props);
 		this.handleChange = this.handleChange.bind(this);
 		this.colorlist = [];
+		this.containerRef = React.createRef();
 		this.state = {
 			colors: null,
+			hasInitializedValue: false,
 		};
 	}
 
@@ -65,36 +98,54 @@ class ColorPickerField extends Component {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
+		if (!this.state.hasInitializedValue && this.props.value === undefined) {
+			this.handleChange(null);
+			this.setState({hasInitializedValue: true});
+		}
+
 		if (this.state.colors !== prevState.colors) {
 			this.changeColor();
 		}
 	}
 
 	changeColor() {
-		const radiogroup = document.getElementsByClassName(this.props.type + "-radiogroup-element");
-		const radioArray = [];
+		const radiogroups = this.containerRef.current?.getElementsByClassName(`${this.props.type}-radiogroup-element`);
 
-		for (let i = 0; i < radiogroup.length; i++) {
-			let label = radiogroup[i].children;
-			radioArray.push(label);
-			radiogroup[i].parentElement.parentElement.parentElement.classList.add("radio-container");
-			for (let j = 0; j < radioArray[i].length; j++) {
-				if (this.colorlist[j] !== undefined) {
-					radioArray[i][j].children[0].style = getBackgroundStyle(this.colorlist[j]["value"]);
+		Array.from(radiogroups).forEach((group) => {
+			const labels = group.children;
+
+			group.parentElement.parentElement.parentElement.classList.add("radio-container");
+
+			Array.from(labels).forEach((label, labelIndex) => {
+				const radioBox = label.children[0];
+				const color = this.colorlist[labelIndex]?.value;
+
+				if (color) {
+					this._applyColorStyle(radioBox, color);
 				} else {
-					// Attribuer le style CSS de la croix rouge
-					radioArray[i][j].children[0].style = `
-						background: white;
-						background-image:
-							linear-gradient(45deg, transparent 47%, red 47%, red 53%, transparent 53%),
-							linear-gradient(-45deg, transparent 47%, red 47%, red 53%, transparent 53%);
-						background-size: 100% 100%;
-						background-position: center;
-						background-repeat: no-repeat;
-					`;
+					this._applyCrossStyle(radioBox);
 				}
-			}
-		}
+			});
+		});
+	}
+
+	_applyColorStyle(element, color) {
+		const styleObject = getBackgroundStyle(color);
+		Object.keys(styleObject).forEach((key) => {
+			element.style[key] = styleObject[key];
+		});
+	}
+
+	_applyCrossStyle(element) {
+		element.style = `
+			background: white;
+			background-image:
+				linear-gradient(45deg, transparent 47%, red 47%, red 53%, transparent 53%),
+				linear-gradient(-45deg, transparent 47%, red 47%, red 53%, transparent 53%);
+			background-size: 100% 100%;
+			background-position: center;
+			background-repeat: no-repeat;
+		`;
 	}
 
 	render() {
@@ -103,10 +154,6 @@ class ColorPickerField extends Component {
 		const colorlist = [];
 		this.colorlist = [];
 		let currentColor = null;
-
-		if (value === null || value === undefined) {
-			this.handleChange("none");
-		}
 
 		const spanClass = classNames(
 			optionStyles.colorRectangleSelected
@@ -130,7 +177,7 @@ class ColorPickerField extends Component {
 			if (minOccurs === 0 || minOccurs === null) {
 				colorlist.push(
 					<Radio
-						value={"none"}
+						value={null}
 						key={colors.length}
 					/>
 				);
@@ -147,11 +194,12 @@ class ColorPickerField extends Component {
 						value={null}
 						anchorWidth={0}
 						disabled={false}
-						selected={value === "none"}
+						selected={value === null}
 						selectedVisualization="icon"
 						onClick={this.handleChange}
 						color={""}
 						text={translate('sulu_admin.none_selected')}
+						getBackgroundStyle={getBackgroundStyle}
 					>
 					</CustomOption>
 				);
@@ -159,9 +207,10 @@ class ColorPickerField extends Component {
 
 			colors.forEach((item, index) => {
 				const colorValue = getColorValue(item);
+				console.log(colorValue)
 				if (value === item.id) {
-					// currentColor = colorValue;
-					currentColor = <span style={{backgroundColor: colorValue}} className={spanClass}></span>;
+					// currentColor = <span style={{backgroundColor: colorValue}} className={spanClass}></span>
+					currentColor = <span style={getBackgroundStyle(colorValue)} className={spanClass}></span>;
 				}
 				this.colorlist.push({index: item.id, value: colorValue});
 				colorlist.push(
@@ -174,14 +223,17 @@ class ColorPickerField extends Component {
 						selectedVisualization="icon"
 						onClick={this.handleChange}
 						color={colorValue}
+						getBackgroundStyle={getBackgroundStyle}
 					>
 					</CustomOption>
 				);
 			})
 		}
 
+		console.log(this.colorlist)
+
 		return (
-			<>
+			<div ref={this.containerRef}>
 				{colors && colors.length <= 5 ? (
 					<RadioGroup
 						value={value}
@@ -199,7 +251,7 @@ class ColorPickerField extends Component {
 						skin="default"
 					>{colorlist}</Select>
 				) : (<div>Loading...</div>)}
-			</>
+			</div>
 		);
 	}
 }

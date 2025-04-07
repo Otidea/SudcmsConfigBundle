@@ -13,7 +13,8 @@
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
 
-        <property name="cssClass" visibility="always" searchability="yes" translation="sudcms.website_settings.cssClass">
+        <property name="cssClass" visibility="no" searchability="yes"
+                  translation="sudcms.website_settings.cssClass">
             <field-name>cssClass</field-name>
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
@@ -21,6 +22,12 @@
         <property name="fontFamily" visibility="always" searchability="yes"
                   translation="sudcms.website_settings.fonts.family">
             <field-name>fontFamily</field-name>
+            <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
+        </property>
+
+        <property name="fontWeight" visibility="always" searchability="no"
+                  translation="sudcms.website_settings.fonts.weight">
+            <field-name>fontWeight</field-name>
             <entity-name>Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties</entity-name>
         </property>
     </properties>
