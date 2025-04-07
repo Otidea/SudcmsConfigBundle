@@ -12,6 +12,7 @@ use Otd\SudcmsConfigBundle\Entity\Contact;
 use Otd\SudcmsConfigBundle\Entity\ContactTranslation;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksStyles;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Sulu\Bundle\ContactBundle\Admin\ContactAdmin;
 use Sulu\Bundle\ContactBundle\Entity\ContactInterface;
 use Sulu\Component\Rest\AbstractRestController;
@@ -26,6 +27,8 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *
  * @phpstan-type ContactContentData array{
  *     id: int|null,
+ *     titleColor: int|null,
+ *     breadcrumbColor: int|null,
  *     description: string|null,
  *     blocks: array|null,
  * }
@@ -100,6 +103,8 @@ class ContactContentController extends AbstractRestController implements ClassRe
 
         return [
             'id' => $entity->getContact()->getId(),
+            'title_color' => $entity->getTitleColor()?->getId(),
+            'breadcrumb_color' => $entity->getBreadcrumbColor()?->getId(),
             'description' => $entity->getDescription(),
             'blocks' => $blocks,
         ];
@@ -110,6 +115,12 @@ class ContactContentController extends AbstractRestController implements ClassRe
      */
     protected function mapDataToEntity(array $data, ContactTranslation $entity): void
     {
+        $entity->setTitleColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['title_color'])
+        );
+        $entity->setBreadcrumbColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['breadcrumb_color'])
+        );
         $entity->setDescription($data['description']);
 
         $blocks = $data['blocks'];

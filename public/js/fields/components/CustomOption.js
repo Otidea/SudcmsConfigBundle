@@ -102,7 +102,7 @@ class CustomOption extends React.PureComponent {
 					type="button"
 				>
 					{this.renderSelectedVisualization()}
-					<span style={{backgroundColor: color}} className={spanClass}>{text}</span>
+					<span style={this.props.getBackgroundStyle(color)} className={spanClass}>{text}</span>
 					{children}
 				</button>
 			</li>

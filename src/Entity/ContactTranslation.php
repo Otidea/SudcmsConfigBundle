@@ -26,6 +26,14 @@ class ContactTranslation implements AuditableInterface
     #[ORM\Column(type: 'string', length: 5)]
     private string $locale;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'contactTitle')]
+    #[ORM\JoinColumn(name: 'title_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $titleColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'contactBreadcrumb')]
+    #[ORM\JoinColumn(name: 'breadcrumb_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $breadcrumbColor = null;
+
     #[ORM\Column(type: 'string', length: 55, nullable: true)]
     private ?string $seoTitle = null;
 
@@ -82,6 +90,30 @@ class ContactTranslation implements AuditableInterface
     public function getLocale(): string
     {
         return $this->locale;
+    }
+
+    public function getTitleColor(): ?WebsiteSettingsColors
+    {
+        return $this->titleColor;
+    }
+
+    public function setTitleColor(?WebsiteSettingsColors $titleColor): self
+    {
+        $this->titleColor = $titleColor;
+
+        return $this;
+    }
+
+    public function getBreadcrumbColor(): ?WebsiteSettingsColors
+    {
+        return $this->breadcrumbColor;
+    }
+
+    public function setBreadcrumbColor(?WebsiteSettingsColors $breadcrumbColor): self
+    {
+        $this->breadcrumbColor = $breadcrumbColor;
+
+        return $this;
     }
 
     public function getSeoTitle(): ?string

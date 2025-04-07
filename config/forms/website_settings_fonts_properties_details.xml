@@ -6,19 +6,20 @@
     <key>website_settings_fonts_properties_details</key>
 
     <properties>
-        <property name="cssClass" type="text_line" colspan="6" mandatory="true">
+        <property name="cssClass" type="text_line" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.cssClass</title>
             </meta>
         </property>
 
-        <property name="fontFamily" type="text_line" colspan="6" mandatory="true">
+        <property name="fontFamily" type="text_line" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.fonts.family</title>
+                <info_text>sudcms.website_settings.fonts.family_info</info_text>
             </meta>
         </property>
 
-        <property name="fontStyle" type="single_select" colspan="6" mandatory="true">
+        <property name="fontStyle" type="single_select" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.fonts.style.</title>
             </meta>
@@ -42,10 +43,76 @@
             </params>
         </property>
 
-        <property name="fontWeight" type="number" colspan="6" mandatory="true">
+        <property name="fontWeight" type="number" mandatory="true">
             <meta>
                 <title>sudcms.website_settings.fonts.weight</title>
             </meta>
+        </property>
+
+        <property name="fontWeight" type="single_select" mandatory="true">
+            <meta>
+                <title>sudcms.website_settings.fonts.weight</title>
+            </meta>
+
+            <params>
+                <param name="default_value" value="100"/>
+
+                <param name="values" type="collection">
+                    <param name="100">
+                        <meta>
+                            <title>100</title>
+                        </meta>
+                    </param>
+
+                    <param name="200">
+                        <meta>
+                            <title>200</title>
+                        </meta>
+                    </param>
+
+                    <param name="300">
+                        <meta>
+                            <title>300</title>
+                        </meta>
+                    </param>
+
+                    <param name="400">
+                        <meta>
+                            <title>400</title>
+                        </meta>
+                    </param>
+
+                    <param name="500">
+                        <meta>
+                            <title>500</title>
+                        </meta>
+                    </param>
+
+                    <param name="600">
+                        <meta>
+                            <title>600</title>
+                        </meta>
+                    </param>
+
+                    <param name="700">
+                        <meta>
+                            <title>700</title>
+                        </meta>
+                    </param>
+
+                    <param name="800">
+                        <meta>
+                            <title>800</title>
+                        </meta>
+                    </param>
+
+                    <param name="900">
+                        <meta>
+                            <title>900</title>
+                        </meta>
+                    </param>
+                </param>
+            </params>
         </property>
     </properties>
 </form>

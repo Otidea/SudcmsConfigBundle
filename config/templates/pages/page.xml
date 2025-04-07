@@ -21,6 +21,5 @@
 
         <xi:include href="../fragments/blocks.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
                               xpointer(/sulu:properties/sulu:block[@name='blocks'])"/>
-
     </properties>
 </template>

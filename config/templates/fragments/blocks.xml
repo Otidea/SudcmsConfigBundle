@@ -31,6 +31,9 @@
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="block_style_key_figures" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>Style du Bloc</title>
@@ -42,9 +45,6 @@
                             </param>
                         </params>
                     </property>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
 
@@ -63,6 +63,9 @@
                         </meta>
                     </property>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="block_style_contacts" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
@@ -77,9 +80,6 @@
                     </property>
 
                     <xi:include href="blocks_components/block_colors.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
@@ -106,6 +106,9 @@
                         </params>
                     </property>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="button_style" type="website_settings_buttons_styles_picker" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.button_style_selection</title>
@@ -126,9 +129,6 @@
                             </param>
                         </params>
                     </property>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
 
@@ -147,6 +147,9 @@
                         </meta>
                     </property>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="block_style_location" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
@@ -161,9 +164,6 @@
                     </property>
 
                     <xi:include href="blocks_components/block_colors.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
@@ -199,6 +199,9 @@
                         </meta>
                     </property>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="button_style" type="website_settings_buttons_styles_picker">
                         <meta>
                             <title>sudcms.website_settings.button_style_selection</title>
@@ -220,9 +223,6 @@
 
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
 
@@ -241,6 +241,9 @@
                     <xi:include href="blocks_components/block_images.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='show_images_name'])"/>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="block_style_gallery" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
@@ -255,9 +258,6 @@
                     </property>
 
                     <xi:include href="blocks_components/block_colors.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
@@ -274,6 +274,9 @@
                     <xi:include href="blocks_components/block_link.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
                     <property name="block_style_linked_pages" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
@@ -288,9 +291,6 @@
                     </property>
 
                     <xi:include href="blocks_components/block_colors.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
                 </properties>
             </type>
@@ -340,6 +340,15 @@
                     <xi:include href="blocks_components/block_text.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginTop'])"/>
+
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginBottom'])"/>
+
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='lateral_margins'])"/>
+
                     <property name="block_style_text" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
@@ -355,15 +364,6 @@
 
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginTop'])"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginBottom'])"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='lateral_margins'])"/>
                 </properties>
             </type>
 
@@ -382,6 +382,15 @@
                     <xi:include href="blocks_components/block_text.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginTop'])"/>
+
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginBottom'])"/>
+
+                    <xi:include href="blocks_components/block_margin.xml"
+                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='lateral_margins'])"/>
+
                     <property name="block_style_text_images" type="single_blocks_styles_selection" mandatory="true">
                         <meta>
                             <title>sudcms.website_settings.block_style.</title>
@@ -397,15 +406,6 @@
 
                     <xi:include href="blocks_components/block_colors.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginTop'])"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='marginBottom'])"/>
-
-                    <xi:include href="blocks_components/block_margin.xml"
-                                xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property[@name='lateral_margins'])"/>
                 </properties>
             </type>
         </types>

@@ -10,6 +10,7 @@ use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Sulu\Bundle\MediaBundle\Entity\MediaInterface;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
@@ -28,6 +29,17 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     serverNode: bool,
  *     breadcrumb: bool,
  *     backgroundColor: int,
+ *     textColor: int,
+ *     h1Font: int,
+ *     h2Font: int,
+ *     h3Font: int,
+ *     h4Font: int,
+ *     h5Font: int,
+ *     h6Font: int,
+ *     paragraphFont: int,
+ *     linkFont: int,
+ *     listFont: int,
+ *     spanFont: int,
  *     defaultImage: string,
  *     fancyBoxDuration: int,
  *     fancyBoxShowProgress: bool,
@@ -105,6 +117,17 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
             'serverNode' => $entity->getServerNode(),
             'breadcrumb' => $entity->getBreadcrumb(),
             'backgroundColor' => $entity->getBackgroundColor()?->getId(),
+            'textColor' => $entity->getTextColor()?->getId(),
+            'h1Font' => $entity->getH1Font()?->getId(),
+            'h2Font' => $entity->getH2Font()?->getId(),
+            'h3Font' => $entity->getH3Font()?->getId(),
+            'h4Font' => $entity->getH4Font()?->getId(),
+            'h5Font' => $entity->getH5Font()?->getId(),
+            'h6Font' => $entity->getH6Font()?->getId(),
+            'paragraphFont' => $entity->getParagraphFont()?->getId(),
+            'linkFont' => $entity->getLinkFont()?->getId(),
+            'listFont' => $entity->getListFont()?->getId(),
+            'spanFont' => $entity->getSpanFont()?->getId(),
             'defaultImage' => $defaultImage instanceof MediaInterface
                 ? ['id' => $defaultImage->getId()]
                 : null,
@@ -125,6 +148,59 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         $entity->setBreadcrumb($data['breadcrumb'] ?? true);
         $entity->setBackgroundColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor'])
+        );
+        $entity->setTextColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textColor'])
+        );
+        $entity->setH1Font(
+            $data['h1Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['h1Font']
+            ) : null
+        );
+        $entity->setH2Font(
+            $data['h2Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['h2Font']
+            ) : null
+        );
+        $entity->setH3Font(
+            $data['h3Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['h3Font']
+            ) : null
+        );
+        $entity->setH4Font(
+            $data['h4Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['h4Font']
+            ) : null
+        );
+        $entity->setH5Font(
+            $data['h5Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['h5Font']
+            ) : null
+        );
+        $entity->setH6Font(
+            $data['h6Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['h6Font']
+            ) : null
+        );
+        $entity->setParagraphFont(
+            $data['paragraphFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['paragraphFont']
+            ) : null
+        );
+        $entity->setLinkFont(
+            $data['linkFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['linkFont']
+            ) : null
+        );
+        $entity->setListFont(
+            $data['listFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['listFont']
+            ) : null
+        );
+        $entity->setSpanFont(
+            $data['spanFont'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
+                $data['spanFont']
+            ) : null
         );
         $entity->setDefaultImage($defaultImageId ? $this->mediaManager->getEntityById($defaultImageId) : null);
         $entity->setFancyboxDuration($data['fancyboxDuration'] ?? 1);

@@ -80,5 +80,96 @@
 		}
 
 		{% endfor %}
+
+		{# Appliquer la font sur les titres, paragraphes, liens et listes #}
+		{% if website_settings.general.h1Font %}
+		h1 {
+			font-family: '{{ website_settings.general.h1Font.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.h1Font.fontWeight }};
+			font-style: {{ website_settings.general.h1Font.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.h2Font %}
+		h2 {
+			font-family: '{{ website_settings.general.h2Font.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.h2Font.fontWeight }};
+			font-style: {{ website_settings.general.h2Font.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.h3Font %}
+		h3 {
+			font-family: '{{ website_settings.general.h3Font.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.h3Font.fontWeight }};
+			font-style: {{ website_settings.general.h3Font.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.h4Font %}
+		h4 {
+			font-family: '{{ website_settings.general.h4Font.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.h4Font.fontWeight }};
+			font-style: {{ website_settings.general.h4Font.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.h5Font %}
+		h5 {
+			font-family: '{{ website_settings.general.h5Font.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.h5Font.fontWeight }};
+			font-style: {{ website_settings.general.h5Font.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.h6Font %}
+		h6 {
+			font-family: '{{ website_settings.general.h6Font.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.h6Font.fontWeight }};
+			font-style: {{ website_settings.general.h6Font.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.paragraphFont %}
+		p {
+			font-family: '{{ website_settings.general.paragraphFont.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.paragraphFont.fontWeight }};
+			font-style: {{ website_settings.general.paragraphFont.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.linkFont %}
+		a {
+			font-family: '{{ website_settings.general.linkFont.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.linkFont.fontWeight }};
+			font-style: {{ website_settings.general.linkFont.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.listFont %}
+		ul, ol, li {
+			font-family: '{{ website_settings.general.listFont.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.listFont.fontWeight }};
+			font-style: {{ website_settings.general.listFont.fontStyle }};
+		}
+
+		{% endif %}
+
+		{% if website_settings.general.spanFont %}
+		span {
+			font-family: '{{ website_settings.general.spanFont.fontFamily }}', sans-serif;
+			font-weight: {{ website_settings.general.spanFont.fontWeight }};
+			font-style: {{ website_settings.general.spanFont.fontStyle }};
+		}
+
+		{% endif %}
 	</style>
 {% endif %}

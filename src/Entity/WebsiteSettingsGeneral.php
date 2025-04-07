@@ -40,6 +40,50 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $backgroundColor = null;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteText')]
+    #[ORM\JoinColumn(name: 'text_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $textColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH1')]
+    #[ORM\JoinColumn(name: 'h1_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $h1Font = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH2')]
+    #[ORM\JoinColumn(name: 'h2_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $h2Font = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH3')]
+    #[ORM\JoinColumn(name: 'h3_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $h3Font = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH4')]
+    #[ORM\JoinColumn(name: 'h4_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $h4Font = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH5')]
+    #[ORM\JoinColumn(name: 'h5_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $h5Font = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH6')]
+    #[ORM\JoinColumn(name: 'h6_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $h6Font = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteParagraph')]
+    #[ORM\JoinColumn(name: 'paragraph_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $paragraphFont = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteLink')]
+    #[ORM\JoinColumn(name: 'link_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $linkFont = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteList')]
+    #[ORM\JoinColumn(name: 'list_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $listFont = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteSpan')]
+    #[ORM\JoinColumn(name: 'span_font_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsFontsProperties $spanFont = null;
+
     #[ORM\ManyToOne(targetEntity: MediaInterface::class)]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?MediaInterface $defaultImage = null;
@@ -86,6 +130,138 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setBackgroundColor(?WebsiteSettingsColors $backgroundColor): self
     {
         $this->backgroundColor = $backgroundColor;
+
+        return $this;
+    }
+
+    public function getTextColor(): ?WebsiteSettingsColors
+    {
+        return $this->textColor;
+    }
+
+    public function setTextColor(?WebsiteSettingsColors $textColor): self
+    {
+        $this->textColor = $textColor;
+
+        return $this;
+    }
+
+    public function getH1Font(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->h1Font;
+    }
+
+    public function setH1Font(?WebsiteSettingsFontsProperties $h1Font): self
+    {
+        $this->h1Font = $h1Font;
+
+        return $this;
+    }
+
+    public function getH2Font(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->h2Font;
+    }
+
+    public function setH2Font(?WebsiteSettingsFontsProperties $h2Font): self
+    {
+        $this->h2Font = $h2Font;
+
+        return $this;
+    }
+
+    public function getH3Font(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->h3Font;
+    }
+
+    public function setH3Font(?WebsiteSettingsFontsProperties $h3Font): self
+    {
+        $this->h3Font = $h3Font;
+
+        return $this;
+    }
+
+    public function getH4Font(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->h4Font;
+    }
+
+    public function setH4Font(?WebsiteSettingsFontsProperties $h4Font): self
+    {
+        $this->h4Font = $h4Font;
+
+        return $this;
+    }
+
+    public function getH5Font(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->h5Font;
+    }
+
+    public function setH5Font(?WebsiteSettingsFontsProperties $h5Font): self
+    {
+        $this->h5Font = $h5Font;
+
+        return $this;
+    }
+
+    public function getH6Font(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->h6Font;
+    }
+
+    public function setH6Font(?WebsiteSettingsFontsProperties $h6Font): self
+    {
+        $this->h6Font = $h6Font;
+
+        return $this;
+    }
+
+    public function getParagraphFont(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->paragraphFont;
+    }
+
+    public function setParagraphFont(?WebsiteSettingsFontsProperties $paragraphFont): self
+    {
+        $this->paragraphFont = $paragraphFont;
+
+        return $this;
+    }
+
+    public function getLinkFont(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->linkFont;
+    }
+
+    public function setLinkFont(?WebsiteSettingsFontsProperties $linkFont): self
+    {
+        $this->linkFont = $linkFont;
+
+        return $this;
+    }
+
+    public function getListFont(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->listFont;
+    }
+
+    public function setListFont(?WebsiteSettingsFontsProperties $listFont): self
+    {
+        $this->listFont = $listFont;
+
+        return $this;
+    }
+
+    public function getSpanFont(): ?WebsiteSettingsFontsProperties
+    {
+        return $this->spanFont;
+    }
+
+    public function setSpanFont(?WebsiteSettingsFontsProperties $spanFont): self
+    {
+        $this->spanFont = $spanFont;
 
         return $this;
     }

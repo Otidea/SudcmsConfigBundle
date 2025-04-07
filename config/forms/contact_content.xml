@@ -7,6 +7,18 @@
     <key>contact_content</key>
 
     <properties>
+        <property name="title_color" type="website_settings_colors_picker" colspan="6">
+            <meta>
+                <title>sudcms.title_color</title>
+            </meta>
+        </property>
+
+        <property name="breadcrumb_color" type="website_settings_colors_picker" colspan="6">
+            <meta>
+                <title>sudcms.breadcrumb_color</title>
+            </meta>
+        </property>
+
         <property name="description" type="text_editor">
             <meta>
                 <title>sulu_admin.description</title>

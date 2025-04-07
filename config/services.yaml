@@ -365,6 +365,7 @@ services:
             - '@otd_sudcms_config.service.contact_page_service'
             - '@sulu.repository.contact'
             - '@sulu_website.resolver.template_attribute'
+            - '@translator'
         tags:
             - { name: 'container.service_subscriber' }
             - { name: 'controller.service_arguments' }

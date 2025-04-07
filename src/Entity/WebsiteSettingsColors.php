@@ -79,6 +79,9 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteBackground;
 
+    #[ORM\OneToMany(mappedBy: 'textColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteText;
+
     /* MENU  */
     #[ORM\OneToMany(mappedBy: 'navbarBackgroundColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuNavbarBackground;
@@ -127,6 +130,12 @@ class WebsiteSettingsColors implements AuditableInterface
 
     #[ORM\OneToMany(mappedBy: 'socialMediaBackgroundColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuSocialMediaBackground;
+
+    #[ORM\OneToMany(mappedBy: 'titleColor', targetEntity: ContactTranslation::class, orphanRemoval: true)]
+    private iterable $contactTitle;
+
+    #[ORM\OneToMany(mappedBy: 'breadcrumbColor', targetEntity: ContactTranslation::class, orphanRemoval: true)]
+    private iterable $contactBreadcrumb;
 
     public function getId(): ?int
     {

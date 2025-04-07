@@ -69,6 +69,11 @@
 			"isOnlineInfo": "Check if this event takes place online.",
 			"list": "Events list"
 		},
+		"event_card": {
+			"dateBackgroundColor": "Date background color",
+			"dateChevronColor": "Date chevron color",
+			"dateTextColor": "Date text color"
+		},
 		"events": "Events",
 		"external_link": "External link",
 		"form": "Form",
@@ -292,10 +297,24 @@
 			"fancyboxDuration": "Speed of animation",
 			"fancyboxShowDots": "Show dots",
 			"fancyboxShowProgress": "Show animation progress",
+			"font": {
+				"": "Font",
+				"h1": "H1 font",
+				"h2": "H2 font",
+				"h3": "H3 font",
+				"h4": "H4 font",
+				"h5": "H5 font",
+				"h6": "H6 font",
+				"link": "Link font",
+				"list": "List font",
+				"paragraph": "Paragraph font",
+				"span": "Span font"
+			},
 			"fonts": {
 				"": "Fonts",
 				"family": "Family",
 				"googleApiFontFamily": "Google font family",
+				"googleApiFontFamily_info": "Get the value from Google Fonts after the &family=font_name (ex : https://fonts.google.com/specimen/Open+Sans?family=Open+Sans)",
 				"no_selection": "No font selected",
 				"selection": "Font selection",
 				"style": {
@@ -342,6 +361,7 @@
 			"twig_file": "Twig file",
 			"website": "Website",
 			"website_colors": "Website colors"
-		}
+		},
+		"website_text_color": "Text color by default"
 	}
 }

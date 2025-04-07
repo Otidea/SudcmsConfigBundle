@@ -275,5 +275,17 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                 ],
             ]
         );
+
+        $builder->prependExtensionConfig(
+            'misd_phone_number',
+            [
+                'validator' => [
+                    'default_region' => 'FR',
+                ],
+                'serializer' => [
+                    'default_region' => 'FR',
+                ],
+            ]
+        );
     }
 }

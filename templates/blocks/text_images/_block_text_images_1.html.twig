@@ -10,15 +10,16 @@
 		data-fancybox-show-dots="{{ website_settings.general and website_settings.general.fancyboxShowDots == 'true' ? 'true' : 'false' }}"
 	>
 		<div
-			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} h-full flex flex-col justify-center lg:px-6 p-6">
+			class="bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} h-full flex flex-col justify-center p-6 sm:p-12">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
 			{% include '@OtdSudcmsConfig/blocks/common/_paragraph.html.twig' with {
-				'class': 'xl:w-4/5 mx-auto'
+				'class': ''
 			} %}
 		</div>
 		<div id="carousel-gallery-{{ keyBlock }}"
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} h-full {{ block.image_position ?? 'order-last' }}">
 			{% for image in block.image %}
+				{% set image = sulu_resolve_media(image, app.request.locale) %}
 				<a href="{{ image.url }}" data-fancybox="text-images-1-{{ keyBlock }}"
 				   data-caption="{{ block.show_images_name ? image.title : '' }}"
 				   class="f-carousel__slide">

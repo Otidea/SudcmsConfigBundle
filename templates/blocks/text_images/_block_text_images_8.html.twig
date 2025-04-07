@@ -15,11 +15,10 @@
 				'class': 'xl:w-4/5 mx-auto'
 			} %}
 		</div>
-		{#        {{ dump(block.image) }} #}
 		<div id="carousel-gallery-{{ keyBlock }}"
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} lg:w-[500px] lg:h-[500px] mb-0 lg:mt-0 relative lg:left-[-50px] overflow-hidden">
 			{% for image in block.image %}
-
+				{% set image = sulu_resolve_media(image, app.request.locale) %}
 				<a href="{{ image.url }}" data-fancybox="text-images-8-{{ keyBlock }}"
 				   {% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 				   class="f-carousel__slide h-full">

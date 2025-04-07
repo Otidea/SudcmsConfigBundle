@@ -27,11 +27,93 @@
             </params>
         </property>
 
-        <property name="backgroundColor" type="website_settings_colors_picker" colspan="6" mandatory="true">
+        <section name="colors">
             <meta>
-                <title>sudcms.website_background_color</title>
+                <title>sudcms.website_settings.colors</title>
             </meta>
-        </property>
+            <properties>
+                <property name="backgroundColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_background_color</title>
+                    </meta>
+                </property>
+
+                <property name="textColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_text_color</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="fonts">
+            <meta>
+                <title>sudcms.website_settings.fonts.</title>
+            </meta>
+            <properties>
+                <property name="h1Font" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.h1</title>
+                    </meta>
+                </property>
+
+                <property name="h2Font" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.h2</title>
+                    </meta>
+                </property>
+
+                <property name="h3Font" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.h3</title>
+                    </meta>
+                </property>
+
+                <property name="h4Font" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.h4</title>
+                    </meta>
+                </property>
+
+                <property name="h5Font" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.h5</title>
+                    </meta>
+                </property>
+
+                <property name="h6Font" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.h6</title>
+                    </meta>
+                </property>
+
+                <property name="paragraphFont" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.paragraph</title>
+                    </meta>
+                </property>
+
+                <property name="linkFont" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.link</title>
+                    </meta>
+                </property>
+
+                <property name="listFont" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.list</title>
+                    </meta>
+                </property>
+
+                <property name="spanFont" type="single_font_selection" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.font.span</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
 
         <section name="fancyBox">
             <meta>
