@@ -159,6 +159,7 @@
 			"list": "Liste des actualités"
 		},
 		"number": "Chiffre clé",
+		"not_defined": "Non défini",
 		"online": "En ligne",
 		"organizer": {
 			"": "Organisateur",
@@ -330,6 +331,7 @@
 			},
 			"general": "Général",
 			"hoverBackgroundColor": "Couleur de fond au survol",
+			"hoverBorderColor": "Couleur de bordure au survol",
 			"hoverTextColor": "Couleur du texte au survol",
 			"input_color": "Couleur des champs de saisie",
 			"input_text_color": "Couleur du texte des champs de saisie",

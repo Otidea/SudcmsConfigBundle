@@ -159,6 +159,7 @@
 			"list": "News list"
 		},
 		"number": "Key figure",
+		"not_defined": "Not defined",
 		"online": "Online",
 		"organizer": {
 			"": "Organizer",
@@ -329,6 +330,7 @@
 			},
 			"general": "General",
 			"hoverBackgroundColor": "Hover background color",
+			"hoverBorderColor": "Hover border color",
 			"hoverTextColor": "Hover text color",
 			"input_color": "Input field color",
 			"input_text_color": "Input field text color",

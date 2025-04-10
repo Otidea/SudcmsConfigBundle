@@ -30,24 +30,28 @@ class WebsiteSettingsButtonsStyles implements AuditableInterface
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'buttonText')]
-    #[ORM\JoinColumn(name: 'text_color_id', referencedColumnName: 'id', nullable: false)]
-    private WebsiteSettingsColors $textColor;
+    #[ORM\JoinColumn(name: 'text_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $textColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'buttonHoverText')]
-    #[ORM\JoinColumn(name: 'hover_text_color_id', referencedColumnName: 'id', nullable: false)]
-    private WebsiteSettingsColors $hoverTextColor;
+    #[ORM\JoinColumn(name: 'hover_text_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $hoverTextColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'buttonBorder')]
-    #[ORM\JoinColumn(name: 'border_color_id', referencedColumnName: 'id', nullable: false)]
-    private WebsiteSettingsColors $borderColor;
+    #[ORM\JoinColumn(name: 'border_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $borderColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'buttonBackground')]
-    #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: false)]
-    private WebsiteSettingsColors $backgroundColor;
+    #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $backgroundColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'buttonHoverBackground')]
-    #[ORM\JoinColumn(name: 'hover_background_color_id', referencedColumnName: 'id', nullable: false)]
-    private WebsiteSettingsColors $hoverBackgroundColor;
+    #[ORM\JoinColumn(name: 'hover_background_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $hoverBackgroundColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'buttonHoverBorder')]
+    #[ORM\JoinColumn(name: 'hover_border_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $hoverBorderColor = null;
 
     #[ORM\Column(type: Types::STRING, length: 15, nullable: true)]
     private ?string $borderRadius = null;
@@ -57,54 +61,64 @@ class WebsiteSettingsButtonsStyles implements AuditableInterface
         return $this->id;
     }
 
-    public function getTextColor(): WebsiteSettingsColors
+    public function getTextColor(): ?WebsiteSettingsColors
     {
         return $this->textColor;
     }
 
-    public function setTextColor(WebsiteSettingsColors $textColor): void
+    public function setTextColor(?WebsiteSettingsColors $textColor): void
     {
         $this->textColor = $textColor;
     }
 
-    public function getHoverTextColor(): WebsiteSettingsColors
+    public function getHoverTextColor(): ?WebsiteSettingsColors
     {
         return $this->hoverTextColor;
     }
 
-    public function setHoverTextColor(WebsiteSettingsColors $hoverTextColor): void
+    public function setHoverTextColor(?WebsiteSettingsColors $hoverTextColor): void
     {
         $this->hoverTextColor = $hoverTextColor;
     }
 
-    public function getBorderColor(): WebsiteSettingsColors
+    public function getBorderColor(): ?WebsiteSettingsColors
     {
         return $this->borderColor;
     }
 
-    public function setBorderColor(WebsiteSettingsColors $borderColor): void
+    public function setBorderColor(?WebsiteSettingsColors $borderColor): void
     {
         $this->borderColor = $borderColor;
     }
 
-    public function getBackgroundColor(): WebsiteSettingsColors
+    public function getBackgroundColor(): ?WebsiteSettingsColors
     {
         return $this->backgroundColor;
     }
 
-    public function setBackgroundColor(WebsiteSettingsColors $backgroundColor): void
+    public function setBackgroundColor(?WebsiteSettingsColors $backgroundColor): void
     {
         $this->backgroundColor = $backgroundColor;
     }
 
-    public function getHoverBackgroundColor(): WebsiteSettingsColors
+    public function getHoverBackgroundColor(): ?WebsiteSettingsColors
     {
         return $this->hoverBackgroundColor;
     }
 
-    public function setHoverBackgroundColor(WebsiteSettingsColors $hoverBackgroundColor): void
+    public function setHoverBackgroundColor(?WebsiteSettingsColors $hoverBackgroundColor): void
     {
         $this->hoverBackgroundColor = $hoverBackgroundColor;
+    }
+
+    public function getHoverBorderColor(): ?WebsiteSettingsColors
+    {
+        return $this->hoverBorderColor;
+    }
+
+    public function setHoverBorderColor(?WebsiteSettingsColors $hoverBorderColor): void
+    {
+        $this->hoverBorderColor = $hoverBorderColor;
     }
 
     public function getBorderRadius(): ?string

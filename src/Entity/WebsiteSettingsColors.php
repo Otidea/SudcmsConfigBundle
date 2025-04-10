@@ -75,6 +75,9 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'hoverBackgroundColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
     private iterable $buttonHoverBackground;
 
+    #[ORM\OneToMany(mappedBy: 'hoverBorderColor', targetEntity: WebsiteSettingsButtonsStyles::class, orphanRemoval: true)]
+    private iterable $buttonHoverBorder;
+
     /* GENERAL */
     #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteBackground;
