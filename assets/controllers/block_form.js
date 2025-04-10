@@ -11,6 +11,7 @@ export default class extends Controller {
 		const buttonBackgroundColor = this.element.dataset.buttonBackgroundColor;
 		const buttonHoverBackgroundColor = this.element.dataset.buttonHoverBackgroundColor;
 		const buttonBorderColor = this.element.dataset.buttonBorderColor;
+		const buttonHoverBorderColor = this.element.dataset.buttonHoverBorderColor;
 		const buttonBorderRadius = this.element.dataset.buttonBorderRadius;
 
 		// get all label
@@ -49,6 +50,7 @@ export default class extends Controller {
 		submitButton.classList.add("hover:text-" + buttonHoverTextColor);
 		submitButton.classList.add("border");
 		submitButton.classList.add("border-" + buttonBorderColor);
+		submitButton.classList.add("hover:border-" + buttonHoverBorderColor);
 		submitButton.classList.add("focus:border-" + buttonBackgroundColor);
 		submitButton.classList.add("focus:ring-" + buttonBackgroundColor);
 		submitButton.classList.add(buttonBorderRadius);
