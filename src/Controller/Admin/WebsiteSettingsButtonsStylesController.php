@@ -38,6 +38,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *     borderColor: int,
  *     backgroundColor: int,
  *     hoverBackgroundColor: int,
+ *     hoverBorderColor: int,
  *     borderRadius: int,
  * }
  */
@@ -158,11 +159,11 @@ class WebsiteSettingsButtonsStylesController extends AbstractRestController impl
     ): array {
         return [
             'id' => $entity->getId(),
-            'textColor' => $entity->getTextColor()->getId(),
-            'hoverTextColor' => $entity->getHoverTextColor()->getId(),
-            'borderColor' => $entity->getBorderColor()->getId(),
-            'backgroundColor' => $entity->getBackgroundColor()->getId(),
-            'hoverBackgroundColor' => $entity->getHoverBackgroundColor()->getId(),
+            'textColor' => $entity->getTextColor()?->getId(),
+            'hoverTextColor' => $entity->getHoverTextColor()?->getId(),
+            'borderColor' => $entity->getBorderColor()?->getId(),
+            'backgroundColor' => $entity->getBackgroundColor()?->getId(),
+            'hoverBackgroundColor' => $entity->getHoverBackgroundColor()?->getId(),
             'borderRadius' => $entity->getBorderRadius() ?? null,
         ];
     }
@@ -173,19 +174,34 @@ class WebsiteSettingsButtonsStylesController extends AbstractRestController impl
     public function mapDataToEntity(array $data, WebsiteSettingsButtonsStyles $entity): void
     {
         $entity->setTextColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textColor']),
+            $data['textColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['textColor']
+            ) : null,
         );
         $entity->setHoverTextColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['hoverTextColor']),
+            $data['hoverTextColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['hoverTextColor']
+            ) : null,
         );
         $entity->setBorderColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['borderColor']),
+            $data['borderColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['borderColor']
+            ) : null,
         );
         $entity->setBackgroundColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor']),
+            $data['backgroundColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['backgroundColor']
+            ) : null,
         );
         $entity->setHoverBackgroundColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['hoverBackgroundColor']),
+            $data['hoverBackgroundColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['hoverBackgroundColor']
+            ) : null,
+        );
+        $entity->setHoverBorderColor(
+            $data['hoverBorderColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['hoverBorderColor']
+            ) : null,
         );
         $entity->setBorderRadius($data['borderRadius'] ?? null);
     }

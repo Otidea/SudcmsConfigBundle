@@ -6,33 +6,39 @@
     <key>website_settings_buttons_styles_details</key>
 
     <properties>
-        <property name="textColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+        <property name="textColor" type="website_settings_colors_picker" colspan="6">
             <meta>
                 <title>sudcms.website_settings.textColor</title>
             </meta>
         </property>
 
-        <property name="hoverTextColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+        <property name="hoverTextColor" type="website_settings_colors_picker" colspan="6">
             <meta>
                 <title>sudcms.website_settings.hoverTextColor</title>
             </meta>
         </property>
 
-        <property name="borderColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+        <property name="borderColor" type="website_settings_colors_picker" colspan="6">
             <meta>
                 <title>sudcms.website_settings.borderColor</title>
             </meta>
         </property>
 
-        <property name="backgroundColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+        <property name="backgroundColor" type="website_settings_colors_picker" colspan="6">
             <meta>
                 <title>sudcms.website_settings.block_style.backgroundColor</title>
             </meta>
         </property>
 
-        <property name="hoverBackgroundColor" type="website_settings_colors_picker" mandatory="true" colspan="6">
+        <property name="hoverBackgroundColor" type="website_settings_colors_picker" colspan="6">
             <meta>
                 <title>sudcms.website_settings.hoverBackgroundColor</title>
+            </meta>
+        </property>
+
+        <property name="hoverBorderColor" type="website_settings_colors_picker" colspan="6">
+            <meta>
+                <title>sudcms.website_settings.hoverBorderColor</title>
             </meta>
         </property>
 
@@ -47,6 +53,9 @@
 
                 <param name="values" type="collection">
                     <param name="">
+                        <meta>
+                            <title>sudcms.not_defined</title>
+                        </meta>
                     </param>
 
                     <param name="rounded-none">
