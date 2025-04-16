@@ -1,0 +1,77 @@
+{% extends "base.html.twig" %}
+
+{% set extension = {
+	'seo': {
+		'title': 'Registration',
+		'description': 'Registration',
+		'keywords': 'Registration',
+		'canonicalUrl': 'https://www.sudcms.fr/registration',
+		'noIndex': true,
+		'noFollow': true,
+	},
+	'excerpt': {
+		'title': 'Registration',
+		'description': 'Registration',
+		'images': []
+	}
+} %}
+
+{% set content = {
+	'title': 'Registration',
+	'title_color': null
+} %}
+
+{% set uuid = '' %}
+
+{% block header %}
+	{{ parent() }}
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+	<div
+		class="container mx-auto {% if app.request.get('send') == 'true' %}flex flex-wrap justify-center items-center{% endif %} my-8 p-8 text-{{ website_settings.general ? website_settings.general.textColor.name : 'black' }}">
+
+		{% if app.request.get('send') == 'true' %}
+			{{ 'sudcms.registration_sent'|trans }}
+		{% else %}
+			{{ form_start(form, {'attr': {'class': 'flex flex-col gap-6 md:max-w-screen-sm mx-auto'}}) }}
+			<div class="grid grid-cols-2 gap-2">
+				<div class="col-span-2 md:col-span-1 flex flex-col gap-1">
+					{{ form_label(form.username, 'sudcms.username'|trans) }}
+					{{ form_widget(form.username) }}
+				</div>
+
+				<div class="col-span-2 md:col-span-1 flex flex-col gap-1">
+					{{ form_label(form.email, 'sudcms.email'|trans) }}
+					{{ form_widget(form.email) }}
+				</div>
+			</div>
+
+			<div class="flex flex-col gap-1">
+				{{ form_label(form.plainPassword, 'sudcms.password'|trans) }}
+				{{ form_widget(form.plainPassword) }}
+			</div>
+
+			<div class="grid grid-cols-2 gap-2">
+				<div class="col-span-2 md:col-span-1 flex flex-col gap-1">
+					{{ form_label(form.firstName, 'sudcms.first_name'|trans) }}
+					{{ form_widget(form.firstName) }}
+				</div>
+
+				<div class="col-span-2 md:col-span-1 flex flex-col gap-1">
+					{{ form_label(form.lastName, 'sudcms.last_name'|trans) }}
+					{{ form_widget(form.lastName) }}
+				</div>
+			</div>
+
+			<div class="flex gap-2">
+				{{ form_widget(form.submit) }}
+				<a class="btn-base" href="{{ path('sulu_community.login') }}">
+					{{ 'sudcms.login'|trans }}
+				</a>
+			</div>
+			{{ form_end(form) }}
+		{% endif %}
+	</div>
+{% endblock %}

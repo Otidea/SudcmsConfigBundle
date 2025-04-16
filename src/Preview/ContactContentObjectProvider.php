@@ -6,8 +6,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use JMS\Serializer\SerializerInterface;
 use Sulu\Bundle\ContactBundle\Admin\ContactAdmin;
 use Sulu\Bundle\PreviewBundle\Preview\Object\PreviewObjectProviderInterface;
-use Sulu\Component\Content\Document\Extension\ExtensionContainer;
-use Symfony\Component\PropertyAccess\PropertyAccess;
 
 class ContactContentObjectProvider implements PreviewObjectProviderInterface
 {

@@ -323,6 +323,36 @@ services:
         tags:
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.account_seo_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\AccountSeoController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.account_excerpt_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\AccountExcerptController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.account_content_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\AccountContentController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
     # CONTROLLERS/WEBSITE
     otd_sudcms_config.content_controller:
         class: Otd\SudcmsConfigBundle\Controller\Website\ContentController
@@ -500,6 +530,16 @@ services:
         tags:
             - { name: 'sulu_preview.object_provider', provider-key: 'contact_content' }
 
+    otd_sudcms_config.preview.account_content_object_provider:
+        class: Otd\SudcmsConfigBundle\Preview\AccountContentObjectProvider
+        public: true
+        arguments:
+            - '%sulu.model.account.class%'
+            - '@doctrine.orm.entity_manager'
+            - '@jms_serializer'
+        tags:
+            - { name: 'sulu_preview.object_provider', provider-key: 'account_content' }
+
     # REPOSITORIES
     otd_sudcms_config.repository.website_settings_blocks_colors:
         class: Otd\SudcmsConfigBundle\Repository\WebsiteSettingsBlocksColorsRepository
@@ -524,6 +564,12 @@ services:
 
     # ROUTING
     Otd\SudcmsConfigBundle\Routing\ContactRouteDefaultsProvider:
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: sulu_route.defaults_provider }
+
+    Otd\SudcmsConfigBundle\Routing\AccountRouteDefaultsProvider:
         arguments:
             - '@doctrine.orm.entity_manager'
         tags:

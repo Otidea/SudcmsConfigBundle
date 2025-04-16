@@ -29,21 +29,75 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $id = null;
 
-    // Permet de définir le serveur possède NODE pour le build
+    // Permet de définir si le serveur possède NODE pour le build
     #[ORM\Column(type: Types::BOOLEAN, nullable: false)]
     private bool $serverNode = false;
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => true])]
     private bool $breadcrumb = true;
 
+    /* Couleurs et styles généraux */
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteBackground')]
     #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $backgroundColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteSecondBackground')]
+    #[ORM\JoinColumn(name: 'second_background_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $secondBackgroundColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteText')]
     #[ORM\JoinColumn(name: 'text_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $textColor = null;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteSecondText')]
+    #[ORM\JoinColumn(name: 'second_text_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $secondTextColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteLink')]
+    #[ORM\JoinColumn(name: 'link_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $linkColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteSecondLink')]
+    #[ORM\JoinColumn(name: 'second_link_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $secondLinkColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteDefaultTitle')]
+    #[ORM\JoinColumn(name: 'default_title_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $defaultTitleColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteDefaultBreadcrumb')]
+    #[ORM\JoinColumn(name: 'default_breadcrumb_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $defaultBreadcrumbColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsButtonsStyles::class, inversedBy: 'websiteDefaultButtonStyle')]
+    #[ORM\JoinColumn(name: 'default_button_style_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsButtonsStyles $defaultButtonStyle = null;
+
+    /* Couleurs et styles des formulaires */
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInput')]
+    #[ORM\JoinColumn(name: 'form_input_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $formInputColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInputText')]
+    #[ORM\JoinColumn(name: 'form_input_text_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $formInputTextColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInputBorder')]
+    #[ORM\JoinColumn(name: 'form_input_border_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $formInputBorderColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInputBorderFocus')]
+    #[ORM\JoinColumn(name: 'form_input_border_focus_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $formInputBorderFocusColor = null;
+
+    #[ORM\Column(type: Types::STRING, length: 5, nullable: true)]
+    private ?string $formInputRadius = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsButtonsStyles::class, inversedBy: 'websiteFormButtonStyle')]
+    #[ORM\JoinColumn(name: 'form_button_style_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsButtonsStyles $formButtonStyle = null;
+
+    /* Fonts */
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH1')]
     #[ORM\JoinColumn(name: 'h1_font_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsFontsProperties $h1Font = null;
@@ -84,10 +138,12 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\JoinColumn(name: 'span_font_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsFontsProperties $spanFont = null;
 
+    /* Image par défaut */
     #[ORM\ManyToOne(targetEntity: MediaInterface::class)]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?MediaInterface $defaultImage = null;
 
+    /* FancyBox */
     #[ORM\Column(type: Types::INTEGER, nullable: false, options: ['default' => 1])]
     private int $fancyboxDuration = 1;
 
@@ -134,6 +190,18 @@ class WebsiteSettingsGeneral implements AuditableInterface
         return $this;
     }
 
+    public function getSecondBackgroundColor(): ?WebsiteSettingsColors
+    {
+        return $this->secondBackgroundColor;
+    }
+
+    public function setSecondBackgroundColor(?WebsiteSettingsColors $secondBackgroundColor): self
+    {
+        $this->secondBackgroundColor = $secondBackgroundColor;
+
+        return $this;
+    }
+
     public function getTextColor(): ?WebsiteSettingsColors
     {
         return $this->textColor;
@@ -142,6 +210,150 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setTextColor(?WebsiteSettingsColors $textColor): self
     {
         $this->textColor = $textColor;
+
+        return $this;
+    }
+
+    public function getSecondTextColor(): ?WebsiteSettingsColors
+    {
+        return $this->secondTextColor;
+    }
+
+    public function setSecondTextColor(?WebsiteSettingsColors $secondTextColor): self
+    {
+        $this->secondTextColor = $secondTextColor;
+
+        return $this;
+    }
+
+    public function getLinkColor(): ?WebsiteSettingsColors
+    {
+        return $this->linkColor;
+    }
+
+    public function setLinkColor(?WebsiteSettingsColors $linkColor): self
+    {
+        $this->linkColor = $linkColor;
+
+        return $this;
+    }
+
+    public function getSecondLinkColor(): ?WebsiteSettingsColors
+    {
+        return $this->secondLinkColor;
+    }
+
+    public function setSecondLinkColor(?WebsiteSettingsColors $secondLinkColor): self
+    {
+        $this->secondLinkColor = $secondLinkColor;
+
+        return $this;
+    }
+
+    public function getDefaultTitleColor(): ?WebsiteSettingsColors
+    {
+        return $this->defaultTitleColor;
+    }
+
+    public function setDefaultTitleColor(?WebsiteSettingsColors $defaultTitleColor): self
+    {
+        $this->defaultTitleColor = $defaultTitleColor;
+
+        return $this;
+    }
+
+    public function getDefaultBreadcrumbColor(): ?WebsiteSettingsColors
+    {
+        return $this->defaultBreadcrumbColor;
+    }
+
+    public function setDefaultBreadcrumbColor(?WebsiteSettingsColors $defaultBreadcrumbColor): self
+    {
+        $this->defaultBreadcrumbColor = $defaultBreadcrumbColor;
+
+        return $this;
+    }
+
+    public function getDefaultButtonStyle(): ?WebsiteSettingsButtonsStyles
+    {
+        return $this->defaultButtonStyle;
+    }
+
+    public function setDefaultButtonStyle(?WebsiteSettingsButtonsStyles $defaultButtonStyle): self
+    {
+        $this->defaultButtonStyle = $defaultButtonStyle;
+
+        return $this;
+    }
+
+    public function getFormInputColor(): ?WebsiteSettingsColors
+    {
+        return $this->formInputColor;
+    }
+
+    public function setFormInputColor(?WebsiteSettingsColors $formInputColor): self
+    {
+        $this->formInputColor = $formInputColor;
+
+        return $this;
+    }
+
+    public function getFormInputTextColor(): ?WebsiteSettingsColors
+    {
+        return $this->formInputTextColor;
+    }
+
+    public function setFormInputTextColor(?WebsiteSettingsColors $formInputTextColor): self
+    {
+        $this->formInputTextColor = $formInputTextColor;
+
+        return $this;
+    }
+
+    public function getFormInputBorderColor(): ?WebsiteSettingsColors
+    {
+        return $this->formInputBorderColor;
+    }
+
+    public function setFormInputBorderColor(?WebsiteSettingsColors $formInputBorderColor): self
+    {
+        $this->formInputBorderColor = $formInputBorderColor;
+
+        return $this;
+    }
+
+    public function getFormInputBorderFocusColor(): ?WebsiteSettingsColors
+    {
+        return $this->formInputBorderFocusColor;
+    }
+
+    public function setFormInputBorderFocusColor(?WebsiteSettingsColors $formInputBorderFocusColor): self
+    {
+        $this->formInputBorderFocusColor = $formInputBorderFocusColor;
+
+        return $this;
+    }
+
+    public function getFormInputRadius(): ?string
+    {
+        return $this->formInputRadius;
+    }
+
+    public function setFormInputRadius(?string $formInputRadius): self
+    {
+        $this->formInputRadius = $formInputRadius;
+
+        return $this;
+    }
+
+    public function getFormButtonStyle(): ?WebsiteSettingsButtonsStyles
+    {
+        return $this->formButtonStyle;
+    }
+
+    public function setFormButtonStyle(?WebsiteSettingsButtonsStyles $formButtonStyle): self
+    {
+        $this->formButtonStyle = $formButtonStyle;
 
         return $this;
     }

@@ -9,6 +9,7 @@ use FOS\RestBundle\View\ViewHandlerInterface;
 use HandcraftedInTheAlps\RestRoutingBundle\Controller\Annotations\RouteResource;
 use HandcraftedInTheAlps\RestRoutingBundle\Routing\ClassResourceInterface;
 use Otd\SudcmsConfigBundle\Admin\WebsiteSettingsAdmin;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsButtonsStyles;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
@@ -29,7 +30,20 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     serverNode: bool,
  *     breadcrumb: bool,
  *     backgroundColor: int,
+ *     secondBackgroundColor: int,
  *     textColor: int,
+ *     secondTextColor: int,
+ *     linkColor: int,
+ *     secondLinkColor: int,
+ *     defaultTitleColor: int,
+ *     defaultBreadcrumbColor: int,
+ *     defaultButtonStyle: int,
+ *     formInputColor: int,
+ *     formInputTextColor: int,
+ *     formInputBorderColor: int,
+ *     formInputBorderFocusColor: int,
+ *     formInputRadius: string,
+ *     formButtonStyle: int,
  *     h1Font: int,
  *     h2Font: int,
  *     h3Font: int,
@@ -117,7 +131,20 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
             'serverNode' => $entity->getServerNode(),
             'breadcrumb' => $entity->getBreadcrumb(),
             'backgroundColor' => $entity->getBackgroundColor()?->getId(),
+            'secondBackgroundColor' => $entity->getSecondBackgroundColor()?->getId(),
             'textColor' => $entity->getTextColor()?->getId(),
+            'secondTextColor' => $entity->getSecondTextColor()?->getId(),
+            'linkColor' => $entity->getLinkColor()?->getId(),
+            'secondLinkColor' => $entity->getSecondLinkColor()?->getId(),
+            'defaultTitleColor' => $entity->getDefaultTitleColor()?->getId(),
+            'defaultBreadcrumbColor' => $entity->getDefaultBreadcrumbColor()?->getId(),
+            'defaultButtonStyle' => $entity->getDefaultButtonStyle()?->getId(),
+            'formInputColor' => $entity->getFormInputColor()?->getId(),
+            'formInputTextColor' => $entity->getFormInputTextColor()?->getId(),
+            'formInputBorderColor' => $entity->getFormInputBorderColor()?->getId(),
+            'formInputBorderFocusColor' => $entity->getFormInputBorderFocusColor()?->getId(),
+            'formInputRadius' => $entity->getFormInputRadius(),
+            'formButtonStyle' => $entity->getFormButtonStyle()?->getId(),
             'h1Font' => $entity->getH1Font()?->getId(),
             'h2Font' => $entity->getH2Font()?->getId(),
             'h3Font' => $entity->getH3Font()?->getId(),
@@ -149,8 +176,45 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         $entity->setBackgroundColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor'])
         );
+        $entity->setSecondBackgroundColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondBackgroundColor'])
+        );
         $entity->setTextColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textColor'])
+        );
+        $entity->setLinkColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['linkColor'])
+        );
+        $entity->setSecondLinkColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondLinkColor'])
+        );
+        $entity->setSecondTextColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondTextColor'])
+        );
+        $entity->setDefaultTitleColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['defaultTitleColor'])
+        );
+        $entity->setDefaultBreadcrumbColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['defaultBreadcrumbColor'])
+        );
+        $entity->setDefaultButtonStyle(
+            $this->entityManager->getRepository(WebsiteSettingsButtonsStyles::class)->find($data['defaultButtonStyle'])
+        );
+        $entity->setFormInputColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputColor'])
+        );
+        $entity->setFormInputTextColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputTextColor'])
+        );
+        $entity->setFormInputBorderColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputBorderColor'])
+        );
+        $entity->setFormInputBorderFocusColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputBorderFocusColor'])
+        );
+        $entity->setFormInputRadius($data['formInputRadius']);
+        $entity->setFormButtonStyle(
+            $this->entityManager->getRepository(WebsiteSettingsButtonsStyles::class)->find($data['formButtonStyle'])
         );
         $entity->setH1Font(
             $data['h1Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(

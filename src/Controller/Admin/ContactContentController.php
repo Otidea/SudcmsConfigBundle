@@ -29,6 +29,8 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     id: int|null,
  *     titleColor: int|null,
  *     breadcrumbColor: int|null,
+ *     displayAssociatedAccount: bool,
+ *     titleAssociatedAccount: string|null,
  *     description: string|null,
  *     blocks: array|null,
  * }
@@ -51,17 +53,17 @@ class ContactContentController extends AbstractRestController implements ClassRe
         /** @var Contact|null $contact */
         $contact = $this->entityManager->getRepository(ContactInterface::class)->find($id);
 
-        $contactSeo = $contact?->getTranslation($locale);
+        $contactContent = $contact?->getTranslation($locale);
 
-        if (!$contactSeo) {
-            $contactSeo = $contact?->createTranslation($locale);
+        if (!$contactContent) {
+            $contactContent = $contact?->createTranslation($locale);
         }
 
-        if (!$contactSeo) {
+        if (!$contactContent) {
             throw new NotFoundHttpException();
         }
 
-        return $this->handleView($this->view($this->getDataForEntity($contactSeo)));
+        return $this->handleView($this->view($this->getDataForEntity($contactContent)));
     }
 
     public function putAction(Request $request, int $id): Response
@@ -71,22 +73,22 @@ class ContactContentController extends AbstractRestController implements ClassRe
         /** @var Contact|null $contact */
         $contact = $this->entityManager->getRepository(ContactInterface::class)->find($id);
 
-        $contactSeo = $contact->getTranslation($locale);
+        $contactContent = $contact->getTranslation($locale);
 
-        if (!$contactSeo) {
-            $contactSeo = $contact->createTranslation($locale);
+        if (!$contactContent) {
+            $contactContent = $contact->createTranslation($locale);
         }
 
-        if (!$contactSeo) {
+        if (!$contactContent) {
             throw new NotFoundHttpException();
         }
 
         /** @var ContactContentData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $contactSeo);
+        $this->mapDataToEntity($data, $contactContent);
         $this->entityManager->flush();
 
-        return $this->handleView($this->view($this->getDataForEntity($contactSeo)));
+        return $this->handleView($this->view($this->getDataForEntity($contactContent)));
     }
 
     /**
@@ -105,6 +107,8 @@ class ContactContentController extends AbstractRestController implements ClassRe
             'id' => $entity->getContact()->getId(),
             'title_color' => $entity->getTitleColor()?->getId(),
             'breadcrumb_color' => $entity->getBreadcrumbColor()?->getId(),
+            'display_associated_account' => $entity->getDisplayAssociatedAccount(),
+            'title_associated_account' => $entity->getTitleAssociatedAccount(),
             'description' => $entity->getDescription(),
             'blocks' => $blocks,
         ];
@@ -116,11 +120,17 @@ class ContactContentController extends AbstractRestController implements ClassRe
     protected function mapDataToEntity(array $data, ContactTranslation $entity): void
     {
         $entity->setTitleColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['title_color'])
+            $data['title_color'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['title_color']
+            ) : null
         );
         $entity->setBreadcrumbColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['breadcrumb_color'])
+            $data['breadcrumb_color'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['breadcrumb_color']
+            ) : null
         );
+        $entity->setDisplayAssociatedAccount($data['display_associated_account']);
+        $entity->setTitleAssociatedAccount($data['title_associated_account'] ?? null);
         $entity->setDescription($data['description']);
 
         $blocks = $data['blocks'];

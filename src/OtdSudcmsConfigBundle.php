@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle;
 
+use Otd\SudcmsConfigBundle\Entity\Account;
 use Otd\SudcmsConfigBundle\Entity\Contact;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
@@ -229,6 +230,21 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                                 'detail' => 'otd_sudcms_config.get_' . Contact::ROUTE_KEY_CONTENT,
                             ],
                         ],
+                        Account::ROUTE_KEY_SEO => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . Account::ROUTE_KEY_SEO,
+                            ]
+                        ],
+                        Account::RESOURCE_KEY_EXCERPT => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . Account::ROUTE_KEY_EXCERPT,
+                            ],
+                        ],
+                        Account::RESOURCE_KEY_CONTENT => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . Account::ROUTE_KEY_CONTENT,
+                            ],
+                        ],
                     ],
                 ],
             );
@@ -261,6 +277,9 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                     'contact' => [
                         'model' => Contact::class,
                     ],
+                    'account' => [
+                        'model' => Account::class,
+                    ]
                 ]
             ]
         );
@@ -271,6 +290,9 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                 'mappings' => [
                     Contact::class => [
                         'resource_key' => Contact::RESOURCE_KEY_CONTENT,
+                    ],
+                    Account::class => [
+                        'resource_key' => Account::RESOURCE_KEY_CONTENT,
                     ]
                 ],
             ]

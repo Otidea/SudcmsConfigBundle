@@ -7,6 +7,7 @@ namespace Otd\SudcmsConfigBundle\Twig;
 use Doctrine\Common\Cache\Cache;
 use Doctrine\ORM\EntityManagerInterface;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocksColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
@@ -62,6 +63,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         $general = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
         $googleFonts = $this->entityManager->getRepository(WebsiteSettingsFonts::class)->findAll();
         $fonts = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->findAll();
+        $defaultStyleColors = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->findOneBy([]);
 
         return [
             'menu' => $menu ?? new WebsiteSettingsMenu(),
@@ -80,6 +82,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
                 'paragraphFont' => $blocks->getParagraphFont(),
             ],
             'colors' => $colors,
+            'defaultStyleColors' => $defaultStyleColors,
             'general' => $general,
             'googleFonts' => $googleFonts,
             'fonts' => $fonts,
@@ -167,6 +170,8 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         $page['url'] = null;
         $page['image'] = null;
 
+        $general = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
+
         if ($page['type'] == "linked_page") {
             $page = $this->contentTwigExtension->load($page['linked_page'], [
                 'title' => 'title',
@@ -176,7 +181,6 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             $page['target'] = null;
             $page['rel'] = null;
         } elseif ($page['type'] == "external_link" && $keyBlock !== null && $view !== null && $index !== null) {
-            $general = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
             $page = [
                 'title' => ($view['blocks'][$keyBlock]['links'][$index]['external_link']['title'] ?? $page['external_link']),
                 'url' => $page['external_link'],
@@ -186,7 +190,11 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             ];
         }
 
-        $page['image'] = $this->mediaTwigExtension->resolveMediaFunction($page['image'], $locale);
+        if (array_key_exists('image', $page)) {
+            $page['image'] = $this->mediaTwigExtension->resolveMediaFunction($page['image'], $locale);
+        } else {
+            $page['image'] = $general->getDefaultImage();
+        }
 
         return $page;
     }

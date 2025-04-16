@@ -14,7 +14,8 @@ readonly class ContactPageService
     }
 
     /**
-     * Permet de récupérer l'url de la page de liste des contacts
+     * Récupère l'URL et le UUID de la page de liste des contacts.
+     *
      * @param string $baseUrl
      * @return array|null
      */
@@ -23,29 +24,41 @@ readonly class ContactPageService
         $locale = $this->requestAnalyzer->getCurrentLocalization()?->getLocale();
         $queryManager = $this->session->getWorkspace()->getQueryManager();
 
-        $query = 'SELECT * FROM [nt:unstructured] AS n
-                  WHERE n.[i18n:' . $locale . '-template] = "address_book_list"';
+        $templateProperty = "i18n:{$locale}-template";
+        $urlProperty = "i18n:{$locale}-url";
 
-        // Exécute la requête JCR-SQL2
-        $rows = $queryManager->createQuery($query, 'JCR-SQL2')->execute();
+        $query = <<<JCR
+        SELECT * FROM [nt:unstructured] AS n
+        WHERE n.[$templateProperty] = "address_book_list"
+        JCR;
 
-        // Parcours des nœuds retournés
-        foreach ($rows->getNodes() as $node) {
-            // Si un nœud contient la propriété, on envoie la valeur
-            if ($node->hasProperty('i18n:' . $locale . '-template') && $node->getProperty(
-                    'i18n:' . $locale . '-template'
-                )->getString() == 'address_book_list' && (trim(
-                        $expectedBaseUrl = $node->getProperty('i18n:' . $locale . '-url')->getValue(),
-                        '/'
-                    ) == $baseUrl || 'admin' === $baseUrl || 'sitemap' === $baseUrl)) {
+        $nodes = $queryManager->createQuery($query, 'JCR-SQL2')->execute()->getNodes();
+
+        foreach ($nodes as $node) {
+            if (!$node->hasProperty($templateProperty)) {
+                continue;
+            }
+
+            $templateValue = $node->getProperty($templateProperty)->getString();
+            if ($templateValue !== 'address_book_list') {
+                continue;
+            }
+
+            $nodeUrl = trim($node->getProperty($urlProperty)->getValue(), '/');
+
+            $isMatchingUrl = $nodeUrl === $baseUrl
+                || $baseUrl === 'admin'
+                || $baseUrl === 'address_book'
+                || $baseUrl === 'sitemap';
+
+            if ($isMatchingUrl) {
                 return [
-                    'expectedBaseUrl' => $expectedBaseUrl,
-                    'uuid' => $node->getProperty('jcr:uuid')->getValue()
+                    'expectedBaseUrl' => $nodeUrl,
+                    'uuid' => $node->getProperty('jcr:uuid')->getValue(),
                 ];
             }
         }
 
-        // Retourne null si aucun nœud ne correspond
         return null;
     }
 }

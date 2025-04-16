@@ -16,7 +16,7 @@
 				id="carousel-gallery-{{ keyBlock }}">
 				{% for image in block.image %}
 					{% set image = image ? sulu_resolve_media(image, app.request.locale) : null %}
-					<a href="{{ image.url }}" data-fancybox="gallery-{{ keyBlock }}"
+					<a href="{{ image.thumbnails['1920x'] }}" data-fancybox="gallery-{{ keyBlock }}"
 					   {% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 					   class="f-carousel__slide">
 						{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {

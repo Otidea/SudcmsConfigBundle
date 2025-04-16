@@ -37,6 +37,7 @@ class WebsiteSettingsButtonsStylesPicker extends SimpleContentType implements Re
             'hoverTextColor' => $entity->getHoverTextColor()->getName(),
             'backgroundColor' => $entity->getBackgroundColor()->getName(),
             'borderColor' => $entity->getBorderColor()->getName(),
+            'hoverBorderColor' => $entity->getHoverBorderColor()->getName(),
             'hoverBackgroundColor' => $entity->getHoverBackgroundColor()->getName(),
             'borderRadius' => $entity->getBorderRadius(),
         ];

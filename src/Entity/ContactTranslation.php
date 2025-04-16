@@ -34,6 +34,19 @@ class ContactTranslation implements AuditableInterface
     #[ORM\JoinColumn(name: 'breadcrumb_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $breadcrumbColor = null;
 
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    private bool $displayAssociatedAccount = false;
+
+    #[ORM\Column(type: 'string', length: 60, nullable: true)]
+    private ?string $titleAssociatedAccount = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(type: 'json', nullable: true)]
+    #[Serializer\Expose]
+    private ?array $blocks = null;
+
     #[ORM\Column(type: 'string', length: 55, nullable: true)]
     private ?string $seoTitle = null;
 
@@ -63,13 +76,6 @@ class ContactTranslation implements AuditableInterface
 
     #[ORM\Column(type: 'json', nullable: true)]
     private ?array $excerptImages = null;
-
-    #[ORM\Column(type: 'text', nullable: true)]
-    private ?string $description = null;
-
-    #[ORM\Column(type: 'json', nullable: true)]
-    #[Serializer\Expose]
-    private ?array $blocks = null;
 
     public function __construct(Contact $contact, string $locale)
     {
@@ -114,6 +120,46 @@ class ContactTranslation implements AuditableInterface
         $this->breadcrumbColor = $breadcrumbColor;
 
         return $this;
+    }
+
+    public function setDisplayAssociatedAccount(bool $displayAssociatedAccount): void
+    {
+        $this->displayAssociatedAccount = $displayAssociatedAccount;
+    }
+
+    public function getDisplayAssociatedAccount(): bool
+    {
+        return $this->displayAssociatedAccount;
+    }
+
+    public function getTitleAssociatedAccount(): ?string
+    {
+        return $this->titleAssociatedAccount;
+    }
+
+    public function setTitleAssociatedAccount(?string $titleAssociatedAccount): void
+    {
+        $this->titleAssociatedAccount = $titleAssociatedAccount;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): void
+    {
+        $this->description = $description;
+    }
+
+    public function getBlocks(): ?array
+    {
+        return $this->blocks ?? [];
+    }
+
+    public function setBlocks(?array $blocks): void
+    {
+        $this->blocks = $blocks;
     }
 
     public function getSeoTitle(): ?string
@@ -214,25 +260,5 @@ class ContactTranslation implements AuditableInterface
     public function setExcerptImages(?array $excerptImages): void
     {
         $this->excerptImages = $excerptImages;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): void
-    {
-        $this->description = $description;
-    }
-
-    public function getBlocks(): ?array
-    {
-        return $this->blocks ?? [];
-    }
-
-    public function setBlocks(?array $blocks): void
-    {
-        $this->blocks = $blocks;
     }
 }

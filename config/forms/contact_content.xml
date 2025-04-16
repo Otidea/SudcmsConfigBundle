@@ -19,6 +19,19 @@
             </meta>
         </property>
 
+        <property name="display_associated_account" type="checkbox" colspan="6">
+            <meta>
+                <title>sudcms.display_associated_account</title>
+            </meta>
+        </property>
+
+        <property name="title_associated_account" type="text_line" colspan="6"
+                  visibleCondition="display_associated_account">
+            <meta>
+                <title>sudcms.title_associated_account</title>
+            </meta>
+        </property>
+
         <property name="description" type="text_editor">
             <meta>
                 <title>sulu_admin.description</title>

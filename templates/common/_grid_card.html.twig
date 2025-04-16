@@ -1,7 +1,7 @@
 {% if see_more %}
 	<a
 		href="{{ content_url }}"
-		class="hover:scale-105 transition-all duration-300 ease-in-out min-w-[350px] grow-0 shrink-0 basis-1/5 bg-white border border-gray-200{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
+		class="hover:scale-105 transition-all duration-300 ease-in-out min-w-[350px] grow-0 shrink-0 basis-1/5 text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'black' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }}{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
 		data-categs="{{ categsId|json_encode }}"
 		data-grid-card
 	>
@@ -9,7 +9,7 @@
 	</a>
 {% else %}
 	<div
-		class="group min-w-[350px] grow-0 shrink-0 basis-1/5 bg-white border border-gray-200{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
+		class="group min-w-[350px] grow-0 shrink-0 basis-1/5 text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'black' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }}{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} shadow"
 		data-categs="{{ categsId|json_encode }}"
 		data-grid-card
 	>

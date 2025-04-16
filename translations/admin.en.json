@@ -62,6 +62,7 @@
 			"select": "Select a directory"
 		},
 		"directories": "Directories",
+		"display_associated_account": "Display associated account",
 		"endDate": "End date",
 		"event": {
 			"": "Event",
@@ -192,9 +193,22 @@
 		"text-image": "Text / Image",
 		"text-images": "Text / Gallery",
 		"title": "Title",
+		"title_associated_account": "Title associated account",
 		"title_color": "Title color",
 		"title_snippet": "Title snippet",
 		"website_background_color": "Website background color",
+		"website_default_breadcrumb_color": "Default breadcrumb color",
+		"website_default_button_style": "Default button style",
+		"website_default_title_color": "Default title color",
+		"website_form_button_style": "Form button style",
+		"website_form_input_color": "Form input field color",
+		"website_form_input_text_color": "Form input field text color",
+		"website_form_input_border_color": "Form input field border color",
+		"website_form_input_border_focus_color": "Form input field border focus color",
+		"website_link_color": "Link color by default",
+		"website_second_background_color": "Second background color",
+		"website_second_link_color": "Second link color by default",
+		"website_second_text_color": "Second text color by default",
 		"website_settings": {
 			"": "Website settings",
 			"advanced": "Advanced settings",
@@ -328,6 +342,7 @@
 				"title": "Title font",
 				"weight": "Weight"
 			},
+			"forms": "Forms",
 			"general": "General",
 			"hoverBackgroundColor": "Hover background color",
 			"hoverBorderColor": "Hover border color",

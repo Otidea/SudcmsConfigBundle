@@ -62,6 +62,7 @@
 			"select": "Sélectionner un annuaire"
 		},
 		"directories": "Annuaires",
+		"display_associated_account": "Afficher le compte associé",
 		"endDate": "Date de fin",
 		"event": {
 			"": "Événement",
@@ -192,9 +193,22 @@
 		"text-image": "Texte / Image",
 		"text-images": "Texte / Galerie",
 		"title": "Titre",
+		"title_associated_account": "Titre du compte associé",
 		"title_color": "Couleur du titre",
 		"title_snippet": "Titre du composant",
 		"website_background_color": "Couleur de fond du site",
+		"website_default_breadcrumb_color": "Couleur du fil d'Ariane par défaut",
+		"website_default_button_style": "Style du bouton par défaut",
+		"website_default_title_color": "Couleur du titre par défaut",
+		"website_form_button_style": "Style du bouton du formulaire",
+		"website_form_input_color": "Couleur du champ de saisie du formulaire",
+		"website_form_input_text_color": "Couleur du texte du champ de saisie du formulaire",
+		"website_form_input_border_color": "Couleur de la bordure du champ de saisie du formulaire",
+		"website_form_input_border_focus_color": "Couleur de la bordure du champ de saisie du formulaire au focus",
+		"website_link_color": "Couleur des liens par défaut",
+		"website_second_background_color": "Couleur de fond du second",
+		"website_second_link_color": "Seconde couleur des liens par défaut",
+		"website_second_text_color": "Seconde couleur du texte par défaut",
 		"website_settings": {
 			"": "Paramètres du site",
 			"advanced": "Paramètres avancés",
@@ -329,6 +343,7 @@
 				"title": "Police du titre",
 				"weight": "Poids"
 			},
+			"forms": "Formulaires",
 			"general": "Général",
 			"hoverBackgroundColor": "Couleur de fond au survol",
 			"hoverBorderColor": "Couleur de bordure au survol",

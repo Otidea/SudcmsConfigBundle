@@ -12,7 +12,7 @@
 					{% set full_class = shape_class ~ (shape_class != 'rounded-full' ? website_settings.blocks.radius ?? '' : '') %}
 					{% set size_classes = shape_class == 'rounded-full' ? ' aspect-square ' : '' %}
 					<a
-						href="{{ image.url }}"
+						href="{{ image.thumbnails['1920x'] }}"
 						class="group overflow-hidden grow shrink-0 basis-1/4 flex justify-center items-center bg-none min-w-[250px] {{ size_classes ~ '' ~ full_class }} {{ block.lateral_margins ? 'max-w-[400px]' : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 						{% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 						data-fancybox="gallery-1-{{ keyBlock }}"

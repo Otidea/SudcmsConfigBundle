@@ -14,13 +14,13 @@
 		<div class="relative isolate px-6 pt-14 lg:px-8">
 			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
 				<div class="text-center">
-					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-{{ content.title_color ? content.title_color.name : 'white' }}">
+					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-{{ content.title_color ? content.title_color.name : (website_settings.general.defaultTitleColor ? website_settings.general.defaultTitleColor.name : 'white') }}">
 						{{ content.title }}
 					</h1>
 					{% if not website_settings.general or website_settings.general.breadcrumb %}
-						<div class="mt-10 flex items-center justify-center gap-x-6">
+						<div class="mt-10 flex items-center justify-center gap-x-6 flex-wrap">
 							{% for item in sulu_breadcrumb(uuid) %}
-								<a class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : 'white' }}"
+								<a class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}"
 								   href="{{ sulu_content_path(item.url) }}">
 									{{ item.title }}
 								</a>
@@ -31,7 +31,7 @@
 										 fill="none"
 										 viewBox="0 0 24 24">
 										<path
-											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : 'white' }}"
+											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											stroke-width="2"
@@ -47,14 +47,14 @@
 										 fill="none"
 										 viewBox="0 0 24 24">
 										<path
-											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : 'white' }}"
+											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											stroke-width="2"
 											d="M9 5l7 7-7 7"/>
 									</svg>
 									<a href="{{ additional_breadcrumb_data.url }}"
-									   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : 'white' }}">
+									   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}">
 										{{ additional_breadcrumb_data.title }}
 									</a>
 								{% endfor %}

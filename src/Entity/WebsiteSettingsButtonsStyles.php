@@ -53,6 +53,12 @@ class WebsiteSettingsButtonsStyles implements AuditableInterface
     #[ORM\JoinColumn(name: 'hover_border_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $hoverBorderColor = null;
 
+    #[ORM\OneToMany(mappedBy: 'defaultButtonStyle', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteDefaultButtonStyle;
+
+    #[ORM\OneToMany(mappedBy: 'formButtonStyle', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteFormButtonStyle;
+
     #[ORM\Column(type: Types::STRING, length: 15, nullable: true)]
     private ?string $borderRadius = null;
 

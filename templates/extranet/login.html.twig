@@ -1,0 +1,98 @@
+{% extends "base.html.twig" %}
+
+{% set extension = {
+	'seo': {
+		'title': 'Login',
+		'description': 'Login',
+		'keywords': 'Login',
+		'canonicalUrl': 'https://www.sudcms.fr/login',
+		'noIndex': true,
+		'noFollow': true,
+	},
+	'excerpt': {
+		'title': 'Login',
+		'description': 'Login',
+		'images': []
+	}
+} %}
+
+{% set content = {
+	'title': 'Login',
+	'title_color': null
+} %}
+
+{% set uuid = '' %}
+
+{% block header %}
+	{{ parent() }}
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+	<div
+		class="container mx-auto my-8 p-8 text-{{ website_settings.general ? website_settings.general.textColor.name : 'black' }}">
+		{% if error %}
+			<div>{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+		{% endif %}
+
+		<form
+			action="{{ path('sulu_community.login') }}"
+			method="post"
+			class="flex flex-col gap-6 md:max-w-screen-sm mx-auto"
+		>
+			<div class="flex flex-col gap-1">
+				<label for="username">
+					{{ 'sudcms.login_username'|trans }}
+				</label>
+				<input
+					class="form-input"
+					type="text"
+					id="username"
+					name="_username"
+					value="{{ last_username }}"
+				/>
+			</div>
+
+			<div class="flex flex-col gap-1">
+				<label for="password">
+					{{ 'sudcms.password'|trans }}
+				</label>
+				<input class="form-input"
+					   type="password"
+					   id="password"
+					   name="_password"
+				/>
+				<a class="text-xs text-{{ website_settings.general ? website_settings.general.linkColor.name : 'black' }}"
+				   href="{{ path('sulu_community.password_forget') }}">
+					{{ 'sudcms.password_forget'|trans }}
+				</a>
+			</div>
+
+			<div class="flex gap-2 justify-start items-center">
+				<input class="form-checkbox"
+					   type="checkbox"
+					   id="remember_me"
+					   name="_remember_me"
+					   checked
+				/>
+				<label for="remember_me">
+					{{ 'sudcms.remember_me'|trans }}
+				</label>
+			</div>
+
+			{#
+			If you want to control the URL the user
+			<input type="hidden" name="_target_path" value="/account" />
+			#}
+
+			<div class="flex gap-2">
+				<button class="btn-base" type="submit" name="submit">
+					{{ 'sudcms.login'|trans }}
+				</button>
+				<a class="btn-base" href="{{ path('sulu_community.registration') }}">
+					{{ 'sudcms.registration'|trans }}
+				</a>
+			</div>
+		</form>
+	</div>
+{% endblock %}
