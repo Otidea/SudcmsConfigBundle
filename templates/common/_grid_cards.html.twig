@@ -34,47 +34,56 @@
 {# Découpe propre du tableau après filtrage #}
 {% set paginatedCards = filteredCards|slice(startIndex, cardsPerPage) %}
 
-<div
-	id="grid-cards"
-	class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
->
-	{% for card in paginatedCards %}
-		{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
-			'categsId': card.categsId,
-			'title': card.title,
-			'description': card.description,
-			'content_url': card.content_url,
-			'media': card.media,
-			"more_button": card.more_button,
-			'see_more': card.see_more
-		} only %}
-	{% endfor %}
-</div>
+{% if paginatedCards and paginatedCards|length > 0 %}
+	<div
+		id="grid-cards"
+		class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
+	>
+		{% for card in paginatedCards %}
+			{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
+				'categsId': card.categsId,
+				'title': card.title,
+				'description': card.description,
+				'content_url': card.content_url,
+				'media': card.media,
+				"more_button": card.more_button,
+				'see_more': card.see_more
+			} only %}
+		{% endfor %}
+	</div>
 
-<div class="container mx-auto flex flex-wrap justify-center items-center w-full my-8">
-	<nav aria-label="Page navigation example">
-		<ul class="inline-flex -space-x-px text-base h-10 ml-0 !list-none">
-			<li>
-				<a href="?page={{ currentPage > 1 ? currentPage - 1 : 1 }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
-				   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
-					{{ 'sudcms.previous'|trans }}
-				</a>
-			</li>
-
-			{% for i in 1..totalPages %}
+	<div class="container mx-auto flex flex-wrap justify-center items-center w-full my-8">
+		<nav aria-label="Page navigation">
+			<ul class="inline-flex -space-x-px text-base h-10 ml-0 !list-none">
 				<li>
-					<a href="?page={{ i }}"
-					   {% if currentPage == i %}aria-current="page"{% endif %}
-					   class="flex items-center justify-center px-4 h-10 border border-gray-300 {% if currentPage == i %}text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-700{% else %}leading-tight text-gray-500 bg-white hover:bg-gray-100 hover:text-gray-700{% endif %}">{{ i }}</a>
+					<a href="?page={{ currentPage > 1 ? currentPage - 1 : 1 }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
+					   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-s-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} hover:border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} border-e-0 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
+						{{ 'sudcms.previous'|trans }}
+					</a>
 				</li>
-			{% endfor %}
 
-			<li>
-				<a href="?page={{ currentPage < totalPages ? currentPage + 1 : totalPages }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
-				   class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
-					{{ 'sudcms.next'|trans }}
-				</a>
-			</li>
-		</ul>
-	</nav>
-</div>
+				{% for i in 1..totalPages %}
+					<li>
+						<a href="?page={{ i }}"
+						   {% if currentPage == i %}aria-current="page"{% endif %}
+						   class="flex items-center justify-center px-4 h-10 border {% if currentPage == i %}pointer-events-none text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-500' }}{% else %}text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }}{% endif %} leading-tight bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-300' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} hover:border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }}">{{ i }}</a>
+					</li>
+				{% endfor %}
+
+				<li>
+					<a href="?page={{ currentPage < totalPages ? currentPage + 1 : totalPages }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
+					   class="flex items-center justify-center px-4 h-10 leading-tight border text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-e-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} hover:border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
+						{{ 'sudcms.next'|trans }}
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+{% else %}
+	<div
+		class="container mx-auto flex flex-wrap justify-center items-center w-full my-2 text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'black' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} p-4 h-fit {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+	>
+		{{ 'sudcms.no_results'|trans }}
+	</div>
+{% endif %}
+

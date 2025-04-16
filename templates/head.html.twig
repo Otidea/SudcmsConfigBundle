@@ -171,5 +171,82 @@
 		}
 
 		{% endif %}
+
+		{% if website_settings.general.defaultButtonStyle %}
+		.btn-default {
+			background-color: {{ website_settings.general.defaultButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+			border-color: {{ website_settings.general.defaultButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+			color: {{ website_settings.general.defaultButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+		}
+
+		.btn-default:hover {
+			background-color: {{ website_settings.general.defaultButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+			border-color: {{ website_settings.general.defaultButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+			color: {{ website_settings.general.defaultButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+		}
+
+		{% endif %}
+
+		.advance-select-toggle {
+			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
+			border-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'gray' }};
+			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'black' }};
+		}
+
+		.advance-select-toggle:hover {
+			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
+			border-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'gray' }};
+			color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
+		}
+
+		.advance-select-toggle:focus {
+			color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
+			--tw-ring-color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
+		}
+
+		.selected.selected\:active.advance-select-option {
+			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
+			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'black' }};
+		}
+
+		.advance-select-option {
+			color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
+		}
+
+		.advance-select-option:hover {
+			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'blue' }};
+		}
+
+		form .form-input {
+			background-color: {{ website_settings.general.formInputColor.hexadecimalColor ?? 'white' }};
+			color: {{ website_settings.general.formInputTextColor.hexadecimalColor ?? 'black' }};
+			border-color: {{ website_settings.general.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+			border-radius: {{ website_settings.general.formInputRadius ?? '0' }};
+		}
+
+		form .form-input:focus {
+			outline: none;
+			box-shadow: 0 0 0 1px{{ website_settings.general.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
+			border-color: {{ website_settings.general.formInputBorderFocusColor.hexadecimalColor ?? 'gray' }};
+		}
+
+		form .form-checkbox {
+			background-color: {{ website_settings.general.formInputColor.hexadecimalColor ?? 'white' }};
+			color: {{ website_settings.general.formInputTextColor.hexadecimalColor ?? 'black' }};
+			border-color: {{ website_settings.general.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+		}
+
+		form button, form a.btn-base {
+			color: {{ website_settings.general.formButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+			background-color: {{ website_settings.general.formButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+			border-color: {{ website_settings.general.formButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+			border-radius: {{ website_settings.general.formButtonStyle.borderRadius ?? '0' }};
+		}
+
+		form button:hover, form a.btn-base:hover {
+			color: {{ website_settings.general.formButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+			background-color: {{ website_settings.general.formButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+			border-color: {{ website_settings.general.formButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+		}
 	</style>
 {% endif %}

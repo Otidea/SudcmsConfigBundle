@@ -9,7 +9,7 @@
 				{% for image in block.image %}
 					{% set image = image ? sulu_resolve_media(image, app.request.locale) : null %}
 					<a
-						href="{{ image.url }}"
+						href="{{ image.thumbnails['1920x'] }}"
 						class="group overflow-hidden grow shrink-0 basis-1/5 flex justify-center items-center bg-none min-w-[250px] {{ block.lateral_margins ? 'max-w-[400px] xl:max-w-[300px]' : '' }}"
 						{% if block.show_images_name %}data-caption="{{ image.title }}"{% endif %}
 						data-fancybox="gallery-1-{{ keyBlock }}"

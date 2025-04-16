@@ -162,6 +162,7 @@ class WebsiteSettingsButtonsStylesController extends AbstractRestController impl
             'textColor' => $entity->getTextColor()?->getId(),
             'hoverTextColor' => $entity->getHoverTextColor()?->getId(),
             'borderColor' => $entity->getBorderColor()?->getId(),
+            'hoverBorderColor' => $entity->getHoverBorderColor()?->getId(),
             'backgroundColor' => $entity->getBackgroundColor()?->getId(),
             'hoverBackgroundColor' => $entity->getHoverBackgroundColor()?->getId(),
             'borderRadius' => $entity->getBorderRadius() ?? null,

@@ -8,7 +8,9 @@ use Doctrine\Common\Cache\Cache;
 use FOS\RestBundle\Controller\Annotations\Route;
 use libphonenumber\PhoneNumberFormat;
 use libphonenumber\PhoneNumberUtil;
+use Otd\SudcmsConfigBundle\Entity\Account;
 use Otd\SudcmsConfigBundle\Entity\Contact;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Service\ContactPageService;
 use Sulu\Bundle\ContactBundle\Entity\AccountInterface;
 use Sulu\Bundle\ContactBundle\Entity\AccountRepository;
@@ -40,7 +42,7 @@ class AddressBookController extends AbstractController
 
     public function indexAction(
         Request $request,
-        Contact $contact,
+        Account|Contact $contact,
         $attributes = [],
         $preview = false,
         $partial = false
@@ -49,7 +51,20 @@ class AddressBookController extends AbstractController
             throw new NotFoundHttpException();
         }
 
-        $datas = $this->show($request, 'admin', 'contact', $contact->getId());
+        $type = $contact instanceof Contact ? 'contact' : 'account';
+
+        $fullName = strtolower(
+            trim(
+                preg_replace(
+                    '/[^a-z0-9]+/i',
+                    '-',
+                    ($type === 'contact' ? $contact->getFirstName() . ' ' . $contact->getLastName() : $contact->getName(
+                    ))
+                )
+            )
+        );
+
+        $datas = $this->show($request, 'admin', $type, $fullName, $contact->getId());
 
         $parameters = $this->templateAttributeResolver->resolve([
             'contact' => $contact,
@@ -90,78 +105,59 @@ class AddressBookController extends AbstractController
     }
 
     #[Route('/{baseUrl}/{type}/{fullName}/{id}', name: 'otd_sudcmsconfig_website_address_book_card', requirements: [
-        'id' => '\d+',
-        'baseUrl' => '.+'
+        'baseUrl' => '.+',
+        'type' => 'contact|account',
+        'id' => '\d+'
     ])]
     public function show(
         Request $request,
         string $baseUrl,
         string $type,
+        string $fullName,
         int $id
     ): Response|array {
         $contactPageBaseUrlAndUuid = $this->contactPageService->getContactPageBaseUrlAndUuid($baseUrl);
 
-        if (!$contactPageBaseUrlAndUuid['expectedBaseUrl'] || (trim(
+        if (!$contactPageBaseUrlAndUuid || !array_key_exists(
+                'expectedBaseUrl',
+                $contactPageBaseUrlAndUuid
+            ) || !$contactPageBaseUrlAndUuid['expectedBaseUrl'] || (trim(
                     $contactPageBaseUrlAndUuid['expectedBaseUrl'],
                     '/'
-                ) !== $baseUrl && $baseUrl !== 'admin')) {
-            throw $this->createNotFoundException('Page introuvable');
+                ) !== $baseUrl && $baseUrl !== 'admin' && $baseUrl !== 'address_book')) {
+            throw $this->createNotFoundException();
         }
 
-        $account = null;
-
-        if ($type == 'contact') {
-            $contact = $this->getContactDatas($id);
-            $logo = $contact->getAvatar();
-            $title = $contact->getFirstName() . ' ' . $contact->getLastName();
-            foreach ($contact->getAccountContacts() as $accountContact) {
-                if ($accountContact->getMain()) {
-                    $account = $this->getAccountDatas($accountContact->getAccount()->getId());
-                }
-            }
-            $mainAddress = $contact->getMainAddress() ? $this->addressMapDataToArray(
-                $contact->getMainAddress()
-            ) : null;
-            $mainPhone = $contact->getMainPhone();
-            $mainFax = $contact->getMainFax();
-            $mainUrl = $contact->getMainUrl();
-
-            $translation = $contact->getTranslation($request->getLocale());
-        } else {
-            $account = $this->getAccountDatas($id);
-            $logo = $account->getLogo();
-            $title = $account->getName();
-            $contact = $account->getMainContact() ? $this->getContactDatas($account->getMainContact()->getId()) : null;
-            $mainAddress = $account->getMainAddress() ? $this->addressMapDataToArray(
-                $account->getMainAddress()
-            ) : null;
-            $mainPhone = $account->getMainPhone();
-            $mainFax = $account->getMainFax();
-            $mainUrl = $account->getMainUrl();
-
-            $translation = null;
+        $entity = $type === 'contact' ? $this->getContactDatas($id) : $this->getAccountDatas($id);
+        $checkMethod = $type === 'contact' ? 'getFirstName' : 'getName';
+        if (!$entity || !method_exists($entity, $checkMethod)) {
+            throw $this->createNotFoundException();
         }
+        $prepared = $this->prepareContentData($request, $entity, $type);
 
-        $phoneUtil = PhoneNumberUtil::getInstance();
-        try {
-            $numberProto = $phoneUtil->parse(
-                $mainPhone,
-                $mainAddress['countryCode']
-            );
-            $mainPhone = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
-        } catch (\Exception $e) {
+        $logo = $prepared['logo'];
+        $title = $prepared['title'];
+        $mainAddress = $prepared['mainAddress'];
+        $mainPhone = $prepared['mainPhone'];
+        $mainFax = $prepared['mainFax'];
+        $mainUrl = $prepared['mainUrl'];
+        $translation = $prepared['translation'];
+        $account = $prepared['account'];
+        $contact = $prepared['contact'];
+
+        // On transforme le titre en minuscules et sans espace
+        $titleInUrl = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $title)));
+
+        // Si le titre ne correspond pas au fullName, on lève une exception 404
+        if ($titleInUrl !== $fullName) {
+            throw $this->createNotFoundException();
         }
 
         $content = [
+            'type' => $type,
             'title' => $title,
-            'title_color' => [
-                'name' => $translation?->getTitleColor()?->getName(),
-                'hexadecimalColor' => $translation?->getTitleColor()?->getHexadecimalColor(),
-            ],
-            'breadcrumb_color' => [
-                'name' => $translation?->getBreadcrumbColor()?->getName(),
-                'hexadecimalColor' => $translation?->getBreadcrumbColor()?->getHexadecimalColor(),
-            ],
+            'title_color' => $this->getColorData($translation?->getTitleColor()),
+            'breadcrumb_color' => $this->getColorData($translation?->getBreadcrumbColor()),
             'hero_section_image' => null,
             'mainLogo' => $logo,
             'mainAddress' => $mainAddress,
@@ -172,6 +168,8 @@ class AddressBookController extends AbstractController
                 $account,
                 'account'
             ) : ($type == 'account' && $contact ? $this->mapDataToArray($contact, 'contact') : null),
+            'displayAssociatedAccount' => $translation ? $translation->getDisplayAssociatedAccount() : false,
+            'titleAssociatedAccount' => $translation?->getTitleAssociatedAccount(),
             'description' => $translation?->getDescription(),
             'blocks' => $type == 'contact' ? $translation?->getBlocks() : []
         ];
@@ -181,7 +179,8 @@ class AddressBookController extends AbstractController
                 'title' => $translation?->getSeoTitle(),
                 'description' => $translation?->getSeoDescription(),
                 'keywords' => $translation?->getSeoKeywords(),
-                'canonicalUrl' => $translation?->getSeoCanonicalUrl(),
+                'canonicalUrl' => $translation && $translation->getSeoCanonicalUrl() ? $translation->getSeoCanonicalUrl(
+                ) : $this->generateCanonicalUrl($request, $type == 'contact' ? $contact : $account),
                 'noIndex' => $translation?->getSeoNoIndex(),
                 'noFollow' => $translation?->getSeoNoFollow(),
             ],
@@ -223,6 +222,72 @@ class AddressBookController extends AbstractController
             'extension' => $extension,
             'localizations' => $localizations
         ]);
+    }
+
+    private function generateCanonicalUrl(Request $request, ContactInterface|AccountInterface $entity): string
+    {
+        $baseUrl = 'https://' . $request->getHttpHost() . '/' . $request->getLocale() . '/address_book/';
+
+        $type = $entity instanceof Contact ? 'contact' : 'account';
+        $fullName = strtolower(
+            trim(
+                preg_replace(
+                    '/[^a-z0-9]+/i',
+                    '-',
+                    ($type === 'contact' ? $entity->getFirstName() . ' ' . $entity->getLastName() : $entity->getName())
+                )
+            )
+        );
+
+        return $baseUrl . $type . '/' . $fullName . '/' . $entity->getId();
+    }
+
+    private function prepareContentData(
+        Request $request,
+        ContactInterface|AccountInterface $entity,
+        string $type
+    ): array {
+        $logo = $type === 'contact' ? $entity->getAvatar() : $entity->getLogo();
+        $title = $type === 'contact' ? $entity->getFirstName() . ' ' . $entity->getLastName() : $entity->getName();
+        $mainAddress = $entity->getMainAddress() ? $this->addressMapDataToArray($entity->getMainAddress()) : null;
+        $mainPhone = $entity->getMainPhone();
+        $mainFax = $entity->getMainFax();
+        $mainUrl = $entity->getMainUrl();
+        $translation = $entity->getTranslation($request->getLocale());
+
+        $account = null;
+        $contact = null;
+
+        if ($type === 'contact') {
+            $contact = $entity;
+            foreach ($entity->getAccountContacts() as $accountContact) {
+                if ($accountContact->getMain()) {
+                    $account = $this->getAccountDatas($accountContact->getAccount()->getId());
+                }
+            }
+        } else {
+            $account = $entity;
+            $contact = $entity->getMainContact() ? $this->getContactDatas($entity->getMainContact()->getId()) : null;
+        }
+
+        $phoneUtil = PhoneNumberUtil::getInstance();
+        try {
+            $numberProto = $phoneUtil->parse($mainPhone, $mainAddress['countryCode'] ?? 'FR');
+            $mainPhone = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
+        } catch (\Exception $e) {
+        }
+
+        return [
+            'logo' => $logo,
+            'title' => $title,
+            'mainAddress' => $mainAddress,
+            'mainPhone' => $mainPhone,
+            'mainFax' => $mainFax,
+            'mainUrl' => $mainUrl,
+            'translation' => $translation,
+            'account' => $account,
+            'contact' => $contact,
+        ];
     }
 
     /**
@@ -276,6 +341,7 @@ class AddressBookController extends AbstractController
 
         $dataArray = [];
         $dataArray['id'] = $data->getId();
+        $dataArray['type'] = $type;
         $dataArray['logo'] = $type == 'contact' ? $data->getAvatar() : $data->getLogo();
         $dataArray['name'] = $type == 'contact' ? $data->getFirstName() . ' ' . $data->getLastName() : $data->getName();
         $dataArray['title'] = $type == 'contact' ? $data->getTitle()?->getTitle() : null;
@@ -334,5 +400,17 @@ class AddressBookController extends AbstractController
         $addressArray['postboxCity'] = $address->getPostboxCity();
 
         return $addressArray;
+    }
+
+    private function getColorData(?WebsiteSettingsColors $color): array
+    {
+        if (!$color) {
+            return [];
+        }
+
+        return [
+            'name' => $color->getName(),
+            'hexadecimalColor' => $color->getHexadecimalColor(),
+        ];
     }
 }

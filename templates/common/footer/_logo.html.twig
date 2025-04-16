@@ -3,7 +3,7 @@
 
 <a href="/" class="flex items-start space-x-3 rtl:space-x-reverse" id="logo-footer">
 	{% if image %}
-		<img src="{{ image.url }}"
+		<img src="{{ image.thumbnails['sulu-260x'] }}"
 			 class="{{ footer_logo.content.height ?? 'h-8' }}"
 			 alt="{{ image.title }}"/>
 	{% endif %}

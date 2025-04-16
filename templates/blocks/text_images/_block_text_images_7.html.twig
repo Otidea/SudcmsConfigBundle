@@ -3,7 +3,7 @@
 	{% set image = sulu_resolve_media(block.image[0], app.request.locale) %}
 	<div
 		class="flex justify-center items-center lg:relative bg-cover bg-center {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
-		style="background-image: url('{{ asset(image.url) }}');">
+		style="background-image: url('{{ asset(image.thumbnails['1920x']) }}');">
 		<div
 			class="p-6 sm:p-12 w-11/12 md:w-9/12 lg:w-3/5 my-14 lg:my-32 {{ block.lateral_margins and website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }}">
 			{% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}

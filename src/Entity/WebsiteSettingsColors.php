@@ -82,8 +82,39 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteBackground;
 
+    #[ORM\OneToMany(mappedBy: 'secondBackgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteSecondBackground;
+
     #[ORM\OneToMany(mappedBy: 'textColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteText;
+
+    #[ORM\OneToMany(mappedBy: 'secondTextColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteSecondText;
+
+    #[ORM\OneToMany(mappedBy: 'linkColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteLink;
+
+    #[ORM\OneToMany(mappedBy: 'secondLinkColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteSecondLink;
+
+    #[ORM\OneToMany(mappedBy: 'defaultTitleColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteDefaultTitle;
+
+    #[ORM\OneToMany(mappedBy: 'defaultBreadcrumbColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteDefaultBreadcrumb;
+
+    /* FORM */
+    #[ORM\OneToMany(mappedBy: 'formInputColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteFormInput;
+
+    #[ORM\OneToMany(mappedBy: 'formInputTextColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteFormInputText;
+
+    #[ORM\OneToMany(mappedBy: 'formInputBorderColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteFormInputBorder;
+
+    #[ORM\OneToMany(mappedBy: 'formInputBorderFocusColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteFormInputBorderFocus;
 
     /* MENU  */
     #[ORM\OneToMany(mappedBy: 'navbarBackgroundColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]

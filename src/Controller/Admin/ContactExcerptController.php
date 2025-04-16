@@ -47,17 +47,17 @@ class ContactExcerptController extends AbstractRestController implements ClassRe
         /** @var Contact|null $contact */
         $contact = $this->entityManager->getRepository(ContactInterface::class)->find($id);
 
-        $contactSeo = $contact?->getTranslation($locale);
+        $contactExcerpt = $contact?->getTranslation($locale);
 
-        if (!$contactSeo) {
-            $contactSeo = $contact?->createTranslation($locale);
+        if (!$contactExcerpt) {
+            $contactExcerpt = $contact?->createTranslation($locale);
         }
 
-        if (!$contactSeo) {
+        if (!$contactExcerpt) {
             throw new NotFoundHttpException();
         }
 
-        return $this->handleView($this->view($this->getDataForEntity($contactSeo)));
+        return $this->handleView($this->view($this->getDataForEntity($contactExcerpt)));
     }
 
     public function putAction(Request $request, int $id): Response
@@ -67,22 +67,22 @@ class ContactExcerptController extends AbstractRestController implements ClassRe
         /** @var Contact|null $contact */
         $contact = $this->entityManager->getRepository(ContactInterface::class)->find($id);
 
-        $contactSeo = $contact->getTranslation($locale);
+        $contactExcerpt = $contact->getTranslation($locale);
 
-        if (!$contactSeo) {
-            $contactSeo = $contact->createTranslation($locale);
+        if (!$contactExcerpt) {
+            $contactExcerpt = $contact->createTranslation($locale);
         }
 
-        if (!$contactSeo) {
+        if (!$contactExcerpt) {
             throw new NotFoundHttpException();
         }
 
         /** @var ContactExcerptData $data */
         $data = $request->toArray();
-        $this->mapDataToEntity($data, $contactSeo);
+        $this->mapDataToEntity($data, $contactExcerpt);
         $this->entityManager->flush();
 
-        return $this->handleView($this->view($this->getDataForEntity($contactSeo)));
+        return $this->handleView($this->view($this->getDataForEntity($contactExcerpt)));
     }
 
     /**

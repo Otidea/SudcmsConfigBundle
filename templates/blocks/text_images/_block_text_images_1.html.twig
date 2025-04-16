@@ -20,7 +20,7 @@
 			 class="{% if block.image|length > 0 %}f-carousel{% endif %} h-full {{ block.image_position ?? 'order-last' }}">
 			{% for image in block.image %}
 				{% set image = sulu_resolve_media(image, app.request.locale) %}
-				<a href="{{ image.url }}" data-fancybox="text-images-1-{{ keyBlock }}"
+				<a href="{{ image.thumbnails['1920x'] }}" data-fancybox="text-images-1-{{ keyBlock }}"
 				   data-caption="{{ block.show_images_name ? image.title : '' }}"
 				   class="f-carousel__slide">
 					{% include '@OtdSudcmsConfig/blocks/common/_image.html.twig' with {

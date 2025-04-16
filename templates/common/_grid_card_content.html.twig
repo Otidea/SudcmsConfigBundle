@@ -13,12 +13,12 @@
 {% endif %}
 
 <div class="p-5">
-	<h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">
+	<h5 class="mb-2 text-2xl font-bold tracking-tight">
 		{{ title }}
 	</h5>
 
 	{% if description and description != '' %}
-		<p class="mb-3 font-normal text-gray-700">
+		<p class="mb-3 font-normal">
 			{{ description|u.truncate(50, '...') }}
 		</p>
 	{% endif %}

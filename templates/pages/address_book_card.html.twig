@@ -19,7 +19,7 @@
 	<div class="container mx-auto mt-8">
 		<div class="grid grid-cols-12 gap-2 w-full">
 			<div
-				class="grid grid-cols-3 gap-4 w-full col-span-12 lg:col-span-3 bg-red-500 lg:flex flex-col lg:gap-2 p-4 h-fit">
+				class="grid grid-cols-3 gap-4 w-full col-span-12 {% if content.mainAccountContact and content.displayAssociatedAccount %}lg:col-span-3 lg:flex flex-col lg:gap-2{% endif %} {{ website_settings.general.secondBackgroundColor ? 'bg-' ~ website_settings.general.secondBackgroundColor.name : 'bg-white' }} p-4 h-fit">
 				{% if logo %}
 					<div class="col-span-1 flex w-full justify-center">
 						<img src="{{ logo.thumbnails['sulu-260x'] }}"
@@ -69,75 +69,92 @@
 					{% endif %}
 				</div>
 			</div>
-			<div class="col-span-12 lg:col-span-9 bg-blue-500 flex flex-col gap-2 p-4">
-				{% if content.mainAccountContact %}
-					{% set logo = sulu_resolve_media(content.mainAccountContact.logo|default(null), app.request.locale) %}
-					{% set focus = "" %}
-					{% if logo and logo.fileVersion.focusPointX %}
-						{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+			{% if (content.mainAccountContact and content.displayAssociatedAccount) or content.description %}
+				<div
+					class="col-span-12 {% if content.mainAccountContact and content.displayAssociatedAccount %}lg:col-span-9{% endif %} {{ website_settings.general.secondBackgroundColor ? 'bg-' ~ website_settings.general.secondBackgroundColor.name : 'bg-white' }} flex flex-col gap-2 p-4">
+
+					{% if content.description %}
+						<div
+							class="w-full {% if content.mainAccountContact and content.displayAssociatedAccount %}border-b pb-4{% endif %}">
+							{{ content.description|raw }}
+						</div>
 					{% endif %}
-					<div class="grid grid-cols-3 gap-4 w-full border-b pb-4">
-						{% if logo %}
-							<div class="col-span-1 flex w-full justify-center">
-								<img src="{{ logo.thumbnails['sulu-260x'] }}"
-									 alt="{{ logo.title }}"
-									 class="object-cover {{ focus }} aspect-square">
+
+					{% if content.mainAccountContact and content.displayAssociatedAccount %}
+						{% if content.titleAssociatedAccount and content.titleAssociatedAccount != '' %}
+							<div class="w-full flex justify-center mt-4">
+								<span class="text-3xl font-bold">
+									{{ content.titleAssociatedAccount }}
+								</span>
 							</div>
 						{% endif %}
+						{% set logo = sulu_resolve_media(content.mainAccountContact.logo|default(null), app.request.locale) %}
+						{% set focus = "" %}
+						{% if logo and logo.fileVersion.focusPointX %}
+							{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+						{% endif %}
+						<div class="flex h-full w-full items-center">
+							<div class="grid grid-cols-3 gap-4 w-full">
+								{% if logo %}
+									<div class="col-span-1 flex w-full justify-center">
+										<img src="{{ logo.thumbnails['sulu-260x'] }}"
+											 alt="{{ logo.title }}"
+											 class="object-cover {{ focus }} aspect-square">
+									</div>
+								{% endif %}
 
-						<div class="col-span-2 flex flex-col gap-2">
-							{# Nom et Adresse principale #}
-							{% if content.mainAccountContact.name or content.mainAccountContact.mainAddress %}
-								<div class="flex flex-col gap-2">
-									{% if content.mainAccountContact.name %}
-										<span class="text-2xl font-bold">
-											{{ content.mainAccountContact.name }}
-										</span>
+								<div class="col-span-2 flex flex-col justify-center gap-2">
+									{# Nom et Adresse principale #}
+									{% if content.mainAccountContact.name or content.mainAccountContact.mainAddress %}
+										<div class="flex flex-col gap-2">
+											{% if content.mainAccountContact.name %}
+												<span class="text-2xl font-bold">
+													{{ content.mainAccountContact.name }}
+												</span>
+											{% endif %}
+											{% if content.mainAccountContact.mainAddress %}
+												<span> 
+													{{ content.mainAccountContact.mainAddress.addition }} - {{ content.mainAccountContact.mainAddress.zip }} {{ content.mainAccountContact.mainAddress.city }}, {{ content.mainAccountContact.mainAddress.countryCode|country_name(app.request.locale) }} 
+												</span>
+											{% endif %}
+										</div>
 									{% endif %}
-									{% if content.mainAccountContact.mainAddress %}
-										<span> 
-											{{ content.mainAccountContact.mainAddress.addition }} - {{ content.mainAccountContact.mainAddress.zip }} {{ content.mainAccountContact.mainAddress.city }}, {{ content.mainAccountContact.mainAddress.countryCode|country_name(app.request.locale) }} 
-										</span>
+
+									{# Numéro de téléphone principal #}
+									{% if content.mainAccountContact.mainPhone %}
+										<div class="text-2xl font-bold">
+											<i class="fa-solid fa-phone"></i>&nbsp;:&nbsp;
+											<a href="tel:{{ content.mainAccountContact.mainPhone }}">
+												{% if content.mainAccountContact.mainPhone starts with '+' %}
+													{{ content.mainAccountContact.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact.countryCode) }}
+												{% else %}
+													{{ content.mainAccountContact.mainPhone }}
+												{% endif %}
+											</a>
+										</div>
+									{% endif %}
+
+									{# Fax principal #}
+									{% if content.mainAccountContact.mainFax %}
+										<div class="text-2xl font-bold">
+											<i class="fa-solid fa-fax"></i>&nbsp;:&nbsp;{{ content.mainAccountContact.mainFax }}
+										</div>
+									{% endif %}
+
+									{# Lien site principal #}
+									{% if content.mainAccountContact.mainUrl %}
+										<div class="text-2xl font-bold">
+											<i class="fa-solid fa-globe"></i>&nbsp;:&nbsp;
+											<a href="{{ content.mainAccountContact.mainUrl }}"
+											   target="_blank">{{ content.mainAccountContact.mainUrl }}</a>
+										</div>
 									{% endif %}
 								</div>
-							{% endif %}
-
-							{# Numéro de téléphone principal #}
-							{% if content.mainAccountContact.mainPhone %}
-								<div class="text-2xl font-bold">
-									<i class="fa-solid fa-phone"></i>&nbsp;:&nbsp;
-									<a href="tel:{{ content.mainAccountContact.mainPhone }}">
-										{% if content.mainAccountContact.mainPhone starts with '+' %}
-											{{ content.mainAccountContact.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact.countryCode) }}
-										{% else %}
-											{{ content.mainAccountContact.mainPhone }}
-										{% endif %}
-									</a>
-								</div>
-							{% endif %}
-
-							{# Fax principal #}
-							{% if content.mainAccountContact.mainFax %}
-								<div class="text-2xl font-bold">
-									<i class="fa-solid fa-fax"></i>&nbsp;:&nbsp;{{ content.mainAccountContact.mainFax }}
-								</div>
-							{% endif %}
-
-							{# Lien site principal #}
-							{% if content.mainAccountContact.mainUrl %}
-								<div class="text-2xl font-bold">
-									<i class="fa-solid fa-globe"></i>&nbsp;:&nbsp;
-									<a href="{{ content.mainAccountContact.mainUrl }}"
-									   target="_blank">{{ content.mainAccountContact.mainUrl }}</a>
-								</div>
-							{% endif %}
+							</div>
 						</div>
-					</div>
-				{% endif %}
-				{#                <div class="mt-4"> #}
-				{#                    {% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %} #}
-				{#                </div> #}
-			</div>
+					{% endif %}
+				</div>
+			{% endif %}
 		</div>
 	</div>
 
@@ -146,130 +163,6 @@
 	{% if logo and logo.fileVersion.focusPointX %}
 		{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 	{% endif %}
-
-	{#    <div #}
-	{#        class="container mx-auto grid grid-cols-1 {% if content.mainAccountContact %}lg:grid-cols-3{% else %}lg:grid-cols-2{% endif %} gap-4 lg:gap-16 mt-8 text-{{ website_settings.general.textColor ? website_settings.general.textColor.name : 'black' }}"> #}
-	{#        {% if logo %} #}
-	{#            <div class="col-span-1 flex w-full justify-center"> #}
-	{#                <img src="{{ logo.thumbnails['sulu-260x'] }}" #}
-	{#                     alt="{{ logo.title }}" #}
-	{#                     class="object-cover {{ focus }} aspect-square"> #}
-	{#            </div> #}
-	{#        {% endif %} #}
-	{#        #}{# Données de la fiche principale #}
-	{#        <div class="col-span-1 flex flex-col gap-4 justify-start mt-2 lg:mt-0 p-4"> #}
-	{#            <div class="flex flex-col gap-2"> #}
-	{#                #}{# Nom et Adresse principale #}
-	{#                {% if content.mainAddress %} #}
-	{#                    <div class="flex flex-col gap-2"> #}
-	{#                        <span class="text-2xl font-bold"> #}
-	{#                            {{ content.mainAddress.name }} #}
-	{#                        </span> #}
-	{#                        <span> #}
-	{#                            {{ content.mainAddress.addition }} - {{ content.mainAddress.zip }} {{ content.mainAddress.city }}, {{ content.mainAddress.countryCode|country_name(app.request.locale) }} #}
-	{#                        </span> #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-
-	{#                #}{# Numéro de téléphone principal #}
-	{#                {% if content.mainPhone %} #}
-	{#                    <div class="text-2xl font-bold"> #}
-	{#                        <i class="fa-solid fa-phone"></i>&nbsp;:&nbsp; #}
-	{#                        <a href="tel:{{ content.mainPhone }}"> #}
-	{#                            {% if content.mainPhone starts with '+' %} #}
-	{#                                {{ content.mainPhone|phone_number_format('INTERNATIONAL', content.mainAddress.countryCode) }} #}
-	{#                            {% else %} #}
-	{#                                {{ content.mainPhone }} #}
-	{#                            {% endif %} #}
-	{#                        </a> #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-
-	{#                #}{# Fax principal #}
-	{#                {% if content.mainFax %} #}
-	{#                    <div class="text-2xl font-bold"> #}
-	{#                        <i class="fa-solid fa-fax"></i>&nbsp;:&nbsp;{{ content.mainFax }} #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-
-	{#                #}{# Lien site principal #}
-	{#                {% if content.mainUrl %} #}
-	{#                    <div class="text-2xl font-bold"> #}
-	{#                        <i class="fa-solid fa-globe"></i>&nbsp;:&nbsp; #}
-	{#                        <a href="{{ content.mainUrl }}" target="_blank">{{ content.mainUrl }}</a> #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-	{#            </div> #}
-
-	{#            {% include '@OtdSudcmsConfig/common/_share.html.twig' with { #}
-	{#                "shareUrl": get_current_url(), #}
-	{#                "shareTitle": content.title, #}
-	{#            } %} #}
-	{#        </div> #}
-	{#        #}{# Données de l'élément associé à la fiche principale #}
-	{#        {% if content.mainAccountContact %} #}
-	{#            {% set logo = sulu_resolve_media(content.mainAccountContact.logo|default(null), app.request.locale) %} #}
-	{#            {% set focus = "" %} #}
-	{#            {% if logo and logo.fileVersion.focusPointX %} #}
-	{#                {% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %} #}
-	{#            {% endif %} #}
-	{#            <div #}
-	{#                class="col-span-1 flex flex-col gap-2 justify-start mt-2 lg:mt-0 p-4"> #}
-	{#                {% if logo %} #}
-	{#                    <div class="flex w-full justify-center"> #}
-	{#                        <img src="{{ logo.thumbnails['sulu-260x'] }}" #}
-	{#                             alt="{{ logo.title }}" #}
-	{#                             class="object-cover {{ focus }} aspect-square max-h-14"> #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-	{#                #}{# Nom et Adresse principale #}
-	{#                {% if content.mainAccountContact.name or content.mainAccountContact.mainAddress %} #}
-	{#                    <div class="flex flex-col gap-2"> #}
-	{#                        {% if content.mainAccountContact.name %} #}
-	{#                            <span class="text-2xl font-bold"> #}
-	{#                            {{ content.mainAccountContact.name }} #}
-	{#                        </span> #}
-	{#                        {% endif %} #}
-	{#                        {% if content.mainAccountContact.mainAddress %} #}
-	{#                            <span> #}
-	{#                            {{ content.mainAccountContact.mainAddress.addition }} - {{ content.mainAccountContact.mainAddress.zip }} {{ content.mainAccountContact.mainAddress.city }}, {{ content.mainAccountContact.mainAddress.countryCode|country_name(app.request.locale) }} #}
-	{#                        </span> #}
-	{#                        {% endif %} #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-
-	{#                #}{# Numéro de téléphone principal #}
-	{#                {% if content.mainAccountContact.mainPhone %} #}
-	{#                    <div class="text-2xl font-bold"> #}
-	{#                        <i class="fa-solid fa-phone"></i>&nbsp;:&nbsp; #}
-	{#                        <a href="tel:{{ content.mainAccountContact.mainPhone }}"> #}
-	{#                            {% if content.mainAccountContact.mainPhone starts with '+' %} #}
-	{#                                {{ content.mainAccountContact.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact.countryCode) }} #}
-	{#                            {% else %} #}
-	{#                                {{ content.mainAccountContact.mainPhone }} #}
-	{#                            {% endif %} #}
-	{#                        </a> #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-
-	{#                #}{# Fax principal #}
-	{#                {% if content.mainAccountContact.mainFax %} #}
-	{#                    <div class="text-2xl font-bold"> #}
-	{#                        <i class="fa-solid fa-fax"></i>&nbsp;:&nbsp;{{ content.mainAccountContact.mainFax }} #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-
-	{#                #}{# Lien site principal #}
-	{#                {% if content.mainAccountContact.mainUrl %} #}
-	{#                    <div class="text-2xl font-bold"> #}
-	{#                        <i class="fa-solid fa-globe"></i>&nbsp;:&nbsp; #}
-	{#                        <a href="{{ content.mainAccountContact.mainUrl }}" #}
-	{#                           target="_blank">{{ content.mainAccountContact.mainUrl }}</a> #}
-	{#                    </div> #}
-	{#                {% endif %} #}
-	{#            </div> #}
-	{#        {% endif %} #}
-	{#    </div> #}
 
 	<div class="mt-4">
 		{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}

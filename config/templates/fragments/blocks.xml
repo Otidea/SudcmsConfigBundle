@@ -109,7 +109,8 @@
                     <xi:include href="blocks_components/block_margin.xml"
                                 xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
 
-                    <property name="button_style" type="website_settings_buttons_styles_picker" mandatory="true">
+                    <property name="button_style" type="website_settings_buttons_styles_picker" mandatory="true"
+                              minOccurs="1">
                         <meta>
                             <title>sudcms.website_settings.button_style_selection</title>
                         </meta>
