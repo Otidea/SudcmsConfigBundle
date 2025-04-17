@@ -1,0 +1,40 @@
+{% extends "base.html.twig" %}
+
+{% block header %}
+	{{ parent() }}
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+	{% if content.categories is defined %}
+		{% include '@OtdSudcmsConfig/common/_catagories_list.html.twig' with {
+			'categKey': 'address_book',
+			'categories': content.categories
+		} %}
+	{% endif %}
+
+	{% set documents = [] %}
+	{% for document in content.documents %}
+		{# On récupère les ID des catégories de l'élément #}
+		{% set categsId = [] %}
+		{% for category in document.categories %}
+			{% set categsId = categsId|merge([category]) %}
+		{% endfor %}
+
+		{% set documents = documents|merge([{
+			'categsId': categsId,
+			'title': document.title ?? '',
+			'description': document.description ?? '',
+			'content_url': document.url,
+			'media': document.entity.previewImage ? sulu_resolve_media(document.entity.previewImage.id, 'fr') : null,
+			"more_button": '',
+			'see_more': true
+		}]) %}
+	{% endfor %}
+
+	{% include '@OtdSudcmsConfig/common/_grid_cards.html.twig' with {
+		'cardsPerPage': content.cardsPerPage,
+		'styleDisplay': content.styleDisplay ?? 'cards',
+		'cards': documents
+	} only %}
+{% endblock %}

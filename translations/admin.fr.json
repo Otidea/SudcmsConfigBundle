@@ -28,6 +28,7 @@
 		},
 		"authors": "Auteurs",
 		"breadcrumb_color": "Couleur du fil d'ariane",
+		"cards": "Vignettes",
 		"colon": " :",
 		"company": "Société",
 		"company_settings": {
@@ -63,6 +64,8 @@
 		},
 		"directories": "Annuaires",
 		"display_associated_account": "Afficher le compte associé",
+		"documents": "Documents",
+		"elements_per_page": "Nombre d'éléments par page",
 		"endDate": "Date de fin",
 		"event": {
 			"": "Événement",
@@ -94,6 +97,7 @@
 			"left": "Gauche",
 			"right": "Droite"
 		},
+		"list": "Liste",
 		"link": "Lien",
 		"links": "Liens",
 		"linked_page": "Page liée",
@@ -177,6 +181,7 @@
 		"page": "Page",
 		"permalink": "Permalien",
 		"phone": "Téléphone",
+		"publications": "Publications",
 		"publishedDate": "Date de publication",
 		"role_hierarchy": {
 			"error": {
@@ -188,6 +193,7 @@
 		},
 		"show_images_name_carousel": "Afficher le nom des images dans la carousel",
 		"startDate": "Date de début",
+		"style_display": "Style d'affichage",
 		"subtitle": "Sous-titre",
 		"text": "Texte",
 		"text-image": "Texte / Image",

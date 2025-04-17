@@ -28,6 +28,7 @@
 		},
 		"authors": "Authors",
 		"breadcrumb_color": "Breadcrumb color",
+		"cards": "Cards",
 		"colon": ":",
 		"company": "Company",
 		"company_settings": {
@@ -63,6 +64,8 @@
 		},
 		"directories": "Directories",
 		"display_associated_account": "Display associated account",
+		"documents": "Documents",
+		"elements_per_page": "Number of elements per page",
 		"endDate": "End date",
 		"event": {
 			"": "Event",
@@ -98,6 +101,7 @@
 		"links": "Links",
 		"linked_page": "Linked page",
 		"linked_pages": "Linked pages",
+		"list": "List",
 		"location": "Location",
 		"menu": {
 			"": "Menu",
@@ -177,6 +181,7 @@
 		"page": "Page",
 		"permalink": "Permalink",
 		"phone": "Phone",
+		"publications": "Publications",
 		"publishedDate": "Published date",
 		"role_hierarchy": {
 			"error": {
@@ -188,6 +193,7 @@
 		},
 		"show_images_name_carousel": "Show images name in carousel",
 		"startDate": "Start date",
+		"style_display": "Display style",
 		"subtitle": "Subtitle",
 		"text": "Text",
 		"text-image": "Text / Image",
