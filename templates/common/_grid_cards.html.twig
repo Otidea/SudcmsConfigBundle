@@ -35,7 +35,7 @@
 {% set paginatedCards = filteredCards|slice(startIndex, cardsPerPage) %}
 
 {% if paginatedCards and paginatedCards|length > 0 %}
-	{% if not styleDisplay or styleDisplay == "cards" %}
+	{% if styleDisplay is not defined or styleDisplay == "cards" %}
 		<div
 			id="grid-cards"
 			class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
@@ -70,7 +70,7 @@
 			<ul class="inline-flex -space-x-px text-base h-10 ml-0 !list-none">
 				<li>
 					<a href="?page={{ currentPage > 1 ? currentPage - 1 : 1 }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
-					   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-s-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} hover:border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} border-e-0 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
+					   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-s-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} border-e-0 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
 						{{ 'sudcms.previous'|trans }}
 					</a>
 				</li>
@@ -79,13 +79,13 @@
 					<li>
 						<a href="?page={{ i }}"
 						   {% if currentPage == i %}aria-current="page"{% endif %}
-						   class="flex items-center justify-center px-4 h-10 border {% if currentPage == i %}pointer-events-none text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-500' }}{% else %}text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }}{% endif %} leading-tight bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-300' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} hover:border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }}">{{ i }}</a>
+						   class="flex items-center justify-center px-4 h-10 border {% if currentPage == i %}pointer-events-none bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }}{% else %}text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }}{% endif %} leading-tight hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }}">{{ i }}</a>
 					</li>
 				{% endfor %}
 
 				<li>
 					<a href="?page={{ currentPage < totalPages ? currentPage + 1 : totalPages }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
-					   class="flex items-center justify-center px-4 h-10 leading-tight border text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-e-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} hover:border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
+					   class="flex items-center justify-center px-4 h-10 leading-tight border text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-e-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
 						{{ 'sudcms.next'|trans }}
 					</a>
 				</li>

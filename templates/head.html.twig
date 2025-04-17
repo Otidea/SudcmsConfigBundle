@@ -196,11 +196,9 @@
 		.advance-select-toggle:hover {
 			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
 			border-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'gray' }};
-			color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
 		}
 
 		.advance-select-toggle:focus {
-			color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
 			--tw-ring-color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
 		}
 
@@ -214,6 +212,7 @@
 		}
 
 		.advance-select-option:hover {
+			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
 			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'blue' }};
 		}
 
@@ -226,7 +225,7 @@
 
 		form .form-input:focus {
 			outline: none;
-			box-shadow: 0 0 0 1px{{ website_settings.general.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
+			box-shadow: 0 0 0 1px{{ website_settings.general.formInputBorderFocusColor and website_settings.general.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
 			border-color: {{ website_settings.general.formInputBorderFocusColor.hexadecimalColor ?? 'gray' }};
 		}
 
