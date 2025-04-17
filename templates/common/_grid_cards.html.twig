@@ -1,7 +1,7 @@
 {% set currentPage = app.request.query.get('page')|default(1) %}
 {% set selectedCategories = app.request.query.get('categories')|default('') %}
 {% set selectedCategories = selectedCategories ? selectedCategories|split(',') : [] %}
-{% set cardsPerPage = 4 %}
+{% set cardsPerPage = cardsPerPage ?? 10 %}
 
 {# Filtrer les cartes par catégories sélectionnées #}
 {% set filteredCards = [] %}
@@ -35,22 +35,35 @@
 {% set paginatedCards = filteredCards|slice(startIndex, cardsPerPage) %}
 
 {% if paginatedCards and paginatedCards|length > 0 %}
-	<div
-		id="grid-cards"
-		class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
-	>
-		{% for card in paginatedCards %}
-			{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
-				'categsId': card.categsId,
-				'title': card.title,
-				'description': card.description,
-				'content_url': card.content_url,
-				'media': card.media,
-				"more_button": card.more_button,
-				'see_more': card.see_more
-			} only %}
-		{% endfor %}
-	</div>
+	{% if not styleDisplay or styleDisplay == "cards" %}
+		<div
+			id="grid-cards"
+			class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
+		>
+			{% for card in paginatedCards %}
+				{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
+					'categsId': card.categsId,
+					'title': card.title,
+					'description': card.description,
+					'content_url': card.content_url,
+					'media': card.media,
+					"more_button": card.more_button,
+					'see_more': card.see_more
+				} only %}
+			{% endfor %}
+		</div>
+	{% else %}
+		<div class="container mx-auto flex flex-col gap-4 w-full my-2">
+			{% for card in paginatedCards %}
+				<a href="{{ card.content_url }}"
+				   data-grid-card
+				   data-categs="{{ card.categsId|json_encode }}"
+				   class="flex justify-between text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'black' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }} p-4">
+					{{ card.title ?? 'Download' }} <i class="fa-solid fa-file-arrow-down"></i>
+				</a>
+			{% endfor %}
+		</div>
+	{% endif %}
 
 	<div class="container mx-auto flex flex-wrap justify-center items-center w-full my-8">
 		<nav aria-label="Page navigation">
