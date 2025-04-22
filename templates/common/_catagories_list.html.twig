@@ -9,27 +9,29 @@
 			{{ 'sudcms.clear'|trans }}
 		</button>
 
-		<select
-			id="multi-cond-count"
-			multiple=""
-			data-select='{ 
-      "placeholder": "<span class=\"inline-flex items-center\"><span class=\"icon-[tabler--filter] flex-shrink-0 size-4 me-2\"></span> {{ 'sudcms.all_categories'|trans }}</span>", 
-      "toggleTag": "<button type=\"button\" aria-expanded=\"false\"></button>", 
-      "toggleClasses": "advance-select-toggle{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}", 
-      "toggleSeparators": { 
-        "betweenItemsAndCounter": "&" 
-      }, 
-      "toggleCountText": "+", 
-      "toggleCountTextPlacement": "prefix-no-space", 
-      "toggleCountTextMinItems": 3, 
-      "toggleCountTextMode": "nItemsAndCount", 
-      "dropdownClasses": "advance-select-menu max-h-44 vertical-scrollbar rounded-scrollbar !mt-0{{ website_settings.isRounded ? ' !rounded' ~ website_settings.blocks.radius : ' !rounded-none' }}", 
-      "optionClasses": "advance-select-option selected:active", 
-      "optionTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"icon-[tabler--check] flex-shrink-0 size-4 text-primary hidden selected:block \"></span></div>", 
-      "extraMarkup": "<span class=\"icon-[tabler--caret-up-down] flex-shrink-0 size-4 text-base-content absolute top-1/2 end-3 -translate-y-1/2 \"></span>" 
-    }'
-			class="hidden"
-		>
+		<label for="multi-cond-count" class="hidden">{{ 'sudcms.categories'|trans }}</label>
+		<select id="multi-cond-count" multiple="" data-hs-select='{
+		"hasSearch": true,
+		"searchClasses": "w-full border border-transparent focus:border-transparent focus:ring-0 bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-700' }} text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }}",
+		"searchPlaceholder": "{{ 'sudcms.search'|trans }}",
+		"searchNoResultText": "{{ 'sudcms.no_results'|trans }}",
+		"searchNoResultClasses": "py-2 px-4 w-full text-sm text-gray-800",
+		"searchNoResultTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"hidden hs-selected:block\"><svg class=\"shrink-0 size-3.5 text-blue-600 \" xmlns=\"http:.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span></div>",
+		"placeholder": "<i class=\"fa-solid fa-list\"></i> {{ 'sudcms.all_categories'|trans }}",
+      	"toggleTag": "<button type=\"button\" aria-expanded=\"false\"></button>",
+      	"toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 min-w-[240px] relative px-4 py-2 pe-9 flex gap-x-2 text-nowrap w-full cursor-pointer text-sm font-medium border focus:z-10 focus:ring-2 focus:outline-hidden focus:border-transparent{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}",
+      	"toggleSeparators": {
+      		"betweenItemsAndCounter": "&"
+      	},
+      	"toggleCountText": "+",
+      	"toggleCountTextPlacement": "prefix-no-space",
+      	"toggleCountTextMinItems": 3,
+      	"toggleCountTextMode": "nItemsAndCount",
+      	"dropdownClasses": "mt-2 z-50 w-full max-h-72 p-1 space-y-0.5 bg-white border border-gray-200 overflow-hidden overflow-y-auto{{ website_settings.isRounded ? ' !rounded' ~ website_settings.blocks.radius : ' !rounded-none' }}",
+      	"optionClasses": "py-2 px-4 w-full text-sm text-gray-800 cursor-pointer hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100{{ website_settings.isRounded ? ' !rounded' ~ website_settings.blocks.radius : ' !rounded-none' }}",
+      	"optionTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"hidden hs-selected:block\"><svg class=\"shrink-0 size-3.5 text-blue-600 \" xmlns=\"http:.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span></div>",
+      	"extraMarkup": "<i class=\"fa-solid fa-chevron-down flex-shrink-0 size-4 text-base-content absolute top-1/2 end-3 -translate-y-1/2\"></i>"
+		  }' class="hidden">
 			{% set selectedCategories = app.request.query.get('categories')|default('') %}
 			<option value="">{{ 'sudcms.all_categories'|trans }}</option>
 			{% for category in categories %}

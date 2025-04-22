@@ -1,5 +1,5 @@
 {% block hero_section %}
-	{% set image = content.hero_section_image|default(sulu_resolve_media(website_settings.general.defaultImage, app.request.locale)) %}
+	{% set image = content.hero_section_image|default(sulu_resolve_media(website_settings.general.defaultImage|default(null), app.request.locale)) %}
 	{% set backgroundImage = image ? "style=\"background-image: url('" ~ image.thumbnails["1920x"] ~ "')\"" : "" %}
 	{% set focus = "" %}
 

@@ -1,4 +1,6 @@
 import {Controller} from '@hotwired/stimulus';
+import 'preline/preline'
+import '@preline/select'
 
 export default class extends Controller {
 	connect() {
