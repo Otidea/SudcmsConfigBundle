@@ -1,0 +1,5 @@
+{% trans %}sulu_form.mail.plain_text{% endtrans %}
+
+{{ formEntity.mailText|default('')|striptags }}
+
+{{ formEntity.fields|map(f => f.title ~ ': ' ~ f.value)|join('\n\n') }}

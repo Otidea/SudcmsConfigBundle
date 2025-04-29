@@ -1,0 +1,4 @@
+{% trans %}sulu_form.mail.plain_text{% endtrans %}
+
+{{ 'sudcms.message_sent_from'|trans }} {{ formEntity.title }}
+{{ formEntity.fields|map(f => f.title ~ ': ' ~ f.value)|join('\n\n') }}

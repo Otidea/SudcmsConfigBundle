@@ -21,7 +21,12 @@
 				{% form_theme block.form '@OtdSudcmsConfig/form/theme.html.twig' %}
 				{{ form(block.form) }}
 			{% else %}
-				{{ view.form.entity.successText|raw }}
+				<div
+					class="container mx-auto flex flex-wrap justify-center items-center w-full my-2 text-{{ block.block_color.paragraphColor.name ?? 'black' }} bg-{{ block.block_color.backgroundColor.name ?? 'white' }} p-4 h-fit {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+				>
+					{% set numberBlockId = blockId|split('-')[1] %}
+					{{ view.blocks[numberBlockId].form.entity.successText|raw }}
+				</div>
 			{% endif %}
 		</div>
 	</div>
