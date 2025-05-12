@@ -47,7 +47,7 @@
 							<i class="fa-solid fa-phone"></i>&nbsp;:&nbsp;
 							<a href="tel:{{ content.mainPhone }}">
 								{% if content.mainPhone starts with '+' %}
-									{{ content.mainPhone|phone_number_format('INTERNATIONAL', content.mainAddress.countryCode) }}
+									{{ content.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact ? content.mainAccountContact.countryCode : app.request.locale) }}
 								{% else %}
 									{{ content.mainPhone }}
 								{% endif %}
@@ -126,7 +126,7 @@
 											<i class="fa-solid fa-phone"></i>&nbsp;:&nbsp;
 											<a href="tel:{{ content.mainAccountContact.mainPhone }}">
 												{% if content.mainAccountContact.mainPhone starts with '+' %}
-													{{ content.mainAccountContact.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact.countryCode) }}
+													{{ content.mainAccountContact.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact ? content.mainAccountContact.countryCode : app.request.locale) }}
 												{% else %}
 													{{ content.mainAccountContact.mainPhone }}
 												{% endif %}

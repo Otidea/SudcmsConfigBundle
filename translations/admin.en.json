@@ -145,6 +145,9 @@
 			"text_color": "Text color",
 			"text_hover_color": "Text hover color",
 			"third_background_color": "Third background color",
+			"third_text_background_hover_color": "Third text background hover color",
+			"third_text_color": "Third text color",
+			"third_text_hover_color": "Third text hover color",
 			"top_to_bottom": "Top to bottom",
 			"type": "Type of menu"
 		},

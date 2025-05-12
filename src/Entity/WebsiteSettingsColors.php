@@ -138,17 +138,26 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'secondTextColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuSecondText;
 
+    #[ORM\OneToMany(mappedBy: 'thirdTextColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
+    private iterable $menuThirdText;
+
     #[ORM\OneToMany(mappedBy: 'textBackgroundHoverColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuTextBackgroundHover;
 
     #[ORM\OneToMany(mappedBy: 'secondTextBackgroundHoverColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuSecondTextBackgroundHover;
 
+    #[ORM\OneToMany(mappedBy: 'thirdTextBackgroundHoverColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
+    private iterable $menuThirdTextBackgroundHover;
+
     #[ORM\OneToMany(mappedBy: 'textHoverColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuTextHover;
 
     #[ORM\OneToMany(mappedBy: 'secondTextHoverColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuSecondTextHover;
+
+    #[ORM\OneToMany(mappedBy: 'thirdTextHoverColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
+    private iterable $menuThirdTextHover;
 
     #[ORM\OneToMany(mappedBy: 'burgerOpenColor', targetEntity: WebsiteSettingsMenu::class, orphanRemoval: true)]
     private iterable $menuBurgerOpen;
