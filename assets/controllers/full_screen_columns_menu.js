@@ -5,10 +5,13 @@ export default class extends Controller {
 		menus: Array,
 		textColor: String,
 		secondTextColor: String,
+		thirdTextColor: String,
 		textBackgroundHoverColor: String,
-		textHoverColor: String,
 		secondTextBackgroundHoverColor: String,
-		secondTextHoverColor: String
+		thirdTextBackgroundHoverColor: String,
+		textHoverColor: String,
+		secondTextHoverColor: String,
+		thirdTextHoverColor: String,
 	}
 
 	connect() {
@@ -64,11 +67,11 @@ export default class extends Controller {
 			const submenuElement = document.createElement("li");
 			submenuElement.classList.add("w-full");
 
-			const textColor = level % 2 === 0 ? "text-" + this.secondTextColorValue : "text-" + this.textColorValue;
-			const textBackgroundHoverClass = level % 2 === 0 ? "hover:bg-" + this.secondTextBackgroundHoverColorValue : "hover:bg-" + this.textBackgroundHoverColorValue;
-			const textHoverClass = level % 2 === 0 ? "hover:text-" + this.secondTextHoverColorValue : "hover:text-" + this.textHoverColorValue;
-			const textCurrentBackgroundClass = level % 2 === 0 ? "bg-" + this.secondTextBackgroundHoverColorValue : "bg-" + this.textBackgroundHoverColorValue;
-			const textCurrentColorClass = level % 2 === 0 ? "text-" + this.secondTextHoverColorValue : "text-" + this.textHoverColorValue;
+			const textColor = level % 2 === 0 ? "text-" + this.secondTextColorValue : "text-" + this.thirdTextColorValue;
+			const textBackgroundHoverClass = level % 2 === 0 ? "hover:bg-" + this.secondTextBackgroundHoverColorValue : "hover:bg-" + this.thirdTextBackgroundHoverColorValue;
+			const textHoverClass = level % 2 === 0 ? "hover:text-" + this.secondTextHoverColorValue : "hover:text-" + this.thirdTextHoverColorValue;
+			const textCurrentBackgroundClass = level % 2 === 0 ? "bg-" + this.secondTextBackgroundHoverColorValue : "bg-" + this.thirdTextBackgroundHoverColorValue;
+			const textCurrentColorClass = level % 2 === 0 ? "text-" + this.secondTextHoverColorValue : "text-" + this.thirdTextHoverColorValue;
 
 			submenuElement.dataset.submenu = JSON.stringify(submenu);
 
@@ -78,20 +81,24 @@ export default class extends Controller {
 			if (submenu.children.length > 0 && hasNextColumn) {
 				// Ajoute un bouton SEULEMENT si une colonne est dispo après
 				submenuElement.innerHTML = `
-					<button type="button" class="parentmenu-button w-full h-full flex items-center justify-start gap-4 px-4 py-2 ${textColor} ${textBackgroundHoverClass} ${textHoverClass}">
+					<button type="button" class="parentmenu-button w-full h-full flex items-center justify-between gap-4 px-4 py-2 ${textColor} ${textBackgroundHoverClass} ${textHoverClass}">
 						${submenu.title}
-						<span class="icon-[tabler--chevron-right] size-4 animate-ping"></span>
+						<i class="fa-solid fa-arrow-right"></i>
 					</button>`;
 
 				// Ajout du listener pour afficher le sous-menu suivant
 				submenuElement.addEventListener("mouseover", (event) => {
-					const parentMenuButtons = this.submenuCols[level].getElementsByClassName("parentmenu-button");
-					[...parentMenuButtons].forEach(button => {
-						button.classList.remove(textCurrentBackgroundClass, textCurrentColorClass)
-					});
-					event.target.classList.add(textCurrentBackgroundClass, textCurrentColorClass);
-					const currentSubmenu = JSON.parse(event.currentTarget.dataset.submenu);
-					this.renderSubmenu(currentSubmenu, level + 1);
+					if (event.target.localName === "button") {
+						const parentMenuButtons = this.submenuCols[level].getElementsByClassName("parentmenu-button");
+						[...parentMenuButtons].forEach(button => {
+							button.classList.remove(textCurrentBackgroundClass, textCurrentColorClass)
+							button.classList.add(textColor);
+						});
+						event.target.classList.remove(textColor);
+						event.target.classList.add(textCurrentBackgroundClass, textCurrentColorClass);
+						const currentSubmenu = JSON.parse(event.currentTarget.dataset.submenu);
+						this.renderSubmenu(currentSubmenu, level + 1);
+					}
 				});
 			} else {
 				// Si c'est le dernier niveau ou pas de colonne dispo après, mettre un lien direct

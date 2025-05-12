@@ -4,9 +4,9 @@
 		class="mobile-panel-next-button border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is odd %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
 	>
 		{% if menu.children|length > 0 %}
-			<button type="button" class="w-full h-full flex items-center justify-start gap-4 px-4 py-4 uppercase">
+			<button type="button" class="w-full h-full flex items-center justify-between gap-4 px-4 py-4 uppercase">
 				{{ menu.title }}
-				<span class="icon-[tabler--chevron-right] size-4 animate-ping"></span>
+				<i class="fa-solid fa-arrow-right"></i>
 			</button>
 		{% else %}
 			<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
@@ -25,7 +25,7 @@
 				<li class="mobile-panel-back-button border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
 					<button type="button"
 							class="w-full h-full flex items-center justify-start gap-4 px-4 py-4 uppercase">
-						<span class="icon-[tabler--chevron-left] size-4 animate-ping"></span>
+						<i class="fa-solid fa-arrow-left"></i>
 						{{ 'sudcms.back'|trans }}
 					</button>
 				</li>

@@ -131,21 +131,21 @@
                     </meta>
                 </property>
 
-                <property name="backgroundColor" type="website_settings_colors_picker" colspan="6"
+                <property name="backgroundColor" type="website_settings_colors_picker" colspan="4"
                           mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.background_color</title>
                     </meta>
                 </property>
 
-                <property name="secondBackgroundColor" type="website_settings_colors_picker" colspan="6"
+                <property name="secondBackgroundColor" type="website_settings_colors_picker" colspan="4"
                           mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.second_background_color</title>
                     </meta>
                 </property>
 
-                <property name="thirdBackgroundColor" type="website_settings_colors_picker" colspan="6"
+                <property name="thirdBackgroundColor" type="website_settings_colors_picker" colspan="4"
                           mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.third_background_color</title>
@@ -212,45 +212,66 @@
                 <title>sudcms.menu.text</title>
             </meta>
             <properties>
-                <property name="textColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                <property name="textColor" type="website_settings_colors_picker" colspan="4" mandatory="true"
                           minOccurs="1">
                     <meta>
                         <title>sudcms.menu.text_color</title>
                     </meta>
                 </property>
 
-                <property name="secondTextColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
-                          minOccurs="1">
-                    <meta>
-                        <title>sudcms.menu.second_text_color</title>
-                    </meta>
-                </property>
-
-                <property name="textBackgroundHoverColor" type="website_settings_colors_picker" colspan="6"
+                <property name="textBackgroundHoverColor" type="website_settings_colors_picker" colspan="4"
                           mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.text_background_hover_color</title>
                     </meta>
                 </property>
 
-                <property name="secondTextBackgroundHoverColor" type="website_settings_colors_picker" colspan="6"
-                          mandatory="true" minOccurs="1">
-                    <meta>
-                        <title>sudcms.menu.second_text_background_hover_color</title>
-                    </meta>
-                </property>
-
-                <property name="textHoverColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                <property name="textHoverColor" type="website_settings_colors_picker" colspan="4" mandatory="true"
                           minOccurs="1">
                     <meta>
                         <title>sudcms.menu.text_hover_color</title>
                     </meta>
                 </property>
 
-                <property name="secondTextHoverColor" type="website_settings_colors_picker" colspan="6"
+                <property name="secondTextColor" type="website_settings_colors_picker" colspan="4" mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.menu.second_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="secondTextBackgroundHoverColor" type="website_settings_colors_picker" colspan="4"
+                          mandatory="true" minOccurs="1">
+                    <meta>
+                        <title>sudcms.menu.second_text_background_hover_color</title>
+                    </meta>
+                </property>
+
+                <property name="secondTextHoverColor" type="website_settings_colors_picker" colspan="4"
                           mandatory="true" minOccurs="1">
                     <meta>
                         <title>sudcms.menu.second_text_hover_color</title>
+                    </meta>
+                </property>
+
+                <property name="thirdTextColor" type="website_settings_colors_picker" colspan="4" mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.menu.third_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="thirdTextBackgroundHoverColor" type="website_settings_colors_picker" colspan="4"
+                          mandatory="true" minOccurs="1">
+                    <meta>
+                        <title>sudcms.menu.third_text_background_hover_color</title>
+                    </meta>
+                </property>
+
+                <property name="thirdTextHoverColor" type="website_settings_colors_picker" colspan="4"
+                          mandatory="true" minOccurs="1">
+                    <meta>
+                        <title>sudcms.menu.third_text_hover_color</title>
                     </meta>
                 </property>
             </properties>

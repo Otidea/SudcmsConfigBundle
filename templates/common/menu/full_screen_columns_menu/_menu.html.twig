@@ -43,10 +43,13 @@
 		'menus': menus,
 		'textColor': website_settings.menu.textColor.name ?? 'white',
 		'secondTextColor': website_settings.menu.secondTextColor.name ?? 'white',
+		'thirdTextColor': website_settings.menu.thirdTextColor.name ?? 'white',
 		'textBackgroundHoverColor': website_settings.menu.textBackgroundHoverColor.name ?? 'white',
-		'textHoverColor': website_settings.menu.textHoverColor.name ?? 'white',
 		'secondTextBackgroundHoverColor': website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white',
+		'thirdTextBackgroundHoverColor': website_settings.menu.thirdTextBackgroundHoverColor.name ?? 'white',
+		'textHoverColor': website_settings.menu.textHoverColor.name ?? 'white',
 		'secondTextHoverColor': website_settings.menu.secondTextHoverColor.name ?? 'white',
+		'thirdTextHoverColor': website_settings.menu.thirdTextHoverColor.name ?? 'white',
 	}) }}
 	 class="{{ website_settings.menu.navbarBackgroundColor ? 'top-16' : 'top-0 pt-16' }} fixed w-full h-full bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }} hidden lg:flex flex-col transition-all duration-500 ease-in-out menu-hidden-{{ website_settings.menu.animationMenu }} z-40 border-t border-{{ website_settings.menu.dividerColor.name ?? 'white' }}">
 

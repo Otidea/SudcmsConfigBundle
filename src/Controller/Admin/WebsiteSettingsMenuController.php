@@ -39,10 +39,13 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     displayName: bool,
  *     textColor: int,
  *     secondTextColor: int,
+ *     thirdTextColor: int,
  *     textBackgroundHoverColor: int,
  *     secondTextBackgroundHoverColor: int,
+ *     thirdTextBackgroundHoverColor: int,
  *     textHoverColor: int,
- *     secondTextHoverColor:
+ *     secondTextHoverColor: int,
+ *     thirdTextHoverColor: int,
  *     burgerOpenColor: int,
  *     burgerCloseColor: int,
  *     socialMediaColor: int,
@@ -134,10 +137,13 @@ class WebsiteSettingsMenuController extends AbstractRestController implements
             'displayName' => $entity->getDisplayName(),
             'textColor' => $entity->getTextColor()?->getId(),
             'secondTextColor' => $entity->getSecondTextColor()?->getId(),
+            'thirdTextColor' => $entity->getThirdTextColor()?->getId(),
             'textBackgroundHoverColor' => $entity->getTextBackgroundHoverColor()?->getId(),
             'secondTextBackgroundHoverColor' => $entity->getSecondTextBackgroundHoverColor()?->getId(),
+            'thirdTextBackgroundHoverColor' => $entity->getThirdTextBackgroundHoverColor()?->getId(),
             'textHoverColor' => $entity->getTextHoverColor()?->getId(),
             'secondTextHoverColor' => $entity->getSecondTextHoverColor()?->getId(),
+            'thirdTextHoverColor' => $entity->getThirdTextHoverColor()?->getId(),
             'burgerOpenColor' => $entity->getBurgerOpenColor()?->getId(),
             'burgerCloseColor' => $entity->getBurgerCloseColor()?->getId(),
             'socialMediaColor' => $entity->getSocialMediaColor()?->getId(),
@@ -187,6 +193,9 @@ class WebsiteSettingsMenuController extends AbstractRestController implements
         $entity->setSecondTextColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondTextColor'])
         );
+        $entity->setThirdTextColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['thirdTextColor'])
+        );
         $entity->setTextBackgroundHoverColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textBackgroundHoverColor'])
         );
@@ -195,11 +204,19 @@ class WebsiteSettingsMenuController extends AbstractRestController implements
                 $data['secondTextBackgroundHoverColor']
             )
         );
+        $entity->setThirdTextBackgroundHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['thirdTextBackgroundHoverColor']
+            )
+        );
         $entity->setTextHoverColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textHoverColor'])
         );
         $entity->setSecondTextHoverColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondTextHoverColor'])
+        );
+        $entity->setThirdTextHoverColor(
+            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['thirdTextHoverColor'])
         );
         $entity->setBurgerOpenColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['burgerOpenColor'])

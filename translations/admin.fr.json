@@ -145,6 +145,9 @@
 			"text_color": "Couleur des textes",
 			"text_hover_color": "Couleur des textes au survol",
 			"third_background_color": "Troisième couleur de fond",
+			"third_text_background_hover_color": "Troisième couleur de fond du texte au survol",
+			"third_text_color": "Troisième couleur des textes",
+			"third_text_hover_color": "Troisième couleur des textes au survol",
 			"top_to_bottom": "De haut en bas",
 			"type": "Type de menu"
 		},

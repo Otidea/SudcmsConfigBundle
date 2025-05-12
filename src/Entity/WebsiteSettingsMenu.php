@@ -78,6 +78,10 @@ class WebsiteSettingsMenu implements AuditableInterface
     #[ORM\JoinColumn(name: 'second_text_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $secondTextColor = null;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuThirdText')]
+    #[ORM\JoinColumn(name: 'third_text_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $thirdTextColor = null;
+
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuTextBackgroundHover')]
     #[ORM\JoinColumn(name: 'text_background_hover_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $textBackgroundHoverColor = null;
@@ -86,6 +90,10 @@ class WebsiteSettingsMenu implements AuditableInterface
     #[ORM\JoinColumn(name: 'second_text_background_hover_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $secondTextBackgroundHoverColor = null;
 
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuThirdTextBackgroundHover')]
+    #[ORM\JoinColumn(name: 'third_text_background_hover_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $thirdTextBackgroundHoverColor = null;
+
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuTextHover')]
     #[ORM\JoinColumn(name: 'text_hover_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $textHoverColor = null;
@@ -93,6 +101,10 @@ class WebsiteSettingsMenu implements AuditableInterface
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuSecondTextHover')]
     #[ORM\JoinColumn(name: 'second_text_hover_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $secondTextHoverColor = null;
+
+    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuThirdTextHover')]
+    #[ORM\JoinColumn(name: 'third_text_hover_color_id', referencedColumnName: 'id', nullable: true)]
+    private ?WebsiteSettingsColors $thirdTextHoverColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'menuBurgerOpen')]
     #[ORM\JoinColumn(name: 'burger_open_color_id', referencedColumnName: 'id', nullable: true)]
@@ -286,6 +298,18 @@ class WebsiteSettingsMenu implements AuditableInterface
         return $this;
     }
 
+    public function getThirdTextColor(): ?WebsiteSettingsColors
+    {
+        return $this->thirdTextColor;
+    }
+
+    public function setThirdTextColor(?WebsiteSettingsColors $thirdTextColor): self
+    {
+        $this->thirdTextColor = $thirdTextColor;
+
+        return $this;
+    }
+
     public function getTextBackgroundHoverColor(): ?WebsiteSettingsColors
     {
         return $this->textBackgroundHoverColor;
@@ -310,6 +334,18 @@ class WebsiteSettingsMenu implements AuditableInterface
         return $this;
     }
 
+    public function getThirdTextBackgroundHoverColor(): ?WebsiteSettingsColors
+    {
+        return $this->thirdTextBackgroundHoverColor;
+    }
+
+    public function setThirdTextBackgroundHoverColor(?WebsiteSettingsColors $thirdTextBackgroundHoverColor): self
+    {
+        $this->thirdTextBackgroundHoverColor = $thirdTextBackgroundHoverColor;
+
+        return $this;
+    }
+
     public function getTextHoverColor(): ?WebsiteSettingsColors
     {
         return $this->textHoverColor;
@@ -330,6 +366,18 @@ class WebsiteSettingsMenu implements AuditableInterface
     public function setSecondTextHoverColor(?WebsiteSettingsColors $secondTextHoverColor): self
     {
         $this->secondTextHoverColor = $secondTextHoverColor;
+
+        return $this;
+    }
+
+    public function getThirdTextHoverColor(): ?WebsiteSettingsColors
+    {
+        return $this->thirdTextHoverColor;
+    }
+
+    public function setThirdTextHoverColor(?WebsiteSettingsColors $thirdTextHoverColor): self
+    {
+        $this->thirdTextHoverColor = $thirdTextHoverColor;
 
         return $this;
     }
