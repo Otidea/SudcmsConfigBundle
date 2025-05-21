@@ -29,6 +29,19 @@
             </params>
         </property>
 
+        <property name="cardsPerPage" type="number" colspan="6">
+            <meta>
+                <title>sudcms.elements_per_page</title>
+            </meta>
+
+            <params>
+                <param name="min" value="0"/>
+                <param name="max" value="50"/>
+                <param name="step" value="1"/>
+                <param name="multiple_of" value="1"/>
+            </params>
+        </property>
+
         <property name="contacts" type="contact_account_selection">
             <meta>
                 <title>sudcms.address_book.contacts</title>

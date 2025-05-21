@@ -68,12 +68,14 @@
 	<div class="container mx-auto flex flex-wrap justify-center items-center w-full my-8">
 		<nav aria-label="Page navigation">
 			<ul class="inline-flex -space-x-px text-base h-10 ml-0 !list-none">
-				<li>
-					<a href="?page={{ currentPage > 1 ? currentPage - 1 : 1 }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
-					   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-s-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} border-e-0 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
-						{{ 'sudcms.previous'|trans }}
-					</a>
-				</li>
+				{% if currentPage > 1 %}
+					<li>
+						<a href="?page={{ currentPage > 1 ? currentPage - 1 : 1 }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
+						   class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-s-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} border-e-0 {{ currentPage == 1 ? 'pointer-events-none opacity-50' : '' }}">
+							{{ 'sudcms.previous'|trans }}
+						</a>
+					</li>
+				{% endif %}
 
 				{% for i in 1..totalPages %}
 					<li>
@@ -83,12 +85,14 @@
 					</li>
 				{% endfor %}
 
-				<li>
-					<a href="?page={{ currentPage < totalPages ? currentPage + 1 : totalPages }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
-					   class="flex items-center justify-center px-4 h-10 leading-tight border text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-e-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
-						{{ 'sudcms.next'|trans }}
-					</a>
-				</li>
+				{% if currentPage != totalPages %}
+					<li>
+						<a href="?page={{ currentPage < totalPages ? currentPage + 1 : totalPages }}{% if selectedCategories|length > 0 %}&categories={{ selectedCategories|join(',') }}{% endif %}"
+						   class="flex items-center justify-center px-4 h-10 leading-tight border text-{{ website_settings.general ? website_settings.general.secondTextColor.name : 'gray-500' }} bg-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'white' }} border border-{{ website_settings.general ? website_settings.general.secondBackgroundColor.name : 'gray-300' }} {{ website_settings.isRounded ? 'rounded-e-lg' : '' }} hover:bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-100' }} hover:text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }} {{ currentPage == totalPages ? 'pointer-events-none opacity-50' : '' }}">
+							{{ 'sudcms.next'|trans }}
+						</a>
+					</li>
+				{% endif %}
 			</ul>
 		</nav>
 	</div>
