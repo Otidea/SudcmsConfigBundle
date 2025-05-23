@@ -70,182 +70,224 @@
 </style>
 
 {# Chargement du CSS associé aux FONTS GOOGLE insérées depuis le BO #}
-{% if website_settings.fonts and website_settings.fonts|length > 0 %}
-	<style>
-		{% for font in website_settings.fonts %}
-		.{{ font.cssClass }} {
-			font-family: '{{ font.fontFamily }}', sans-serif;
-			font-weight: {{ font.fontWeight }};
-			font-style: {{ font.fontStyle }};
-		}
+<style>
+	{% for font in website_settings.fonts %}
+	.{{ font.cssClass }} {
+		font-family: '{{ font.fontFamily }}', sans-serif;
+		font-weight: {{ font.fontWeight }};
+		font-style: {{ font.fontStyle }};
+	}
 
-		{% endfor %}
+	{% endfor %}
 
-		{# Appliquer la font sur les titres, paragraphes, liens et listes #}
-		{% if website_settings.general.h1Font %}
-		h1 {
-			font-family: '{{ website_settings.general.h1Font.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.h1Font.fontWeight }};
-			font-style: {{ website_settings.general.h1Font.fontStyle }};
-		}
+	{# Appliquer la font sur les titres, paragraphes, liens et listes #}
+	{% if website_settings.general.h1Font %}
+	h1 {
+		font-family: '{{ website_settings.general.h1Font.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.h1Font.fontWeight }};
+		font-style: {{ website_settings.general.h1Font.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.h2Font %}
-		h2 {
-			font-family: '{{ website_settings.general.h2Font.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.h2Font.fontWeight }};
-			font-style: {{ website_settings.general.h2Font.fontStyle }};
-		}
+	{% if website_settings.general.h2Font %}
+	h2 {
+		font-family: '{{ website_settings.general.h2Font.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.h2Font.fontWeight }};
+		font-style: {{ website_settings.general.h2Font.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.h3Font %}
-		h3 {
-			font-family: '{{ website_settings.general.h3Font.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.h3Font.fontWeight }};
-			font-style: {{ website_settings.general.h3Font.fontStyle }};
-		}
+	{% if website_settings.general.h3Font %}
+	h3 {
+		font-family: '{{ website_settings.general.h3Font.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.h3Font.fontWeight }};
+		font-style: {{ website_settings.general.h3Font.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.h4Font %}
-		h4 {
-			font-family: '{{ website_settings.general.h4Font.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.h4Font.fontWeight }};
-			font-style: {{ website_settings.general.h4Font.fontStyle }};
-		}
+	{% if website_settings.general.h4Font %}
+	h4 {
+		font-family: '{{ website_settings.general.h4Font.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.h4Font.fontWeight }};
+		font-style: {{ website_settings.general.h4Font.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.h5Font %}
-		h5 {
-			font-family: '{{ website_settings.general.h5Font.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.h5Font.fontWeight }};
-			font-style: {{ website_settings.general.h5Font.fontStyle }};
-		}
+	{% if website_settings.general.h5Font %}
+	h5 {
+		font-family: '{{ website_settings.general.h5Font.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.h5Font.fontWeight }};
+		font-style: {{ website_settings.general.h5Font.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.h6Font %}
-		h6 {
-			font-family: '{{ website_settings.general.h6Font.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.h6Font.fontWeight }};
-			font-style: {{ website_settings.general.h6Font.fontStyle }};
-		}
+	{% if website_settings.general.h6Font %}
+	h6 {
+		font-family: '{{ website_settings.general.h6Font.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.h6Font.fontWeight }};
+		font-style: {{ website_settings.general.h6Font.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.paragraphFont %}
-		p {
-			font-family: '{{ website_settings.general.paragraphFont.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.paragraphFont.fontWeight }};
-			font-style: {{ website_settings.general.paragraphFont.fontStyle }};
-		}
+	{% if website_settings.general.paragraphFont %}
+	p {
+		font-family: '{{ website_settings.general.paragraphFont.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.paragraphFont.fontWeight }};
+		font-style: {{ website_settings.general.paragraphFont.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.linkFont %}
-		a {
-			font-family: '{{ website_settings.general.linkFont.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.linkFont.fontWeight }};
-			font-style: {{ website_settings.general.linkFont.fontStyle }};
-		}
+	{% if website_settings.general.linkFont %}
+	a {
+		font-family: '{{ website_settings.general.linkFont.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.linkFont.fontWeight }};
+		font-style: {{ website_settings.general.linkFont.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.listFont %}
-		ul, ol, li {
-			font-family: '{{ website_settings.general.listFont.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.listFont.fontWeight }};
-			font-style: {{ website_settings.general.listFont.fontStyle }};
-		}
+	{% if website_settings.general.listFont %}
+	ul, ol, li {
+		font-family: '{{ website_settings.general.listFont.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.listFont.fontWeight }};
+		font-style: {{ website_settings.general.listFont.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.spanFont %}
-		span {
-			font-family: '{{ website_settings.general.spanFont.fontFamily }}', sans-serif;
-			font-weight: {{ website_settings.general.spanFont.fontWeight }};
-			font-style: {{ website_settings.general.spanFont.fontStyle }};
-		}
+	{% if website_settings.general.spanFont %}
+	span {
+		font-family: '{{ website_settings.general.spanFont.fontFamily }}', sans-serif;
+		font-weight: {{ website_settings.general.spanFont.fontWeight }};
+		font-style: {{ website_settings.general.spanFont.fontStyle }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		{% if website_settings.general.defaultButtonStyle %}
-		.btn-default {
-			background-color: {{ website_settings.general.defaultButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
-			border-color: {{ website_settings.general.defaultButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
-			color: {{ website_settings.general.defaultButtonStyle.textColor.hexadecimalColor ?? 'black' }};
-		}
+	{% if website_settings.general.defaultButtonStyle %}
+	.otd-btn-default {
+		background-color: {{ website_settings.general.defaultButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.defaultButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.defaultButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+	}
 
-		.btn-default:hover {
-			background-color: {{ website_settings.general.defaultButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
-			border-color: {{ website_settings.general.defaultButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
-			color: {{ website_settings.general.defaultButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
-		}
+	.otd-btn-default:hover {
+		background-color: {{ website_settings.general.defaultButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.defaultButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.defaultButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+	}
 
-		{% endif %}
+	{% endif %}
 
-		.advance-select-toggle {
-			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
-			border-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'gray' }};
-			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'black' }};
-		}
+	{% if website_settings.general.searchSystem.defaultSearchClearButtonStyle %}
+	.otd-btn-clear-Search {
+		background-color: {{ website_settings.general.searchSystem.defaultSearchClearButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.searchSystem.defaultSearchClearButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.searchSystem.defaultSearchClearButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+	}
 
-		.advance-select-toggle:hover {
-			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
-			border-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'gray' }};
-		}
+	.otd-btn-clear-Search:hover {
+		background-color: {{ website_settings.general.searchSystem.defaultSearchClearButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.searchSystem.defaultSearchClearButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.searchSystem.defaultSearchClearButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+	}
 
-		.advance-select-toggle:focus {
-			--tw-ring-color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
-		}
+	{% endif %}
 
-		.selected.selected\:active.advance-select-option {
-			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
-			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'black' }};
-		}
+	{% if website_settings.general.searchSystem.defaultSearchValidButtonStyle %}
+	.otd-btn-valid-search {
+		background-color: {{ website_settings.general.searchSystem.defaultSearchValidButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.searchSystem.defaultSearchValidButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.searchSystem.defaultSearchValidButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+	}
 
-		.advance-select-option {
-			color: {{ website_settings.general.textColor.hexadecimalColor ?? 'black' }};
-		}
+	.otd-btn-valid-search:hover {
+		background-color: {{ website_settings.general.searchSystem.defaultSearchValidButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.searchSystem.defaultSearchValidButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.searchSystem.defaultSearchValidButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+	}
 
-		.advance-select-option:hover {
-			background-color: {{ website_settings.general.secondBackgroundColor.hexadecimalColor ?? 'white' }};
-			color: {{ website_settings.general.secondTextColor.hexadecimalColor ?? 'blue' }};
-		}
+	{% endif %}
 
-		form .form-input {
-			background-color: {{ website_settings.general.formInputColor.hexadecimalColor ?? 'white' }};
-			color: {{ website_settings.general.formInputTextColor.hexadecimalColor ?? 'black' }};
-			border-color: {{ website_settings.general.formInputBorderColor.hexadecimalColor ?? 'gray' }};
-			border-radius: {{ website_settings.general.formInputRadius ?? '0' }};
-		}
+	{% if website_settings.general.popup.defaultPopupAcceptButtonStyle %}
+	.otd-btn-accept-popup {
+		background-color: {{ website_settings.general.popup.defaultPopupAcceptButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.popup.defaultPopupAcceptButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.popup.defaultPopupAcceptButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+	}
 
-		form .form-input:focus {
-			outline: none;
-			box-shadow: 0 0 0 1px{{ website_settings.general.formInputBorderFocusColor and website_settings.general.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
-			border-color: {{ website_settings.general.formInputBorderFocusColor.hexadecimalColor ?? 'gray' }};
-		}
+	.otd-btn-accept-popup:hover {
+		background-color: {{ website_settings.general.popup.defaultPopupAcceptButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.popup.defaultPopupAcceptButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.popup.defaultPopupAcceptButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+	}
 
-		form .form-checkbox {
-			background-color: {{ website_settings.general.formInputColor.hexadecimalColor ?? 'white' }};
-			color: {{ website_settings.general.formInputTextColor.hexadecimalColor ?? 'black' }};
-			border-color: {{ website_settings.general.formInputBorderColor.hexadecimalColor ?? 'gray' }};
-		}
+	{% endif %}
 
-		form button, form a.btn-base {
-			color: {{ website_settings.general.formButtonStyle.textColor.hexadecimalColor ?? 'black' }};
-			background-color: {{ website_settings.general.formButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
-			border-color: {{ website_settings.general.formButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
-			border-radius: {{ website_settings.general.formButtonStyle.borderRadius ?? '0' }};
-		}
+	{% if website_settings.general.popup.defaultPopupCancelButtonStyle %}
+	.otd-btn-cancel-popup {
+		background-color: {{ website_settings.general.popup.defaultPopupCancelButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.popup.defaultPopupCancelButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.popup.defaultPopupCancelButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+	}
 
-		form button:hover, form a.btn-base:hover {
-			color: {{ website_settings.general.formButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
-			background-color: {{ website_settings.general.formButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
-			border-color: {{ website_settings.general.formButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
-		}
-	</style>
-{% endif %}
+	.otd-btn-cancel-popup:hover {
+		background-color: {{ website_settings.general.popup.defaultPopupCancelButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.popup.defaultPopupCancelButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.popup.defaultPopupCancelButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+	}
+
+	{% endif %}
+
+	.otd-search-filter-input {
+		background-color: {{ website_settings.general.searchSystem.defaultSearchBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.searchSystem.defaultSearchBorderColor.hexadecimalColor ?? 'gray' }};
+		color: {{ website_settings.general.searchSystem.defaultSearchTextColor.hexadecimalColor ?? 'black' }};
+	}
+
+	.otd-search-filter-popup {
+		background-color: {{ website_settings.general.searchSystem.defaultSearchPopupBackgroundColor.hexadecimalColor ?? 'white' }};
+		color: {{ website_settings.general.searchSystem.defaultSearchPopupTextColor.hexadecimalColor ?? 'black' }};
+	{% if website_settings.general.searchSystem.defaultSearchPopupBorderColor %} border: solid 1px{{ website_settings.general.searchSystem.defaultSearchPopupBorderColor.hexadecimalColor ?? 'gray' }};
+	{% endif %}
+	}
+
+	form .form-input {
+		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
+		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
+		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+		border-radius: {{ website_settings.general.form.formInputRadius ?? '0' }};
+	}
+
+	form .form-input:focus {
+		outline: none;
+		box-shadow: 0 0 0 1px{{ website_settings.general.form.formInputBorderFocusColor and website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
+		border-color: {{ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ?? 'gray' }};
+	}
+
+	form .form-checkbox {
+		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
+		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
+		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+	}
+
+	form button, form a.btn-base {
+		color: {{ website_settings.general.form.formButtonStyle.textColor.hexadecimalColor ?? 'black' }};
+		background-color: {{ website_settings.general.form.formButtonStyle.backgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.form.formButtonStyle.borderColor.hexadecimalColor ?? 'gray' }};
+		border-radius: {{ website_settings.general.form.formButtonStyle.borderRadius ?? '0' }};
+	}
+
+	form button:hover, form a.btn-base:hover {
+		color: {{ website_settings.general.form.formButtonStyle.hoverTextColor.hexadecimalColor ?? 'black' }};
+		background-color: {{ website_settings.general.form.formButtonStyle.hoverBackgroundColor.hexadecimalColor ?? 'white' }};
+		border-color: {{ website_settings.general.form.formButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
+	}
+</style>

@@ -1,10 +1,14 @@
 {% set focus = "" %}
 
 {% if image.fileVersion.focusPointX and image.fileVersion.focusPointX >= 0 %}
-	{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+	{% set focus = " focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 {% endif %}
 
-<img class="overflow-hidden{{ " " ~ focus }} {{ class }}"
-	 src="{{ image.thumbnails[filter] }}"
-	 alt="{{ image.title }}"
-	 data-lazy-src="{{ image.thumbnails[filter] }}">
+{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+	image: image,
+	size: filter,
+	classes: 'overflow-hidden ' ~ class ~ focus,
+	alt: image.title,
+	title: image.description|default(image.title),
+	imageDatas: 'data-lazy-src="' ~ image.thumbnails['1920x'] ~ '"'
+} %}

@@ -5,14 +5,16 @@
 {% endif %}
 
 {% if image %}
-	<img
-		class="{{ website_settings.isRounded ? 'rounded-t' ~ website_settings.blocks.radius : '' }} aspect-video object-cover w-full{{ focus }}"
-		src="{{ image.thumbnails['sulu-260x'] }}"
-		alt="{{ image.title }}"
-		title="{{ image.description|default(image.title) }}"/>
+	{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+		image: image,
+		size: '800x',
+		classes: 'aspect-video object-cover w-full' ~ focus ~ (website_settings.isRounded ? ' rounded-t' ~ website_settings.blocks.radius : ''),
+		alt: image.title,
+		title: image.description|default(image.title)
+	} %}
 {% endif %}
 
-<div class="p-5">
+<div class="p-5 flex flex-col {% if date %}justify-between{% else %}justify-start{% endif %}">
 	<h5 class="mb-2 text-2xl font-bold tracking-tight">
 		{{ title }}
 	</h5>
@@ -21,5 +23,12 @@
 		<p class="mb-3 font-normal">
 			{{ description|u.truncate(50, '...') }}
 		</p>
+	{% endif %}
+
+	{% if date and date != '' %}
+		<span
+			class="text-sm text-{{ website_settings.general.card.defaultCardSecondTextColor ? website_settings.general.card.defaultCardSecondTextColor.name : 'black' }}">
+			{{ date|format_datetime(locale=app.request.locale, time_format='short') }}
+		</span>
 	{% endif %}
 </div>

@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_general_pagination</key>
+
+    <properties>
+        <section name="pagination">
+            <meta>
+                <title>sudcms.website_settings.pagination_colors</title>
+            </meta>
+            <properties>
+                <property name="paginationTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.text_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.background_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.border_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationHoverTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.hover_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationHoverBackgroundColor" type="website_settings_colors_picker"
+                          colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.hover_background_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationHoverBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.hover_border_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationSelectedTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.selected_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationSelectedBackgroundColor" type="website_settings_colors_picker"
+                          colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.selected_background_color</title>
+                    </meta>
+                </property>
+
+                <property name="paginationSelectedBorderColor" type="website_settings_colors_picker"
+                          colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_pagination.selected_border_color</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

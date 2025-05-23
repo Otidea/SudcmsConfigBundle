@@ -18,5 +18,18 @@
     <properties>
         <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
                       xpointer(/sulu:properties/sulu:property)"/>
+
+        <property name="cardsPerPage" type="number" colspan="6">
+            <meta>
+                <title>sudcms.elements_per_page</title>
+            </meta>
+
+            <params>
+                <param name="min" value="0"/>
+                <param name="max" value="50"/>
+                <param name="step" value="1"/>
+                <param name="multiple_of" value="1"/>
+            </params>
+        </property>
     </properties>
 </template>

@@ -1,0 +1,120 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_general_form</key>
+
+    <properties>
+        <section name="form">
+            <meta>
+                <title>sudcms.website_settings.forms_colors</title>
+            </meta>
+            <properties>
+                <property name="formInputColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_form_input_color</title>
+                    </meta>
+                </property>
+
+                <property name="formInputTextColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_form_input_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="formInputBorderColor" type="website_settings_colors_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_form_input_border_color</title>
+                    </meta>
+                </property>
+
+                <property name="formInputBorderFocusColor" type="website_settings_colors_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_form_input_border_focus_color</title>
+                    </meta>
+                </property>
+
+                <property name="formInputRadius" type="single_select" colspan="6">
+                    <meta>
+                        <title>sudcms.website_settings.shape.radius</title>
+                    </meta>
+
+                    <params>
+                        <param name="default_value" value="0"/>
+
+                        <param name="values" type="collection">
+                            <param name="0">
+                                <meta>
+                                    <title>0</title>
+                                </meta>
+                            </param>
+
+                            <param name="2px">
+                                <meta>
+                                    <title>2px</title>
+                                </meta>
+                            </param>
+
+                            <param name="4px">
+                                <meta>
+                                    <title>4px</title>
+                                </meta>
+                            </param>
+
+                            <param name="6px">
+                                <meta>
+                                    <title>6px</title>
+                                </meta>
+                            </param>
+
+                            <param name="8px">
+                                <meta>
+                                    <title>8px</title>
+                                </meta>
+                            </param>
+
+                            <param name="12px">
+                                <meta>
+                                    <title>12px</title>
+                                </meta>
+                            </param>
+
+                            <param name="16px">
+                                <meta>
+                                    <title>16px</title>
+                                </meta>
+                            </param>
+
+                            <param name="24px">
+                                <meta>
+                                    <title>24px</title>
+                                </meta>
+                            </param>
+
+                            <param name="full">
+                                <meta>
+                                    <title>200px</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="formButtonStyle" type="website_settings_buttons_styles_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_default_button_style</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

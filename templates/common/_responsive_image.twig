@@ -1,0 +1,11 @@
+<picture>
+	<source srcset="{{ image.thumbnails[size ~ '.avif'] }}" type="image/avif">
+	<source srcset="{{ image.thumbnails[size ~ '.webp'] }}" type="image/webp">
+	<img
+		class="{{ classes }}"
+		src="{{ image.thumbnails[size] }}"
+		alt="{{ alt }}"
+		title="{{ title }}"
+		{{ imageDatas ?? '' }}
+	/>
+</picture>

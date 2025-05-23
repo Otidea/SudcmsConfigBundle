@@ -208,6 +208,65 @@
 		"website_background_color": "Website background color",
 		"website_default_breadcrumb_color": "Default breadcrumb color",
 		"website_default_button_style": "Default button style",
+		"website_default_card": {
+			"background_color": "Background color",
+			"second_text_color": "Second text color",
+			"text_color": "Text color"
+		},
+		"website_default_card_menu": "Cards and content",
+		"website_default_card_content": {
+			"date_background_color": "Date background color",
+			"date_border_color": "Date border color",
+			"date_text_color": "Date text color",
+			"date_separator_color": "Date separator color",
+			"date_icon_color": "Date icon color",
+			"background_color": "Background color",
+			"border_color": "Border color",
+			"title_color": "Title color",
+			"text_color": "Text color",
+			"separator_color": "Separator color",
+			"icon_color": "Icon color"
+		},
+		"website_default_form_menu": "Form",
+		"website_default_pagination": {
+			"background_color": "Background color",
+			"border_color": "Border color",
+			"text_color": "Text color",
+			"hover_background_color": "Hover background color",
+			"hover_border_color": "Hover border color",
+			"hover_text_color": "Hover text color",
+			"selected_background_color": "Selected background color",
+			"selected_border_color": "Selected border color",
+			"selected_text_color": "Selected text color"
+		},
+		"website_default_pagination_menu": "Pagination",
+		"website_default_popup": {
+			"title_color": "Title color",
+			"text_color": "Text color",
+			"background_color": "Background color",
+			"border_color": "Border color",
+			"separator_color": "Separator color",
+			"icon_color": "Icon color",
+			"accept_button_style": "Accept button style",
+			"cancel_button_style": "Cancel button style"
+		},
+		"website_default_popup_menu": "Popup",
+		"website_default_search": {
+			"background_color": "Background color",
+			"border_color": "Border color",
+			"text_color": "Text color",
+			"popup_background_color": "Popup background color",
+			"popup_border_color": "Popup border color",
+			"popup_text_color": "Popup text color",
+			"popup_input_background_color": "Search field background color",
+			"popup_input_text_color": "Search field text color",
+			"popup_hover_background_color": "Value hover background color",
+			"popup_hover_text_color": "Value hover text color",
+			"popup_selected_color": "Selection marker color",
+			"clear_button_style": "Reset button style",
+			"search_button_style": "Search button style"
+		},
+		"website_default_search_menu": "Search system",
 		"website_default_title_color": "Default title color",
 		"website_form_button_style": "Form button style",
 		"website_form_input_color": "Form input field color",
@@ -297,7 +356,8 @@
 			"borderColor": "Border color",
 			"buttons_styles": "Buttons styles",
 			"button_style_selection": "Select button style",
-			"isActiveBreadcrumb": "Breadcrumb activated",
+			"cards_color": "Cards color",
+			"card_content_color": "Card content colors",
 			"class": "Class",
 			"color": {
 				"": "Color",
@@ -352,6 +412,7 @@
 				"weight": "Weight"
 			},
 			"forms": "Forms",
+			"forms_colors": "Forms colors",
 			"general": "General",
 			"hoverBackgroundColor": "Hover background color",
 			"hoverBorderColor": "Hover border color",
@@ -359,6 +420,7 @@
 			"input_color": "Input field color",
 			"input_text_color": "Input field text color",
 			"isActive": "Activated",
+			"isActiveBreadcrumb": "Breadcrumb activated",
 			"layout": {
 				"": "Layout",
 				"normal": "Normal",
@@ -366,6 +428,8 @@
 			},
 			"locale": "Language",
 			"menu": "Menu",
+			"pagination_colors": "Pagination colors",
+			"popup_color": "Popups colors",
 			"properties": "Properties",
 			"reference": {
 				"website_settings_blocks": "Blocks settings",
@@ -373,6 +437,7 @@
 				"website_settings_fonts_properties": "Font properties"
 			},
 			"reference_page_title": "Reference page title:",
+			"search_colors": "Search system colors",
 			"serverNode": "Node-compatible server",
 			"shape": {
 				"": "Shape",

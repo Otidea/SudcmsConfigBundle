@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_general_popup</key>
+
+    <properties>
+        <section name="popup">
+            <meta>
+                <title>sudcms.website_settings.popup_color</title>
+            </meta>
+            <properties>
+                <property name="popupTitleColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_popup.title_color</title>
+                    </meta>
+                </property>
+
+                <property name="popupTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_popup.text_color</title>
+                    </meta>
+                </property>
+
+                <property name="popupBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_popup.background_color</title>
+                    </meta>
+                </property>
+
+                <property name="popupBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_popup.border_color</title>
+                    </meta>
+                </property>
+
+                <property name="popupSeparatorColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_popup.separator_color</title>
+                    </meta>
+                </property>
+
+                <property name="popupIconColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_popup.icon_color</title>
+                    </meta>
+                </property>
+
+                <property name="popupAcceptButtonStyle" type="website_settings_buttons_styles_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_default_popup.accept_button_style</title>
+                    </meta>
+                </property>
+
+                <property name="popupCancelButtonStyle" type="website_settings_buttons_styles_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_default_popup.cancel_button_style</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

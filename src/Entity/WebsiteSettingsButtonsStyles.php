@@ -56,6 +56,18 @@ class WebsiteSettingsButtonsStyles implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'defaultButtonStyle', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteDefaultButtonStyle;
 
+    #[ORM\OneToMany(mappedBy: 'defaultSearchClearButtonStyle', targetEntity: WebsiteSettingsGeneralSearchSystem::class, orphanRemoval: true)]
+    private iterable $websiteDefaultSearchClearButtonStyle;
+
+    #[ORM\OneToMany(mappedBy: 'defaultSearchValidButtonStyle', targetEntity: WebsiteSettingsGeneralSearchSystem::class, orphanRemoval: true)]
+    private iterable $websiteDefaultSearchValidButtonStyle;
+
+    #[ORM\OneToMany(mappedBy: 'defaultPopupAcceptButtonStyle', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteDefaultPopuppAcceptButtonStyle;
+
+    #[ORM\OneToMany(mappedBy: 'defaultPopupCancelButtonStyle', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    private iterable $websiteDefaultPopupCancelButtonStyle;
+
     #[ORM\OneToMany(mappedBy: 'formButtonStyle', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteFormButtonStyle;
 

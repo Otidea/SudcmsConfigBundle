@@ -208,6 +208,65 @@
 		"website_background_color": "Couleur de fond du site",
 		"website_default_breadcrumb_color": "Couleur du fil d'Ariane par défaut",
 		"website_default_button_style": "Style du bouton par défaut",
+		"website_default_card": {
+			"background_color": "Couleur de fond",
+			"second_text_color": "Seconde couleur du texte",
+			"text_color": "Couleur du texte"
+		},
+		"website_default_card_menu": "Vignettes et fiches",
+		"website_default_card_content": {
+			"date_background_color": "Couleur de fond de la date",
+			"date_border_color": "Couleur de bordure de la date",
+			"date_text_color": "Couleur du texte de la date",
+			"date_separator_color": "Couleur du séparateur de la date",
+			"date_icon_color": "Couleur d'une icône de la date",
+			"background_color": "Couleur de fond",
+			"border_color": "Couleur de bordure",
+			"title_color": "Couleur du titre",
+			"text_color": "Couleur du texte",
+			"separator_color": "Couleur du séparateur",
+			"icon_color": "Couleur d'une icône"
+		},
+		"website_default_form_menu": "Formulaire",
+		"website_default_pagination": {
+			"background_color": "Couleur de fond",
+			"border_color": "Couleur de bordure",
+			"text_color": "Couleur du texte",
+			"hover_background_color": "Couleur de fond au survol",
+			"hover_border_color": "Couleur de bordure au survol",
+			"hover_text_color": "Couleur du texte au survol",
+			"selected_background_color": "Couleur de fond sélectionné",
+			"selected_border_color": "Couleur de bordure sélectionnée",
+			"selected_text_color": "Couleur du texte sélectionné"
+		},
+		"website_default_pagination_menu": "Pagination",
+		"website_default_popup": {
+			"title_color": "Couleur du titre",
+			"text_color": "Couleur du texte",
+			"background_color": "Couleur de fond",
+			"border_color": "Couleur de bordure",
+			"separator_color": "Couleur du séparateur",
+			"icon_color": "Couleur d'une icône",
+			"accept_button_style": "Bouton de validation",
+			"cancel_button_style": "Bouton d'annulation"
+		},
+		"website_default_popup_menu": "Popup",
+		"website_default_search": {
+			"background_color": "Couleur de fond",
+			"border_color": "Couleur de bordure",
+			"text_color": "Couleur du texte",
+			"popup_background_color": "Couleur de fond de la popup",
+			"popup_border_color": "Couleur de bordure de la popup",
+			"popup_text_color": "Couleur du texte de la popup",
+			"popup_input_background_color": "Couleur de fond du champ de recherche",
+			"popup_input_text_color": "Couleur du texte du champ de recherche",
+			"popup_hover_background_color": "Couleur de fond au survol d'une valeur",
+			"popup_hover_text_color": "Couleur du texte au survol d'une valeur",
+			"popup_selected_color": "Couleur du marqueur de sélection",
+			"clear_button_style": "Style du bouton de reset",
+			"search_button_style": "Style du bouton de recherche"
+		},
+		"website_default_search_menu": "Système de recherche",
 		"website_default_title_color": "Couleur du titre par défaut",
 		"website_form_button_style": "Style du bouton du formulaire",
 		"website_form_input_color": "Couleur du champ de saisie du formulaire",
@@ -297,7 +356,8 @@
 			"borderColor": "Couleur de la bordure",
 			"buttons_styles": "Styles des boutons",
 			"button_style_selection": "Sélectionnez le style du bouton",
-			"isActiveBreadcrumb": "Fil d'Ariane activé",
+			"cards_color": "Couleurs des vignettes",
+			"card_content_color": "Couleurs des fiches",
 			"class": "Class",
 			"color": {
 				"": "Couleur",
@@ -353,6 +413,7 @@
 				"weight": "Poids"
 			},
 			"forms": "Formulaires",
+			"forms_colors": "Couleur des formulaires",
 			"general": "Général",
 			"hoverBackgroundColor": "Couleur de fond au survol",
 			"hoverBorderColor": "Couleur de bordure au survol",
@@ -360,6 +421,7 @@
 			"input_color": "Couleur des champs de saisie",
 			"input_text_color": "Couleur du texte des champs de saisie",
 			"isActive": "Activé",
+			"isActiveBreadcrumb": "Fil d'Ariane activé",
 			"layout": {
 				"": "Disposition",
 				"normal": "Normal",
@@ -367,6 +429,8 @@
 			},
 			"locale": "Langue",
 			"menu": "Menu",
+			"pagination_colors": "Couleurs de la pagination",
+			"popup_color": "Couleurs des popups",
 			"properties": "Propriétés",
 			"reference": {
 				"website_settings_blocks": "Paramètres de blocs",
@@ -374,6 +438,7 @@
 				"website_settings_fonts_properties": "Propriétés de police"
 			},
 			"reference_page_title": "Titre de la page de référence :",
+			"search_colors": "Couleurs du système de recherche",
 			"serverNode": "Serveur compatible node",
 			"shape": {
 				"": "Forme",

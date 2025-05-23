@@ -1,16 +1,20 @@
 {% block hero_section %}
 	{% set image = content.hero_section_image|default(sulu_resolve_media(website_settings.general.defaultImage|default(null), app.request.locale)) %}
-	{% set backgroundImage = image ? "style=\"background-image: url('" ~ image.thumbnails["1920x"] ~ "')\"" : "" %}
 	{% set focus = "" %}
 
-	{% if content.hero_section_image is defined and content.hero_section_image|length > 0 %}
-		{% if image.fileVersion.focusPointX %}
-			{% set focus = "focus-bg-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
-		{% endif %}
+	{% if image and image.fileVersion.focusPointX %}
+		{% set focus = " focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
 	{% endif %}
 
 	<div
-		class="bg-white {{ focus }} bg-cover" {{ backgroundImage|raw }}>
+		class="{% if image == null %}bg-white {% endif %}relative w-full h-[320px] overflow-hidden">
+		{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+			image: image,
+			size: '1920x',
+			classes: 'absolute top-0 left-0 w-full h-full object-cover z-[-1] ' ~ focus,
+			alt: image.title,
+			title: image.description|default(image.title)
+		} %}
 		<div class="relative isolate px-6 pt-14 lg:px-8">
 			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
 				<div class="text-center">

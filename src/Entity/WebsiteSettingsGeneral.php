@@ -73,30 +73,6 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\JoinColumn(name: 'default_button_style_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsButtonsStyles $defaultButtonStyle = null;
 
-    /* Couleurs et styles des formulaires */
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInput')]
-    #[ORM\JoinColumn(name: 'form_input_color_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsColors $formInputColor = null;
-
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInputText')]
-    #[ORM\JoinColumn(name: 'form_input_text_color_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsColors $formInputTextColor = null;
-
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInputBorder')]
-    #[ORM\JoinColumn(name: 'form_input_border_color_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsColors $formInputBorderColor = null;
-
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteFormInputBorderFocus')]
-    #[ORM\JoinColumn(name: 'form_input_border_focus_color_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsColors $formInputBorderFocusColor = null;
-
-    #[ORM\Column(type: Types::STRING, length: 5, nullable: true)]
-    private ?string $formInputRadius = null;
-
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsButtonsStyles::class, inversedBy: 'websiteFormButtonStyle')]
-    #[ORM\JoinColumn(name: 'form_button_style_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsButtonsStyles $formButtonStyle = null;
-
     /* Fonts */
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsFontsProperties::class, inversedBy: 'websiteH1')]
     #[ORM\JoinColumn(name: 'h1_font_id', referencedColumnName: 'id', nullable: true)]
@@ -152,6 +128,12 @@ class WebsiteSettingsGeneral implements AuditableInterface
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: false, options: ['default' => false])]
     private bool $fancyboxShowDots = false;
+
+    private ?WebsiteSettingsGeneralCard $card = null;
+    private ?WebsiteSettingsGeneralForm $form = null;
+    private ?WebsiteSettingsGeneralPagination $pagination = null;
+    private ?WebsiteSettingsGeneralPopup $popup = null;
+    private ?WebsiteSettingsGeneralSearchSystem $searchSystem = null;
 
     public function getId(): ?int
     {
@@ -282,78 +264,6 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setDefaultButtonStyle(?WebsiteSettingsButtonsStyles $defaultButtonStyle): self
     {
         $this->defaultButtonStyle = $defaultButtonStyle;
-
-        return $this;
-    }
-
-    public function getFormInputColor(): ?WebsiteSettingsColors
-    {
-        return $this->formInputColor;
-    }
-
-    public function setFormInputColor(?WebsiteSettingsColors $formInputColor): self
-    {
-        $this->formInputColor = $formInputColor;
-
-        return $this;
-    }
-
-    public function getFormInputTextColor(): ?WebsiteSettingsColors
-    {
-        return $this->formInputTextColor;
-    }
-
-    public function setFormInputTextColor(?WebsiteSettingsColors $formInputTextColor): self
-    {
-        $this->formInputTextColor = $formInputTextColor;
-
-        return $this;
-    }
-
-    public function getFormInputBorderColor(): ?WebsiteSettingsColors
-    {
-        return $this->formInputBorderColor;
-    }
-
-    public function setFormInputBorderColor(?WebsiteSettingsColors $formInputBorderColor): self
-    {
-        $this->formInputBorderColor = $formInputBorderColor;
-
-        return $this;
-    }
-
-    public function getFormInputBorderFocusColor(): ?WebsiteSettingsColors
-    {
-        return $this->formInputBorderFocusColor;
-    }
-
-    public function setFormInputBorderFocusColor(?WebsiteSettingsColors $formInputBorderFocusColor): self
-    {
-        $this->formInputBorderFocusColor = $formInputBorderFocusColor;
-
-        return $this;
-    }
-
-    public function getFormInputRadius(): ?string
-    {
-        return $this->formInputRadius;
-    }
-
-    public function setFormInputRadius(?string $formInputRadius): self
-    {
-        $this->formInputRadius = $formInputRadius;
-
-        return $this;
-    }
-
-    public function getFormButtonStyle(): ?WebsiteSettingsButtonsStyles
-    {
-        return $this->formButtonStyle;
-    }
-
-    public function setFormButtonStyle(?WebsiteSettingsButtonsStyles $formButtonStyle): self
-    {
-        $this->formButtonStyle = $formButtonStyle;
 
         return $this;
     }
@@ -516,5 +426,55 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setFancyboxShowDots(bool $fancyboxShowDots): void
     {
         $this->fancyboxShowDots = $fancyboxShowDots;
+    }
+
+    public function getCard(): ?WebsiteSettingsGeneralCard
+    {
+        return $this->card;
+    }
+
+    public function setCard(?WebsiteSettingsGeneralCard $card): void
+    {
+        $this->card = $card;
+    }
+
+    public function getForm(): ?WebsiteSettingsGeneralForm
+    {
+        return $this->form;
+    }
+
+    public function setForm(?WebsiteSettingsGeneralForm $form): void
+    {
+        $this->form = $form;
+    }
+
+    public function getPagination(): ?WebsiteSettingsGeneralPagination
+    {
+        return $this->pagination;
+    }
+
+    public function setPagination(?WebsiteSettingsGeneralPagination $pagination): void
+    {
+        $this->pagination = $pagination;
+    }
+
+    public function getPopup(): ?WebsiteSettingsGeneralPopup
+    {
+        return $this->popup;
+    }
+
+    public function setPopup(?WebsiteSettingsGeneralPopup $popup): void
+    {
+        $this->popup = $popup;
+    }
+
+    public function getSearchSystem(): ?WebsiteSettingsGeneralSearchSystem
+    {
+        return $this->searchSystem;
+    }
+
+    public function setSearchSystem(?WebsiteSettingsGeneralSearchSystem $searchSystem): void
+    {
+        $this->searchSystem = $searchSystem;
     }
 }
