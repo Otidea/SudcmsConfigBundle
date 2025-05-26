@@ -87,7 +87,7 @@ readonly class ContactExtensionSitemapProvider implements SitemapProviderInterfa
         return ceil($this->repository->countForSitemap() / 100);
     }
 
-    private function findContacts(int $limit = null, ?int $offset = null): array
+    private function findContacts(?int $limit = null, ?int $offset = null): array
     {
         return $this->repository->findAllForSitemap($limit, $offset);
     }
