@@ -1,4 +1,7 @@
 <div id="mobile-menu"
+	 data-accordion="collapse"
+	 data-active-classes="text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}"
+	 data-inactive-classes="none"
 	 class="{{ website_settings.menu.navbarBackgroundColor ? ' top-16' : 'top-0 pt-16' }} fixed flex flex-col gap-0 lg:hidden w-full h-full bg-{{ website_settings.menu.thirdBackgroundColor.name ?? 'white' }} menu p-0 menu-hidden-{{ website_settings.menu.animationMenu }} rounded-none z-40">
 	<div class="w-full flex justify-center items-center my-4">
 		{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' with {
@@ -23,25 +26,26 @@
 			<li>
 				{% if item.children|length > 0 %}
 					<button type="button"
-							class="collapse-toggle px-4 py-2 text-lg uppercase font-bold flex justify-start items-center text-left rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
-							id="mobile-menu-collapse-{{ item.id }}"
+							class="p-2 w-full flex justify-start items-center text-lg uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
+							data-accordion-target="#menu-collapse-body-{{ item.id }}"
 							aria-expanded="false"
-							aria-controls="mobile-menu-collapse-heading-{{ item.id }}"
-							data-collapse="#mobile-menu-collapse-heading-{{ item.id }}"
-					>
-						{{ item.title }}
-						<span class="icon-[tabler--chevron-down] collapse-open:hidden size-4 animate-ping"></span>
-						<span class="icon-[tabler--chevron-up] hidden collapse-open:block size-4 animate-ping"></span>
+							aria-controls="menu-collapse-body-{{ item.id }}">
+						{{ item.title }}&nbsp;
+						<svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true"
+							 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+							<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+								  stroke-width="2"
+								  d="M9 5 5 1 1 5"/>
+						</svg>
 					</button>
-					<div id="mobile-menu-collapse-heading-{{ item.id }}"
-						 class="collapse hidden w-full overflow-hidden transition-[height] duration-300"
-						 aria-labelledby="mobile-menu-collapse-{{ item.id }}"
-					>
+					<div id="menu-collapse-body-{{ item.id }}"
+						 class="hidden w-full overflow-hidden transition-[height] duration-300"
+						 aria-labelledby="menu-collapse-heading-{{ item.id }}">
 						{{ _self.render_menu(item.children, level + 1, item) }}
 					</div>
 				{% else %}
 					<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
-					   class="flex justify-start items-center text-lg uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
+					   class="p-2 flex justify-start items-center text-lg uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
 						{{ item.title }}
 					</a>
 				{% endif %}
