@@ -1,0 +1,107 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_general_card</key>
+
+    <properties>
+        <section name="cards">
+            <meta>
+                <title>sudcms.website_settings.cards_color</title>
+            </meta>
+            <properties>
+                <property name="cardTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card.text_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardSecondTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card.second_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card.background_color</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="card_content">
+            <meta>
+                <title>sudcms.website_settings.card_content_color</title>
+            </meta>
+            <properties>
+                <property name="cardContentDateTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.date_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentDateBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.date_background_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentDateBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.date_border_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentDateSeparatorColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.date_separator_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentDateIconColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.date_icon_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentTitleColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.title_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.text_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.background_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.border_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentSeparatorColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.separator_color</title>
+                    </meta>
+                </property>
+
+                <property name="cardContentIconColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_card_content.icon_color</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

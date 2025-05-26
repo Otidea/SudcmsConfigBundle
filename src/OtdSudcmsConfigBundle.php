@@ -14,6 +14,11 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralCard;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralForm;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralPagination;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralPopup;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralSearchSystem;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\MediaBundle\Media\FormatLoader\XmlFormatLoader10;
 use Sulu\Bundle\MediaBundle\Media\FormatLoader\XmlFormatLoader11;
@@ -213,6 +218,31 @@ class OtdSudcmsConfigBundle extends AbstractBundle
                             'routes' => [
                                 'list' => 'otd_sudcms_config.cget_' . WebsiteSettingsGeneral::ROUTE_KEY,
                                 'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneral::ROUTE_KEY,
+                            ],
+                        ],
+                        WebsiteSettingsGeneralCard::RESOURCE_KEY => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneralCard::ROUTE_KEY,
+                            ],
+                        ],
+                        WebsiteSettingsGeneralForm::RESOURCE_KEY => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneralForm::ROUTE_KEY,
+                            ],
+                        ],
+                        WebsiteSettingsGeneralPagination::RESOURCE_KEY => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneralPagination::ROUTE_KEY,
+                            ],
+                        ],
+                        WebsiteSettingsGeneralPopup::RESOURCE_KEY => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneralPopup::ROUTE_KEY,
+                            ],
+                        ],
+                        WebsiteSettingsGeneralSearchSystem::RESOURCE_KEY => [
+                            'routes' => [
+                                'detail' => 'otd_sudcms_config.get_' . WebsiteSettingsGeneralSearchSystem::ROUTE_KEY,
                             ],
                         ],
                         Contact::RESOURCE_KEY_SEO => [

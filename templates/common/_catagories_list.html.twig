@@ -1,52 +1,117 @@
+{% set currentCategoryParam = app.request.query.get('categories') %}
+{% set currentCategoryIds = currentCategoryParam ? currentCategoryParam|split(',') : [] %}
+{% set selectedCategories = [] %}
+
+{# Récupération des catégories sélectionnées #}
+{% for category in categories %}
+	{% if category.id in currentCategoryIds %}
+		{% set selectedCategories = selectedCategories|merge([category]) %}
+	{% endif %}
+	{% if category.children is defined and category.children is not empty %}
+		{% for subCategory in category.children %}
+			{% if subCategory.id in currentCategoryIds %}
+				{% set selectedCategories = selectedCategories|merge([subCategory]) %}
+			{% endif %}
+		{% endfor %}
+	{% endif %}
+{% endfor %}
+
 {% if categories|length > 0 %}
 	<div
-		{{ stimulus_controller('otd/sudcms-config-bundle/categories_list') }}
-		class="w-full my-8 flex gap-4 justify-center items-center"
+		{{ stimulus_controller('otd/sudcms-config-bundle/filter_search', {
+			selected: selectedCategories|map(c => {'id': c.id, 'name': c.name})|json_encode
+		}) }}
+		class="w-full my-8 flex flex-col md:flex-row gap-4 justify-center items-center"
 	>
 		<button type="button"
-				id="categories-list-clear"
-				class="btn-base btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full">
+				class="hidden md:block btn-base otd-btn-clear-Search{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full"
+				data-action="click->otd--sudcms-config-bundle--filter-search#clear"
+		>
 			{{ 'sudcms.clear'|trans }}
 		</button>
 
-		<label for="multi-cond-count" class="hidden">{{ 'sudcms.categories'|trans }}</label>
-		<select id="multi-cond-count" multiple="" data-hs-select='{
-		"hasSearch": true,
-		"searchClasses": "w-full border border-transparent focus:border-transparent focus:ring-0 bg-{{ website_settings.general ? website_settings.general.backgroundColor.name : 'gray-700' }} text-{{ website_settings.general ? website_settings.general.textColor.name : 'gray-700' }}",
-		"searchPlaceholder": "{{ 'sudcms.search'|trans }}",
-		"searchNoResultText": "{{ 'sudcms.no_results'|trans }}",
-		"searchNoResultClasses": "py-2 px-4 w-full text-sm text-gray-800",
-		"searchNoResultTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"hidden hs-selected:block\"><svg class=\"shrink-0 size-3.5 text-blue-600 \" xmlns=\"http:.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span></div>",
-		"placeholder": "<i class=\"fa-solid fa-list\"></i> {{ 'sudcms.all_categories'|trans }}",
-      	"toggleTag": "<button type=\"button\" aria-expanded=\"false\"></button>",
-      	"toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 min-w-[240px] relative px-4 py-2 pe-9 flex gap-x-2 text-nowrap w-full cursor-pointer text-sm font-medium border focus:z-10 focus:ring-2 focus:outline-hidden focus:border-transparent{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}",
-      	"toggleSeparators": {
-      		"betweenItemsAndCounter": "&"
-      	},
-      	"toggleCountText": "+",
-      	"toggleCountTextPlacement": "prefix-no-space",
-      	"toggleCountTextMinItems": 3,
-      	"toggleCountTextMode": "nItemsAndCount",
-      	"dropdownClasses": "mt-2 z-50 w-full max-h-72 p-1 space-y-0.5 bg-white border border-gray-200 overflow-hidden overflow-y-auto{{ website_settings.isRounded ? ' !rounded' ~ website_settings.blocks.radius : ' !rounded-none' }}",
-      	"optionClasses": "py-2 px-4 w-full text-sm text-gray-800 cursor-pointer hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100{{ website_settings.isRounded ? ' !rounded' ~ website_settings.blocks.radius : ' !rounded-none' }}",
-      	"optionTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"hidden hs-selected:block\"><svg class=\"shrink-0 size-3.5 text-blue-600 \" xmlns=\"http:.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span></div>",
-      	"extraMarkup": "<i class=\"fa-solid fa-chevron-down flex-shrink-0 size-4 text-base-content absolute top-1/2 end-3 -translate-y-1/2\"></i>"
-		  }' class="hidden">
-			{% set selectedCategories = app.request.query.get('categories')|default('') %}
-			<option value="">{{ 'sudcms.all_categories'|trans }}</option>
-			{% for category in categories %}
-				<option
-					value="{{ category.id }}"
-					{% if selectedCategories|length > 0 and category.id in selectedCategories %}
-						selected
-					{% endif %}
-				>{{ category.name }}</option>
-			{% endfor %}
-		</select>
+		<div class="relative w-full md:w-auto">
+			<label for="filterSearch" class="sr-only hidden">Search a category</label>
+			<input
+				type="text"
+				id="filterSearch"
+				class="otd-search-filter-input block w-full md:min-w-[400px]{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}"
+				placeholder="{{ 'sudcms.search'|trans }}"
+				data-action="focus->otd--sudcms-config-bundle--filter-search#openDropdown input->otd--sudcms-config-bundle--filter-search#filter"
+				data-otd--sudcms-config-bundle--filter-search-target="searchBox"
+			/>
+			<div id="filterSearchDropdown"
+				 class="absolute z-10 hidden w-full otd-search-filter-popup mt-1 {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+				 data-otd--sudcms-config-bundle--filter-search-target="dropdown"
+			>
+				<div class="w-full p-2 flex justify-end">
+					<button data-action="click->otd--sudcms-config-bundle--filter-search#closeDropdown">
+						<i class="fa-solid fa-xmark h-8 w-8"></i>
+					</button>
+				</div>
+				<div
+					class="w-full py-5 px-1 shadow-lg max-h-60 overflow-auto no-scrollbar"
+				>
+					<ul id="filterSearchList" class="py-1 !list-none ml-0">
+						{% for category in categories %}
+							<li
+								class="option-item cursor-pointer py-2 px-4{% if category.children is not defined or category.children is empty %} hover:bg-{{ website_settings.general.searchSystem.defaultSearchPopupHoverBackgroundColor ? website_settings.general.searchSystem.defaultSearchPopupHoverBackgroundColor.name : 'gray-200' }}{% endif %}"
+								data-id="{{ category.id }}"
+								data-otd--sudcms-config-bundle--filter-search-target="optionItem"
+								{% if category.children is not defined or category.children is empty %}data-action="click->otd--sudcms-config-bundle--filter-search#selectItem"{% endif %}
+							>
+								{{ category.name }} <i
+									class="{% if category.id not in currentCategoryIds %}hidden {% endif %}ml-2 fa-solid fa-check text-{{ website_settings.general.searchSystem.defaultSearchPopupSelectedColor ? website_settings.general.searchSystem.defaultSearchPopupSelectedColor.name : 'white' }}"></i>
+								{% if category.children is defined and category.children is not empty %}
+									<ul class="ml-4">
+										{% for subCategory in category.children %}
+											<li
+												class="state-item cursor-pointer py-2 px-4  !list-none hover:bg-{{ website_settings.general.searchSystem.defaultSearchPopupHoverBackgroundColor ? website_settings.general.searchSystem.defaultSearchPopupHoverBackgroundColor.name : 'gray-200' }}"
+												data-id="{{ subCategory.id }}"
+												data-otd--sudcms-config-bundle--filter-search-target="stateItem"
+												data-action="click->otd--sudcms-config-bundle--filter-search#selectItem"
+											>
+												{{ subCategory.name }} <i
+													class="{% if subCategory.id not in currentCategoryIds %}hidden {% endif %}ml-2 fa-solid fa-check text-{{ website_settings.general.searchSystem.defaultSearchPopupSelectedColor ? website_settings.general.searchSystem.defaultSearchPopupSelectedColor.name : 'white' }}"></i>
+											</li>
+										{% endfor %}
+									</ul>
+								{% endif %}
+							</li>
+						{% endfor %}
+					</ul>
+				</div>
+			</div>
+			<div
+				class="pointer-events-none absolute inset-y-0 right-4 flex items-center fleche-select transition-all duration-300 ease-in-out rotate-0">
+				<svg width="25" height="23" viewBox="0 0 25 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<g id="Icon forms">
+						<path id="Union" fill-rule="evenodd" clip-rule="evenodd"
+							  d="M24.2241 5.81014C24.605 6.21007 24.5896 6.84305 24.1897 7.22393L13.6895 17.2239C13.3033 17.5917 12.6964 17.5917 12.3102 17.2239L1.81034 7.22392C1.41041 6.84303 1.39498 6.21006 1.77587 5.81013C2.15676 5.4102 2.78973 5.39477 3.18966 5.77565L12.9999 15.1188L22.8104 5.77565C23.2103 5.39476 23.8433 5.41021 24.2241 5.81014Z"
+							  fill="black"></path>
+					</g>
+				</svg>
+			</div>
+		</div>
+		<div class="md:hidden flex gap-4">
+			<button type="button"
+					class="btn-base otd-btn-clear-Search{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full"
+					data-action="click->otd--sudcms-config-bundle--filter-search#clear"
+			>
+				{{ 'sudcms.clear'|trans }}
+			</button>
+			<button type="button"
+					class="btn-base otd-btn-valid-search{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full"
+					data-action="click->otd--sudcms-config-bundle--filter-search#applySearch"
+			>
+				{{ 'sudcms.search'|trans }}
+			</button>
+		</div>
 
 		<button type="button"
-				id="categories-list-search"
-				class="btn-base btn-default{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full">
+				class="hidden md:block btn-base otd-btn-valid-search{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full"
+				data-action="click->otd--sudcms-config-bundle--filter-search#applySearch"
+		>
 			{{ 'sudcms.search'|trans }}
 		</button>
 	</div>

@@ -13,22 +13,29 @@
 	{% set logo = sulu_resolve_media(content.mainLogo|default(website_settings.general.defaultImage), app.request.locale) %}
 	{% set focus = "" %}
 	{% if logo and logo.fileVersion.focusPointX %}
-		{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+		{% set focus = "focus-img-" ~ logo.fileVersion.focusPointX ~ "-" ~ logo.fileVersion.focusPointY %}
 	{% endif %}
 
-	<div class="container mx-auto mt-8">
+	<div
+		class="container mx-auto mt-8 text-{{ website_settings.general.card.defaultCardContentTextColor ? website_settings.general.card.defaultCardContentTextColor.name : 'black' }}">
 		<div class="grid grid-cols-12 gap-2 w-full">
+			{# SECTION GAUCHE - Informations principales #}
 			<div
-				class="grid grid-cols-3 gap-4 w-full col-span-12 {% if content.mainAccountContact and content.displayAssociatedAccount %}lg:col-span-3 lg:flex flex-col lg:gap-2{% endif %} {{ website_settings.general.secondBackgroundColor ? 'bg-' ~ website_settings.general.secondBackgroundColor.name : 'bg-white' }} p-4 h-fit">
+				class="grid grid-cols-3 gap-4 w-full col-span-12 {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }} {% if content.mainAccountContact and content.displayAssociatedAccount %}lg:col-span-3 lg:flex flex-col lg:gap-2{% endif %} bg-{{ website_settings.general.card.defaultCardContentBackgroundColor ? website_settings.general.card.defaultCardContentBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} p-4 h-fit">
 				{% if logo %}
 					<div class="col-span-1 flex w-full justify-center">
-						<img src="{{ logo.thumbnails['sulu-260x'] }}"
-							 alt="{{ logo.title }}"
-							 class="object-cover {{ focus }} aspect-square w-full">
+						{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+							image: logo,
+							size: '800x',
+							classes: 'object-cover aspect-square w-full ' ~ focus ~ (website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : ''),
+							alt: logo.title,
+							title: logo.description|default(logo.title)
+						} %}
 					</div>
 				{% endif %}
 				<div class="col-span-2 flex flex-col gap-2">
-					<div class="w-full text-center text-2xl font-bold">
+					<div
+						class="w-full text-center text-2xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
 						{{ content.title }}
 					</div>
 					{% if content.mainAddress %}
@@ -44,7 +51,7 @@
 
 					{% if content.mainPhone %}
 						<div class="text-xl font-bold">
-							<i class="fa-solid fa-phone"></i>&nbsp;:&nbsp;
+							<i class="fa-solid fa-phone text-{{ website_settings.general.card.defaultCardContentIconColor ? website_settings.general.card.defaultCardContentIconColor.name : 'black' }}"></i>
 							<a href="tel:{{ content.mainPhone }}">
 								{% if content.mainPhone starts with '+' %}
 									{{ content.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact ? content.mainAccountContact.countryCode : app.request.locale) }}
@@ -57,25 +64,27 @@
 
 					{% if content.mainFax %}
 						<div class="text-xl font-bold">
-							<i class="fa-solid fa-fax"></i>&nbsp;:&nbsp;{{ content.mainFax }}
+							<i class="fa-solid fa-fax text-{{ website_settings.general.card.defaultCardContentIconColor ? website_settings.general.card.defaultCardContentIconColor.name : 'black' }}"></i> {{ content.mainFax }}
 						</div>
 					{% endif %}
 
 					{% if content.mainUrl %}
 						<div class="text-xl font-bold">
-							<i class="fa-solid fa-globe"></i>&nbsp;:&nbsp;
+							<i class="fa-solid fa-globe text-{{ website_settings.general.card.defaultCardContentIconColor ? website_settings.general.card.defaultCardContentIconColor.name : 'black' }}"></i>
 							<a href="{{ content.mainUrl }}" target="_blank">{{ content.mainUrl }}</a>
 						</div>
 					{% endif %}
 				</div>
 			</div>
+
+			{# SECTION DROITE - Informations associées #}
 			{% if (content.mainAccountContact and content.displayAssociatedAccount) or content.description %}
 				<div
-					class="col-span-12 {% if content.mainAccountContact and content.displayAssociatedAccount %}lg:col-span-9{% endif %} {{ website_settings.general.secondBackgroundColor ? 'bg-' ~ website_settings.general.secondBackgroundColor.name : 'bg-white' }} flex flex-col gap-2 p-4">
+					class="col-span-12 {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }} {% if content.mainAccountContact and content.displayAssociatedAccount %}lg:col-span-9{% endif %} {{ website_settings.general.card.defaultCardContentBackgroundColor ? 'bg-' ~ website_settings.general.card.defaultCardContentBackgroundColor.name : 'bg-white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} flex flex-col gap-2 p-4">
 
 					{% if content.description %}
 						<div
-							class="w-full {% if content.mainAccountContact and content.displayAssociatedAccount %}border-b pb-4{% endif %}">
+							class="w-full {% if content.mainAccountContact and content.displayAssociatedAccount %}border-b pb-4 border-{{ website_settings.general.card.defaultCardContentSeparatorColor ? website_settings.general.card.defaultCardContentSeparatorColor.name : 'black' }}{% endif %}">
 							{{ content.description|raw }}
 						</div>
 					{% endif %}
@@ -83,7 +92,8 @@
 					{% if content.mainAccountContact and content.displayAssociatedAccount %}
 						{% if content.titleAssociatedAccount and content.titleAssociatedAccount != '' %}
 							<div class="w-full flex justify-center mt-4">
-								<span class="text-3xl font-bold">
+								<span
+									class="text-3xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
 									{{ content.titleAssociatedAccount }}
 								</span>
 							</div>
@@ -91,15 +101,19 @@
 						{% set logo = sulu_resolve_media(content.mainAccountContact.logo|default(null), app.request.locale) %}
 						{% set focus = "" %}
 						{% if logo and logo.fileVersion.focusPointX %}
-							{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+							{% set focus = "focus-img-" ~ logo.fileVersion.focusPointX ~ "-" ~ logo.fileVersion.focusPointY %}
 						{% endif %}
 						<div class="flex h-full w-full items-center">
 							<div class="grid grid-cols-3 gap-4 w-full">
 								{% if logo %}
 									<div class="col-span-1 flex w-full justify-center">
-										<img src="{{ logo.thumbnails['sulu-260x'] }}"
-											 alt="{{ logo.title }}"
-											 class="object-cover {{ focus }} aspect-square">
+										{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+											image: logo,
+											size: '800x',
+											classes: 'object-cover aspect-square ' ~ focus ~ (website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : ''),
+											alt: logo.title,
+											title: logo.description|default(logo.title)
+										} %}
 									</div>
 								{% endif %}
 
@@ -108,7 +122,8 @@
 									{% if content.mainAccountContact.name or content.mainAccountContact.mainAddress %}
 										<div class="flex flex-col gap-2">
 											{% if content.mainAccountContact.name %}
-												<span class="text-2xl font-bold">
+												<span
+													class="text-2xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
 													{{ content.mainAccountContact.name }}
 												</span>
 											{% endif %}
@@ -123,7 +138,7 @@
 									{# Numéro de téléphone principal #}
 									{% if content.mainAccountContact.mainPhone %}
 										<div class="text-2xl font-bold">
-											<i class="fa-solid fa-phone"></i>&nbsp;:&nbsp;
+											<i class="fa-solid fa-phone text-{{ website_settings.general.card.defaultCardContentIconColor ? website_settings.general.card.defaultCardContentIconColor.name : 'black' }}"></i>
 											<a href="tel:{{ content.mainAccountContact.mainPhone }}">
 												{% if content.mainAccountContact.mainPhone starts with '+' %}
 													{{ content.mainAccountContact.mainPhone|phone_number_format('INTERNATIONAL', content.mainAccountContact ? content.mainAccountContact.countryCode : app.request.locale) }}
@@ -137,14 +152,14 @@
 									{# Fax principal #}
 									{% if content.mainAccountContact.mainFax %}
 										<div class="text-2xl font-bold">
-											<i class="fa-solid fa-fax"></i>&nbsp;:&nbsp;{{ content.mainAccountContact.mainFax }}
+											<i class="fa-solid fa-fax text-{{ website_settings.general.card.defaultCardContentIconColor ? website_settings.general.card.defaultCardContentIconColor.name : 'black' }}"></i> {{ content.mainAccountContact.mainFax }}
 										</div>
 									{% endif %}
 
 									{# Lien site principal #}
 									{% if content.mainAccountContact.mainUrl %}
 										<div class="text-2xl font-bold">
-											<i class="fa-solid fa-globe"></i>&nbsp;:&nbsp;
+											<i class="fa-solid fa-globe text-{{ website_settings.general.card.defaultCardContentIconColor ? website_settings.general.card.defaultCardContentIconColor.name : 'black' }}"></i>
 											<a href="{{ content.mainAccountContact.mainUrl }}"
 											   target="_blank">{{ content.mainAccountContact.mainUrl }}</a>
 										</div>
@@ -161,7 +176,7 @@
 	{% set logo = sulu_resolve_media(content.mainLogo|default(website_settings.general.defaultImage), app.request.locale) %}
 	{% set focus = "" %}
 	{% if logo and logo.fileVersion.focusPointX %}
-		{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+		{% set focus = "focus-img-" ~ logo.fileVersion.focusPointX ~ "-" ~ logo.fileVersion.focusPointY %}
 	{% endif %}
 
 	<div class="mt-4">

@@ -186,6 +186,61 @@ services:
         tags:
             - { name: 'sulu.context', context: 'admin' }
 
+    otd_sudcms_config.website_settings_general_card_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralCardController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.media_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_general_form_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralFormController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.media_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_general_pagination_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralPaginationController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.media_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_general_popup_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralPopupController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.media_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
+    otd_sudcms_config.website_settings_general_search_system_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsGeneralSearchSystemController
+        public: true
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@sulu_media.media_manager'
+            - '@fos_rest.view_handler.default'
+            - '@security.token_storage'
+        tags:
+            - { name: 'sulu.context', context: 'admin' }
+
     otd_sudcms_config.website_settings_menu_controller:
         class: Otd\SudcmsConfigBundle\Controller\Admin\WebsiteSettingsMenuController
         public: true

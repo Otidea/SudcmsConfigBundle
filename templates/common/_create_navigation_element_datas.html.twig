@@ -13,6 +13,7 @@
 		{# On ne récupère que ce dont on a besoin pour la liste #}
 		{% set navigation_element_datas = sulu_content_load(navigation_element.uuid, {
 			'title': 'title',
+			'date': categKey == 'news' ? 'datePublished' : (categKey == 'events' ? 'startDate' : null),
 			'categories': 'categories',
 			'hero_section_image': 'hero_section_image',
 			'url': 'url'
@@ -28,10 +29,10 @@
 		{% endfor %}
 
 		{% set media = sulu_resolve_media(navigation_element_datas.content.hero_section_image|default(website_settings.general.defaultImage), app.request.locale) %}
-
 		{% set cards = cards|merge([{
 			'categsId': categsId,
 			'title': navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title,
+			'date': navigation_element_datas.content.date,
 			'description': navigation_element_datas.excerpt.description,
 			'content_url': navigation_element_datas.content.url,
 			'media': media,
@@ -42,5 +43,6 @@
 {% endfor %}
 
 {% include '@OtdSudcmsConfig/common/_grid_cards.html.twig' with {
+	'cardsPerPage': content.cardsPerPage,
 	'cards': cards
 } only %}

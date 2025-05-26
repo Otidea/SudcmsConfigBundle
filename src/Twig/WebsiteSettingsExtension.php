@@ -12,6 +12,11 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFonts;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsFontsProperties;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralCard;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralForm;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralPagination;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralPopup;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralSearchSystem;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\ContactBundle\Entity\AccountInterface;
 use Sulu\Bundle\ContactBundle\Entity\AccountRepository;
@@ -61,9 +66,26 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
         $blocks = $this->entityManager->getRepository(WebsiteSettingsBlocks::class)->findOneBy([]);
         $colors = $this->entityManager->getRepository(WebsiteSettingsColors::class)->findAll();
         $general = $this->entityManager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
+        $generalCard = $this->entityManager->getRepository(WebsiteSettingsGeneralCard::class)->findOneBy([]);
+        $generalForm = $this->entityManager->getRepository(WebsiteSettingsGeneralForm::class)->findOneBy([]);
+        $generalPagination = $this->entityManager->getRepository(WebsiteSettingsGeneralPagination::class)->findOneBy([]
+        );
+        $generalPopup = $this->entityManager->getRepository(WebsiteSettingsGeneralPopup::class)->findOneBy([]);
+        $generalSearchSystem = $this->entityManager->getRepository(
+            WebsiteSettingsGeneralSearchSystem::class
+        )->findOneBy([]);
         $googleFonts = $this->entityManager->getRepository(WebsiteSettingsFonts::class)->findAll();
         $fonts = $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->findAll();
         $defaultStyleColors = $this->entityManager->getRepository(WebsiteSettingsBlocksColors::class)->findOneBy([]);
+
+
+        if ($general) {
+            $general->setCard($generalCard);
+            $general->setForm($generalForm);
+            $general->setPagination($generalPagination);
+            $general->setPopup($generalPopup);
+            $general->setSearchSystem($generalSearchSystem);
+        }
 
         return [
             'menu' => $menu ?? new WebsiteSettingsMenu(),

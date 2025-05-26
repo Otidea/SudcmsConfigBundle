@@ -5,6 +5,41 @@ otd_sudcms_config.website_settings_general_controller:
     options:
         expose: true
 
+otd_sudcms_config.website_settings_general_card_controller:
+    type: rest
+    resource: otd_sudcms_config.website_settings_general_card_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
+otd_sudcms_config.website_settings_general_form_controller:
+    type: rest
+    resource: otd_sudcms_config.website_settings_general_form_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
+otd_sudcms_config.website_settings_general_pagination_controller:
+    type: rest
+    resource: otd_sudcms_config.website_settings_general_pagination_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
+otd_sudcms_config.website_settings_general_popup_controller:
+    type: rest
+    resource: otd_sudcms_config.website_settings_general_popup_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
+otd_sudcms_config.website_settings_general_search_system_controller:
+    type: rest
+    resource: otd_sudcms_config.website_settings_general_search_system_controller
+    name_prefix: otd_sudcms_config.
+    options:
+        expose: true
+
 otd_sudcms_config.website_settings_menu_controller:
     type: rest
     resource: otd_sudcms_config.website_settings_menu_controller

@@ -15,6 +15,11 @@
         <scale x="800"/>
     </format>
 
+    <!-- Format paysage 400px -->
+    <format key="400x">
+        <scale x="400"/>
+    </format>
+
     <!-- Format paysage 10,5x15 -->
     <format key="1250x875-outbound">
         <scale x="1250" y="875" mode="outbound"/>

@@ -59,6 +59,7 @@
 	{% endfor %}
 
 	{% include '@OtdSudcmsConfig/common/_grid_cards.html.twig' with {
+		'cardsPerPage': content.cardsPerPage,
 		'cards': cards
 	} only %}
 {% endblock %}

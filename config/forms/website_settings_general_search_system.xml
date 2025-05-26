@@ -1,0 +1,104 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>website_settings_general_search_system</key>
+
+    <properties>
+        <section name="search">
+            <meta>
+                <title>sudcms.website_settings.search_colors</title>
+            </meta>
+            <properties>
+                <!-- SELECT DE RECHERCHE  -->
+                <property name="searchTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.text_color</title>
+                    </meta>
+                </property>
+
+                <property name="searchBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.background_color</title>
+                    </meta>
+                </property>
+
+                <property name="searchBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.border_color</title>
+                    </meta>
+                </property>
+
+                <!-- POPUP DE RECHERCHE  -->
+                <property name="searchPopupTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="searchPopupBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_background_color</title>
+                    </meta>
+                </property>
+
+                <property name="searchPopupBorderColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_border_color</title>
+                    </meta>
+                </property>
+
+                <!-- POPUP DE RECHERCHE -> CHAMP DE RECHERCHE -->
+                <property name="searchPopupInputTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_input_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="searchPopupInputBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_input_background_color</title>
+                    </meta>
+                </property>
+
+                <!-- POPUP DE RECHERCHE -> SURVOL D'UNE VALEUR -->
+                <property name="searchPopupHoverTextColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_hover_text_color</title>
+                    </meta>
+                </property>
+
+                <property name="searchPopupHoverBackgroundColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_hover_background_color</title>
+                    </meta>
+                </property>
+
+                <!-- POPUP DE RECHERCHE -> VALEUR SELECTIONEE -->
+                <property name="searchPopupSelectedColor" type="website_settings_colors_picker" colspan="4">
+                    <meta>
+                        <title>sudcms.website_default_search.popup_selected_color</title>
+                    </meta>
+                </property>
+
+                <!-- BOUTONS DE RECHERCHE -->
+                <property name="clearButtonStyle" type="website_settings_buttons_styles_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_default_search.clear_button_style</title>
+                    </meta>
+                </property>
+
+                <property name="searchButtonStyle" type="website_settings_buttons_styles_picker" colspan="6"
+                          mandatory="true"
+                          minOccurs="1">
+                    <meta>
+                        <title>sudcms.website_default_search.search_button_style</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

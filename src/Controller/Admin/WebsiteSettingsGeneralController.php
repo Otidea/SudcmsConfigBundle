@@ -38,12 +38,14 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     defaultTitleColor: int,
  *     defaultBreadcrumbColor: int,
  *     defaultButtonStyle: int,
- *     formInputColor: int,
- *     formInputTextColor: int,
- *     formInputBorderColor: int,
- *     formInputBorderFocusColor: int,
- *     formInputRadius: string,
- *     formButtonStyle: int,
+ *     defaultPopupTitleColor: int,
+ *     defaultPopupTextColor: int,
+ *     defaultPopupBackgroundColor: int,
+ *     defaultPopupBorderColor: int,
+ *     defaultPopupSeparatorColor: int,
+ *     defaultPopupIconColor: int,
+ *     defaultPopupAcceptButtonStyle: int,
+ *     defaultPopupCancelButtonStyle: int,
  *     h1Font: int,
  *     h2Font: int,
  *     h3Font: int,
@@ -139,12 +141,6 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
             'defaultTitleColor' => $entity->getDefaultTitleColor()?->getId(),
             'defaultBreadcrumbColor' => $entity->getDefaultBreadcrumbColor()?->getId(),
             'defaultButtonStyle' => $entity->getDefaultButtonStyle()?->getId(),
-            'formInputColor' => $entity->getFormInputColor()?->getId(),
-            'formInputTextColor' => $entity->getFormInputTextColor()?->getId(),
-            'formInputBorderColor' => $entity->getFormInputBorderColor()?->getId(),
-            'formInputBorderFocusColor' => $entity->getFormInputBorderFocusColor()?->getId(),
-            'formInputRadius' => $entity->getFormInputRadius(),
-            'formButtonStyle' => $entity->getFormButtonStyle()?->getId(),
             'h1Font' => $entity->getH1Font()?->getId(),
             'h2Font' => $entity->getH2Font()?->getId(),
             'h3Font' => $entity->getH3Font()?->getId(),
@@ -200,21 +196,49 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         $entity->setDefaultButtonStyle(
             $this->entityManager->getRepository(WebsiteSettingsButtonsStyles::class)->find($data['defaultButtonStyle'])
         );
-        $entity->setFormInputColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputColor'])
+        $entity->setDefaultPopupTitleColor(
+            $data['popupTitleColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['popupTitleColor']
+            ) : null
         );
-        $entity->setFormInputTextColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputTextColor'])
+        $entity->setDefaultPopupTextColor(
+            $data['popupTextColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['popupTextColor']
+            ) : null
         );
-        $entity->setFormInputBorderColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputBorderColor'])
+        $entity->setDefaultPopupBackgroundColor(
+            $data['popupBackgroundColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['popupBackgroundColor']
+            ) : null
         );
-        $entity->setFormInputBorderFocusColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['formInputBorderFocusColor'])
+        $entity->setDefaultPopupBorderColor(
+            $data['popupBorderColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['popupBorderColor']
+            ) : null
         );
-        $entity->setFormInputRadius($data['formInputRadius']);
-        $entity->setFormButtonStyle(
-            $this->entityManager->getRepository(WebsiteSettingsButtonsStyles::class)->find($data['formButtonStyle'])
+        $entity->setDefaultPopupSeparatorColor(
+            $data['popupSeparatorColor'] ? $this->entityManager->getRepository(websiteSettingsColors::class)->find(
+                $data['popupSeparatorColor']
+            ) : null
+        );
+        $entity->setDefaultPopupIconColor(
+            $data['popupIconColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
+                $data['popupIconColor']
+            ) : null
+        );
+        $entity->setDefaultPopupAcceptButtonStyle(
+            $data['popupAcceptButtonStyle'] ? $this->entityManager->getRepository(
+                WebsiteSettingsButtonsStyles::class
+            )->find(
+                $data['popupAcceptButtonStyle']
+            ) : null
+        );
+        $entity->setDefaultPopupCancelButtonStyle(
+            $data['popupCancelButtonStyle'] ? $this->entityManager->getRepository(
+                WebsiteSettingsButtonsStyles::class
+            )->find(
+                $data['popupCancelButtonStyle']
+            ) : null
         );
         $entity->setH1Font(
             $data['h1Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(
