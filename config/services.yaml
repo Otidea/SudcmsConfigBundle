@@ -674,3 +674,9 @@ services:
             - '@request_stack'
         tags:
             - { name: 'twig.extension' }
+
+    otd_sudcms_config.slugify_twig_extension:
+        class: Otd\SudcmsConfigBundle\Twig\SlugifyExtension
+        public: true
+        tags:
+            - { name: 'twig.extension' }

@@ -49,7 +49,7 @@
 			'content_url': content.contactCardIsActive ? path('otd_sudcmsconfig_website_address_book_card', {
 				'baseUrl': app.request.attributes.get('_route_params').structure is not defined ?: app.request.attributes.get('_route_params').structure.getProperty('url').value|slice(1),
 				'type': contact.fullName is defined ? 'contact' : 'account',
-				'fullName': contactNameUrl,
+				'fullName': contactNameUrl|slugify,
 				'id': contact.id
 			}) : '',
 			'media': media,

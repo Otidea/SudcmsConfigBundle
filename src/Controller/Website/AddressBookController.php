@@ -146,7 +146,7 @@ class AddressBookController extends AbstractController
         $contact = $prepared['contact'];
 
         // On transforme le titre en minuscules et sans espace
-        $titleInUrl = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $title)));
+        $titleInUrl = $this->slugify($title);
 
         // Si le titre ne correspond pas au fullName, on lève une exception 404
         if ($titleInUrl !== $fullName) {
@@ -222,6 +222,20 @@ class AddressBookController extends AbstractController
             'extension' => $extension,
             'localizations' => $localizations
         ]);
+    }
+
+    /**
+     * Méthode générique pour translittérer
+     *
+     * @param string $text
+     * @return string
+     */
+    private function slugify(string $text): string
+    {
+        $text = iconv('UTF-8', 'ASCII//TRANSLIT', $text); // enlève les accents
+        $text = preg_replace('/[^a-zA-Z0-9]+/', '-', $text); // remplace tout ce qui n'est pas alphanum
+        $text = strtolower(trim($text, '-')); // minuscule et trim des tirets
+        return $text;
     }
 
     private function generateCanonicalUrl(Request $request, ContactInterface|AccountInterface $entity): string
