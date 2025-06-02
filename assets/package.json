@@ -33,11 +33,6 @@
 				"enabled": true,
 				"fetch": "lazy"
 			},
-			"categories_list": {
-				"main": "controllers/categories_list.js",
-				"enabled": true,
-				"fetch": "lazy"
-			},
 			"block_form": {
 				"main": "controllers/block_form.js",
 				"enabled": true,
