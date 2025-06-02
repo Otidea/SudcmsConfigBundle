@@ -1,5 +1,7 @@
 <picture>
-	<source srcset="{{ image.thumbnails[size ~ '.avif'] }}" type="image/avif">
+	{% if avif_supported %}
+		<source srcset="{{ image.thumbnails[size ~ '.avif'] }}" type="image/avif">
+	{% endif %}
 	<source srcset="{{ image.thumbnails[size ~ '.webp'] }}" type="image/webp">
 	<img
 		class="{{ classes }}"

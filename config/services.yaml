@@ -548,6 +548,15 @@ services:
             - { name: 'doctrine.event_listener', event: 'prePersist' }
             - { name: 'doctrine.event_listener', event: 'preUpdate' }
 
+    #EVENT SUBSCRIBER
+    otd_sudcms_config.event_subscriber.avif_support_subscriber:
+        class: Otd\SudcmsConfigBundle\EventSubscriber\AvifSupportSubscriber
+        arguments:
+            - '@otd_sudcms_config.service.avif_support_detector'
+            - '@request_stack'
+        tags:
+            - { name: kernel.event_subscriber }
+
     # FIXTURES
     otd_sudcms_config.fixtures.website_settings:
         class: Otd\SudcmsConfigBundle\DataFixtures\WebsiteSettingsFixtures
@@ -650,6 +659,10 @@ services:
             - '@sulu_core.webspace.request_analyzer'
             - '@doctrine_phpcr.default_session'
 
+    otd_sudcms_config.service.avif_support_detector:
+        class: Otd\SudcmsConfigBundle\Service\AvifSupportDetector
+        public: true
+
     # SITEMAP
     otd_sudcms_config.sitemap.contact_extension_sitemap_provider:
         class: Otd\SudcmsConfigBundle\Sitemap\ContactExtensionSitemapProvider
@@ -678,5 +691,13 @@ services:
     otd_sudcms_config.slugify_twig_extension:
         class: Otd\SudcmsConfigBundle\Twig\SlugifyExtension
         public: true
+        tags:
+            - { name: 'twig.extension' }
+
+    otd_sudcms_config.avif_twig_extension:
+        class: Otd\SudcmsConfigBundle\Twig\AvifExtension
+        public: true
+        arguments:
+            - '@request_stack'
         tags:
             - { name: 'twig.extension' }
