@@ -82,14 +82,8 @@ class WebsiteSettingsColors implements AuditableInterface
     #[ORM\OneToMany(mappedBy: 'backgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteBackground;
 
-    #[ORM\OneToMany(mappedBy: 'secondBackgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
-    private iterable $websiteSecondBackground;
-
     #[ORM\OneToMany(mappedBy: 'textColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteText;
-
-    #[ORM\OneToMany(mappedBy: 'secondTextColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
-    private iterable $websiteSecondText;
 
     #[ORM\OneToMany(mappedBy: 'linkColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
     private iterable $websiteLink;
@@ -210,22 +204,22 @@ class WebsiteSettingsColors implements AuditableInterface
     private iterable $websiteDefaultCardContentIcon;
 
     /* POPUP */
-    #[ORM\OneToMany(mappedBy: 'defaultPopupTitleColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'defaultPopupTitleColor', targetEntity: WebsiteSettingsGeneralPopup::class, orphanRemoval: true)]
     private iterable $websiteDefaultPopupTitle;
 
-    #[ORM\OneToMany(mappedBy: 'defaultPopupTextColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'defaultPopupTextColor', targetEntity: WebsiteSettingsGeneralPopup::class, orphanRemoval: true)]
     private iterable $websiteDefaultPopupText;
 
-    #[ORM\OneToMany(mappedBy: 'defaultPopupBackgroundColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'defaultPopupBackgroundColor', targetEntity: WebsiteSettingsGeneralPopup::class, orphanRemoval: true)]
     private iterable $websiteDefaultPopupBackground;
 
-    #[ORM\OneToMany(mappedBy: 'defaultPopupBorderColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'defaultPopupBorderColor', targetEntity: WebsiteSettingsGeneralPopup::class, orphanRemoval: true)]
     private iterable $websiteDefaultPopupBorder;
 
-    #[ORM\OneToMany(mappedBy: 'defaultPopupSeparatorColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'defaultPopupSeparatorColor', targetEntity: WebsiteSettingsGeneralPopup::class, orphanRemoval: true)]
     private iterable $websiteDefaultPopupSeparator;
 
-    #[ORM\OneToMany(mappedBy: 'defaultPopupIconColor', targetEntity: WebsiteSettingsGeneral::class, orphanRemoval: true)]
+    #[ORM\OneToMany(mappedBy: 'defaultPopupIconColor', targetEntity: WebsiteSettingsGeneralPopup::class, orphanRemoval: true)]
     private iterable $websiteDefaultPopupIcon;
 
     /* FORM */
