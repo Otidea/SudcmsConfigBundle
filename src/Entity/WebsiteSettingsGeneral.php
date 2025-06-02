@@ -41,17 +41,9 @@ class WebsiteSettingsGeneral implements AuditableInterface
     #[ORM\JoinColumn(name: 'background_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $backgroundColor = null;
 
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteSecondBackground')]
-    #[ORM\JoinColumn(name: 'second_background_color_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsColors $secondBackgroundColor = null;
-
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteText')]
     #[ORM\JoinColumn(name: 'text_color_id', referencedColumnName: 'id', nullable: true)]
     private ?WebsiteSettingsColors $textColor = null;
-
-    #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteSecondText')]
-    #[ORM\JoinColumn(name: 'second_text_color_id', referencedColumnName: 'id', nullable: true)]
-    private ?WebsiteSettingsColors $secondTextColor = null;
 
     #[ORM\ManyToOne(targetEntity: WebsiteSettingsColors::class, inversedBy: 'websiteLink')]
     #[ORM\JoinColumn(name: 'link_color_id', referencedColumnName: 'id', nullable: true)]
@@ -172,18 +164,6 @@ class WebsiteSettingsGeneral implements AuditableInterface
         return $this;
     }
 
-    public function getSecondBackgroundColor(): ?WebsiteSettingsColors
-    {
-        return $this->secondBackgroundColor;
-    }
-
-    public function setSecondBackgroundColor(?WebsiteSettingsColors $secondBackgroundColor): self
-    {
-        $this->secondBackgroundColor = $secondBackgroundColor;
-
-        return $this;
-    }
-
     public function getTextColor(): ?WebsiteSettingsColors
     {
         return $this->textColor;
@@ -192,18 +172,6 @@ class WebsiteSettingsGeneral implements AuditableInterface
     public function setTextColor(?WebsiteSettingsColors $textColor): self
     {
         $this->textColor = $textColor;
-
-        return $this;
-    }
-
-    public function getSecondTextColor(): ?WebsiteSettingsColors
-    {
-        return $this->secondTextColor;
-    }
-
-    public function setSecondTextColor(?WebsiteSettingsColors $secondTextColor): self
-    {
-        $this->secondTextColor = $secondTextColor;
 
         return $this;
     }

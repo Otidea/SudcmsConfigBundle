@@ -12,7 +12,7 @@ readonly class ContactRepository
     {
     }
 
-    public function findAllForSitemap(int $limit, int $offset = null): array
+    public function findAllForSitemap(int $limit, ?int $offset = null): array
     {
         $qb = $this->entityManager->createQueryBuilder()
             ->select('ct')

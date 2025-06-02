@@ -30,22 +30,12 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  *     serverNode: bool,
  *     breadcrumb: bool,
  *     backgroundColor: int,
- *     secondBackgroundColor: int,
  *     textColor: int,
- *     secondTextColor: int,
  *     linkColor: int,
  *     secondLinkColor: int,
  *     defaultTitleColor: int,
  *     defaultBreadcrumbColor: int,
  *     defaultButtonStyle: int,
- *     defaultPopupTitleColor: int,
- *     defaultPopupTextColor: int,
- *     defaultPopupBackgroundColor: int,
- *     defaultPopupBorderColor: int,
- *     defaultPopupSeparatorColor: int,
- *     defaultPopupIconColor: int,
- *     defaultPopupAcceptButtonStyle: int,
- *     defaultPopupCancelButtonStyle: int,
  *     h1Font: int,
  *     h2Font: int,
  *     h3Font: int,
@@ -133,9 +123,7 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
             'serverNode' => $entity->getServerNode(),
             'breadcrumb' => $entity->getBreadcrumb(),
             'backgroundColor' => $entity->getBackgroundColor()?->getId(),
-            'secondBackgroundColor' => $entity->getSecondBackgroundColor()?->getId(),
             'textColor' => $entity->getTextColor()?->getId(),
-            'secondTextColor' => $entity->getSecondTextColor()?->getId(),
             'linkColor' => $entity->getLinkColor()?->getId(),
             'secondLinkColor' => $entity->getSecondLinkColor()?->getId(),
             'defaultTitleColor' => $entity->getDefaultTitleColor()?->getId(),
@@ -172,9 +160,6 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         $entity->setBackgroundColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['backgroundColor'])
         );
-        $entity->setSecondBackgroundColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondBackgroundColor'])
-        );
         $entity->setTextColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['textColor'])
         );
@@ -184,9 +169,6 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         $entity->setSecondLinkColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondLinkColor'])
         );
-        $entity->setSecondTextColor(
-            $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['secondTextColor'])
-        );
         $entity->setDefaultTitleColor(
             $this->entityManager->getRepository(WebsiteSettingsColors::class)->find($data['defaultTitleColor'])
         );
@@ -195,50 +177,6 @@ class WebsiteSettingsGeneralController extends AbstractRestController implements
         );
         $entity->setDefaultButtonStyle(
             $this->entityManager->getRepository(WebsiteSettingsButtonsStyles::class)->find($data['defaultButtonStyle'])
-        );
-        $entity->setDefaultPopupTitleColor(
-            $data['popupTitleColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
-                $data['popupTitleColor']
-            ) : null
-        );
-        $entity->setDefaultPopupTextColor(
-            $data['popupTextColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
-                $data['popupTextColor']
-            ) : null
-        );
-        $entity->setDefaultPopupBackgroundColor(
-            $data['popupBackgroundColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
-                $data['popupBackgroundColor']
-            ) : null
-        );
-        $entity->setDefaultPopupBorderColor(
-            $data['popupBorderColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
-                $data['popupBorderColor']
-            ) : null
-        );
-        $entity->setDefaultPopupSeparatorColor(
-            $data['popupSeparatorColor'] ? $this->entityManager->getRepository(websiteSettingsColors::class)->find(
-                $data['popupSeparatorColor']
-            ) : null
-        );
-        $entity->setDefaultPopupIconColor(
-            $data['popupIconColor'] ? $this->entityManager->getRepository(WebsiteSettingsColors::class)->find(
-                $data['popupIconColor']
-            ) : null
-        );
-        $entity->setDefaultPopupAcceptButtonStyle(
-            $data['popupAcceptButtonStyle'] ? $this->entityManager->getRepository(
-                WebsiteSettingsButtonsStyles::class
-            )->find(
-                $data['popupAcceptButtonStyle']
-            ) : null
-        );
-        $entity->setDefaultPopupCancelButtonStyle(
-            $data['popupCancelButtonStyle'] ? $this->entityManager->getRepository(
-                WebsiteSettingsButtonsStyles::class
-            )->find(
-                $data['popupCancelButtonStyle']
-            ) : null
         );
         $entity->setH1Font(
             $data['h1Font'] ? $this->entityManager->getRepository(WebsiteSettingsFontsProperties::class)->find(

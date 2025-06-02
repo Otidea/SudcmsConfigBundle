@@ -39,25 +39,10 @@
                     </meta>
                 </property>
 
-                <property name="secondBackgroundColor" type="website_settings_colors_picker" colspan="6"
-                          mandatory="true"
-                          minOccurs="1">
-                    <meta>
-                        <title>sudcms.website_second_background_color</title>
-                    </meta>
-                </property>
-
                 <property name="textColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
                           minOccurs="1">
                     <meta>
                         <title>sudcms.website_text_color</title>
-                    </meta>
-                </property>
-
-                <property name="secondTextColor" type="website_settings_colors_picker" colspan="6" mandatory="true"
-                          minOccurs="1">
-                    <meta>
-                        <title>sudcms.website_second_text_color</title>
                     </meta>
                 </property>
 
