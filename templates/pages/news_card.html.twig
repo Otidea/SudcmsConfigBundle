@@ -61,8 +61,8 @@
 	<div class="container mx-auto flex flex-col gap-4 mt-8">
 		<div
 			class="flex flex-col overflow-hidden {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'lg:border lg:border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}">
-			{% if datas.extension.excerpt.images|length > 0 %}
-				{% set image = sulu_resolve_media(datas.extension.excerpt.images[0], app.request.locale) %}
+			{% if datas.extension.excerpt.images|length > 0 or content.hero_section_image %}
+				{% set image = sulu_resolve_media(datas.extension.excerpt.images[0]|default(content.hero_section_image), app.request.locale) %}
 				{% set focus = "" %}
 				{% if image and image.fileVersion.focusPointX %}
 					{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
@@ -103,6 +103,33 @@
 					"shareTitle": content.title,
 				} %}
 			</div>
+		</div>
+
+		<div
+			class="w-full flex lg:hidden flex-col gap-4 justify-center mt-2 p-4 lg:mt-0 bg-{{ website_settings.general.card.defaultCardContentBackgroundColor ? website_settings.general.card.defaultCardContentBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}">
+			<div class="flex flex-col gap-2">
+				{% if content.authors|length == 1 %}
+					<span
+						class="italic">
+							{{ 'sudcms.published_on_by'|trans({'%date%': content.datePublished|format_datetime(locale=app.request.locale, date_format='long', time_format='short'), '%author%': content.authors[0].type == 'contact' ? content.authors[0].contact.fullName : (content.authors[0].type == 'organization' ? content.authors[0].organization.name : content.authors[0].custom) }) }}
+						</span>
+				{% elseif content.authors|length > 1 %}
+					<span
+						class="italic">
+							{{ 'sudcms.published_on_by'|trans({'%date%': content.datePublished|format_datetime(locale=app.request.locale, date_format='long', time_format='short'), '%author%': ' :'}) }}
+						</span>
+					<ul class="list-disc">
+						{% for author in content.authors %}
+							<li class="italic">{{ author.type == 'contact' ? author.contact.fullName : (author.type == 'organization' ?author.organization.name : author.custom) }}</li>
+						{% endfor %}
+					</ul>
+				{% endif %}
+			</div>
+
+			{% include '@OtdSudcmsConfig/common/_share.html.twig' with {
+				"shareUrl": get_current_url(),
+				"shareTitle": content.title,
+			} %}
 		</div>
 	</div>
 
