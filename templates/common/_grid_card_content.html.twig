@@ -15,20 +15,22 @@
 {% endif %}
 
 <div class="p-5 flex flex-col {% if date %}justify-between{% else %}justify-start{% endif %}">
-	<h5 class="mb-2 text-2xl font-bold tracking-tight">
-		{{ title }}
-	</h5>
+	<div>
+		{% if date and date != '' %}
+			<span
+				class="font-bold text-sm text-{{ website_settings.general.card.defaultCardSecondTextColor ? website_settings.general.card.defaultCardSecondTextColor.name : 'black' }}">
+			{{ date|format_datetime(locale=app.request.locale, time_format='short') }}
+		</span>
+		{% endif %}
+
+		<h2 class="mb-2 text-2xl font-bold tracking-tight">
+			{{ title }}
+		</h2>
+	</div>
 
 	{% if description and description != '' %}
 		<p class="mb-3 font-normal">
 			{{ description|u.truncate(50, '...') }}
 		</p>
-	{% endif %}
-
-	{% if date and date != '' %}
-		<span
-			class="text-sm text-{{ website_settings.general.card.defaultCardSecondTextColor ? website_settings.general.card.defaultCardSecondTextColor.name : 'black' }}">
-			{{ date|format_datetime(locale=app.request.locale, time_format='short') }}
-		</span>
 	{% endif %}
 </div>

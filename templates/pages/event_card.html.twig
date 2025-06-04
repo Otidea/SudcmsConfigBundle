@@ -83,7 +83,8 @@
 				<div
 					class="{{ website_settings.general.card.defaultCardContentDateBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentDateBorderColor.name : '' }} bg-{{ website_settings.general.card.defaultCardContentDateBackgroundColor ? website_settings.general.card.defaultCardContentDateBackgroundColor.name : 'white' }} text-{{ website_settings.general.card.defaultCardContentDateTextColor ? website_settings.general.card.defaultCardContentDateTextColor.name : 'black' }} aspect-square flex flex-col justify-center items-center p-2 {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
 					<span class="text-5xl uppercase">{{ content.startDate|date('d') }}</span>
-					<span class="text-3xl uppercase">{{ content.startDate|date('F') }}</span>
+					<span
+						class="text-3xl uppercase">{{ content.startDate|format_date(locale=app.request.locale, pattern='MMMM') }}</span>
 					<span class="text-2xl uppercase">{{ content.startDate|date('Y') }}</span>
 					<span
 						class="h-[1px] w-full border border-{{ website_settings.general.card.defaultCardContentDateSeparatorColor ? website_settings.general.card.defaultCardContentDateSeparatorColor.name : 'black' }} my-2"></span>
@@ -95,7 +96,8 @@
 				<div
 					class="{{ website_settings.general.card.defaultCardContentDateBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentDateBorderColor.name : '' }} bg-{{ website_settings.general.card.defaultCardContentDateBackgroundColor ? website_settings.general.card.defaultCardContentDateBackgroundColor.name : 'white' }} text-{{ website_settings.general.card.defaultCardContentDateTextColor ? website_settings.general.card.defaultCardContentDateTextColor.name : 'black' }} aspect-square flex flex-col justify-center items-center p-2 {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
 					<span class="text-5xl uppercase">{{ content.endDate|date('d') }}</span>
-					<span class="text-3xl uppercase">{{ content.endDate|date('F') }}</span>
+					<span
+						class="text-3xl uppercase">{{ content.endDate|format_date(locale=app.request.locale, pattern='MMMM') }}</span>
 					<span class="text-2xl uppercase">{{ content.endDate|date('Y') }}</span>
 					<span
 						class="h-[1px] w-full border border-{{ website_settings.general.card.defaultCardContentDateSeparatorColor ? website_settings.general.card.defaultCardContentDateSeparatorColor.name : 'black' }} my-2"></span>

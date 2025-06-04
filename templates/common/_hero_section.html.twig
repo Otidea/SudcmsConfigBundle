@@ -7,7 +7,7 @@
 	{% endif %}
 
 	<div
-		class="{% if image == null %}bg-white {% endif %}relative w-full h-[320px] overflow-hidden">
+		class="{% if image == null %}bg-white {% endif %}relative w-full h-[320px] min-h-fit overflow-hidden">
 		{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
 			image: image,
 			size: '1920x',
@@ -39,7 +39,7 @@
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											stroke-width="2"
-											d="M9 5l7 7-7 7"/>
+											d="M9 5l7 7-7 7"></path>
 									</svg>
 								{% endif %}
 							{% endfor %}
@@ -55,7 +55,7 @@
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											stroke-width="2"
-											d="M9 5l7 7-7 7"/>
+											d="M9 5l7 7-7 7"></path>
 									</svg>
 									<a href="{{ additional_breadcrumb_data.url }}"
 									   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}">
