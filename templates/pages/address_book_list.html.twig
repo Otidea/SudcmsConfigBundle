@@ -40,7 +40,7 @@
 		{% endfor %}
 
 		{% set contactName = contact.fullName is defined ? contact.fullName : contact.name %}
-		{% set contactNameUrl = contactName|replace({' ' : '-', '&' : ''})|lower %}
+		{% set contactNameUrl = contactName|replace({' ' : '-', '&' : ''})|sanitize_url|lower %}
 		{% set contactNameUrl = contactNameUrl|trim('-') %}
 		{% set cards = cards|merge([{
 			'categsId': categsId,

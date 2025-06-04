@@ -1,7 +1,7 @@
 {% if see_more %}
 	<a
 		href="{{ content_url }}"
-		class="grid grid-rows-2 grid-flow-col hover:scale-105 transition-all duration-300 ease-in-out min-w-[350px] grow-0 shrink-0 basis-1/5 text-{{ website_settings.general.card.defaultCardTextColor ? website_settings.general.card.defaultCardTextColor.name : 'black' }} bg-{{ website_settings.general.card.defaultCardBackgroundColor ? website_settings.general.card.defaultCardBackgroundColor.name : 'white' }}{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }} shadow"
+		class="grid grid-rows-2 grid-flow-col hover:scale-105 transition-all duration-300 ease-in-out min-w-[350px] grow-0 shrink-0 basis-1/5 text-{{ website_settings.general.card.defaultCardTextColor ? website_settings.general.card.defaultCardTextColor.name : 'black' }} bg-{{ website_settings.general.card.defaultCardBackgroundColor ? website_settings.general.card.defaultCardBackgroundColor.name : 'white' }}{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}"
 		data-categs="{{ categsId|json_encode }}"
 		data-grid-card
 	>
@@ -9,7 +9,7 @@
 	</a>
 {% else %}
 	<div
-		class="grid grid-rows-2 grid-flow-col group min-w-[350px] grow-0 shrink-0 basis-1/5 text-{{ website_settings.general.card.defaultCardTextColor ? website_settings.general.card.defaultCardTextColor.name : 'black' }} bg-{{ website_settings.general.card.defaultCardBackgroundColor ? website_settings.general.card.defaultCardBackgroundColor.name : 'white' }}{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }} shadow"
+		class="grid grid-rows-2 grid-flow-col group min-w-[350px] grow-0 shrink-0 basis-1/5 text-{{ website_settings.general.card.defaultCardTextColor ? website_settings.general.card.defaultCardTextColor.name : 'black' }} bg-{{ website_settings.general.card.defaultCardBackgroundColor ? website_settings.general.card.defaultCardBackgroundColor.name : 'white' }}{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}"
 		data-categs="{{ categsId|json_encode }}"
 		data-grid-card
 	>
