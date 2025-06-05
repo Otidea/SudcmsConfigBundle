@@ -15,7 +15,7 @@
 		"end_at": "Fin à :",
 		"fax": "Fax :",
 		"first_name": "Prénom",
-		"from": "De :",
+		"from": "Du",
 		"last_name": "Nom",
 		"location": "Lieu :",
 		"login": "Connexion",
@@ -45,7 +45,7 @@
 		"share_social_network": "Partager sur les réseaux sociaux",
 		"start_at": "Début à :",
 		"submit": "Soumettre",
-		"to": "À :",
+		"to": "au",
 		"username": "Nom d'utilisateur"
 	}
 }

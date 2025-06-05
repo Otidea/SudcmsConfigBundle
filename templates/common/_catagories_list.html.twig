@@ -21,7 +21,7 @@
 		{{ stimulus_controller('otd/sudcms-config-bundle/filter_search', {
 			selected: selectedCategories|map(c => {'id': c.id, 'name': c.name})|json_encode
 		}) }}
-		class="w-full my-8 flex flex-col md:flex-row gap-4 justify-center items-center"
+		class="w-full mb-8 mt-16 flex flex-col md:flex-row gap-4 justify-center items-center"
 	>
 		<button type="button"
 				class="hidden md:block btn-base otd-btn-clear-Search{{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} text-nowrap h-full"

@@ -35,7 +35,7 @@
 				{% endif %}
 				<div class="col-span-2 flex flex-col gap-2">
 					<div
-						class="w-full text-center text-2xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
+						class="w-full text-center text-3xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
 						{{ content.title }}
 					</div>
 					{% if content.mainAddress %}
@@ -91,9 +91,9 @@
 
 					{% if content.mainAccountContact and content.displayAssociatedAccount %}
 						{% if content.titleAssociatedAccount and content.titleAssociatedAccount != '' %}
-							<div class="w-full flex justify-center mt-4">
+							<div class="w-full flex justify-start mt-4">
 								<span
-									class="text-3xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
+									class="text-2xl font-bold text-{{ website_settings.general.card.defaultCardContentTitleColor ? website_settings.general.card.defaultCardContentTitleColor.name : 'black' }}">
 									{{ content.titleAssociatedAccount }}
 								</span>
 							</div>

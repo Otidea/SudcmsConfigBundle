@@ -19,8 +19,13 @@
 		{% if date and date != '' %}
 			<span
 				class="font-bold text-sm text-{{ website_settings.general.card.defaultCardSecondTextColor ? website_settings.general.card.defaultCardSecondTextColor.name : 'black' }}">
-			{{ date|format_datetime(locale=app.request.locale, time_format='short') }}
-		</span>
+				{{ date|format_date(locale=app.request.locale) }}
+			</span>
+		{% elseif startDate and startDate != '' and endDate and endDate != '' %}
+			<span
+				class="font-bold text-sm text-{{ website_settings.general.card.defaultCardSecondTextColor ? website_settings.general.card.defaultCardSecondTextColor.name : 'black' }}">
+				{{ 'sudcms.from'|trans }} {{ startDate|format_date(locale=app.request.locale) }} {{ 'sudcms.to'|trans }} {{ endDate|format_date(locale=app.request.locale) }}
+			</span>
 		{% endif %}
 
 		<h2 class="mb-2 text-2xl font-bold tracking-tight">

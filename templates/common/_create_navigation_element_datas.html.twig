@@ -13,7 +13,9 @@
 		{# On ne récupère que ce dont on a besoin pour la liste #}
 		{% set navigation_element_datas = sulu_content_load(navigation_element.uuid, {
 			'title': 'title',
-			'date': categKey == 'news' ? 'datePublished' : (categKey == 'events' ? 'startDate' : null),
+			'date': categKey == 'news' ? 'datePublished' : null,
+			'startDate': categKey == 'events' ? 'startDate' : null,
+			'endDate': categKey == 'events' ? 'endDate' : null,
 			'categories': 'categories',
 			'hero_section_image': 'hero_section_image',
 			'url': 'url'
@@ -32,7 +34,9 @@
 		{% set cards = cards|merge([{
 			'categsId': categsId,
 			'title': navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title,
-			'date': navigation_element_datas.content.date,
+			'date': categKey == 'news' ? navigation_element_datas.content.date : null,
+			'startDate': categKey == 'events' ? navigation_element_datas.content.startDate : null,
+			'endDate': categKey == 'events' ? navigation_element_datas.content.endDate : null,
 			'description': navigation_element_datas.excerpt.description,
 			'content_url': navigation_element_datas.content.url,
 			'media': media,
