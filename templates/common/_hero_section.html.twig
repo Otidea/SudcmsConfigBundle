@@ -8,23 +8,25 @@
 
 	<div
 		class="{% if image == null %}bg-white {% endif %}relative w-full h-[320px] min-h-fit overflow-hidden">
-		{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
-			image: image,
-			size: '1920x',
-			classes: 'absolute top-0 left-0 w-full h-full object-cover z-[-1] ' ~ focus,
-			alt: image.title,
-			title: image.description|default(image.title)
-		} %}
+		{% if image %}
+			{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+				image: image,
+				size: '1920x',
+				classes: 'absolute top-0 left-0 w-full h-full object-cover z-[-1] ' ~ focus,
+				alt: image.title,
+				title: image.description|default(image.title)
+			} %}
+		{% endif %}
 		<div class="relative isolate px-6 pt-14 lg:px-8">
 			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
 				<div class="text-center">
-					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-{{ content.title_color ? content.title_color.name : (website_settings.general.defaultTitleColor ? website_settings.general.defaultTitleColor.name : 'white') }}">
+					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-{{ content.title_color ? content.title_color.name : (website_settings.general.defaultTitleColor is defined ? website_settings.general.defaultTitleColor.name : 'white') }}">
 						{{ content.title }}
 					</h1>
 					{% if not website_settings.general or website_settings.general.breadcrumb %}
 						<div class="mt-10 flex items-center justify-center gap-x-6 flex-wrap">
 							{% for item in sulu_breadcrumb(uuid) %}
-								<a class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}"
+								<a class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor is defined ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}"
 								   href="{{ sulu_content_path(item.url) }}">
 									{{ item.title }}
 								</a>
@@ -35,7 +37,7 @@
 										 fill="none"
 										 viewBox="0 0 24 24">
 										<path
-											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
+											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor is defined ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											stroke-width="2"

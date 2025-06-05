@@ -108,7 +108,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             'general' => $general,
             'googleFonts' => $googleFonts,
             'fonts' => $fonts,
-            'isRounded' => $blocks && 'rounded' === $blocks->getShape(),
+            'isRounded' => 'rounded' === $blocks->getShape(),
         ];
     }
 
@@ -117,7 +117,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
      *
      * @param string $file
      */
-    public function twigFileExist($file): bool
+    public function twigFileExist(string $file): bool
     {
         return \file_exists(__DIR__ . '/../../templates/blocks/' . $file . '.html.twig');
     }
@@ -160,7 +160,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
      *
      * @param mixed $value
      */
-    private function setNestedValue(array &$array, array $keys, $value): void
+    private function setNestedValue(array &$array, array $keys, mixed $value): void
     {
         $key = \array_shift($keys);
 
@@ -212,7 +212,7 @@ class WebsiteSettingsExtension extends AbstractExtension implements GlobalsInter
             ];
         }
 
-        if (array_key_exists('image', $page)) {
+        if (array_key_exists('image', $page) && $page['image']) {
             $page['image'] = $this->mediaTwigExtension->resolveMediaFunction($page['image'], $locale);
         } else {
             $page['image'] = $general->getDefaultImage();
