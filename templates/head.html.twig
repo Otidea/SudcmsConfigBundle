@@ -81,7 +81,7 @@
 	{% endfor %}
 
 	{# Appliquer la font sur les titres, paragraphes, liens et listes #}
-	{% if website_settings.general.h1Font is defined %}
+	{% if website_settings.general.h1Font is defined and website_settings.general.h1Font %}
 	h1 {
 		font-family: '{{ website_settings.general.h1Font.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.h1Font.fontWeight }};
@@ -90,7 +90,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.h2Font is defined %}
+	{% if website_settings.general.h2Font is defined and website_settings.general.h2Font %}
 	h2 {
 		font-family: '{{ website_settings.general.h2Font.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.h2Font.fontWeight }};
@@ -99,7 +99,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.h3Font is defined %}
+	{% if website_settings.general.h3Font is defined and website_settings.general.h3Font %}
 	h3 {
 		font-family: '{{ website_settings.general.h3Font.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.h3Font.fontWeight }};
@@ -108,7 +108,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.h4Font is defined %}
+	{% if website_settings.general.h4Font is defined and website_settings.general.h4Font %}
 	h4 {
 		font-family: '{{ website_settings.general.h4Font.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.h4Font.fontWeight }};
@@ -117,7 +117,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.h5Font is defined %}
+	{% if website_settings.general.h5Font is defined and website_settings.general.h5Font %}
 	h5 {
 		font-family: '{{ website_settings.general.h5Font.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.h5Font.fontWeight }};
@@ -126,7 +126,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.h6Font is defined %}
+	{% if website_settings.general.h6Font is defined and website_settings.general.h6Font %}
 	h6 {
 		font-family: '{{ website_settings.general.h6Font.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.h6Font.fontWeight }};
@@ -135,7 +135,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.paragraphFont is defined %}
+	{% if website_settings.general.paragraphFont is defined and website_settings.general.paragraphFont %}
 	p {
 		font-family: '{{ website_settings.general.paragraphFont.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.paragraphFont.fontWeight }};
@@ -144,7 +144,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.linkFont is defined %}
+	{% if website_settings.general.linkFont is defined and website_settings.general.linkFont %}
 	a {
 		font-family: '{{ website_settings.general.linkFont.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.linkFont.fontWeight }};
@@ -153,7 +153,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.listFont is defined %}
+	{% if website_settings.general.listFont is defined and website_settings.general.listFont %}
 	ul, ol, li {
 		font-family: '{{ website_settings.general.listFont.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.listFont.fontWeight }};
@@ -162,7 +162,7 @@
 
 	{% endif %}
 
-	{% if website_settings.general.spanFont is defined %}
+	{% if website_settings.general.spanFont is defined and website_settings.general.spanFont %}
 	span {
 		font-family: '{{ website_settings.general.spanFont.fontFamily }}', sans-serif;
 		font-weight: {{ website_settings.general.spanFont.fontWeight }};
