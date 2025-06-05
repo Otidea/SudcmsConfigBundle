@@ -16,59 +16,56 @@
 				alt: image.title,
 				title: image.description|default(image.title)
 			} %}
+			<div class="w-full h-1/2 bottom-0 bg-gradient-to-t from-black absolute opacity-50"></div>
 		{% endif %}
-		<div class="relative isolate px-6 pt-14 lg:px-8">
-			<div class="mx-auto max-w-2xl py-10 sm:py-12 lg:py-14">
-				<div class="text-center">
-					<h1 class="text-2xl font-bold tracking-tight sm:text-6xl text-{{ content.title_color ? content.title_color.name : (website_settings.general.defaultTitleColor is defined ? website_settings.general.defaultTitleColor.name : 'white') }}">
-						{{ content.title }}
-					</h1>
-					{% if not website_settings.general or website_settings.general.breadcrumb %}
-						<div class="mt-10 flex items-center justify-center gap-x-6 flex-wrap">
-							{% for item in sulu_breadcrumb(uuid) %}
-								<a class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor is defined ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}"
-								   href="{{ sulu_content_path(item.url) }}">
-									{{ item.title }}
-								</a>
-								{% if not loop.last %}
-									<svg class="w-4 h-4 text-gray-500"
-										 aria-hidden="true"
-										 xmlns="http://www.w3.org/2000/svg"
-										 fill="none"
-										 viewBox="0 0 24 24">
-										<path
-											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor is defined ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M9 5l7 7-7 7"></path>
-									</svg>
-								{% endif %}
-							{% endfor %}
-							{% if additional_breadcrumb_datas is defined and additional_breadcrumb_datas|length > 0 %}
-								{% for additional_breadcrumb_data in additional_breadcrumb_datas %}
-									<svg class="w-4 h-4 text-gray-500"
-										 aria-hidden="true"
-										 xmlns="http://www.w3.org/2000/svg"
-										 fill="none"
-										 viewBox="0 0 24 24">
-										<path
-											stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M9 5l7 7-7 7"></path>
-									</svg>
-									<a href="{{ additional_breadcrumb_data.url }}"
-									   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}">
-										{{ additional_breadcrumb_data.title }}
-									</a>
-								{% endfor %}
-							{% endif %}
-						</div>
+		<div class="relative isolate h-full p-6 flex flex-col items-center justify-end">
+			<h1 class="text-shadow-sm text-4xl font-bold tracking-tight sm:text-6xl text-{{ content.title_color ? content.title_color.name : (website_settings.general.defaultTitleColor is defined ? website_settings.general.defaultTitleColor.name : 'white') }}">
+				{{ content.title }}
+			</h1>
+			{% if not website_settings.general or website_settings.general.breadcrumb %}
+				<div class="mt-2.5 flex items-center justify-center gap-x-6 flex-wrap">
+					{% for item in sulu_breadcrumb(uuid) %}
+						<a class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor is defined ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}"
+						   href="{{ sulu_content_path(item.url) }}">
+							{{ item.title }}
+						</a>
+						{% if not loop.last %}
+							<svg class="w-4 h-4 text-gray-500"
+								 aria-hidden="true"
+								 xmlns="http://www.w3.org/2000/svg"
+								 fill="none"
+								 viewBox="0 0 24 24">
+								<path
+									stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor is defined ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M9 5l7 7-7 7"></path>
+							</svg>
+						{% endif %}
+					{% endfor %}
+					{% if additional_breadcrumb_datas is defined and additional_breadcrumb_datas|length > 0 %}
+						{% for additional_breadcrumb_data in additional_breadcrumb_datas %}
+							<svg class="w-4 h-4 text-gray-500"
+								 aria-hidden="true"
+								 xmlns="http://www.w3.org/2000/svg"
+								 fill="none"
+								 viewBox="0 0 24 24">
+								<path
+									stroke="{{ content.breadcrumb_color ? content.breadcrumb_color.hexadecimalColor : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.hexadecimalColor : 'white') }}"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M9 5l7 7-7 7"></path>
+							</svg>
+							<a href="{{ additional_breadcrumb_data.url }}"
+							   class="text-{{ content.breadcrumb_color ? content.breadcrumb_color.name : (website_settings.general.defaultBreadcrumbColor ? website_settings.general.defaultBreadcrumbColor.name : 'white') }}">
+								{{ additional_breadcrumb_data.title }}
+							</a>
+						{% endfor %}
 					{% endif %}
 				</div>
-			</div>
+			{% endif %}
 		</div>
 	</div>
 {% endblock %}
