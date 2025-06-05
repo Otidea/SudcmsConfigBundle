@@ -38,13 +38,15 @@
 	{% if styleDisplay is not defined or styleDisplay == "cards" %}
 		<div
 			id="grid-cards"
-			class="container mx-auto flex flex-wrap justify-center items-stretch gap-4 w-full my-2"
+			class="container mx-auto flex flex-wrap justify-center items-stretch gap-x-4 gap-y-6 w-full my-2"
 		>
 			{% for card in paginatedCards %}
 				{% include '@OtdSudcmsConfig/common/_grid_card.html.twig' with {
 					'categsId': card.categsId,
 					'title': card.title,
 					'date': card.date ?? null,
+					'startDate' : card.startDate ?? null,
+					'endDate' : card.endDate ?? null,
 					'description': card.description,
 					'content_url': card.content_url,
 					'media': card.media,

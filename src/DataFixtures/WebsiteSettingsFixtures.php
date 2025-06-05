@@ -8,6 +8,8 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsBlocks;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsColors;
+use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneral;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
 use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Bundle\MediaBundle\Entity\CollectionInterface;
@@ -18,6 +20,8 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
 {
+    private User $user;
+
     public function __construct(private readonly StorageInterface $storage)
     {
     }
@@ -44,17 +48,19 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
             return;
         }
 
-        // Paramètres du menu
-        $existingWebsiteSettingsMenu = $manager->getRepository(WebsiteSettingsMenu::class)->findAll();
-        if (!$existingWebsiteSettingsMenu) {
-            $this->menuSettings($manager);
-        }
+        $this->user = $user;
 
-        // Paramètres des blocks
-        $existingWebsiteSettingsBlocks = $manager->getRepository(WebsiteSettingsBlocks::class)->findAll();
-        if (!$existingWebsiteSettingsBlocks) {
-            $this->blocksSettings($manager);
-        }
+        // Paramètres des couleurs de base
+        $this->colorSettings($manager);
+
+        // Paramètres généraux
+        $this->generalSettings($manager);
+
+        // Paramètres du menu
+        $this->menuSettings($manager);
+
+        // Paramètres généraux des blocks
+        $this->blocksSettings($manager);
 
         // Dossier de médias pour les paramètres du site
         $websiteSettingsCollection = $manager->getRepository(Collection::class)->findOneBy(
@@ -70,42 +76,101 @@ class WebsiteSettingsFixtures extends Fixture implements FixtureGroupInterface
         }
     }
 
+    private function colorSettings(ObjectManager $manager): void
+    {
+        $colorSettings = $manager->getRepository(WebsiteSettingsColors::class)->findOneBy([]);
+
+        if (!$colorSettings) {
+            $colors = [
+                'custom-color-1' => '#ffffff',
+                'custom-color-2' => '#000000',
+            ];
+
+            foreach ($colors as $key => $color) {
+                $colorSettings = new WebsiteSettingsColors();
+                $colorSettings->setName($key);
+                $colorSettings->setHexadecimalColor($color);
+                $colorSettings->setCreated(new \DateTime());
+                $colorSettings->setChanged(new \DateTime());
+                $colorSettings->setCreator($this->user);
+                $colorSettings->setChanger($this->user);
+                $manager->persist($colorSettings);
+            }
+
+            $manager->flush();
+        }
+    }
+
+    private function generalSettings(ObjectManager $manager): void
+    {
+        $generalSettings = $manager->getRepository(WebsiteSettingsGeneral::class)->findOneBy([]);
+
+        if (!$generalSettings) {
+            $white = $manager->getRepository(WebsiteSettingsColors::class)->findOneBy(['name' => 'custom-color-1']);
+            $black = $manager->getRepository(WebsiteSettingsColors::class)->findOneBy(['name' => 'custom-color-2']);
+            $generalSettings = new WebsiteSettingsGeneral();
+            $generalSettings->setServerNode(false);
+            $generalSettings->setBreadcrumb(true);
+            $generalSettings->setBackgroundColor($white ?? null);
+            $generalSettings->setTextColor($black ?? null);
+            $generalSettings->setLinkColor($black ?? null);
+            $generalSettings->setDefaultBreadcrumbColor($black ?? null);
+            $generalSettings->setDefaultTitleColor($black ?? null);
+            $generalSettings->setSecondLinkColor($black ?? null);
+            $generalSettings->setFancyboxDuration(10);
+            $generalSettings->setFancyboxShowDots(true);
+            $generalSettings->setFancyboxShowProgress(false);
+            $generalSettings->setCreated(new \DateTime());
+            $generalSettings->setChanged(new \DateTime());
+            $generalSettings->setCreator($this->user);
+            $generalSettings->setChanger($this->user);
+            $manager->persist($generalSettings);
+            $manager->flush();
+        }
+    }
+
     private function menuSettings(ObjectManager $manager): void
     {
-        $websiteSettingsMenu = new WebsiteSettingsMenu();
-        $websiteSettingsMenu->setAnimationMenu('right-to-left');
-        $websiteSettingsMenu->setTypeMenu('burger');
-        $websiteSettingsMenu->setActivateClickParentPageMenu(false);
-        $websiteSettingsMenu->setNbChildInMenu(3);
+        $websiteSettingsMenu = $manager->getRepository(WebsiteSettingsMenu::class)->findOneBy([]);
 
-        $manager->persist($websiteSettingsMenu);
-        $manager->flush();
+        if (!$websiteSettingsMenu) {
+            $websiteSettingsMenu->setAnimationMenu('right-to-left');
+            $websiteSettingsMenu->setTypeMenu('full_screen_columns_menu');
+            $websiteSettingsMenu->setActivateClickParentPageMenu(false);
+            $websiteSettingsMenu->setNbChildInMenu(3);
+
+            $manager->persist($websiteSettingsMenu);
+            $manager->flush();
+        }
     }
 
     private function blocksSettings(ObjectManager $manager): void
     {
-        $websiteSettingsBlocks = new WebsiteSettingsBlocks();
-        $websiteSettingsBlocks->setTitleFont(null);
-        $websiteSettingsBlocks->setSubTitleFont(null);
-        $websiteSettingsBlocks->setParagraphFont(null);
-        $websiteSettingsBlocks->setShape('square');
-        $websiteSettingsBlocks->setRadius(null);
-        $websiteSettingsBlocks->setTitleAlign('text-left');
-        $websiteSettingsBlocks->setListStyleUlLevel1('disc');
-        $websiteSettingsBlocks->setListStyleUlLevel2('circle');
-        $websiteSettingsBlocks->setListStyleOlLevel1('decimal');
-        $websiteSettingsBlocks->setListStyleOlLevel2('lower-alpha');
-        $websiteSettingsBlocks->setListStyleOlLevel3('lower-roman');
+        $websiteSettingsBlocks = $manager->getRepository(WebsiteSettingsBlocks::class)->findOneBy([]);
 
-        $manager->persist($websiteSettingsBlocks);
-        $manager->flush();
+        if (!$websiteSettingsBlocks) {
+            $websiteSettingsBlocks->setTitleFont(null);
+            $websiteSettingsBlocks->setSubTitleFont(null);
+            $websiteSettingsBlocks->setParagraphFont(null);
+            $websiteSettingsBlocks->setShape('square');
+            $websiteSettingsBlocks->setRadius(null);
+            $websiteSettingsBlocks->setTitleAlign('text-left');
+            $websiteSettingsBlocks->setListStyleUlLevel1('disc');
+            $websiteSettingsBlocks->setListStyleUlLevel2('circle');
+            $websiteSettingsBlocks->setListStyleOlLevel1('decimal');
+            $websiteSettingsBlocks->setListStyleOlLevel2('lower-alpha');
+            $websiteSettingsBlocks->setListStyleOlLevel3('lower-roman');
+
+            $manager->persist($websiteSettingsBlocks);
+            $manager->flush();
+        }
     }
 
     private function mediaFolers(
         ObjectManager $manager,
-        $collectionKey,
-        $parentCollectionKey,
-        $translations,
+        string $collectionKey,
+        string $parentCollectionKey,
+        array $translations,
     ): CollectionInterface {
         if (!empty($translations)) {
             $systemCollections = $manager->getRepository(Collection::class)->findOneBy(['key' => $parentCollectionKey]);

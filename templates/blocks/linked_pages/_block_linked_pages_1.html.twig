@@ -3,14 +3,14 @@
 	 <div
 		 class="{{ block.background ? 'p-8 bg-'~(block.block_color.backgroundColor.name ?? 'white') : '' }} {{ block.lateral_margins and website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
 		 {% include '@OtdSudcmsConfig/blocks/common/_titles.html.twig' %}
-		 <div class="flex flex-wrap justify-center items-center gap-4">
+		 <div class="flex flex-wrap justify-center items-stretch gap-4">
 			 {% for link in block.links %}
 				 {% set page = get_linked_page(link, app.request.locale, view, keyBlock, loop.index0) %}
 				 <a
 					 href="{{ page.url }}"
 					 {{ page.target ? 'target='~page.target : '' }}
 					 {{ page.rel ? 'rel='~page.rel : '' }}
-					 class="group overflow-hidden grow shrink-0 basis-1/5 flex flex-col justify-center items-center p-8 min-w-[360px] max-w-[400px] bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+					 class="group overflow-hidden grow shrink-0 basis-1/5 flex flex-col justify-start items-center p-8 min-w-[360px] max-w-[400px] bg-{{ block.block_color.backgroundParagraphColor.name ?? 'white' }} {{ website_settings.isRounded ? 'rounded' ~ website_settings.blocks.radius : '' }}"
 				 >
 					 {% if page.image %}
 						 {% set image = sulu_resolve_media(page.image, app.request.locale) %}
@@ -27,7 +27,7 @@
 					 {% endif %}
 					 {% if  page.title %}
 						 <span
-							 class="truncate w-[300px] overflow-hidden text-2xl mt-4 font-bold text-center text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
+							 class="w-[300px] overflow-hidden text-2xl mt-4 font-bold text-center text-{{ block.block_color.paragraphColor.name ?? 'white' }}"
 						 > 
 							   {{ page.title }} 
 						   </span>
