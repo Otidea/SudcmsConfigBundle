@@ -13,7 +13,7 @@
 </div>
 
 {% macro render_menu(items, level, parent, social_medias = null) %}
-	<ul class="!list-none ms-0 p-0 {% if level is even %}text-{{ website_settings.menu.textColor.name ?? 'white' }} bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }}{% else %}text-{{ website_settings.menu.secondTextColor.name ?? 'white' }} bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}{% endif %} {% if level == 0 %}overflow-y-auto border-t border-{{ website_settings.menu.dividerColor.name ?? 'white' }}{% endif %}">
+	<ul class="!list-none {% if level != 0 %}ms-4{% else %}ms-0{% endif %} p-0 {% if level is even %}text-{{ website_settings.menu.textColor.name ?? 'white' }} bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }}{% else %}text-{{ website_settings.menu.secondTextColor.name ?? 'white' }} bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}{% endif %} {% if level == 0 %}overflow-y-auto border-t border-{{ website_settings.menu.dividerColor.name ?? 'white' }}{% endif %}">
 		{% if parent and website_settings.menu.activateClickParentPageMenu %}
 			<li>
 				<a href="{{ sulu_content_path(parent.url, parent.webspaceKey) }}"
@@ -26,7 +26,7 @@
 			<li>
 				{% if item.children|length > 0 %}
 					<button type="button"
-							class="p-2 w-full flex justify-start items-center text-lg uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
+							class="p-2 w-full flex justify-start items-center text-lg font-bold uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
 							data-accordion-target="#menu-collapse-body-{{ item.id }}"
 							aria-expanded="false"
 							aria-controls="menu-collapse-body-{{ item.id }}">
@@ -35,7 +35,7 @@
 							 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
 							<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
 								  stroke-width="2"
-								  d="M9 5 5 1 1 5"/>
+								  d="M9 5 5 1 1 5"></path>
 						</svg>
 					</button>
 					<div id="menu-collapse-body-{{ item.id }}"

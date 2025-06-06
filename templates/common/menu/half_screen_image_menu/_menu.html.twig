@@ -55,46 +55,60 @@
 	</div>
 	<div
 		id="halfscreen-menu-right"
+		data-accordion="collapse"
+		data-active-classes="none"
+		data-inactive-classes="none"
 		class="overflow-y-auto h-screen w-full xl:w-1/2 z-40 bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }} menu menu-hidden-right-to-left fixed top-0 right-0 rounded-none flex flex-col justify-center items-center p-8"
 	>
 		{% if sulu_snippet_load_by_area('menu_logo') and sulu_snippet_load_by_area('menu_logo').content.logo | length > 0 %}
 			<div
-				class="open-menu-logo mb-8"
+				class="open-menu-logo mb-32"
 			>
 				{% include '@OtdSudcmsConfig/common/menu/_logo.html.twig' %}
 			</div>
 		{% endif %}
-		<ul class="!list-none ms-0 ps-0 flex flex-wrap justify-center items-start gap-4 w-full text-{{ website_settings.menu.textColor.name ?? 'white' }}">
+		<ul class="!list-none ms-0 ps-0 flex flex-wrap justify-center items-start gap-x-4 gap-y-12 w-full text-{{ website_settings.menu.textColor.name ?? 'white' }}">
 			{% for key, item in menus %}
-				<li class="grow shrink-0 basis-1/3 flex justify-center items-center min-w-[250px] sm:even:items-start sm:odd:items-end {% if (menus|length) % 2 != 0 %}sm:last:!items-center{% endif %}">
+				<li class="grow shrink-0 basis-1/3 flex flex-col justify-center items-center min-w-[250px]">
 					{% if item.children|length > 5 %}
 						<button type="button"
-								class="collapse-toggle px-4 py-2 text-lg uppercase font-bold flex justify-start items-center text-left rounded-none hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}"
-								id="halfscreen-menu-collapse-{{ item.id }}"
+								class="px-4 py-2 text-3xl font-bold flex justify-start items-center text-left rounded-none hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}"
+								data-accordion-target="#menu-halfscreen-body-{{ item.id }}"
+								id="menu-halfscreen-{{ item.id }}"
 								aria-expanded="false"
-								aria-controls="halfscreen-menu-collapse-heading-{{ item.id }}"
-								data-collapse="#halfscreen-menu-collapse-heading-{{ item.id }}"
+								aria-controls="menu-halfscreen-body-{{ item.id }}"
 						>
-							{{ item.title }}
-							<span class="icon-[tabler--chevron-down] collapse-open:hidden size-4 animate-ping"></span>
-							<span
-								class="icon-[tabler--chevron-up] hidden collapse-open:block size-4 animate-ping"></span>
+							{{ item.title }}&nbsp;
+							<svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true"
+								 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+								<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+									  stroke-width="2"
+									  d="M9 5 5 1 1 5"></path>
+							</svg>
 						</button>
 						<div
-							id="halfscreen-menu-collapse-heading-{{ item.id }}"
-							class="collapse hidden w-full overflow-hidden transition-[height] duration-300"
-							aria-labelledby="halfscreen-menu-collapse-{{ item.id }}"
+							id="menu-halfscreen-body-{{ item.id }}"
+							class="hidden w-full overflow-hidden transition-[height] duration-300"
+							aria-labelledby="menu-halfscreen-heading-{{ item.id }}"
 						>
 							{% include '@OtdSudcmsConfig/common/menu/half_screen_image_menu/_menu_subpage.html.twig' with {
 								'children': item.children,
-								'justify': 'flex ' ~ (key is even ? 'justify-end' : 'justify-start')
+								'justify': 'flex justify-center',
+								'parent': item
 							} %}
 						</div>
 					{% elseif item.children|length > 0 %}
-						<span
-							class="text-3xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}">
-							{{ item.title }}
-						</span>
+						{% if website_settings.menu.activateClickParentPageMenu %}
+							<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
+							   class="text-3xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}">
+								{{ item.title }}
+							</a>
+						{% else %}
+							<span
+								class="text-3xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}">
+								{{ item.title }}
+							</span>
+						{% endif %}
 						{% include '@OtdSudcmsConfig/common/menu/half_screen_image_menu/_menu_subpage.html.twig' with {
 							'children': item.children
 						} %}
