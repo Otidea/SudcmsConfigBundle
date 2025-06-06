@@ -1,0 +1,109 @@
+{% extends '@OtdSudcmsConfig/form/basic_sulu.html.twig' %}
+
+{%- block form -%}
+	{{- parent() -}}
+{%- endblock form -%}
+
+{# Add class to <form> tag #}
+{%- block form_start -%}
+	{% set addClass = '' %}
+	{% if attr.class is defined %}
+		{% set addClass = ' ' ~ attr.class %}
+	{% endif %}
+	{% set attr = attr|merge({ class: '' ~ addClass }) %}
+	{{- parent() -}}
+{%- endblock -%}
+
+{# Integrate a basic grid #}
+{%- block form_widget_compound -%}
+	{%- if form is rootform -%}
+		{% set attr = attr|merge({class: 'grid grid-cols-12 gap-2'}) %}
+	{%- endif -%}
+	{{- parent() -}}
+{%- endblock form_widget_compound -%}
+
+{%- block sulu_form_row_class_name -%}
+	{% set addClassDiv = attr.addClass ?? '' %}
+	{% set col = attr.widthNumber|default(12) %}
+	{% set col = col == 'full' ? 12 : col == 'half' ? 6 : col == 'one-third' ? 4 : col == 'one-quarter' ? 3 : col == 'three-quarters' ? 9 : col == 'two-thirds' ? 8 : col == 'one-sixth' ? 2 : col == 'five-sixths' ? 10 : col %}
+	{{- addClassDiv ~ ' mb-2 grid__item col-span-12 sm:col-span-' ~ col -}}
+
+	{#-
+	# The form bundle provides the following variables here:
+	#
+	# attr.width = 'full', 'half', 'one-quarter', 'three-quarters', 'one-third', 'two-thirds', 'one-sixth', 'five-sixths'
+	# attr.widthNumber = 12, 6, ...
+	# attr.lastWidth = true, false
+	-#}
+{%- endblock sulu_form_row_class_name -%}
+
+{# Add class to label #}
+{%- block form_label -%}
+	{% set label_attr = label_attr|merge({class: 'block text-sm font-medium'}) %}
+	{{- parent() -}}
+{%- endblock form_label -%}
+
+{%- block form_label_content -%}
+	{{- parent() -}}{% if required %}<span class="ms-2">*</span>{% endif %}
+{% endblock %}
+
+{# Add class to input #}
+{%- block form_widget_simple -%}
+	{%- set type = type|default('text') -%}
+	{%- if type == 'range' or type == 'color' -%}
+		{# Attribute "required" is not supported #}
+		{%- set required = false -%}
+	{%- endif -%}
+	<input type="{{ type }}" {{ block('widget_attributes') }}
+		   class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}" {% if value is not empty %}value="{{ value }}" {% endif %}/>
+{%- endblock form_widget_simple -%}
+
+{# Custom title #}
+{%- block headline_widget -%}
+	<h4>{{- label|raw -}}</h4>
+{%- endblock headline_widget -%}
+
+{%- block freeText_widget -%}
+	<p>{{- label|raw -}}</p>
+{%- endblock freeText_widget -%}
+
+{# Add classes to button #}
+{%- block button_widget -%}
+	{% set attr = attr|merge({ class: 'focus:ring-2 focus:outline-none font-medium text-sm w-full sm:w-auto px-5 py-2.5 text-center' }) %}
+	{{ parent() }}
+{%- endblock button_widget -%}
+
+{# Set wrapping class around checkbox and radio #}
+{%- block sulu_form_choice_class_name -%}
+	{{- 'form__choice' -}}
+{%- endblock sulu_form_choice_class_name -%}
+
+{# Add class to honeypot field to hide it with css #}
+{%- block honeypot_row -%}
+	<div class="form-block-honung">
+		{{- block('form_row') -}}
+	</div>
+{%- endblock -%}
+
+{# Add class to textarea #}
+{%- block textarea_widget -%}
+	<textarea {{ block('widget_attributes') }}
+		class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+	>{{ value }}</textarea>
+{%- endblock textarea_widget -%}
+
+{# Add class to checkbox #}
+{%- block checkbox_widget -%}
+	<input
+		type="checkbox" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
+{%- endblock checkbox_widget -%}
+
+{# Add class to choice #}
+{%- block choice_widget_expanded -%}
+	<div {{ block('widget_container_attributes') }} class="flex gap-2">
+		{%- for child in form %}
+			{{- form_widget(child) -}}
+			{{- form_label(child, null, {translation_domain: choice_translation_domain}) -}}
+		{% endfor -%}
+	</div>
+{%- endblock choice_widget_expanded -%}
