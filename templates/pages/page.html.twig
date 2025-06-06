@@ -6,8 +6,6 @@
 {% endblock %}
 
 {% block content %}
-	{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
-
 	{% set childrens = sulu_navigation_tree(uuid) %}
 	{% set pages = [] %}
 
@@ -46,4 +44,6 @@
 			"keyBlock": 1
 		} %}
 	{% endif %}
+	
+	{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
 {% endblock %}

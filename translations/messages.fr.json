@@ -4,6 +4,7 @@
 			"url_account": "organisation",
 			"url_contact": "contact"
 		},
+		"agreeTerms": "En cochant cette case, j’accepte que mes données soient traitées conformément à la politique de confidentialité, dans le seul but de répondre à ma demande.",
 		"all_categories": "Toutes les catégories",
 		"back": "Retour",
 		"by": "Par :",
@@ -40,6 +41,7 @@
 		"remember_me": "Se souvenir de moi",
 		"search": "Rechercher",
 		"see_website": "Voir le site",
+		"send": "Envoyer",
 		"share": "Partager :",
 		"share_on": "Partager sur : ",
 		"share_social_network": "Partager sur les réseaux sociaux",

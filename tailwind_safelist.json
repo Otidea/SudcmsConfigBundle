@@ -1,5 +1,7 @@
 {
 	"safelist": [
+		"min-h-48",
+		"flex-row-reverse",
 		"text-center",
 		"text-left",
 		"text-right",

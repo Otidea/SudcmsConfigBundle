@@ -276,6 +276,7 @@
 		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
 		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
 		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+		border-radius: {{ website_settings.general.form.formInputRadius ? '3px' : '0' }};
 	}
 
 	form button, form a.btn-base {
