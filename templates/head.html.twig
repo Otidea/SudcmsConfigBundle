@@ -268,7 +268,7 @@
 
 	form .form-input:focus {
 		outline: none;
-		box-shadow: 0 0 0 1px{{ website_settings.general.form is defined and website_settings.general.form.formInputBorderFocusColor and website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
+		box-shadow: 0 0 0 1px{{ website_settings.general.form is defined and website_settings.general.form and website_settings.general.form.formInputBorderFocusColor and website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
 		border-color: {{ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ?? 'gray' }};
 	}
 
@@ -276,6 +276,7 @@
 		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
 		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
 		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+		border-radius: {{ website_settings.general.form.formInputRadius ? '3px' : '0' }};
 	}
 
 	form button, form a.btn-base {

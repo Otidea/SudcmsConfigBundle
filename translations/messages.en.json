@@ -4,6 +4,7 @@
 			"url_account": "organization",
 			"url_contact": "contact"
 		},
+		"agreeTerms": "By checking this box, I agree that my data will be processed in accordance with the privacy policy, solely for the purpose of responding to my request.",
 		"all_categories": "All categories",
 		"back": "Back",
 		"by": "By:",
@@ -40,6 +41,7 @@
 		"remember_me": "Remember me",
 		"search": "Search",
 		"see_website": "See website",
+		"send": "Send",
 		"share": "Share:",
 		"share_on": "Share on: ",
 		"share_social_network": "Share on social networks",

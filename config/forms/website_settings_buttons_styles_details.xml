@@ -49,66 +49,60 @@
             </meta>
 
             <params>
-                <param name="default_value" value=""/>
+                <param name="default_value" value="0"/>
 
                 <param name="values" type="collection">
-                    <param name="">
+                    <param name="0">
                         <meta>
-                            <title>sudcms.not_defined</title>
+                            <title>0</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-none">
-                        <meta>
-                            <title>none</title>
-                        </meta>
-                    </param>
-
-                    <param name="rounded-sm">
+                    <param name="2px">
                         <meta>
                             <title>2px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded">
+                    <param name="4px">
                         <meta>
                             <title>4px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-md">
+                    <param name="6px">
                         <meta>
                             <title>6px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-lg">
+                    <param name="8px">
                         <meta>
                             <title>8px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-xl">
+                    <param name="12px">
                         <meta>
                             <title>12px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-2xl">
+                    <param name="16px">
                         <meta>
                             <title>16px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-3xl">
+                    <param name="24px">
                         <meta>
                             <title>24px</title>
                         </meta>
                     </param>
 
-                    <param name="rounded-full">
+                    <param name="full">
                         <meta>
-                            <title>full</title>
+                            <title>200px</title>
                         </meta>
                     </param>
                 </param>

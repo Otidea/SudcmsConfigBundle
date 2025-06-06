@@ -1,0 +1,55 @@
+{% extends "base.html.twig" %}
+
+{% block header %}
+	{{ parent() }}
+	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+{% endblock %}
+
+{% block content %}
+	{% set childrens = sulu_navigation_tree(uuid) %}
+	{% set pages = [] %}
+
+	{% for children in childrens %}
+		{% set content = sulu_content_load(children.uuid).content %}
+		{% set page = {
+			"linked_page": children.uuid,
+			"title": content.title,
+			"url": content.url,
+			"image": content.hero_section_image|default(website_settings.general.defaultImage),
+			"type": "linked_page",
+		} %}
+
+		{% set pages = pages|merge([page]) %}
+	{% endfor %}
+
+	{% if pages and pages|length > 0 %}
+		{% include '@OtdSudcmsConfig/blocks/linked_pages/_block_linked_pages_1.html.twig' with {
+			"block": {
+				"links": pages,
+				"background": false,
+				"block_color": {
+					"backgroundColor": website_settings.defaultStyleColors ? website_settings.defaultStyleColors.backgroundColor : null,
+					"backgroundParagraphColor": website_settings.defaultStyleColors ? website_settings.defaultStyleColors.backgroundParagraphColor : null,
+					"paragraphColor": website_settings.defaultStyleColors ? website_settings.defaultStyleColors.paragraphColor : null,
+				},
+				"block_style_linked_pages": {
+					"twigFile": "linked_pages_1"
+				},
+				"marginTop": "mt-4",
+				"marginBottom": "mb-4",
+				"lateral_margins": true,
+				"title": "",
+				"subTitle": "",
+			},
+			"keyBlock": 1
+		} %}
+	{% endif %}
+
+	<div
+		class="container mx-auto md:max-w-screen-sm p-8">
+		{% form_theme form '@OtdSudcmsConfig/form/theme.html.twig' %}
+		{{ form(form) }}
+	</div>
+
+	{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
+{% endblock %}

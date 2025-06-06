@@ -23,9 +23,10 @@
 {%- endblock form_widget_compound -%}
 
 {%- block sulu_form_row_class_name -%}
+	{% set addClassDiv = attr.addClass ?? '' %}
 	{% set col = attr.widthNumber|default(12) %}
 	{% set col = col == 'full' ? 12 : col == 'half' ? 6 : col == 'one-third' ? 4 : col == 'one-quarter' ? 3 : col == 'three-quarters' ? 9 : col == 'two-thirds' ? 8 : col == 'one-sixth' ? 2 : col == 'five-sixths' ? 10 : col %}
-	{{- 'mb-2 grid__item col-span-12 sm:col-span-' ~ col -}}
+	{{- addClassDiv ~ ' mb-2 grid__item col-span-12 sm:col-span-' ~ col -}}
 
 	{#-
 	# The form bundle provides the following variables here:
@@ -41,6 +42,10 @@
 	{% set label_attr = label_attr|merge({class: 'block text-sm font-medium'}) %}
 	{{- parent() -}}
 {%- endblock form_label -%}
+
+{%- block form_label_content -%}
+	{{- parent() -}}{% if required %}<span class="ms-2">*</span>{% endif %}
+{% endblock %}
 
 {# Add class to input #}
 {%- block form_widget_simple -%}
@@ -82,9 +87,9 @@
 
 {# Add class to textarea #}
 {%- block textarea_widget -%}
-	<textarea {{ block('widget_attributes') }} class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}">
-		{{ value }}
-	</textarea>
+	<textarea {{ block('widget_attributes') }}
+		class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+	>{{ value }}</textarea>
 {%- endblock textarea_widget -%}
 
 {# Add class to checkbox #}

@@ -425,6 +425,22 @@ services:
         alias: otd_sudcms_config.content_controller
         public: true
 
+    otd_sudcms_config.contact_controller:
+        class: Otd\SudcmsConfigBundle\Controller\Website\ContactController
+        public: true
+        tags:
+            - { name: 'container.service_subscriber' }
+            - { name: 'controller.service_arguments' }
+        calls:
+            -   method: setContainer
+                argument:
+                    -   type: service
+                        id: Psr\Container\ContainerInterface
+
+    Otd\SudcmsConfigBundle\Controller\Website\ContactController:
+        alias: otd_sudcms_config.contact_controller
+        public: true
+
     otd_sudcms_config.composer_controller:
         class: Otd\SudcmsConfigBundle\Controller\Website\ComposerController
         public: true

@@ -1,5 +1,13 @@
-{% macro render_children(children, justify) %}
+{% macro render_children(children, justify, parent) %}
 	<ul class="!list-none ms-0 ps-0">
+		{% if parent %}
+			<li>
+				<a href="{{ sulu_content_path(parent.url, parent.webspaceKey) }}"
+				   class="font-bold text-xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} {% if justify is defined %} {{ justify }}{% endif %}">
+					{{ parent.title }}
+				</a>
+			</li>
+		{% endif %}
 		{% for child in children %}
 			<li>
 				<a href="{{ sulu_content_path(child.url, child.webspaceKey) }}"
@@ -15,4 +23,5 @@
 {% endmacro %}
 
 {% set justify = justify ?? null %}
-{{ _self.render_children(children, justify) }}
+{% set parent = parent ?? null %}
+{{ _self.render_children(children, justify, parent) }}
