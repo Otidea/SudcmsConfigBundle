@@ -25,36 +25,37 @@
 		{% set navigation_element_datas = navigation_element_datas|merge({'excerpt':navigation_element.excerpt}) %}
 
 		{# Exclure les éléments dont la date est supérieure à la date du jour pour les actualités #}
+		{% set filtered_navigation_element_datas = [] %}
 		{% if categKey == 'news' %}
-			{% set currentDate = "now" | date('Y-m-d') %}
-			{% set filtered_navigation_element_datas = [] %}
-			{% for item in navigation_element_datas %}
-				{% if item.date <= currentDate %}
-					{% set filtered_navigation_element_datas = filtered_navigation_element_datas|merge([item]) %}
-				{% endif %}
-			{% endfor %}
-			{% set navigation_element_datas = filtered_navigation_element_datas %}
+			{% set currentDate = "now"|date %}
+			{% if navigation_element_datas.content.date <= date() %}
+				{% set filtered_navigation_element_datas = navigation_element_datas %}
+			{% endif %}
+		{% else %}
+			{% set filtered_navigation_element_datas = navigation_element_datas %}
 		{% endif %}
 
-		{# On récupère les ID des catégories de l'élément #}
-		{% set categsId = [] %}
-		{% for category in navigation_element_datas.content.categories %}
-			{% set categsId = categsId|merge([category.id]) %}
-		{% endfor %}
+		{% if filtered_navigation_element_datas is not empty %}
+			{# On récupère les ID des catégories de l'élément #}
+			{% set categsId = [] %}
+			{% for category in navigation_element_datas.content.categories %}
+				{% set categsId = categsId|merge([category.id]) %}
+			{% endfor %}
 
-		{% set media = sulu_resolve_media(navigation_element_datas.content.hero_section_image|default(website_settings.general.defaultImage), app.request.locale) %}
-		{% set cards = cards|merge([{
-			'categsId': categsId,
-			'title': navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title,
-			'date': categKey == 'news' ? navigation_element_datas.content.date : null,
-			'startDate': categKey == 'events' ? navigation_element_datas.content.startDate : null,
-			'endDate': categKey == 'events' ? navigation_element_datas.content.endDate : null,
-			'description': navigation_element_datas.excerpt.description,
-			'content_url': navigation_element_datas.content.url,
-			'media': media,
-			"more_button": navigation_element_datas.excerpt.more|default(extension.excerpt.more|default('sudcms.read_more'|trans)),
-			'see_more': true
-		}]) %}
+			{% set media = sulu_resolve_media(navigation_element_datas.content.hero_section_image|default(website_settings.general.defaultImage), app.request.locale) %}
+			{% set cards = cards|merge([{
+				'categsId': categsId,
+				'title': navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title,
+				'date': categKey == 'news' ? navigation_element_datas.content.date : null,
+				'startDate': categKey == 'events' ? navigation_element_datas.content.startDate : null,
+				'endDate': categKey == 'events' ? navigation_element_datas.content.endDate : null,
+				'description': navigation_element_datas.excerpt.description,
+				'content_url': navigation_element_datas.content.url,
+				'media': media,
+				"more_button": navigation_element_datas.excerpt.more|default(extension.excerpt.more|default('sudcms.read_more'|trans)),
+				'see_more': true
+			}]) %}
+		{% endif %}
 	{% endif %}
 {% endfor %}
 
