@@ -24,6 +24,18 @@
 		{# On récupère les données de l'extrait de l'élément' #}
 		{% set navigation_element_datas = navigation_element_datas|merge({'excerpt':navigation_element.excerpt}) %}
 
+		{# Exclure les éléments dont la date est supérieure à la date du jour pour les actualités #}
+		{% if categKey == 'news' %}
+			{% set currentDate = "now" | date('Y-m-d') %}
+			{% set filtered_navigation_element_datas = [] %}
+			{% for item in navigation_element_datas %}
+				{% if item.date <= currentDate %}
+					{% set filtered_navigation_element_datas = filtered_navigation_element_datas|merge([item]) %}
+				{% endif %}
+			{% endfor %}
+			{% set navigation_element_datas = filtered_navigation_element_datas %}
+		{% endif %}
+
 		{# On récupère les ID des catégories de l'élément #}
 		{% set categsId = [] %}
 		{% for category in navigation_element_datas.content.categories %}
