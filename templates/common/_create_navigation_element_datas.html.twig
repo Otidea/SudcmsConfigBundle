@@ -28,7 +28,7 @@
 		{% set filtered_navigation_element_datas = [] %}
 		{% if categKey == 'news' %}
 			{% set currentDate = "now"|date %}
-			{% if navigation_element_datas.content.date <= date() %}
+			{% if navigation_element_datas.content.date is defined and navigation_element_datas.content.date <= date() %}
 				{% set filtered_navigation_element_datas = navigation_element_datas %}
 			{% endif %}
 		{% else %}
