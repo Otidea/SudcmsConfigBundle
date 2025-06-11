@@ -1,182 +1,186 @@
-{% extends "base.html.twig" %}
+{% extends "base.html.twig" %} 
 
-{% set datas = sulu_content_load(uuid) %}
+ {% set datas = sulu_content_load(uuid) %} 
 
-{% set location = "" %}
-{% if content.isOnline %}
-	{% set location = {
-		"@type": "VirtualLocation",
-		"url": content.locationUrl
-	} %}
-{% else %}
-	{% set location = {
-		"@type": "Place",
-		"address": {
-			"@type": "PostalAddress",
-			"addressLocality": content.location ? content.location.town : "",
-			"postalCode": content.location ? content.location.code : "",
-			"streetAddress": content.location ? content.location.street : "",
-			"addressCountry": content.location ? content.location.country : ""
-		},
-		"name": content.location ? content.location.title : ""
-	} %}
-{% endif %}
+ {% set location = "" %} 
+ {% if content.isOnline %}
+	 {% set location = {
+		 "@type": "VirtualLocation",
+		 "url": content.locationUrl
+	 } %}
+ {% else %}
+	 {% set location = {
+		 "@type": "Place",
+		 "address": {
+			 "@type": "PostalAddress",
+			 "addressLocality": content.location ? content.location.town : "",
+			 "postalCode": content.location ? content.location.code : "",
+			 "streetAddress": content.location ? content.location.street : "",
+			 "addressCountry": content.location ? content.location.country : ""
+		 },
+		 "name": content.location ? content.location.title : ""
+	 } %}
+ {% endif %} 
 
-{% set images = [] %}
-{% for image in datas.extension.excerpt.images %}
-	{% set images = images|merge([image.formats['1920x']]) %}
-{% endfor %}
+ {% set images = [] %} 
+ {% for image in datas.extension.excerpt.images %}
+	 {% set images = images|merge([image.formats['1920x']]) %}
+ {% endfor %} 
 
-{% set organizer = {} %}
+ {% set organizer = {} %} 
 
-{% if content.organizer.type in ['contact', 'organization'] %}
-	{% set type = content.organizer.type == 'contact' ? 'Person' : 'Organization' %}
-	{% set name = content.organizer.type == 'contact' ? content.organizer.contact.fullName : content.organizer.organization.name %}
-	{% set mainUrl = content.organizer.type == 'contact' ? content.organizer.contact.mainUrl : content.organizer.organization.mainUrl %}
+ {% if content.organizer is not empty and content.organizer.type in ['contact', 'organization'] %}
+	 {% set type = content.organizer.type == 'contact' ? 'Person' : 'Organization' %}
+	 {% set name = content.organizer.type == 'contact' ? content.organizer.contact.fullName : content.organizer.organization.name %}
+	 {% set mainUrl = content.organizer.type == 'contact' ? content.organizer.contact.mainUrl : content.organizer.organization.mainUrl %}
 
-	{% set organizer = {
-		"@type": type,
-		"name": name
-	} %}
+	 {% set organizer = {
+		 "@type": type,
+		 "name": name
+	 } %}
 
-	{% if mainUrl is not null %}
-		{% set organizer = organizer|merge({"url": mainUrl}) %}
-	{% endif %}
-{% else %}
-	{% set organizer = {
-		"@type": "Person",
-		"name": content.organizer.custom
-	} %}
-{% endif %}
+	 {% if mainUrl is not null %}
+		 {% set organizer = organizer|merge({"url": mainUrl}) %}
+	 {% endif %}
+ {% elseif content.organizer is not empty %}
+	 {% set organizer = {
+		 "@type": "Person",
+		 "name": content.organizer.custom
+	 } %}
+ {% endif %}
 
-{% block head %}
-	{{ parent() }}
-	{# Données structurées JSON-LD pour une actualité : https://developers.google.com/search/docs/appearance/structured-data/event?hl=fr #}
-	<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "Event",
-			"name": "{{ content.title }}",
-			"startDate": "{{ content.startDate|date('c') }}",
-			"endDate": "{{ content.endDate|date('c') }}",
-			"eventAttendanceMode": "{{ content.isOnline ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode' }}",
-			"eventStatus": "https://schema.org/EventScheduled",
-			"location": {{ location|json_encode|raw }},
-			"image": {{ images|json_encode|raw }},
-			"description": "{{ datas.extension.excerpt.description }}",
-			"organizer": {{ organizer|json_encode|raw }}
-		}
-	</script>
-{% endblock %}
+ {% block head %}
+	 {{ parent() }}
+	 Données structurées JSON-LD pour une actualité : https://developers.google.com/search/docs/appearance/structured-data/event?hl=fr
+	 <script type="application/ld+json">
+		 { 
+			 "@context": "https://schema.org", 
+			 "@type": "Event", 
+			 "name": "{{ content.title }}", 
+            "startDate": "{{ content.startDate|date('c') }}", 
+            "endDate": "{{ content.endDate|date('c') }}", 
+            "eventAttendanceMode": "{{ content.isOnline ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode' }}", 
+            "eventStatus": "https://schema.org/EventScheduled", 
+            "location": {{ location|json_encode|raw }}, 
+            "image": {{ images|json_encode|raw }}, 
+            "description": "{{ datas.extension.excerpt.description }}", 
+            "organizer": {{ organizer|json_encode|raw }}
+		 }
+	 </script>
+ {% endblock %} 
 
-{% block header %}
-	{{ parent() }}
-	{% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
-{% endblock %}
+ {% block header %}
+	 {{ parent() }}
+	 {% include '@OtdSudcmsConfig/common/_hero_section.html.twig' with {"content": content} %}
+ {% endblock %} 
 
-{% block content %}
-	{% set datas = sulu_content_load(uuid) %}
+ {% block content %}
+	 {% set datas = sulu_content_load(uuid) %}
 
-	<div class="container mx-auto flex flex-col gap-4 mt-8">
-		<div class="w-full flex flex-row justify-center gap-2">
-			<div class="flex flex-col gap-2 w-48">
-				<div
-					class="{{ website_settings.general.card.defaultCardContentDateBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentDateBorderColor.name : '' }} bg-{{ website_settings.general.card.defaultCardContentDateBackgroundColor ? website_settings.general.card.defaultCardContentDateBackgroundColor.name : 'white' }} text-{{ website_settings.general.card.defaultCardContentDateTextColor ? website_settings.general.card.defaultCardContentDateTextColor.name : 'black' }} aspect-square flex flex-col justify-center items-center p-2 {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
-					<span class="text-5xl uppercase">{{ content.startDate|date('d') }}</span>
-					<span
-						class="text-3xl uppercase">{{ content.startDate|format_date(locale=app.request.locale, pattern='MMMM') }}</span>
-					<span class="text-2xl uppercase">{{ content.startDate|date('Y') }}</span>
-					<span
-						class="h-[1px] w-full border border-{{ website_settings.general.card.defaultCardContentDateSeparatorColor ? website_settings.general.card.defaultCardContentDateSeparatorColor.name : 'black' }} my-2"></span>
-					<span>{{ 'sudcms.start_at'|trans }} {{ content.startDate|date('H:i') }}</span>
-				</div>
-				<div class="w-full flex justify-center items-center">
-					<i class="fa-solid fa-chevron-down h-8 w-8 text-{{ website_settings.general.card.defaultCardContentDateIconColor ? website_settings.general.card.defaultCardContentDateIconColor.name : 'black' }}"></i>
-				</div>
-				<div
-					class="{{ website_settings.general.card.defaultCardContentDateBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentDateBorderColor.name : '' }} bg-{{ website_settings.general.card.defaultCardContentDateBackgroundColor ? website_settings.general.card.defaultCardContentDateBackgroundColor.name : 'white' }} text-{{ website_settings.general.card.defaultCardContentDateTextColor ? website_settings.general.card.defaultCardContentDateTextColor.name : 'black' }} aspect-square flex flex-col justify-center items-center p-2 {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
-					<span class="text-5xl uppercase">{{ content.endDate|date('d') }}</span>
-					<span
-						class="text-3xl uppercase">{{ content.endDate|format_date(locale=app.request.locale, pattern='MMMM') }}</span>
-					<span class="text-2xl uppercase">{{ content.endDate|date('Y') }}</span>
-					<span
-						class="h-[1px] w-full border border-{{ website_settings.general.card.defaultCardContentDateSeparatorColor ? website_settings.general.card.defaultCardContentDateSeparatorColor.name : 'black' }} my-2"></span>
-					<span>{{ 'sudcms.end_at'|trans }} {{ content.endDate|date('H:i') }}</span>
-				</div>
-			</div>
-			<div
-				class="flex flex-col overflow-hidden bg-{{ website_settings.general.card.defaultCardContentBackgroundColor ? website_settings.general.card.defaultCardContentBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'lg:border lg:border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}">
-				{% if datas.extension.excerpt.images|length > 0 or content.hero_section_image %}
-					{% set image = sulu_resolve_media(datas.extension.excerpt.images[0]|default(content.hero_section_image), app.request.locale) %}
-					{% set focus = "" %}
-					{% if image and image.fileVersion.focusPointX %}
-						{% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
-					{% endif %}
-					{% if image %}
-						{% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
-							image: image,
-							size: '1920x',
-							classes: 'w-full aspect-[12/16] lg:aspect-video object-cover ' ~ focus,
-							alt: image.title,
-							title: image.description|default(image.title)
-						} %}
-					{% endif %}
-				{% endif %}
-				<div
-					class="w-full hidden lg:flex flex-col gap-4 justify-center mt-2 p-4 lg:mt-0">
-					<div class="flex flex-col gap-2">
-						<span>{{ 'sudcms.organized_by'|trans }}
-							<strong>{{ content.organizer.type == 'contact' ? content.organizer.contact.fullName : (content.organizer.type == 'organization' ? content.organizer.organization.name : content.organizer.custom) }}</strong>
-						</span>
-						{% if not content.isOnline and content.location %}
-							<span>
-								{{ 'sudcms.location'|trans }}
-								<strong>{{ content.location.number }} {{ content.location.street }} {{ content.location.town }} {{ content.location.code }} - {{ content.location.country }}</strong>
-							</span>
-						{% elseif content.isOnline %}
-							<span>
-							{{ 'sudcms.location'|trans }} <strong><a href="{{ content.locationUrl }}"
+	 <div class="container mx-auto flex flex-col gap-4 mt-8">
+		 <div class="w-full flex flex-row justify-center gap-2">
+			 <div class="flex flex-col gap-2 w-48">
+				 <div
+					 class="{{ website_settings.general.card.defaultCardContentDateBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentDateBorderColor.name : '' }} bg-{{ website_settings.general.card.defaultCardContentDateBackgroundColor ? website_settings.general.card.defaultCardContentDateBackgroundColor.name : 'white' }} text-{{ website_settings.general.card.defaultCardContentDateTextColor ? website_settings.general.card.defaultCardContentDateTextColor.name : 'black' }} aspect-square flex flex-col justify-center items-center p-2 {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
+					 <span class="text-5xl uppercase">{{ content.startDate|date('d') }}</span>
+					 <span
+						 class="text-3xl uppercase">{{ content.startDate|format_date(locale=app.request.locale, pattern='MMMM') }}</span>
+					 <span class="text-2xl uppercase">{{ content.startDate|date('Y') }}</span>
+					 <span
+						 class="h-[1px] w-full border border-{{ website_settings.general.card.defaultCardContentDateSeparatorColor ? website_settings.general.card.defaultCardContentDateSeparatorColor.name : 'black' }} my-2"></span>
+					 <span>{{ 'sudcms.start_at'|trans }} {{ content.startDate|date('H:i') }}</span>
+				 </div>
+				 <div class="w-full flex justify-center items-center">
+					 <i class="fa-solid fa-chevron-down h-8 w-8 text-{{ website_settings.general.card.defaultCardContentDateIconColor ? website_settings.general.card.defaultCardContentDateIconColor.name : 'black' }}"></i>
+				 </div>
+				 <div
+					 class="{{ website_settings.general.card.defaultCardContentDateBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentDateBorderColor.name : '' }} bg-{{ website_settings.general.card.defaultCardContentDateBackgroundColor ? website_settings.general.card.defaultCardContentDateBackgroundColor.name : 'white' }} text-{{ website_settings.general.card.defaultCardContentDateTextColor ? website_settings.general.card.defaultCardContentDateTextColor.name : 'black' }} aspect-square flex flex-col justify-center items-center p-2 {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }}">
+					 <span class="text-5xl uppercase">{{ content.endDate|date('d') }}</span>
+					 <span
+						 class="text-3xl uppercase">{{ content.endDate|format_date(locale=app.request.locale, pattern='MMMM') }}</span>
+					 <span class="text-2xl uppercase">{{ content.endDate|date('Y') }}</span>
+					 <span
+						 class="h-[1px] w-full border border-{{ website_settings.general.card.defaultCardContentDateSeparatorColor ? website_settings.general.card.defaultCardContentDateSeparatorColor.name : 'black' }} my-2"></span>
+					 <span>{{ 'sudcms.end_at'|trans }} {{ content.endDate|date('H:i') }}</span>
+				 </div>
+			 </div>
+			 <div
+				 class="flex flex-col overflow-hidden bg-{{ website_settings.general.card.defaultCardContentBackgroundColor ? website_settings.general.card.defaultCardContentBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'lg:border lg:border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}">
+				 {% if datas.extension.excerpt.images|length > 0 or content.hero_section_image %}
+					 {% set image = sulu_resolve_media(datas.extension.excerpt.images[0]|default(content.hero_section_image), app.request.locale) %}
+					 {% set focus = "" %}
+					 {% if image and image.fileVersion.focusPointX %}
+						 {% set focus = "focus-img-" ~ image.fileVersion.focusPointX ~ "-" ~ image.fileVersion.focusPointY %}
+					 {% endif %}
+					 {% if image %}
+						 {% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
+							 image: image,
+							 size: '1920x',
+							 classes: 'w-full aspect-[12/16] lg:aspect-video object-cover ' ~ focus,
+							 alt: image.title,
+							 title: image.description|default(image.title)
+						 } %}
+					 {% endif %}
+				 {% endif %}
+				 <div
+					 class="w-full hidden lg:flex flex-col gap-4 justify-center mt-2 p-4 lg:mt-0">
+					 <div class="flex flex-col gap-2">
+						 {% if content.organizer is not empty %}
+							 <span>{{ 'sudcms.organized_by'|trans }} 
+                                <strong>{{ content.organizer.type == 'contact' ? content.organizer.contact.fullName : (content.organizer.type == 'organization' ? content.organizer.organization.name : content.organizer.custom) }}</strong> 
+                            </span>
+						 {% endif %}
+						 {% if not content.isOnline and content.location %}
+							 <span> 
+                                {{ 'sudcms.location'|trans }} 
+                                <strong>{{ content.location.number }} {{ content.location.street }} {{ content.location.town }} {{ content.location.code }} - {{ content.location.country }}</strong> 
+                            </span>
+						 {% elseif content.isOnline %}
+							 <span> 
+                            {{ 'sudcms.location'|trans }} <strong><a href="{{ content.locationUrl }}"
 																	 target="_blank">{{ 'sudcms.online'|trans }} <i
-											class="fa-solid fa-link"></i></a></strong>
-						</span>
-						{% endif %}
-					</div>
+											 class="fa-solid fa-link"></i></a></strong> 
+                        </span>
+						 {% endif %}
+					 </div>
 
-					{% include '@OtdSudcmsConfig/common/_share.html.twig' with {
-						"shareUrl": get_current_url(),
-						"shareTitle": content.title,
-					} %}
-				</div>
-			</div>
-		</div>
-		<div
-			class="w-full flex lg:hidden flex-col gap-4 justify-center mt-2 p-4 lg:mt-0 bg-{{ website_settings.general.card.defaultCardContentBackgroundColor ? website_settings.general.card.defaultCardContentBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}">
-			<div class="flex flex-col gap-2"> 
-				<span>{{ 'sudcms.organized_by'|trans }} 
-					<strong>{{ content.organizer.type == 'contact' ? content.organizer.contact.fullName : (content.organizer.type == 'organization' ? content.organizer.organization.name : content.organizer.custom) }}</strong> 
-				</span>
-				{% if not content.isOnline and content.location %}
-					<span> 
-						{{ 'sudcms.location'|trans }} 
-						<strong>{{ content.location.number }} {{ content.location.street }} {{ content.location.town }} {{ content.location.code }} - {{ content.location.country }}</strong> 
-					</span>
-				{% elseif content.isOnline %}
-					<span> 
-						{{ 'sudcms.location'|trans }} <strong><a href="{{ content.locationUrl }}"
+					 {% include '@OtdSudcmsConfig/common/_share.html.twig' with {
+						 "shareUrl": get_current_url(),
+						 "shareTitle": content.title,
+					 } %}
+				 </div>
+			 </div>
+		 </div>
+		 <div
+			 class="w-full flex lg:hidden flex-col gap-4 justify-center mt-2 p-4 lg:mt-0 bg-{{ website_settings.general.card.defaultCardContentBackgroundColor ? website_settings.general.card.defaultCardContentBackgroundColor.name : 'white' }} {{ website_settings.isRounded ? ' rounded' ~ website_settings.blocks.radius : '' }} {{ website_settings.general.card.defaultCardContentBorderColor ? 'border border-' ~ website_settings.general.card.defaultCardContentBorderColor.name : '' }}">
+			 <div class="flex flex-col gap-2">
+				 {% if content.organizer is not empty %}
+					 <span>{{ 'sudcms.organized_by'|trans }} 
+                        <strong>{{ content.organizer.type == 'contact' ? content.organizer.contact.fullName : (content.organizer.type == 'organization' ? content.organizer.organization.name : content.organizer.custom) }}</strong> 
+                    </span>
+				 {% endif %}
+				 {% if not content.isOnline and content.location %}
+					 <span> 
+                        {{ 'sudcms.location'|trans }} 
+                        <strong>{{ content.location.number }} {{ content.location.street }} {{ content.location.town }} {{ content.location.code }} - {{ content.location.country }}</strong> 
+                    </span>
+				 {% elseif content.isOnline %}
+					 <span> 
+                        {{ 'sudcms.location'|trans }} <strong><a href="{{ content.locationUrl }}"
 																 target="_blank">{{ 'sudcms.online'|trans }} <i
-									class="fa-solid fa-link"></i></a></strong> 
-					</span>
-				{% endif %}
-			</div>
+									 class="fa-solid fa-link"></i></a></strong> 
+                    </span>
+				 {% endif %}
+			 </div>
 
-			{% include '@OtdSudcmsConfig/common/_share.html.twig' with {
-				"shareUrl": get_current_url(),
-				"shareTitle": content.title,
-			} %}
-		</div>
-	</div>
+			 {% include '@OtdSudcmsConfig/common/_share.html.twig' with {
+				 "shareUrl": get_current_url(),
+				 "shareTitle": content.title,
+			 } %}
+		 </div>
+	 </div>
 
-	<div class="mt-8">
-		{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
-	</div>
-{% endblock %}
+	 <div class="mt-8">
+		 {% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
+	 </div>
+ {% endblock %} 

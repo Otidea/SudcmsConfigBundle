@@ -9,30 +9,32 @@
 
 {% set authors = [] %}
 
-{% for author in content.authors %}
-	{% if author.type in ['contact', 'organization'] %}
-		{% set type = author.type == 'contact' ? 'Person' : 'Organization' %}
-		{% set name = author.type == 'contact' ? author.contact.fullName : author.organization.name %}
-		{% set mainUrl = author.type == 'contact' ? author.contact.mainUrl : author.organization.mainUrl %}
+{% if content.authors is not empty %}
+	{% for author in content.authors %}
+		{% if author.type in ['contact', 'organization'] %}
+			{% set type = author.type == 'contact' ? 'Person' : 'Organization' %}
+			{% set name = author.type == 'contact' ? author.contact.fullName : author.organization.name %}
+			{% set mainUrl = author.type == 'contact' ? author.contact.mainUrl : author.organization.mainUrl %}
 
-		{% set authorData = {
-			"@type": type,
-			"name": name
-		} %}
+			{% set authorData = {
+				"@type": type,
+				"name": name
+			} %}
 
-		{% if mainUrl is not null %}
-			{% set authorData = authorData|merge({"url": mainUrl}) %}
+			{% if mainUrl is not null %}
+				{% set authorData = authorData|merge({"url": mainUrl}) %}
+			{% endif %}
+
+		{% else %}
+			{% set authorData = {
+				"@type": "Person",
+				"name": author.custom
+			} %}
 		{% endif %}
 
-	{% else %}
-		{% set authorData = {
-			"@type": "Person",
-			"name": author.custom
-		} %}
-	{% endif %}
-
-	{% set authors = authors|merge([authorData]) %}
-{% endfor %}
+		{% set authors = authors|merge([authorData]) %}
+	{% endfor %}
+{% endif %}
 
 {% block head %}
 	{{ parent() }}
