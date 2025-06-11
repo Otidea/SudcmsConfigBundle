@@ -67,7 +67,7 @@ class ContactController extends ContentController
                 $from = 'no-reply@' . $domain;
 
                 $email = (new Email())
-                    ->from($from)
+                    ->from($_ENV['SULU_ADMIN_EMAIL'] ?? $from)
                     ->to($company['content']['email'])
                     ->subject($this->translator->trans('sudcms.mail_contact_subject'))
                     ->html(
