@@ -428,6 +428,10 @@ services:
     otd_sudcms_config.contact_controller:
         class: Otd\SudcmsConfigBundle\Controller\Website\ContactController
         public: true
+        arguments:
+            - '@mailer.mailer'
+            - '@sulu_snippet.twig.area_snippet'
+            - '@translator'
         tags:
             - { name: 'container.service_subscriber' }
             - { name: 'controller.service_arguments' }
