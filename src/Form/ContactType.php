@@ -17,6 +17,7 @@ class ContactType extends AbstractType
     {
         $builder
             ->add('firstName', TextType::class, [
+                'label' => 'sudcms.first_name',
                 'required' => true,
                 'attr' => [
                     'class' => 'form-input w-full',
@@ -25,6 +26,7 @@ class ContactType extends AbstractType
                 ]
             ])
             ->add('lastName', TextType::class, [
+                'label' => 'sudcms.last_name',
                 'required' => true,
                 'attr' => [
                     'class' => 'form-input w-full',
@@ -33,6 +35,7 @@ class ContactType extends AbstractType
                 ]
             ])
             ->add('email', EmailType::class, [
+                'label' => 'sudcms.email',
                 'required' => true,
                 'attr' => [
                     'class' => 'form-input w-full',
@@ -41,6 +44,7 @@ class ContactType extends AbstractType
                 ]
             ])
             ->add('message', TextareaType::class, [
+                'label' => 'sudcms.message',
                 'required' => true,
                 'attr' => [
                     'class' => 'form-input w-full min-h-48',
