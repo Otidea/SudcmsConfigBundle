@@ -56,7 +56,7 @@ class ContactType extends AbstractType
                     'width' => 'full',
                     'widthNumber' => 12,
                 ],
-                'label' => 'sudcms.agreeTerms'
+                'label' => 'sudcms.agreeTerms_content'
             ])
             ->add('submit', SubmitType::class, [
                 'attr' => ['class' => 'btn-base'],
