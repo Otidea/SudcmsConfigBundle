@@ -18,24 +18,6 @@
         <xi:include href="../fragments/header.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
                       xpointer(/sulu:properties/sulu:property)"/>
 
-        <property name="dateBackgroundColor" type="website_settings_colors_picker" mandatory="true" minOccurs="1">
-            <meta>
-                <title>sudcms.event_card.dateBackgroundColor</title>
-            </meta>
-        </property>
-
-        <property name="dateTextColor" type="website_settings_colors_picker" mandatory="true" minOccurs="1">
-            <meta>
-                <title>sudcms.event_card.dateTextColor</title>
-            </meta>
-        </property>
-
-        <property name="dateChevronColor" type="website_settings_colors_picker" mandatory="true" minOccurs="1">
-            <meta>
-                <title>sudcms.event_card.dateChevronColor</title>
-            </meta>
-        </property>
-
         <property name="categories" type="category_selection">
             <meta>
                 <title>sulu_category.categories</title>
