@@ -10,17 +10,19 @@
 	{% set pages = [] %}
 
 	{% for children in childrens %}
-		{% set content = sulu_content_load(children.uuid).content %}
+		{% set childrenContent = sulu_content_load(children.uuid).content %}
 		{% set page = {
 			"linked_page": children.uuid,
-			"title": content.title,
-			"url": content.url,
-			"image": content.hero_section_image|default(website_settings.general.defaultImage),
+			"title": childrenContent.title,
+			"url": childrenContent.url,
+			"image": childrenContent.hero_section_image|default(website_settings.general.defaultImage),
 			"type": "linked_page",
 		} %}
 
 		{% set pages = pages|merge([page]) %}
 	{% endfor %}
+
+
 
 	{% if pages and pages|length > 0 %}
 		{% include '@OtdSudcmsConfig/blocks/linked_pages/_block_linked_pages_1.html.twig' with {
@@ -44,6 +46,6 @@
 			"keyBlock": 1
 		} %}
 	{% endif %}
-	
+
 	{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
 {% endblock %}
