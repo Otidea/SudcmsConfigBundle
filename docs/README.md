@@ -11,3 +11,4 @@
 * **Gestion des templates :**
     * [Installation & Configuration](installation.md)
     * [Usage](usage.md)
+    * [Personnaliser les blocs utilisables](custom_dislay_blocks.md)

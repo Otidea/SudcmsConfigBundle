@@ -4,7 +4,8 @@
 		class="mobile-panel-next-button border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is odd %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}"
 	>
 		{% if menu.children|length > 0 %}
-			<button type="button" class="w-full h-full flex items-center justify-between gap-4 px-4 py-4 uppercase">
+			<button type="button"
+					class="w-full h-full flex items-center justify-between gap-4 px-4 py-4 uppercase text-left">
 				{{ menu.title }}
 				<i class="fa-solid fa-arrow-right"></i>
 			</button>
