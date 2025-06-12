@@ -2,7 +2,7 @@
 	"name": "otd/sudcms-config-bundle",
 	"license": "MIT",
 	"description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
-	"version": "0.6.22",
+	"version": "0.6.23",
 	"type": "sulu-bundle",
 	"keywords": [
 		"sulu",
