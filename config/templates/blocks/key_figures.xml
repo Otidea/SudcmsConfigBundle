@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+    <key>key_figures</key>
+
+    <meta>
+        <title>sudcms.website_settings.block_type.key_figures</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../fragments/blocks_components/block_header.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+        <xi:include href="../fragments/blocks_components/block_key_figure.xml" xpointer="xmlns(sulu=http://schemas.sulu.io/template/template)
+                              xpointer(/sulu:properties/sulu:block[@name='key_figures'])"/>
+        <xi:include href="../fragments/blocks_components/block_colors.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+        <xi:include href="../fragments/blocks_components/block_margin.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+        <property name="block_style_key_figures" type="single_blocks_styles_selection" mandatory="true">
+            <meta>
+                <title>Style du Bloc</title>
+            </meta>
+            <params>
+                <param name="request_parameters" type="collection">
+                    <param name="isActive" value="true"/>
+                    <param name="blockType" value="key_figures"/>
+                </param>
+            </params>
+        </property>
+    </properties>
+</template>

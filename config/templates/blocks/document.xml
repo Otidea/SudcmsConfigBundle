@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+    <key>document</key>
+
+    <meta>
+        <title>sudcms.website_settings.block_type.document</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../fragments/blocks_components/block_header.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+        <property name="documents" type="media_selection">
+            <meta>
+                <title>sudcms.website_settings.block_type.document</title>
+            </meta>
+
+            <params>
+                <param name="types" value="document"/>
+
+                <param name="min" value="1"/>
+
+                <param name="sortable" value="true"/>
+            </params>
+        </property>
+
+        <xi:include href="../fragments/blocks_components/block_margin.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+        <property name="button_style" type="website_settings_buttons_styles_picker" mandatory="true"
+                  minOccurs="1">
+            <meta>
+                <title>sudcms.website_settings.button_style_selection</title>
+            </meta>
+        </property>
+
+        <xi:include href="../fragments/blocks_components/block_colors.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
+
+        <property name="block_style_document" type="single_blocks_styles_selection">
+            <meta>
+                <title>Style du Bloc</title>
+            </meta>
+            <params>
+                <param name="request_parameters" type="collection">
+                    <param name="isActive" value="true"/>
+                    <param name="blockType" value="document"/>
+                </param>
+            </params>
+        </property>
+    </properties>
+</template>
