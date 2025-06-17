@@ -15,14 +15,16 @@
 
 {# Génération du JSON-LD pour le breadcrumb : https://developers.google.com/search/docs/appearance/structured-data/breadcrumb?hl=fr #}
 {% set itemListElement = [] %}
-{% for item in sulu_breadcrumb(uuid) %}
-	{% set itemListElement = itemListElement|merge([{
-		"@type": "ListItem",
-		"position": loop.index,
-		"name": item.title,
-		"item": sulu_content_path(item.url)
-	}]) %}
-{% endfor %}
+{% if uuid is defined and uuid %}
+	{% for item in sulu_breadcrumb(uuid) %}
+		{% set itemListElement = itemListElement|merge([{
+			"@type": "ListItem",
+			"position": loop.index,
+			"name": item.title,
+			"item": sulu_content_path(item.url)
+		}]) %}
+	{% endfor %}
+{% endif %}
 <script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
