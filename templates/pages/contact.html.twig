@@ -48,7 +48,22 @@
 	<div
 		class="container mx-auto md:max-w-screen-sm p-8">
 		{% form_theme form '@OtdSudcmsConfig/form/basic_theme.html.twig' %}
-		{{ form(form) }}
+		<form method="post" action="">
+			{% for field in form %}
+				{% if field.vars.name != 'submit' %}
+					{{ form_row(field) }}
+				{% endif %}
+			{% endfor %}
+
+			<altcha-widget
+				{{ stimulus_controller('otd/sudcms-config-bundle/altcha') }}
+				id="altcha"
+				name="altcha"
+				challengeurl="{{ path('altcha_challenge') }}">
+			</altcha-widget>
+
+			{{ form_row(form.submit) }}
+		</form>
 	</div>
 
 	{% include '@OtdSudcmsConfig/blocks/_blocks.html.twig' %}
