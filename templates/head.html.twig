@@ -261,6 +261,14 @@
 	{% endif %}
 	}
 
+	.altcha {
+		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }} !important;
+		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }} !important;
+		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }} !important;
+		border-radius: {{ website_settings.general.form.formInputRadius ?? '0' }} !important;
+		margin: 20px 0 20px 0;
+	}
+
 	form .form-input {
 		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
 		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};

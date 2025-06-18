@@ -23,6 +23,7 @@
 		}
 	],
 	"require": {
+		"altcha-org/altcha": "^1.1",
 		"odolbeau/phone-number-bundle": "^4.1",
 		"php": "^8.2",
 		"phpcr/phpcr-migrations-bundle": "^1.5",

@@ -4,13 +4,19 @@ declare(strict_types = 1);
 
 namespace Otd\SudcmsConfigBundle\Controller\Website;
 
+use AltchaOrg\Altcha\Altcha;
+use AltchaOrg\Altcha\ChallengeOptions;
 use Exception;
 use Otd\SudcmsConfigBundle\Form\ContactType;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
 use Sulu\Bundle\SnippetBundle\Twig\SnippetAreaTwigExtension;
 use Sulu\Component\Content\Compat\StructureInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ContactController extends ContentController
@@ -34,6 +40,10 @@ class ContactController extends ContentController
         return parent::getAttributes($attributes, $structure, $preview);
     }
 
+    /**
+     * @throws NotFoundExceptionInterface
+     * @throws ContainerExceptionInterface
+     */
     public function indexAction(StructureInterface $structure, $preview = false, $partial = false)
     {
         $response = $this->renderStructure(
@@ -44,69 +54,103 @@ class ContactController extends ContentController
         );
 
         $request = $this->container->get('request_stack')->getCurrentRequest();
+        $altchaToken = $request->request->get('altcha');
+        $altcha = new Altcha($_ENV['ALTCHA_SECRET_KEY']);
+
         $this->form->handleRequest($request);
 
-        if ($this->form->isSubmitted() && !$this->form->isValid()) {
-            $tokenField = $this->form->get('_token');
-            if ($tokenField && $tokenField->getErrors(true)->count() > 0) {
-                $this->addFlash('error', 'Le jeton CSRF est invalide. Merci de recharger la page.');
-            }
-        } elseif ($this->form->isSubmitted() && $this->form->isValid()) {
-            $fields = $this->form->getData();
-            $translatedFields = [];
-
-            foreach ($fields as $key => $value) {
-                $translatedFields[$key] = [
-                    'label' => $this->translator->trans('sudcms.' . $key),
-                    'value' => $value,
-                ];
+        if ($this->form->isSubmitted() && $this->form->isValid()) {
+            if (!$altcha->verifySolution($altchaToken, true)) {
+                $this->addFlash('error', 'Le test anti‑bot a échoué.');
+                return $this->redirect($request->getUri());
             }
 
-            $company = $this->snippetAreaTwigExtension->loadByArea('company_settings');
+            if ($this->form->isValid()) {
+                $fields = $this->form->getData();
+                $translatedFields = [];
 
-            if ($company and $company['content']['email'] != "" and filter_var(
-                    $company['content']['email'],
-                    FILTER_VALIDATE_EMAIL
-                )) {
-                $from = $company['content']['email'];
-                $domain = substr(strrchr($from, "@"), 1);
-                $from = 'no-reply@' . $domain;
+                foreach ($fields as $key => $value) {
+                    $translatedFields[$key] = [
+                        'label' => $this->translator->trans('sudcms.' . $key),
+                        'value' => $value,
+                    ];
+                }
 
-                $email = (new Email())
-                    ->from($_ENV['SULU_ADMIN_EMAIL'] ?? $from)
-                    ->to($company['content']['email'])
-                    ->subject($this->translator->trans('sudcms.mail_contact_subject'))
-                    ->html(
-                        $this->renderView(
-                            '@OtdSudcmsConfig/mails/basic_mail.html.twig',
-                            [
-                                'fields' => $translatedFields
-                            ]
-                        )
-                    );
+                $company = $this->snippetAreaTwigExtension->loadByArea('company_settings');
 
-                try {
-                    $this->mailer->send($email);
-                    $this->addFlash(
-                        'success',
-                        $this->translator->trans('sudcms.message_sent')
-                    );
-                } catch (Exception|TransportExceptionInterface $e) {
+                if ($company and $company['content']['email'] != "" and filter_var(
+                        $company['content']['email'],
+                        FILTER_VALIDATE_EMAIL
+                    )) {
+                    $from = $company['content']['email'];
+                    $domain = substr(strrchr($from, "@"), 1);
+                    $from = 'no-reply@' . $domain;
+
+                    $email = (new Email())
+                        ->from($_ENV['SULU_ADMIN_EMAIL'] ?? $from)
+                        ->to($company['content']['email'])
+                        ->subject($this->translator->trans('sudcms.mail_contact_subject'))
+                        ->html(
+                            $this->renderView(
+                                '@OtdSudcmsConfig/mails/basic_mail.html.twig',
+                                [
+                                    'fields' => $translatedFields
+                                ]
+                            )
+                        );
+
+                    try {
+                        $this->mailer->send($email);
+                        $this->addFlash(
+                            'success',
+                            $this->translator->trans('sudcms.message_sent')
+                        );
+                    } catch (Exception|TransportExceptionInterface $e) {
+                        $this->addFlash(
+                            'error',
+                            $this->translator->trans('sudcms.message_sent_error')
+                        );
+                    }
+                } else {
                     $this->addFlash(
                         'error',
                         $this->translator->trans('sudcms.message_sent_error')
                     );
                 }
             } else {
-                $this->addFlash(
-                    'error',
-                    $this->translator->trans('sudcms.message_sent_error')
-                );
+                $tokenField = $this->form->get('_token');
+                if ($tokenField && $tokenField->getErrors(true)->count() > 0) {
+                    $this->addFlash('error', 'sudcms.message_sent_error');
+                } else {
+                    $this->addFlash(
+                        'error',
+                        $this->translator->trans('sudcms.message_sent_error')
+                    );
+                }
             }
 
             return $this->redirect($request->getUri());
         }
 
         return $response;
+    }
+
+    #[Route('/altcha-challenge', name: 'altcha_challenge')]
+    public function challenge(): JsonResponse
+    {
+        $altcha = new Altcha($_ENV['ALTCHA_SECRET_KEY']);
+        $options = new ChallengeOptions(
+            maxNumber: 50000,
+            expires: (new \DateTimeImmutable())->add(new \DateInterval('PT10S')),
+        );
+        $challenge = $altcha->createChallenge($options);
+
+        // Pour le JS : expose la data en JSON
+        return $this->json([
+            'algorithm' => $challenge->algorithm,
+            'challenge' => $challenge->challenge,
+            'salt' => $challenge->salt,
+            'signature' => $challenge->signature,
+        ]);
     }
 }
