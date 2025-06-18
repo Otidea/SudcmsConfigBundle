@@ -59,9 +59,9 @@ class ContactController extends ContentController
 
         $this->form->handleRequest($request);
 
-        if ($this->form->isSubmitted() && $this->form->isValid()) {
+        if ($this->form->isSubmitted()) {
             if (!$altcha->verifySolution($altchaToken, true)) {
-                $this->addFlash('error', 'Le test anti‑bot a échoué.');
+                $this->addFlash('error', $this->translator->trans('sudcms.message_sent_captcha_error'));
                 return $this->redirect($request->getUri());
             }
 
@@ -120,7 +120,7 @@ class ContactController extends ContentController
             } else {
                 $tokenField = $this->form->get('_token');
                 if ($tokenField && $tokenField->getErrors(true)->count() > 0) {
-                    $this->addFlash('error', 'sudcms.message_sent_error');
+                    $this->addFlash('error', $this->translator->trans('sudcms.message_sent_csrf_error'));
                 } else {
                     $this->addFlash(
                         'error',
