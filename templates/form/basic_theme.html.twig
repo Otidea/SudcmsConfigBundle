@@ -107,3 +107,10 @@
 		{% endfor -%}
 	</div>
 {%- endblock choice_widget_expanded -%}
+
+{%- block csrf_token_widget -%}
+	<input type="hidden"
+		   name="{{ full_name }}"
+		   value="{{ value }}"
+	/>
+{%- endblock csrf_token_widget -%}
