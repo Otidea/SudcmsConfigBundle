@@ -57,6 +57,8 @@
 
 			<altcha-widget
 				{{ stimulus_controller('otd/sudcms-config-bundle/altcha') }}
+				data-otd--sudcms-config-bundle--altcha-target="widget"
+				data-lang="{{ app.request.locale }}"
 				id="altcha"
 				name="altcha"
 				challengeurl="{{ path('altcha_challenge') }}">
