@@ -73,6 +73,9 @@ class ContactType extends AbstractType
         $resolver->setDefaults(
             [
                 'data_class' => null,
+                'csrf_protection' => true,
+                'csrf_field_name' => '_token',
+                'csrf_token_id' => 'basic_contact_form',
             ]
         );
     }

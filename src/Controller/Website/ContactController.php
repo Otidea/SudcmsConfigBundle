@@ -45,7 +45,13 @@ class ContactController extends ContentController
 
         $request = $this->container->get('request_stack')->getCurrentRequest();
         $this->form->handleRequest($request);
-        if ($this->form->isSubmitted() && $this->form->isValid()) {
+
+        if ($this->form->isSubmitted() && !$this->form->isValid()) {
+            $tokenField = $this->form->get('_token');
+            if ($tokenField && $tokenField->getErrors(true)->count() > 0) {
+                $this->addFlash('error', 'Le jeton CSRF est invalide. Merci de recharger la page.');
+            }
+        } elseif ($this->form->isSubmitted() && $this->form->isValid()) {
             $fields = $this->form->getData();
             $translatedFields = [];
 
