@@ -42,7 +42,7 @@
 				{% set categsId = categsId|merge([category.id]) %}
 			{% endfor %}
 
-			{% set media = sulu_resolve_media(navigation_element_datas.content.hero_section_image|default(website_settings.general.defaultImage), app.request.locale) %}
+			{% set media = sulu_resolve_media(navigation_element_datas.excerpt.images[0]|default(navigation_element_datas.content.hero_section_image|default(website_settings.general.defaultImage)), app.request.locale) %}
 			{% set cards = cards|merge([{
 				'categsId': categsId,
 				'title': navigation_element_datas.excerpt.title ?: navigation_element_datas.content.title,
