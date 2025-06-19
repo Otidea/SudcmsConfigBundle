@@ -1,0 +1,5 @@
+services:
+    otd_sudcms_config.null_form_content_type:
+        class: Otd\SudcmsConfigBundle\Content\Types\NullFormContentType
+        tags:
+            - { name: 'sulu.content.type', alias: 'single_form_selection' }
