@@ -1,3 +1,5 @@
+imports:
+    - { resource: services/null_form_content_type.yaml, ignore_errors: true, condition: "!class_exists('Sulu\\Bundle\\FormBundle\\SuluFormBundle')" }
 services:
     # ADMIN
     otd_sudcms_config.website_settings_admin:
@@ -721,10 +723,3 @@ services:
             - '@request_stack'
         tags:
             - { name: 'twig.extension' }
-
-when@!Sulu\Bundle\FormBundle\SuluFormBundle:
-    services:
-        otd_sudcms_config.null_form_content_type:
-            class: Otd\SudcmsConfigBundle\Content\Types\NullFormContentType
-            tags:
-                - { name: 'sulu.content.type', alias: 'single_form_selection' }
