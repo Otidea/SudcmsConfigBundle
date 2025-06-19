@@ -35,7 +35,7 @@ class ContactController extends ContentController
         $form = $this->createForm(ContactType::class);
         $this->form = $form;
 
-        $attributes['form'] = $form;
+        $attributes['form'] = $form->createView();
 
         return parent::getAttributes($attributes, $structure, $preview);
     }
