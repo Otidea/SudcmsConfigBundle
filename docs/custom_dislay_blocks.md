@@ -8,7 +8,8 @@ Les blocs disponibles sont :
 
 - contact
 - document
-- form
+- form (non disponible par défaut car dépend du bundle SuluFormBundle, doit être ajouté au projet manuellement, voir
+  solution ci-dessous)
 - gallery
 - key_figures
 - linked_pages
@@ -16,7 +17,7 @@ Les blocs disponibles sont :
 - text
 - text_images
 
-Par défaut, un projet incluant le bundle aura accès à tous les blocs.
+Par défaut, un projet incluant le bundle aura accès à tous les blocs (sauf `form`).
 
 ## 2 - Personnalisation
 
@@ -26,7 +27,8 @@ Par défaut, un projet incluant le bundle aura accès à tous les blocs.
 
 Créer dans `config/templates/fragments` le fichier `blocks.xml` et y insérer uniquement les blocs souhaités.
 
-Exemple avec le retrait du bloc `form` :
+Exemple avec l'ajout du bloc `form` et le retrait du bloc `location` (attention de bien ajouté le SuluFormBundle pour le
+que le block `form` soit pris en charge) :
 
 ```xml
 <?xml version="1.0" ?>
@@ -52,7 +54,7 @@ Exemple avec le retrait du bloc `form` :
             <type ref="key_figures"/>
             <type ref="contacts"/>
             <type ref="document"/>
-            <type ref="location"/>
+            <type ref="form"/>
             <type ref="gallery"/>
             <type ref="linked_pages"/>
             <type ref="text"/>

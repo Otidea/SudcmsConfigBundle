@@ -22,7 +22,6 @@
             <type ref="contacts"/>
             <type ref="document"/>
             <type ref="location"/>
-            <type ref="form"/>
             <type ref="gallery"/>
             <type ref="linked_pages"/>
             <type ref="text"/>
