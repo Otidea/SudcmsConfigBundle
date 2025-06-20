@@ -85,16 +85,21 @@
 	{# Appliquer la font sur les titres, paragraphes, liens et listes #}
 	{% if website_settings.general.h1Font is defined and website_settings.general.h1Font %}
 	h1 {
-		font-family: '{{ website_settings.general.h1Font.fontFamily }}', sans-serif;
+		font-family: {{ website_settings.general.h1Font.fontFamily|raw }};
 		font-weight: {{ website_settings.general.h1Font.fontWeight }};
 		font-style: {{ website_settings.general.h1Font.fontStyle }};
+	}
+
+	{% else %}
+	h1 {
+		font-weight: bold;
 	}
 
 	{% endif %}
 
 	{% if website_settings.general.h2Font is defined and website_settings.general.h2Font %}
 	h2 {
-		font-family: '{{ website_settings.general.h2Font.fontFamily }}', sans-serif;
+		font-family: {{ website_settings.general.h2Font.fontFamily|raw }};
 		font-weight: {{ website_settings.general.h2Font.fontWeight }};
 		font-style: {{ website_settings.general.h2Font.fontStyle }};
 	}
@@ -103,7 +108,7 @@
 
 	{% if website_settings.general.h3Font is defined and website_settings.general.h3Font %}
 	h3 {
-		font-family: '{{ website_settings.general.h3Font.fontFamily }}', sans-serif;
+		font-family: {{ website_settings.general.h3Font.fontFamily|raw }};
 		font-weight: {{ website_settings.general.h3Font.fontWeight }};
 		font-style: {{ website_settings.general.h3Font.fontStyle }};
 	}
@@ -112,7 +117,7 @@
 
 	{% if website_settings.general.h4Font is defined and website_settings.general.h4Font %}
 	h4 {
-		font-family: '{{ website_settings.general.h4Font.fontFamily }}', sans-serif;
+		font-family: {{ website_settings.general.h4Font.fontFamily|raw }};
 		font-weight: {{ website_settings.general.h4Font.fontWeight }};
 		font-style: {{ website_settings.general.h4Font.fontStyle }};
 	}
@@ -121,7 +126,7 @@
 
 	{% if website_settings.general.h5Font is defined and website_settings.general.h5Font %}
 	h5 {
-		font-family: '{{ website_settings.general.h5Font.fontFamily }}', sans-serif;
+		font-family: {{ website_settings.general.h5Font.fontFamily|raw }};
 		font-weight: {{ website_settings.general.h5Font.fontWeight }};
 		font-style: {{ website_settings.general.h5Font.fontStyle }};
 	}
@@ -130,7 +135,7 @@
 
 	{% if website_settings.general.h6Font is defined and website_settings.general.h6Font %}
 	h6 {
-		font-family: '{{ website_settings.general.h6Font.fontFamily }}', sans-serif;
+		font-family: {{ website_settings.general.h6Font.fontFamily|raw }};
 		font-weight: {{ website_settings.general.h6Font.fontWeight }};
 		font-style: {{ website_settings.general.h6Font.fontStyle }};
 	}
