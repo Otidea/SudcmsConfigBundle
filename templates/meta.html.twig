@@ -103,3 +103,11 @@
 		<meta property="{{ property }}" content="{{ value }}">
 	{% endfor %}
 {% endblock %}
+
+{# FAVICON #}
+{% set favicon_snippet = sulu_snippet_load_by_area('favicon') %}
+{% if favicon_snippet %}
+	{% set favicon = sulu_resolve_media(favicon_snippet.content.favicon, app.request.locale) %}
+	{% set mime_type = favicon_snippet.content.favicon.fileVersion.mimeType %}
+	<link rel="icon" type="{{ mime_type ?? 'image/png' }}" href="{{ favicon.thumbnails['sulu-50x50'] }}"/>
+{% endif %}
