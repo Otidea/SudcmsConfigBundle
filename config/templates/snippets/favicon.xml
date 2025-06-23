@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>favicon</key>
+
+    <meta>
+        <title lang="fr">Favicon</title>
+        <title lang="en">Favicon</title>
+    </meta>
+
+    <areas>
+        <area key="favicon" cache-invalidation="true">
+            <meta>
+                <title lang="fr">Favicon</title>
+                <title lang="en">Favicon</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <!-- Titre du composant -->
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title>sudcms.title_snippet</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="favicon" type="single_media_selection" mandatory="true">
+            <meta>
+                <title lang="fr">Favicon</title>
+                <title lang="en">Favicon</title>
+            </meta>
+        </property>
+    </properties>
+</template>
