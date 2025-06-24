@@ -1,5 +1,5 @@
-imports:
-    - { resource: services/null_form_content_type.yaml, ignore_errors: true, condition: "!class_exists('Sulu\\Bundle\\FormBundle\\SuluFormBundle')" }
+#imports:
+#    - { resource: services/null_form_content_type.yaml, ignore_errors: true, condition: "!class_exists('Sulu\\Bundle\\FormBundle\\SuluFormBundle')" }
 services:
     # ADMIN
     otd_sudcms_config.website_settings_admin:

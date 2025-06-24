@@ -12,3 +12,4 @@
     * [Installation & Configuration](installation.md)
     * [Usage](usage.md)
     * [Personnaliser les blocs utilisables](custom_dislay_blocks.md)
+    * [Configuration du SuluFormBundle](sulu_form_bundle.md)

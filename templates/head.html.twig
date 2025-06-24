@@ -34,12 +34,25 @@
 </script>
 
 {# Création des variables CSS depuis les couleurs insérées en BO #}
+{# @formatter:off #}
 <style>
 	:root {
 	{% for colors in website_settings.colors %} {{ '--'~colors.name }}: {{ colors.hexadecimalColor }};
 	{% endfor %}
+		--altcha-color-base: none;
+		--altcha-color-border: none;
+		--altcha-color-text: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
+		--altcha-border-radius: {{ website_settings.general.form.formInputRadius ?? '0' }};
 	}
-
+	
+	.altcha-main {
+		padding: 0 !important;
+	}
+	
+	.altcha-checkbox {
+		width: auto !important;
+	}
+	
 	ul {
 		list-style: {{ website_settings.blocks.listStyleUlLevel1 }};
 		margin-left: 2em;
@@ -266,14 +279,7 @@
 	{% endif %}
 	}
 
-	.altcha {
-		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }} !important;
-		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }} !important;
-		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }} !important;
-		border-radius: {{ website_settings.general.form.formInputRadius ?? '0' }} !important;
-		margin: 20px 0 20px 0;
-	}
-
+	{# FORMULAIRES #}
 	form .form-input {
 		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
 		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
@@ -292,6 +298,28 @@
 		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
 		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }};
 		border-radius: {{ website_settings.general.form.formInputRadius is defined and website_settings.general.form.formInputRadius ? '3px' : '0' }};
+		width: 18px;
+		height: 18px;
+	}
+	
+	form .form__choice {
+		display: flex;
+		justify-content: start;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	form select.form-input {
+		background-color: {{ website_settings.general.form.formInputColor.hexadecimalColor ?? 'white' }};
+		color: {{ website_settings.general.form.formInputTextColor.hexadecimalColor ?? 'black' }};
+		border-color: {{ website_settings.general.form.formInputBorderColor.hexadecimalColor ?? 'gray' }};
+		border-radius: {{ website_settings.general.form.formInputRadius ?? '0' }};
+	}
+
+	form select.form-input:focus {
+		outline: none;
+		box-shadow: 0 0 0 1px{{ website_settings.general.form is defined and website_settings.general.form and website_settings.general.form.formInputBorderFocusColor and website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ? ' ' ~ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor : 'gray' }};
+		border-color: {{ website_settings.general.form.formInputBorderFocusColor.hexadecimalColor ?? 'gray' }};
 	}
 
 	form button, form a.btn-base {
@@ -307,3 +335,4 @@
 		border-color: {{ website_settings.general.form.formButtonStyle.hoverBorderColor.hexadecimalColor ?? 'gray' }};
 	}
 </style>
+{# @formatter:on #}

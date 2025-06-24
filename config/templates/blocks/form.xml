@@ -23,26 +23,8 @@
             </params>
         </property>
 
-        <property name="input_color" type="website_settings_colors_picker">
-            <meta>
-                <title>sudcms.website_settings.input_color</title>
-            </meta>
-        </property>
-
-        <property name="input_text_color" type="website_settings_colors_picker">
-            <meta>
-                <title>sudcms.website_settings.input_text_color</title>
-            </meta>
-        </property>
-
         <xi:include href="../fragments/blocks_components/block_margin.xml"
                     xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/*)"/>
-
-        <property name="button_style" type="website_settings_buttons_styles_picker">
-            <meta>
-                <title>sudcms.website_settings.button_style_selection</title>
-            </meta>
-        </property>
 
         <property name="block_style_form" type="single_blocks_styles_selection" mandatory="true">
             <meta>

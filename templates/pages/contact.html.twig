@@ -58,10 +58,14 @@
 			<altcha-widget
 				{{ stimulus_controller('otd/sudcms-config-bundle/altcha') }}
 				data-otd--sudcms-config-bundle--altcha-target="widget"
+				data-class="w-full col-span-12 {{ website_settings.isRounded  ? '!rounded' ~ website_settings.blocks.radius : '' }} my-2"
 				data-lang="{{ app.request.locale }}"
 				id="altcha"
 				name="altcha"
-				challengeurl="{{ path('altcha_challenge') }}">
+				challengeurl="{{ path('altcha_challenge') }}"
+				hidelogo
+				hidefooter
+			>
 			</altcha-widget>
 
 			{{ form_row(form.submit) }}
