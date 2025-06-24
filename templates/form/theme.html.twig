@@ -40,7 +40,7 @@
 
 {# Add class to label #}
 {%- block form_label -%}
-	{% set label_attr = label_attr|merge({class: 'block text-sm font-medium'}) %}
+	{% set label_attr = label_attr|merge({class: 'block text-sm font-medium mb-1'}) %}
 	{{- parent() -}}
 {%- endblock form_label -%}
 
