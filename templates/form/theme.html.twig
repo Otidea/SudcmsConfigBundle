@@ -56,7 +56,7 @@
 		{%- set required = false -%}
 	{%- endif -%}
 	<input type="{{ type }}" {{ block('widget_attributes') }}
-		   class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}" {% if value is not empty %}value="{{ value }}" {% endif %}/>
+		   class="form-input w-full" {% if value is not empty %}value="{{ value }}" {% endif %}/>
 {%- endblock form_widget_simple -%}
 
 {# Custom title #}
@@ -89,13 +89,14 @@
 {# Add class to textarea #}
 {%- block textarea_widget -%}
 	<textarea {{ block('widget_attributes') }}
-		class="border border-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 {{ website_settings.isRounded  ? 'rounded' ~ website_settings.blocks.radius : '' }}"
+		class="form-input w-full"
 	>{{ value }}</textarea>
 {%- endblock textarea_widget -%}
 
 {# Add class to checkbox #}
 {%- block checkbox_widget -%}
 	<input
+		class="form-checkbox"
 		type="checkbox" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
 {%- endblock checkbox_widget -%}
 
@@ -108,3 +109,49 @@
 		{% endfor -%}
 	</div>
 {%- endblock choice_widget_expanded -%}
+
+{# Select #}
+{%- block choice_widget_collapsed -%}
+	<select {{ block('widget_attributes') }} class="form-input">
+		{% if placeholder is not none %}
+			<option value=""
+				{% if required and value is empty %} selected="selected"{% endif %}
+					disabled hidden>
+				{{ placeholder != '' ? placeholder|trans({}, translation_domain) : '' }}
+			</option>
+		{% endif %}
+
+		{% if preferred_choices|length > 0 %}
+			{% for choice in preferred_choices %}
+				{% set choice_value = choice.value %}
+				{% set choice_label = choice.label %}
+				<option value="{{ choice_value }}" {% if choice_value == value %}selected{% endif %}>
+					{{ choice_label|trans({}, translation_domain) }}
+				</option>
+			{% endfor %}
+			<option disabled="disabled">──────────</option>
+		{% endif %}
+
+		{% for choice in choices %}
+			{% set choice_value = choice.value %}
+			{% set choice_label = choice.label %}
+			<option value="{{ choice_value }}" {% if choice_value == value %}selected{% endif %}>
+				{{ choice_label|trans({}, translation_domain) }}
+			</option>
+		{% endfor %}
+	</select>
+{%- endblock choice_widget_collapsed -%}
+
+{%- block date_widget -%}
+	<div class="form-date flex gap-2 w-full">
+		{% if app.request.locale == 'fr' %}
+			{{ form_widget(form.day) }}
+			{{ form_widget(form.month) }}
+			{{ form_widget(form.year) }}
+		{% else %}
+			{{ form_widget(form.month) }}
+			{{ form_widget(form.day) }}
+			{{ form_widget(form.year) }}
+		{% endif %}
+	</div>
+{%- endblock date_widget -%}

@@ -5,8 +5,14 @@ export default class extends Controller {
 	static targets = ['widget']
 
 	connect() {
-		const widget = this.widgetTarget
-		const lang = this.widgetTarget.dataset.lang || 'fr'
+		const widget = this.widgetTarget;
+		const widgetDiv = widget.getElementsByClassName('altcha')[0];
+		const lang = this.widgetTarget.dataset.lang || 'fr';
+		const cssClass = this.widgetTarget.dataset.class || '';
+		const checkbox = widgetDiv.querySelector('input[type="checkbox"]');
+		const altchaLabel = widgetDiv.querySelector('.altcha-label');
+
+		console.log(altchaLabel)
 
 		const translations = {
 			fr: {
@@ -22,5 +28,11 @@ export default class extends Controller {
 		widget.configure({
 			strings: translations[lang] || translations['en']
 		})
+
+		widgetDiv.classList.add(...cssClass.split(" "))
+
+		checkbox.classList.add('form-checkbox')
+
+		altchaLabel.classList.add('text-sm', 'font-medium', 'required')
 	}
 }

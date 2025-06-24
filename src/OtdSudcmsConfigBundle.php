@@ -20,6 +20,7 @@ use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralPagination;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralPopup;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsGeneralSearchSystem;
 use Otd\SudcmsConfigBundle\Entity\WebsiteSettingsMenu;
+use Sulu\Bundle\FormBundle\SuluFormBundle;
 use Sulu\Bundle\MediaBundle\Media\FormatLoader\XmlFormatLoader10;
 use Sulu\Bundle\MediaBundle\Media\FormatLoader\XmlFormatLoader11;
 use Symfony\Component\Config\FileLocator;
@@ -81,6 +82,10 @@ class OtdSudcmsConfigBundle extends AbstractBundle
             $builder->setParameter('sulu_media.image.formats', $mergedFormats);
         }
         $container->import('../config/services.yaml');
+
+        if (!class_exists(SuluFormBundle::class)) {
+            $container->import('../config/services/null_form_content_type.yaml');
+        }
     }
 
     public function prependExtension(
