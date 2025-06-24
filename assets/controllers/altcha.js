@@ -12,8 +12,6 @@ export default class extends Controller {
 		const checkbox = widgetDiv.querySelector('input[type="checkbox"]');
 		const altchaLabel = widgetDiv.querySelector('.altcha-label');
 
-		console.log(altchaLabel)
-
 		const translations = {
 			fr: {
 				label: "Je suis un humain",
