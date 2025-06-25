@@ -16,10 +16,12 @@
 	<ul class="!list-none {% if level != 0 %}ms-4{% else %}ms-0{% endif %} p-0 {% if level is even %}text-{{ website_settings.menu.textColor.name ?? 'white' }} bg-{{ website_settings.menu.backgroundColor.name ?? 'white' }}{% else %}text-{{ website_settings.menu.secondTextColor.name ?? 'white' }} bg-{{ website_settings.menu.secondBackgroundColor.name ?? 'white' }}{% endif %} {% if level == 0 %}overflow-y-auto border-t border-{{ website_settings.menu.dividerColor.name ?? 'white' }}{% endif %}">
 		{% if parent and website_settings.menu.activateClickParentPageMenu %}
 			<li>
-				<a href="{{ sulu_content_path(parent.url, parent.webspaceKey) }}"
-				   class="flex justify-center items-center text-xl font-bold uppercase rounded-none border-b border-{{ website_settings.menu.dividerColor.name ?? 'white' }} {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
-					{{ parent.title }}
-				</a>
+				{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+					'title': parent.title,
+					'url': sulu_content_path(parent.url, parent.webspaceKey),
+					'nodeType': parent.nodeType,
+					'cssClass': 'flex justify-center items-center text-xl font-bold uppercase rounded-none border-b border-' ~ (website_settings.menu.dividerColor.name ?? 'white') ~ (level is even ? ' hover:text-' ~ (website_settings.menu.textHoverColor.name ?? 'white') ~ ' hover:bg-' ~ (website_settings.menu.textBackgroundHoverColor.name ?? 'white') : ' hover:text-' ~ (website_settings.menu.secondTextHoverColor.name ?? 'white') ~ ' hover:bg-' ~ (website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white'))
+				} %}
 			</li>
 		{% endif %}
 		{% for item in items %}
@@ -44,10 +46,12 @@
 						{{ _self.render_menu(item.children, level + 1, item) }}
 					</div>
 				{% else %}
-					<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
-					   class="p-2 flex justify-start items-center text-lg uppercase rounded-none {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
-						{{ item.title }}
-					</a>
+					{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+						'title': item.title,
+						'url': sulu_content_path(item.url, item.webspaceKey),
+						'nodeType': item.nodeType,
+						'cssClass': 'p-2 flex justify-start items-center text-lg uppercase rounded-none' ~ (level is even ? ' hover:text-' ~ (website_settings.menu.textHoverColor.name ?? 'white') ~ ' hover:bg-' ~ (website_settings.menu.textBackgroundHoverColor.name ?? 'white') : ' hover:text-' ~ (website_settings.menu.secondTextHoverColor.name ?? 'white') ~ ' hover:bg-' ~ (website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white'))
+					} %}
 				{% endif %}
 			</li>
 

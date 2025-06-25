@@ -10,10 +10,12 @@
 				<i class="fa-solid fa-arrow-right"></i>
 			</button>
 		{% else %}
-			<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
-			   class="h-full flex items-center justify-start px-4 py-4 uppercase">
-				{{ menu.title }}
-			</a>
+			{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+				'title': menu.title,
+				'url': sulu_content_path(menu.url, menu.webspaceKey),
+				'nodeType': menu.nodeType,
+				'cssClass': 'h-full flex items-center justify-start px-4 py-4 uppercase'
+			} %}
 		{% endif %}
 	</li>
 
@@ -33,10 +35,12 @@
 
 				{% if settings.menu.activateClickParentPageMenu %}
 					<li class="text-2xl border-b border-{{ settings.menu.dividerColor.name ?? 'white' }} {% if level is even %}hover:text-{{ website_settings.menu.textHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.textBackgroundHoverColor.name ?? 'white' }}{% else %}hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} hover:bg-{{ website_settings.menu.secondTextBackgroundHoverColor.name ?? 'white' }}{% endif %}">
-						<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
-						   class="h-full flex items-center justify-start px-4 py-4 uppercase">
-							{{ menu.title }}
-						</a>
+						{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+							'title': menu.title,
+							'url': sulu_content_path(menu.url, menu.webspaceKey),
+							'nodeType': menu.nodeType,
+							'cssClass': 'h-full flex items-center justify-start px-4 py-4 uppercase'
+						} %}
 					</li>
 				{% endif %}
 
