@@ -5,6 +5,7 @@ namespace Otd\SudcmsConfigBundle\Repository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
+use Otd\SudcmsConfigBundle\Entity\AccountTranslation;
 use Otd\SudcmsConfigBundle\Entity\Contact;
 use Otd\SudcmsConfigBundle\Entity\ContactTranslation;
 
@@ -16,15 +17,26 @@ readonly class ContactRepository
 
     public function findAllForSitemap(int $limit, ?int $offset = null): array
     {
-        $qb = $this->entityManager->createQueryBuilder()
-            ->select('ct')
+        $contactQb = $this->entityManager->createQueryBuilder()
+            ->select('ct', 'c')
             ->from(ContactTranslation::class, 'ct')
             ->leftJoin('ct.contact', 'c')
             ->orderBy('c.id', 'ASC')
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 
-        return $qb->getQuery()->getResult();
+        $accountQb = $this->entityManager->createQueryBuilder()
+            ->select('at', 'a')
+            ->from(AccountTranslation::class, 'at')
+            ->leftJoin('at.account', 'a')
+            ->orderBy('a.id', 'ASC')
+            ->setMaxResults($limit)
+            ->setFirstResult($offset);
+
+        $contacts = $contactQb->getQuery()->getResult();
+        $accounts = $accountQb->getQuery()->getResult();
+
+        return array_merge($contacts, $accounts);
     }
 
     /**
