@@ -15,6 +15,7 @@ export default class extends Controller {
 	}
 
 	connect() {
+		this.isOpen = false;
 		this.submenuCols = [
 			document.getElementById("submenu-col-1"),
 			document.getElementById("submenu-col-2"),
@@ -24,7 +25,8 @@ export default class extends Controller {
 		const logoTopLeft = document.getElementById("logo-top-left");
 
 		burgerButtonMenu.addEventListener("click", () => {
-			if (burgerButtonMenu.classList.contains('tham-active')) {
+			this.isOpen = !this.isOpen;
+			if (this.isOpen) {
 				logoTopLeft.classList.add('hidden');
 				burgerButtonMenu.parentElement.parentElement.classList.remove('justify-between');
 				burgerButtonMenu.parentElement.parentElement.classList.add('justify-end');
