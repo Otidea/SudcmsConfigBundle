@@ -5,10 +5,11 @@
 {% endif %}
 
 {% include '@OtdSudcmsConfig/common/_responsive_image.twig' with {
-	image: image,
-	size: filter,
-	classes: 'overflow-hidden ' ~ class ~ focus,
-	alt: image.title,
-	title: image.description|default(image.title),
-	imageDatas: 'data-lazy-src="' ~ image.thumbnails['1920x'] ~ '"'
+	'image': image,
+	'size': filter,
+	'classes': 'overflow-hidden ' ~ class ~ focus,
+	'alt': image.title,
+	'title': image.description|default(image.title),
+	'imageDatas': 'data-lazy-src="' ~ image.thumbnails['1920x'] ~ '"',
+	'pictureClasses' : pictureClasses ?? null
 } %}

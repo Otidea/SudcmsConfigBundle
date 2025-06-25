@@ -1,4 +1,6 @@
-<picture>
+<picture
+	{% if pictureClasses is defined and pictureClasses %}class="{{ pictureClasses }}" {% endif %}
+>
 	{% if avif_supported %}
 		<source srcset="{{ image.thumbnails[size ~ '.avif'] }}" type="image/avif">
 	{% endif %}
