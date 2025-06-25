@@ -99,10 +99,12 @@
 						</div>
 					{% elseif item.children|length > 0 %}
 						{% if website_settings.menu.activateClickParentPageMenu %}
-							<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
-							   class="text-3xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}">
-								{{ item.title }}
-							</a>
+							{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+								'title': item.title,
+								'url': sulu_content_path(item.url, item.webspaceKey),
+								'nodeType': item.nodeType,
+								'cssClass': 'text-3xl hover:text-' ~ (website_settings.menu.secondTextHoverColor.name ?? 'white')
+							} %}
 						{% else %}
 							<span
 								class="text-3xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}">
@@ -113,10 +115,12 @@
 							'children': item.children
 						} %}
 					{% else %}
-						<a href="{{ sulu_content_path(item.url, item.webspaceKey) }}"
-						   class="text-3xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }}">
-							{{ item.title }}
-						</a>
+						{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+							'title': item.title,
+							'url': sulu_content_path(item.url, item.webspaceKey),
+							'nodeType': item.nodeType,
+							'cssClass': 'text-3xl hover:text-' ~ (website_settings.menu.secondTextHoverColor.name ?? 'white')
+						} %}
 					{% endif %}
 				</li>
 			{% endfor %}

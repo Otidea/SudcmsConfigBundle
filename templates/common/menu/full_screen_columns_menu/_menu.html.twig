@@ -71,10 +71,12 @@
 							<i class="fa-solid fa-arrow-down"></i>
 						</button>
 					{% else %}
-						<a href="{{ sulu_content_path(menu.url, menu.webspaceKey) }}"
-						   class="parentmenu-button h-full flex items-center justify-center px-4 py-2">
-							{{ menu.title }}
-						</a>
+						{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+							'title': menu.title,
+							'url': sulu_content_path(menu.url, menu.webspaceKey),
+							'nodeType': menu.nodeType,
+							'cssClass': 'parentmenu-button h-full flex items-center justify-center px-4 py-2'
+						} %}
 					{% endif %}
 				</li>
 			{% endfor %}

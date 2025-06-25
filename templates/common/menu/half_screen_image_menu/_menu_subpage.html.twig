@@ -2,18 +2,22 @@
 	<ul class="!list-none ms-0 ps-0">
 		{% if parent %}
 			<li>
-				<a href="{{ sulu_content_path(parent.url, parent.webspaceKey) }}"
-				   class="font-bold text-xl hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} {% if justify is defined %} {{ justify }}{% endif %}">
-					{{ parent.title }}
-				</a>
+				{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+					'title': parent.title,
+					'url': sulu_content_path(parent.url, parent.webspaceKey),
+					'nodeType': parent.nodeType,
+					'cssClass': 'font-bold text-xl hover:text-' ~ (website_settings.menu.secondTextHoverColor.name ?? 'white') ~ ' ' ~ (justify ?? '')
+				} %}
 			</li>
 		{% endif %}
 		{% for child in children %}
 			<li>
-				<a href="{{ sulu_content_path(child.url, child.webspaceKey) }}"
-				   class="text-lg hover:text-{{ website_settings.menu.secondTextHoverColor.name ?? 'white' }} {% if justify is defined %} {{ justify }}{% endif %}">
-					{{ child.title }}
-				</a>
+				{% include '@OtdSudcmsConfig/common/menu/common/_link.html.twig' with {
+					'title': child.title,
+					'url': sulu_content_path(child.url, child.webspaceKey),
+					'nodeType': child.nodeType,
+					'cssClass': 'text-lg hover:text-' ~ (website_settings.menu.secondTextHoverColor.name ?? 'white') ~ ' ' ~ (justify ?? '')
+				} %}
 				{% if child.children|length > 0 %}
 					{% include '@OtdSudcmsConfig/common/menu/half_screen_image_menu/_menu_subpage.html.twig' with {'children': child.children} %}
 				{% endif %}

@@ -1,7 +1,7 @@
 import {Controller} from '@hotwired/stimulus';
-import {Fancybox} from "@fancyapps/ui";
-import {Carousel} from "@fancyapps/ui/dist/carousel/carousel.esm.js";
-import {Autoplay} from "@fancyapps/ui/dist/carousel/carousel.autoplay.esm.js";
+import {Fancybox, Carousel} from "@fancyapps/ui";
+import {Autoplay} from "@fancyapps/ui/dist/carousel/carousel.autoplay.esm";
+import "@fancyapps/ui/dist/carousel/carousel.autoplay.css";
 
 export default class extends Controller {
 	connect() {
@@ -15,17 +15,20 @@ export default class extends Controller {
 		});
 
 		const container = document.getElementById("carousel-gallery-" + key);
-		const options = {
-			infinite: true,
-			Autoplay: {
-				showProgress: fancyboxShowProgress,
-				timeout: fancyboxDuration * 1000,
-			},
-			Dots: {
-				dotTpl: fancyboxShowDots ? '<button type="button" data-carousel-page="%i" aria-label="{{GOTO}}"><span class="f-carousel__dot" aria-hidden="true"></span></button>\n' : '<li></li>',
-			}
-		};
 
-		new Carousel(container, options, {Autoplay});
+		if (container) {
+			const options = {
+				infinite: true,
+				Autoplay: {
+					showProgress: fancyboxShowProgress,
+					timeout: fancyboxDuration * 1000,
+				},
+				Dots: {
+					dotTpl: fancyboxShowDots ? '<button type="button" data-carousel-page="%i" aria-label="{{GOTO}}"><span class="f-carousel__dot" aria-hidden="true"></span></button>\n' : '<li></li>',
+				}
+			};
+
+			new Carousel(container, options, {Autoplay});
+		}
 	}
 }
