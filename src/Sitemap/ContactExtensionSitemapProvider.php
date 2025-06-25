@@ -19,7 +19,7 @@ readonly class ContactExtensionSitemapProvider implements SitemapProviderInterfa
     ) {
     }
 
-    public function build($page, $scheme, $host)
+    public function build($page, $scheme, $host): array
     {
         $baseUrl = $this->contactPageService->getContactPageBaseUrlAndUuid('sitemap')['expectedBaseUrl'];
 
@@ -40,8 +40,8 @@ readonly class ContactExtensionSitemapProvider implements SitemapProviderInterfa
 
         $result = [];
         foreach ($this->findContacts(100, ($page - 1) * 100) as $entity) {
-            $contact = $entity->getContact();
-            $type = method_exists($contact, 'getFirstName') ? 'contact' : 'account';
+            $type = method_exists($entity, 'getContact') ? 'contact' : 'account';
+            $contact = $type === 'contact' ? $entity->getContact() : $entity->getAccount();
             $contactName = $type === 'contact'
                 ? $contact->getFirstName() . '-' . $contact->getLastName()
                 : $contact->getName();

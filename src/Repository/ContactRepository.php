@@ -3,6 +3,8 @@
 namespace Otd\SudcmsConfigBundle\Repository;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
 use Otd\SudcmsConfigBundle\Entity\Contact;
 use Otd\SudcmsConfigBundle\Entity\ContactTranslation;
 
@@ -25,7 +27,11 @@ readonly class ContactRepository
         return $qb->getQuery()->getResult();
     }
 
-    public function countForSitemap()
+    /**
+     * @throws NonUniqueResultException
+     * @throws NoResultException
+     */
+    public function countForSitemap(): float|bool|int|string|null
     {
         $qb = $this->entityManager->createQueryBuilder()
             ->select('COUNT(c.id)')
