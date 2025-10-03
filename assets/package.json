@@ -2,7 +2,7 @@
 	"name": "@otd/sudcms-config-bundle",
 	"description": "Sudcms Config Bundle allows to manage configuration in Sulu CMS",
 	"license": "MIT",
-	"version": "v0.6.57",
+	"version": "v0.6.58",
 	"config": {
 		"css_source": "styles/app.scss"
 	},
