@@ -21,6 +21,7 @@ stages:
                   persistCredentials: true
                   clean: true
                   fetchDepth: 0
+                  ref: refs/heads/main
 
                 - task: NodeTool@0
                   inputs:
