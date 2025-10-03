@@ -1,8 +1,8 @@
-trigger: none
-pr:
-    branches:
-        include:
-            - main
+trigger:
+  branches:
+    include:
+      - main
+pr: none
 
 variables:
     NODE_VERSION: '22'
