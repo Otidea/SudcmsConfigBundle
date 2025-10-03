@@ -36,12 +36,12 @@ stages:
                       ORG_URL=$(System.CollectionUri)
 
                       PR_TITLE=$(curl -s -u :$(System.AccessToken) \
-                        "$ORG_URL$PROJECT/_apis/git/repositories/$REPO_ID/pullRequests/$PR_ID?api-version=7.0" \
+                        "${ORG_URL}${PROJECT}/_apis/git/repositories/${REPO_ID}/pullRequests/${PR_ID}?api-version=7.0" \
                         | jq -r '.title')
 
                       echo "PR Title: $PR_TITLE"
 
-                      if [ -z "$PR_TITLE" ]; then
+                      if [ -z "$PR_TITLE" ] || [ "$PR_TITLE" = "null" ]; then
                           echo "ERROR: Cannot retrieve PR title"
                           exit 1
                       fi
