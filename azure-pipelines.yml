@@ -30,16 +30,18 @@ stages:
                 # Étape 1 : Récupérer titre PR via API
                 - script: |
                       echo "##[group]Fetch PR title"
-                      PR_ID=$(System.PullRequest.PullRequestId)
-                      REPO_ID=$(Build.Repository.Name)
-                      PROJECT=$(System.TeamProject)
-                      ORG_URL=$(System.CollectionUri)
 
-                      # URL encode pour gérer les espaces et caractères spéciaux
-                      REPO_ID_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['REPO_ID']))")
+                      # Les variables sont déjà injectées par Azure DevOps dans l'env
+                      echo "PR ID: $SYSTEM_PULLREQUEST_PULLREQUESTID"
+                      echo "Repo: $BUILD_REPOSITORY_NAME"
+                      echo "Project: $SYSTEM_TEAMPROJECT"
+                      echo "Org URL: $SYSTEM_COLLECTIONURI"
 
-                      PR_TITLE=$(curl -s -u :$(System.AccessToken) \
-                      "${ORG_URL}${PROJECT}/_apis/git/repositories/${REPO_ID_ENCODED}/pullRequests/${PR_ID}?api-version=7.0" \
+                      # URL-encode REPO_ID
+                      REPO_ID_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['BUILD_REPOSITORY_NAME']))")
+
+                      PR_TITLE=$(curl -s -u :$SYSTEM_ACCESSTOKEN \
+                      "${SYSTEM_COLLECTIONURI}${SYSTEM_TEAMPROJECT}/_apis/git/repositories/${REPO_ID_ENCODED}/pullRequests/${SYSTEM_PULLREQUEST_PULLREQUESTID}?api-version=7.0" \
                       | jq -r '.title')
 
                       echo "PR Title: $PR_TITLE"
