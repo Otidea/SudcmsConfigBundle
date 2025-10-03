@@ -21,7 +21,6 @@ stages:
                   persistCredentials: true
                   clean: true
                   fetchDepth: 0
-                  ref: refs/heads/main
 
                 - task: NodeTool@0
                   inputs:
@@ -101,6 +100,9 @@ stages:
                 - script: |
                       git config user.name "Azure DevOps"
                       git config user.email "devops@azure.com"
+                      git fetch origin main
+                      git checkout main
+                      git reset --hard origin/main
                       git add README.md composer.json assets/package.json
                       git commit -m "chore(release): bump version to $(VERSION)" || echo "No changes to commit"
                       git push origin main
