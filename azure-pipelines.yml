@@ -100,6 +100,7 @@ stages:
                 - script: |
                       git config user.name "Azure DevOps"
                       git config user.email "devops@azure.com"
+                      # Force le push de la branche main vers la branche dev
                       git fetch origin main
                       git checkout main
                       git reset --hard origin/main
