@@ -35,15 +35,18 @@ stages:
                       PROJECT=$(System.TeamProject)
                       ORG_URL=$(System.CollectionUri)
 
+                      # URL encode pour gérer les espaces et caractères spéciaux
+                      REPO_ID_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['REPO_ID']))")
+
                       PR_TITLE=$(curl -s -u :$(System.AccessToken) \
-                        "${ORG_URL}${PROJECT}/_apis/git/repositories/${REPO_ID}/pullRequests/${PR_ID}?api-version=7.0" \
-                        | jq -r '.title')
+                      "${ORG_URL}${PROJECT}/_apis/git/repositories/${REPO_ID_ENCODED}/pullRequests/${PR_ID}?api-version=7.0" \
+                      | jq -r '.title')
 
                       echo "PR Title: $PR_TITLE"
 
                       if [ -z "$PR_TITLE" ] || [ "$PR_TITLE" = "null" ]; then
-                          echo "ERROR: Cannot retrieve PR title"
-                          exit 1
+                      echo "ERROR: Cannot retrieve PR title"
+                      exit 1
                       fi
 
                       echo "##vso[task.setvariable variable=PR_TITLE]$PR_TITLE"
