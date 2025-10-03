@@ -98,8 +98,6 @@ stages:
                       VERSION=$(VERSION)
                       ESCAPED_VERSION=$(echo $VERSION | sed 's/[.[\*^$]/\\&/g')
 
-                      sed -i "s/release-v[0-9]*\.[0-9]*\.[0-9]*/release-v$ESCAPED_VERSION/" README.md
-                      sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" composer.json
                       sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" assets/package.json
 
                       echo "Updated files to version $VERSION"
