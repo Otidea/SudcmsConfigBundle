@@ -31,18 +31,20 @@ stages:
                 - script: |
                       echo "##[group]Fetch PR title"
 
-                      # Les variables sont déjà injectées par Azure DevOps dans l'env
                       echo "PR ID: $SYSTEM_PULLREQUEST_PULLREQUESTID"
                       echo "Repo: $BUILD_REPOSITORY_NAME"
                       echo "Project: $SYSTEM_TEAMPROJECT"
                       echo "Org URL: $SYSTEM_COLLECTIONURI"
 
-                      # URL-encode REPO_ID
+                      # URL-encode repo + project
                       REPO_ID_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['BUILD_REPOSITORY_NAME']))")
+                      PROJECT_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['SYSTEM_TEAMPROJECT']))")
 
-                      PR_TITLE=$(curl -s -u :$SYSTEM_ACCESSTOKEN \
-                      "${SYSTEM_COLLECTIONURI}${SYSTEM_TEAMPROJECT}/_apis/git/repositories/${REPO_ID_ENCODED}/pullRequests/${SYSTEM_PULLREQUEST_PULLREQUESTID}?api-version=7.0" \
-                      | jq -r '.title')
+                      API_URL="${SYSTEM_COLLECTIONURI}${PROJECT_ENCODED}/_apis/git/repositories/${REPO_ID_ENCODED}/pullRequests/${SYSTEM_PULLREQUEST_PULLREQUESTID}?api-version=7.0"
+
+                      echo "Calling API: $API_URL"
+
+                      PR_TITLE=$(curl -s -u :$SYSTEM_ACCESSTOKEN "$API_URL" | jq -r '.title')
 
                       echo "PR Title: $PR_TITLE"
 
