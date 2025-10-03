@@ -1,131 +1,76 @@
 trigger:
   branches:
     include:
-      - main
-pr: none
+      - main   # uniquement après merge sur main
+pr: none       # ne tourne pas pendant les PR
 
 variables:
-    NODE_VERSION: '22'
+  NODE_VERSION: '22'
 
 stages:
-    - stage: SemanticVersioning
-      displayName: 'Semantic Versioning & Tagging'
-      jobs:
-          - job: versioning
-            displayName: 'Validate PR and compute version'
-            pool:
-                vmImage: 'ubuntu-latest'
+  - stage: SemanticVersioning
+    displayName: 'Semantic Versioning & Tagging'
+    jobs:
+      - job: versioning
+        displayName: 'Compute version and tag after merge'
+        pool:
+          vmImage: 'ubuntu-latest'
 
-            steps:
-                - checkout: self
-                  persistCredentials: true
-                  clean: true
-                  fetchDepth: 0
+        steps:
+          - checkout: self
+            persistCredentials: true
+            clean: true
+            fetchDepth: 0
 
-                - task: NodeTool@0
-                  inputs:
-                      versionSpec: '$(NODE_VERSION)'
-                  displayName: 'Setup Node.js'
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '$(NODE_VERSION)'
+            displayName: 'Setup Node.js'
 
-                # Étape 1 : Récupérer titre PR via API
-                - script: |
-                      echo "##[group]Fetch PR title"
+          # Étape 1 : Récupérer le dernier tag et calculer la nouvelle version
+          - script: |
+              git fetch --tags
+              LAST_TAG=$(git tag --list --sort=-v:refname | head -n 1)
+              LAST_TAG=${LAST_TAG:-"0.0.0"}
+              echo "Last tag: $LAST_TAG"
 
-                      echo "PR ID: $SYSTEM_PULLREQUEST_PULLREQUESTID"
-                      echo "Repo: $BUILD_REPOSITORY_NAME"
-                      echo "Project: $SYSTEM_TEAMPROJECT"
-                      echo "Org URL: $SYSTEM_COLLECTIONURI"
+              IFS='.' read -r MAJOR MINOR PATCH <<< "${LAST_TAG}"
 
-                      # URL-encode repo + project
-                      REPO_ID_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['BUILD_REPOSITORY_NAME']))")
-                      PROJECT_ENCODED=$(python3 -c "import urllib.parse, os; print(urllib.parse.quote(os.environ['SYSTEM_TEAMPROJECT']))")
+              # Ici on part simple : toujours bump PATCH
+              PATCH=$((PATCH+1))
 
-                      API_URL="${SYSTEM_COLLECTIONURI}${PROJECT_ENCODED}/_apis/git/repositories/${REPO_ID_ENCODED}/pullRequests/${SYSTEM_PULLREQUEST_PULLREQUESTID}?api-version=7.0"
+              VERSION="$MAJOR.$MINOR.$PATCH"
 
-                      echo "Calling API: $API_URL"
+              echo "New version: $VERSION"
+              echo "##vso[task.setvariable variable=VERSION]$VERSION"
+            displayName: "Compute new version"
 
-                      PR_TITLE=$(curl -s -u :$SYSTEM_ACCESSTOKEN "$API_URL" | jq -r '.title')
+          # Étape 2 : Mettre à jour package.json
+          - script: |
+              VERSION=$(VERSION)
+              sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" assets/package.json
+              echo "Updated package.json to $VERSION"
+            displayName: 'Update package.json version'
 
-                      echo "PR Title: $PR_TITLE"
+          # Étape 3 : Commit & push version bump
+          - script: |
+              git config user.name "Azure DevOps"
+              git config user.email "devops@azure.com"
+              git add assets/package.json
+              git commit -m "chore(release): bump version to $(VERSION)" || echo "No changes to commit"
+              git push origin main
+            displayName: 'Commit & push version changes'
 
-                      if [ -z "$PR_TITLE" ] || [ "$PR_TITLE" = "null" ]; then
-                      echo "ERROR: Cannot retrieve PR title"
-                      exit 1
-                      fi
+          # Étape 4 : Créer et pousser le tag (sans le "v")
+          - script: |
+              git tag -a "$(VERSION)" -m "Release $(VERSION)"
+              git push origin "$(VERSION)"
+            displayName: 'Create & push tag'
 
-                      echo "##vso[task.setvariable variable=PR_TITLE]$PR_TITLE"
-                      echo "##[endgroup]"
-                  displayName: 'Fetch PR title via API'
-                  env:
-                      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-
-                # Étape 2 : Extraire version et type
-                - script: |
-                      LAST_TAG=$(git fetch --tags && git describe --tags `git rev-list --tags --max-count=1`)
-                      LAST_TAG=${LAST_TAG:-"0.0.0"}
-                      BASE_VERSION=${LAST_TAG#v}
-                      IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
-
-                      echo "Last tag: $LAST_TAG"
-
-                      TITLE=$(PR_TITLE)
-
-                      # Détecter MAJOR/MINOR/PATCH
-                      if [[ "$TITLE" =~ BREAKING ]]; then
-                          MAJOR=$((MAJOR + 1))
-                          MINOR=0
-                          PATCH=0
-                      elif [[ "$TITLE" =~ feat ]]; then
-                          MINOR=$((MINOR + 1))
-                          PATCH=0
-                      else
-                          PATCH=$((PATCH + 1))
-                      fi
-
-                      # Chercher si le titre contient déjà une version explicite
-                      if [[ "$TITLE" =~ [0-9]+\.[0-9]+\.[0-9]+ ]]; then
-                          VERSION=$(echo "$TITLE" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+')
-                      else
-                          VERSION="$MAJOR.$MINOR.$PATCH"
-                      fi
-
-                      echo "Computed version: $VERSION"
-                      echo "##vso[task.setvariable variable=VERSION]$VERSION"
-                  displayName: 'Compute new semantic version'
-
-                # Étape 3 : Mettre à jour les fichiers
-                - script: |
-                      VERSION=$(VERSION)
-                      ESCAPED_VERSION=$(echo $VERSION | sed 's/[.[\*^$]/\\&/g')
-
-                      sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" assets/package.json
-
-                      echo "Updated files to version $VERSION"
-                  displayName: 'Update version in files'
-
-                # Étape 4 : Commit & push
-                - script: |
-                      git config user.name "Azure DevOps"
-                      git config user.email "devops@azure.com"
-                      # Force le push de la branche main vers la branche dev
-                      git fetch origin main
-                      git checkout main
-                      git reset --hard origin/main
-                      git add README.md composer.json assets/package.json
-                      git commit -m "chore(release): bump version to $(VERSION)" || echo "No changes to commit"
-                      git push origin main
-                  displayName: 'Commit & push version changes'
-
-                # Étape 5 : Créer un tag Git
-                - script: |
-                      git tag -a "$(VERSION)" -m "Release $(VERSION)"
-                      git push origin "v$(VERSION)"
-                  displayName: 'Create & push tag'
-
-                # Étape 6 : Merge main -> dev
-                - script: |
-                      git checkout dev
-                      git pull origin dev
-                      git merge main --no-ff
-                      git push origin dev
-                  displayName: 'Merge main into dev'
+          # Étape 5 : Sync main -> dev
+          - script: |
+              git checkout dev
+              git pull origin dev
+              git merge main --no-ff
+              git push origin dev
+            displayName: 'Merge main into dev'
