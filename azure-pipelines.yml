@@ -27,6 +27,11 @@ stages:
               versionSpec: '$(NODE_VERSION)'
             displayName: 'Setup Node.js'
 
+          - script: |
+              git fetch origin main
+              git checkout main
+            displayName: "Checkout main branch"
+
           # Étape 1 : Récupérer le dernier tag et calculer la nouvelle version
           - script: |
               git fetch --tags
