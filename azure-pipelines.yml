@@ -1,0 +1,120 @@
+trigger: none
+pr:
+    branches:
+        include:
+            - main
+
+variables:
+    NODE_VERSION: '22'
+
+stages:
+    - stage: SemanticVersioning
+      displayName: 'Semantic Versioning & Tagging'
+      jobs:
+          - job: versioning
+            displayName: 'Validate PR and compute version'
+            pool:
+                vmImage: 'ubuntu-latest'
+
+            steps:
+                - checkout: self
+                  persistCredentials: true
+                  clean: true
+                  fetchDepth: 0
+
+                - task: NodeTool@0
+                  inputs:
+                      versionSpec: '$(NODE_VERSION)'
+                  displayName: 'Setup Node.js'
+
+                # Étape 1 : Récupérer titre PR via API
+                - script: |
+                      echo "##[group]Fetch PR title"
+                      PR_ID=$(System.PullRequest.PullRequestId)
+                      REPO_ID=$(Build.Repository.Name)
+                      PROJECT=$(System.TeamProject)
+                      ORG_URL=$(System.CollectionUri)
+
+                      PR_TITLE=$(curl -s -u :$(System.AccessToken) \
+                        "$ORG_URL$PROJECT/_apis/git/repositories/$REPO_ID/pullRequests/$PR_ID?api-version=7.0" \
+                        | jq -r '.title')
+
+                      echo "PR Title: $PR_TITLE"
+
+                      if [ -z "$PR_TITLE" ]; then
+                          echo "ERROR: Cannot retrieve PR title"
+                          exit 1
+                      fi
+
+                      echo "##vso[task.setvariable variable=PR_TITLE]$PR_TITLE"
+                      echo "##[endgroup]"
+                  displayName: 'Fetch PR title via API'
+
+                # Étape 2 : Extraire version et type
+                - script: |
+                      LAST_TAG=$(git fetch --tags && git describe --tags `git rev-list --tags --max-count=1`)
+                      LAST_TAG=${LAST_TAG:-"0.0.0"}
+                      BASE_VERSION=${LAST_TAG#v}
+                      IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+
+                      echo "Last tag: $LAST_TAG"
+
+                      TITLE=$(PR_TITLE)
+
+                      # Détecter MAJOR/MINOR/PATCH
+                      if [[ "$TITLE" =~ BREAKING ]]; then
+                          MAJOR=$((MAJOR + 1))
+                          MINOR=0
+                          PATCH=0
+                      elif [[ "$TITLE" =~ feat ]]; then
+                          MINOR=$((MINOR + 1))
+                          PATCH=0
+                      else
+                          PATCH=$((PATCH + 1))
+                      fi
+
+                      # Chercher si le titre contient déjà une version explicite
+                      if [[ "$TITLE" =~ [0-9]+\.[0-9]+\.[0-9]+ ]]; then
+                          VERSION=$(echo "$TITLE" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+')
+                      else
+                          VERSION="$MAJOR.$MINOR.$PATCH"
+                      fi
+
+                      echo "Computed version: $VERSION"
+                      echo "##vso[task.setvariable variable=VERSION]$VERSION"
+                  displayName: 'Compute new semantic version'
+
+                # Étape 3 : Mettre à jour les fichiers
+                - script: |
+                      VERSION=$(VERSION)
+                      ESCAPED_VERSION=$(echo $VERSION | sed 's/[.[\*^$]/\\&/g')
+
+                      sed -i "s/release-v[0-9]*\.[0-9]*\.[0-9]*/release-v$ESCAPED_VERSION/" README.md
+                      sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" composer.json
+                      sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" assets/package.json
+
+                      echo "Updated files to version $VERSION"
+                  displayName: 'Update version in files'
+
+                # Étape 4 : Commit & push
+                - script: |
+                      git config user.name "Azure DevOps"
+                      git config user.email "devops@azure.com"
+                      git add README.md composer.json assets/package.json
+                      git commit -m "chore(release): bump version to $(VERSION)" || echo "No changes to commit"
+                      git push origin main
+                  displayName: 'Commit & push version changes'
+
+                # Étape 5 : Créer un tag Git
+                - script: |
+                      git tag -a "v$(VERSION)" -m "Release v$(VERSION)"
+                      git push origin "v$(VERSION)"
+                  displayName: 'Create & push tag'
+
+                # Étape 6 : Merge main -> dev
+                - script: |
+                      git checkout dev
+                      git pull origin dev
+                      git merge main --no-ff
+                      git push origin dev
+                  displayName: 'Merge main into dev'
