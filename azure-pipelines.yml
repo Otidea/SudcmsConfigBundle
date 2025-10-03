@@ -37,6 +37,7 @@ stages:
               git fetch --tags
               LAST_TAG=$(git tag --list --sort=-v:refname | head -n 1)
               LAST_TAG=${LAST_TAG:-"0.0.0"}
+              LAST_TAG=${LAST_TAG#v}
               echo "Last tag: $LAST_TAG"
 
               IFS='.' read -r MAJOR MINOR PATCH <<< "${LAST_TAG}"
