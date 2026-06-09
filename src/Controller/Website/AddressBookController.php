@@ -284,11 +284,13 @@ class AddressBookController extends AbstractController
             $contact = $entity->getMainContact() ? $this->getContactDatas($entity->getMainContact()->getId()) : null;
         }
 
-        $phoneUtil = PhoneNumberUtil::getInstance();
-        try {
-            $numberProto = $phoneUtil->parse($mainPhone, $mainAddress['countryCode'] ?? 'FR');
-            $mainPhone = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
-        } catch (\Exception $e) {
+        if (!empty($mainPhone)) {
+            $phoneUtil = PhoneNumberUtil::getInstance();
+            try {
+                $numberProto = $phoneUtil->parse($mainPhone, $mainAddress['countryCode'] ?? 'FR');
+                $mainPhone = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
+            } catch (\Exception $e) {
+            }
         }
 
         return [
@@ -368,15 +370,19 @@ class AddressBookController extends AbstractController
         ) : $data->getAccountAddresses()->toArray();
 
         $phoneUtil = PhoneNumberUtil::getInstance();
-        try {
-            $numberProto = $phoneUtil->parse(
-                $data->getMainPhone(),
-                $countryCode
-            );
-            $dataArray['mainPhone'] = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
-        } catch (\Exception $e) {
-            $dataArray['mainPhone'] = $data->getMainPhone();
+        $mainPhoneField = $data->getMainPhone();
+        
+        if (!empty($mainPhoneField)) {
+            try {
+                $numberProto = $phoneUtil->parse($mainPhoneField, $countryCode);
+                $dataArray['mainPhone'] = $phoneUtil->format($numberProto, PhoneNumberFormat::E164);
+            } catch (\Exception $e) {
+                $dataArray['mainPhone'] = $mainPhoneField;
+            }
+        } else {
+            $dataArray['mainPhone'] = null;
         }
+        
         $dataArray['phones'] = $data->getPhones()->toArray();
         $dataArray['mainFax'] = $data->getMainFax();
         $dataArray['faxes'] = $data->getFaxes()->toArray();
